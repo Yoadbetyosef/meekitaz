@@ -24,7 +24,7 @@ type Ctx = {
   checkout: () => Promise<void>;
   /** Adds a care package (3y = 3-Year $250, life = Lifetime $390) for one piece. */
   addCare: (plan: "3y" | "life" | "life425", covers: string) => Promise<{ ok: boolean; error?: string }>;
-  /** Meekitaz Daily preview: express delivery on/off. */
+  /** Her Carats Daily preview: express delivery on/off. */
   setExpress: (on: boolean) => Promise<void>;
   /** Pop-up welcome offer: adds the free 0.5 ct studs and the FREESTUDS code to the bag. */
   freeStuds: () => Promise<{ ok: boolean; error?: string }>;

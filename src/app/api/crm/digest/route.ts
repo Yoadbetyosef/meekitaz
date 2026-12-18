@@ -19,6 +19,6 @@ ${due.length ? `<h3 style="font-size:12px;letter-spacing:.2em;text-transform:upp
 ${leads.length ? `<h3 style="font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#7E0508">New leads since yesterday (${leads.length})</h3><ul style="padding-left:18px">${leads.map(l => li(`${l.temp === "hot" ? "🔥 " : ""}<b>${esc(String(l.who))}</b> · ${esc(String(l.channel))} · ${esc(String(l.what || ""))}`)).join("")}</ul>` : ""}
 <p style="margin-top:22px"><a href="https://www.meekitaz.com/admin/crm" style="background:#1C1A1B;color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase">Open the CRM</a></p></div>`;
   await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Meekitaz <sales@meekitaz.com>", to: [process.env.CONTACT_TO || "sales@meekitaz.com"], subject: `Today at Meekitaz: ${due.length} reminder${due.length === 1 ? "" : "s"}, ${leads.length} new lead${leads.length === 1 ? "" : "s"}`, html }) });
+    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Her Carats <sales@meekitaz.com>", to: [process.env.CONTACT_TO || "sales@meekitaz.com"], subject: `Today at Her Carats: ${due.length} reminder${due.length === 1 ? "" : "s"}, ${leads.length} new lead${leads.length === 1 ? "" : "s"}`, html }) });
   return NextResponse.json({ ok: true, sent: true });
 }

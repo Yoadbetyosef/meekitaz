@@ -18,21 +18,21 @@ function mail(bag: SavedBag, id: string, second: boolean) {
   const title = second ? "Still thinking about it?" : "Your bag, saved.";
   const lead = second ? "It\u2019s all still here, exactly as you left it. Lab-grown, IGI/GIA certified, free insured shipping and 30-day returns." : "Here\u2019s everything you picked, ready whenever you are. One tap brings it all back.";
   const html = `<div style="font-family:Georgia,serif;color:#1C1A1B;max-width:560px;margin:auto;padding:32px;background:#FDF8F3">
-<p style="font:700 11px Arial;letter-spacing:.3em;text-transform:uppercase;color:#7E0508;margin:0 0 14px">Meekitaz</p>
+<p style="font:700 11px Arial;letter-spacing:.3em;text-transform:uppercase;color:#7E0508;margin:0 0 14px">Her Carats</p>
 <h1 style="font-weight:400;font-size:30px;margin:0 0 10px">${title}</h1>
 <p style="font:15px/1.6 Arial;margin:0 0 18px">${lead}</p>
 <table style="width:100%;border-collapse:collapse;border-top:1px solid #e6dfd6;border-bottom:1px solid #e6dfd6">${rows}</table>
 <p style="font:600 15px Arial;text-align:right;margin:12px 0 22px">Total ${usd(bag.total)}</p>
 <p style="text-align:center;margin:0 0 22px"><a href="${link}" style="display:inline-block;background:#1C1A1B;color:#fff;text-decoration:none;border-radius:999px;padding:16px 28px;font:700 12px Arial;letter-spacing:.14em;text-transform:uppercase">Pick up where I left off</a></p>
 <p style="font:13px/1.6 Arial;color:#6b6568;margin:0">Questions? Just reply to this email, or <a href="${SITE()}/#contact" style="color:#1C1A1B">book a private appointment</a> at our New York showroom.</p>
-<p style="margin-top:24px;font-style:italic">Meekitaz · New York</p></div>`;
+<p style="margin-top:24px;font-style:italic">Her Carats · New York</p></div>`;
   const text = `${title}\n\n${bag.items.map(i => `${i.title} — ${usd(i.price)}`).join("\n")}\nTotal ${usd(bag.total)}\n\nPick up where you left off: ${link}`;
-  return { subject: second ? "Still thinking about it? Your Meekitaz bag is waiting" : "Your Meekitaz bag, saved", html, text };
+  return { subject: second ? "Still thinking about it? Your Her Carats bag is waiting" : "Your Her Carats bag, saved", html, text };
 }
 async function send(to: string, m: { subject: string; html: string; text: string }) {
   if (!process.env.RESEND_API_KEY) return false;
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Meekitaz <sales@meekitaz.com>", to: [to], reply_to: process.env.CONTACT_TO || "sales@meekitaz.com", ...m }) }).catch(() => null);
+    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Her Carats <sales@meekitaz.com>", to: [to], reply_to: process.env.CONTACT_TO || "sales@meekitaz.com", ...m }) }).catch(() => null);
   return !!r?.ok;
 }
 

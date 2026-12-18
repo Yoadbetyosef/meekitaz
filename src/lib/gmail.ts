@@ -67,7 +67,7 @@ export async function syncGmail() {
 export async function gmailReply(o: { to: string; threadId: string; subject: string; text: string; inReplyTo?: string }) {
   const tk = await token(); if (!tk) throw new Error("gmail not connected");
   const subj = /^re:/i.test(o.subject) ? o.subject : `Re: ${o.subject || "Your message"}`;
-  const raw = [`From: Meekitaz <${tk.g.email}>`, `To: ${o.to}`, `Subject: ${subj}`, ...(o.inReplyTo ? [`In-Reply-To: ${o.inReplyTo}`, `References: ${o.inReplyTo}`] : []),
+  const raw = [`From: Her Carats <${tk.g.email}>`, `To: ${o.to}`, `Subject: ${subj}`, ...(o.inReplyTo ? [`In-Reply-To: ${o.inReplyTo}`, `References: ${o.inReplyTo}`] : []),
     "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "", o.text].join("\r\n");
   return api(tk.t, "messages/send", { method: "POST", body: JSON.stringify({ raw: Buffer.from(raw).toString("base64url"), threadId: o.threadId }) });
 }

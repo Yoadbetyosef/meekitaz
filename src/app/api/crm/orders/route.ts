@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
 <p style="margin:0 0 24px"><a href="${trackUrl(carrier, n)}" style="display:inline-block;background:#1C1A1B;color:#fff;text-decoration:none;font:700 12px Arial;letter-spacing:.18em;text-transform:uppercase;padding:15px 26px;border-radius:999px">Track my order</a></p>
 <p style="font:13px/1.6 Arial;color:#777;margin:0">Tracking number: ${esc(n)}</p></div>`;
     const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.CONTACT_FROM || "Meekitaz <sales@meekitaz.com>", to: [String(b.email)], subject: `Your Meekitaz order ${String(b.name || "")} has shipped`, html }) }).catch(() => null);
+      body: JSON.stringify({ from: process.env.CONTACT_FROM || "Her Carats <sales@meekitaz.com>", to: [String(b.email)], subject: `Your Her Carats order ${String(b.name || "")} has shipped`, html }) }).catch(() => null);
     emailed = !!r?.ok;
   }
   return NextResponse.json({ ok: true, emailed, label: STAGE_LABEL[stage] });

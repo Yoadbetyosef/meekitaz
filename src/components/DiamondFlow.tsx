@@ -220,7 +220,7 @@ export default function DiamondFlow({ d, bg, similar }: { d: FlowStone; bg: stri
 
       <section className="df-sec">
         <div className="df-see">
-          <Image src={showroomImage} alt="The Meekitaz showroom" width={900} height={900} sizes="(max-width:767px) 100vw, 50vw" quality={75} />
+          <Image src={showroomImage} alt="The Her Carats showroom" width={900} height={900} sizes="(max-width:767px) 100vw, 50vw" quality={75} />
           <div className="df-tx">
             <span className="eyebrow">See it first</span><h2>Come and see it, or have us show you on camera.</h2>
             <p>By appointment, with the stone and the settings in front of you. Or a virtual appointment: we hold it up to the camera and talk you through it.</p>
@@ -238,9 +238,9 @@ export default function DiamondFlow({ d, bg, similar }: { d: FlowStone; bg: stri
         <div className="df-icons"><div><b>IGI / GIA</b>Every stone independently certified</div><div><b>30 days</b>Free returns</div><div><b>For life</b>Warranty on every piece</div><div><b>Free</b>Insured shipping</div></div>
       </section>
 
-      <section className="df-close" ref={close} aria-label="Meekitaz">
+      <section className="df-close" ref={close} aria-label="Her Carats">
         <div><Logo className="df-closelogo" /><p>Serious diamonds, worn lightly.</p></div>
-        <div className="df-reel"><video ref={reel} muted loop playsInline preload="none" poster="/media/brand-reel-poster.jpg" aria-label="Meekitaz, a short film" /></div>
+        <div className="df-reel"><video ref={reel} muted loop playsInline preload="none" poster="/media/brand-reel-poster.jpg" aria-label="Her Carats, a short film" /></div>
       </section>
 
       {/* phone: the total and the button stay in reach */}

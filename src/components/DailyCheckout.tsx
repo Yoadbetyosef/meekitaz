@@ -5,7 +5,7 @@ import { useDaily } from "./DailyMode";
 import { dailyPlan } from "@/lib/daily";
 import { DailyOwn, DailyArrival, DailyLess } from "./DailyPrice";
 
-/* Meekitaz Daily checkout (preview): everything in the bag, the plan, the schedule and the two steps to start. Payment is the next build. */
+/* Her Carats Daily checkout (preview): everything in the bag, the plan, the schedule and the two steps to start. Payment is the next build. */
 const usd = (n: number) => "$" + (Math.round(n * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
 const day = (d: Date) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 export default function DailyCheckout() {
@@ -24,7 +24,7 @@ export default function DailyCheckout() {
   return (
     <main className="dco"><div className="wrap">
       <Link href="/" className="dco-back">← Keep shopping</Link>
-      <small className="eyebrow">Meekitaz Daily</small>
+      <small className="eyebrow">Her Carats Daily</small>
       <h1>Start your plan.</h1>
       <div className="dco-grid">
         <section>

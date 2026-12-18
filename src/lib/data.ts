@@ -736,7 +736,7 @@ export const shopLook = {
   ],
 };
 // Home: the "As seen in" row. Single-colour logo shapes live in /public/press/<k>.png and are tinted with CSS (--pr-color).
-// Only list outlets that really featured Meekitaz; to remove the row, delete <PressRow /> from the home page.
+// Only list outlets that really featured Her Carats; to remove the row, delete <PressRow /> from the home page.
 export const pressLogos = [
   { k: "people", name: "People", w: 160, h: 66 },
   { k: "e-news", name: "E! News", w: 141, h: 85 },

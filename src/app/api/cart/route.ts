@@ -13,7 +13,7 @@ const FREE_STUDS_VARIANT = "gid://shopify/ProductVariant/67828260569325";
 const FREE_STUDS_CODE = "FREESTUDS";
 // Care packages (one item each): 3-Year $250, Lifetime $390 — hidden Shopify products, line attribute "Covers" names the piece
 const CARE: Record<string, string> = { "3y": "gid://shopify/ProductVariant/67951860285677", life: "gid://shopify/ProductVariant/67951860318445", life425: "gid://shopify/ProductVariant/67957023539437" };
-// Meekitaz Daily preview only: express delivery (3–5 days), one line per bag
+// Her Carats Daily preview only: express delivery (3–5 days), one line per bag
 const EXPRESS = "gid://shopify/ProductVariant/67957023506669";
 const opts = { httpOnly: true, sameSite: "lax" as const, secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 24 * 30 };
 

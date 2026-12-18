@@ -38,7 +38,7 @@ export default function OrderPage({ id, onClose, onMove }: { id: string; onClose
           <div className="op-chips"><span className="c-stage">{LABEL[o.stage]} · day {d + 1}</span><span className="c-paid">{o.financial.toLowerCase().replace(/_/g, " ")}{o.gateways.length ? ` · ${o.gateways.join(", ")}` : ""}</span>{care && <span className="c-care">{care.title.replace(" Package", "")}</span>}{o.herDate && <span className="c-date">Her date · {o.herDate}</span>}</div>
         </div>
         <div className="op-acts">
-          {o.email && <button onClick={() => setMail({ subject: `About your Meekitaz order ${o.name}`, text: `Hi ${o.customer.split(" ")[0]},\n\n` })}>Email {o.customer.split(" ")[0]}</button>}
+          {o.email && <button onClick={() => setMail({ subject: `About your Her Carats order ${o.name}`, text: `Hi ${o.customer.split(" ")[0]},\n\n` })}>Email {o.customer.split(" ")[0]}</button>}
           <a href={`https://admin.shopify.com/store/d0vj18-bf/orders/${o.id.split("/").pop()}`} target="_blank" rel="noopener">Open in Shopify ↗</a>
           {next && <button className="dark" onClick={() => { onMove(next); setTimeout(load, 600); }}>Move to {LABEL[next]} →</button>}
         </div>

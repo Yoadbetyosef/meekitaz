@@ -13,7 +13,7 @@ async function get(id: string) {
 }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const l = await get((await params).id);
-  const t = l ? `${l.name ? l.name + "’s" : "A"} Dream list · Meekitaz` : "Dream list · Meekitaz";
+  const t = l ? `${l.name ? l.name + "’s" : "A"} Dream list · Her Carats` : "Dream list · Her Carats";
   return { title: t, description: "Help choose! Tap ♥ on your favourite.", robots: { index: false }, openGraph: { title: t, description: "Help choose! Tap ♥ on your favourite.", images: l?.items[0]?.image ? [l.items[0].image] : [] } };
 }
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {

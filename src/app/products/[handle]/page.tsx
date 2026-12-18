@@ -20,10 +20,10 @@ async function load(handle: string) {
 }
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }) {
   const p = await load((await params).handle);
-  if (!p) return { title: "MEEKITAZ" };
+  if (!p) return { title: "HER CARATS" };
   const c = copyFor(p);
   const desc = metaDesc(c ? c.desc : brandify(p.seoDescription || p.description));
-  return { title: `${c ? c.title : brandify(p.seoTitle || p.title)} — MEEKITAZ`, description: desc, alternates: { canonical: `${SITE}/products/${canonicalHandle(p.handle)}` }, openGraph: { title: c ? c.title : brandify(p.title), description: desc, images: p.images[0] ? [p.images[0].url] : [] } };
+  return { title: `${c ? c.title : brandify(p.seoTitle || p.title)} — HER CARATS`, description: desc, alternates: { canonical: `${SITE}/products/${canonicalHandle(p.handle)}` }, openGraph: { title: c ? c.title : brandify(p.title), description: desc, images: p.images[0] ? [p.images[0].url] : [] } };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ handle: string }> }) {
@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   const c = copyFor(p);
   const ld = {
     "@context": "https://schema.org", "@type": "Product", name: brandify(p.title), image: p.images.map(i => i.url), description: c ? c.desc : brandify(p.description).slice(0, 500),
-    brand: { "@type": "Brand", name: "Meekitaz" },
+    brand: { "@type": "Brand", name: "Her Carats" },
     offers: { "@type": "Offer", priceCurrency: p.currency, price: v?.price, availability: p.variants.some(x => x.available) ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" },
   };
   return (

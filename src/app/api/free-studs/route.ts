@@ -27,13 +27,13 @@ async function saveCustomer(email: string): Promise<boolean> {
 
 async function sendCode(email: string) {
   if (!process.env.RESEND_API_KEY) return false;
-  const from = process.env.CONTACT_FROM || "Meekitaz <sales@meekitaz.com>";
+  const from = process.env.CONTACT_FROM || "Her Carats <sales@meekitaz.com>";
   const html = `<div style="font-family:Georgia,serif;color:#1C1A1B;max-width:520px;margin:auto;padding:32px;background:#FDF8F3">
 <p style="font:700 11px Arial;letter-spacing:.3em;text-transform:uppercase;color:#7E0508;margin:0 0 14px">First order treat</p>
 <h1 style="font-weight:400;font-size:30px;margin:0 0 14px">Your free diamond studs are waiting.</h1>
 <p style="font:15px/1.6 Arial;margin:0 0 20px">Use this code on a first order of $1,000 or more and we'll add a pair of 0.5 ct lab-grown diamond studs in sterling silver, on us.</p>
 <p style="font:700 22px Arial;letter-spacing:.2em;background:#F7E9A8;display:inline-block;padding:12px 22px;border-radius:999px;margin:0 0 22px">${CODE}</p>
-<p style="font:15px/1.6 Arial;margin:0 0 24px"><a href="https://www.meekitaz.com" style="color:#1C1A1B">Shop Meekitaz →</a></p>
+<p style="font:15px/1.6 Arial;margin:0 0 24px"><a href="https://www.meekitaz.com" style="color:#1C1A1B">Shop Her Carats →</a></p>
 <p style="font:11px/1.5 Arial;color:#777;margin:0">One pair per customer, with a first order of $1,000+. The studs are added at checkout with the code.</p></div>`;
   try {
     const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },

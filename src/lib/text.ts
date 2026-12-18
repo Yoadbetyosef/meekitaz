@@ -1,9 +1,11 @@
-// Product copy imported from another store sometimes names that store or its supplier. Show Meekitaz instead.
+// Product copy imported from another store sometimes names that store or its supplier. Show Her Carats instead.
 const RULES: [RegExp, string][] = [
   [/https?:\/\/(?:www\.)?naturesparkle\.com\S*/gi, "https://meekitaz.com"],
   [/\bnaturesparkle\.com\b/gi, "meekitaz.com"],
-  [/\bRenaissance\s+Jewel(?:s|ry)?\b/gi, "Meekitaz"],
-  [/\bNature[\s-]?Sparkle(?:\s+Fine\s+Jewelers)?\b/gi, "Meekitaz"],
+  [/\bRenaissance\s+Jewel(?:s|ry)?\b/gi, "Her Carats"],
+  [/\bNature[\s-]?Sparkle(?:\s+Fine\s+Jewelers)?\b/gi, "Her Carats"],
+  [/\bMEEKITAZ\b/g, "HER CARATS"],
+  [/\bMeekitaz\b(?!\.com)/gi, "Her Carats"],
 ];
 export const brandify = (s: string) => RULES.reduce((t, [re, to]) => t.replace(re, to), s || "");
 

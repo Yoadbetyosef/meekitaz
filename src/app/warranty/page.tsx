@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Warranty & Care", description: "Every Meekitaz piece has a free lifetime manufacturer warranty. Add 3-Year ($250) or Lifetime ($390) care." };
+export const metadata: Metadata = { title: "Warranty & Care", description: "Every Her Carats piece has a free lifetime manufacturer warranty. Add 3-Year ($250) or Lifetime ($390) care." };
 
 const PLANS = [
   { tag: "Included free", name: "Manufacturer Warranty", price: "Free", sub: "With every purchase · lifetime",

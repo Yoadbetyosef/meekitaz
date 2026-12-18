@@ -3,7 +3,7 @@ import RtsGrid from "@/components/RtsGrid";
 import { getReel } from "@/lib/shopify";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Ready to Ship — MEEKITAZ", description: "One of each. Every piece filmed, ready to ship." };
+export const metadata = { title: "Ready to Ship — HER CARATS", description: "One of each. Every piece filmed, ready to ship." };
 
 const KINDS = [["Ring", "Rings"], ["Earrings", "Earrings"], ["Necklace", "Necklaces"], ["Bracelet", "Bracelets"], ["Band", "Bands"]] as const;
 

@@ -13,7 +13,7 @@ export default function CrmLogin() {
     <div className="crm crm-login">
       <CrmChrome />
       <form onSubmit={go}>
-        <div className="crm-brand">Meekitaz<small>CRM</small></div>
+        <div className="crm-brand">Her Carats<small>CRM</small></div>
         <input type="password" value={pw} onChange={e => setPw(e.target.value)} placeholder="Password" autoFocus />
         <button disabled={busy}>{busy ? "…" : "Enter"}</button>
         {err && <p>Wrong password</p>}

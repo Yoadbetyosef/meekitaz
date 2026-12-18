@@ -58,7 +58,7 @@ function item(n: N): string {
 <g:image_link>${esc(n.featuredImage!.url)}</g:image_link>${extra.map(u => `<g:additional_image_link>${esc(u)}</g:additional_image_link>`).join("")}
 <g:availability>${n.availableForSale ? "in_stock" : "out_of_stock"}</g:availability>
 ${compare > price ? `<g:price>${compare.toFixed(2)} USD</g:price><g:sale_price>${price.toFixed(2)} USD</g:sale_price>` : `<g:price>${price.toFixed(2)} USD</g:price>`}
-<g:brand>Meekitaz</g:brand><g:condition>new</g:condition><g:identifier_exists>no</g:identifier_exists>
+<g:brand>Her Carats</g:brand><g:condition>new</g:condition><g:identifier_exists>no</g:identifier_exists>
 <g:google_product_category>${esc(category(n))}</g:google_product_category><g:product_type>${esc(kind(n))}</g:product_type>
 <g:shipping><g:country>US</g:country><g:price>0.00 USD</g:price></g:shipping>
 </item>`;
@@ -68,7 +68,7 @@ export async function GET(_req: NextRequest) {
   const enc = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async start(c) {
-      c.enqueue(enc.encode(`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n<title>Meekitaz</title><link>${SITE}</link><description>Lab-grown diamond jewelry</description>\n`));
+      c.enqueue(enc.encode(`<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>\n<title>Her Carats</title><link>${SITE}</link><description>Lab-grown diamond jewelry</description>\n`));
       try {
         for await (const page of pages()) {
           const items = page.filter(n => n.featuredImage && !n.tags.some(t => HIDE.has(t)) && +n.variants.nodes[0]?.price.amount > 0).map(item);

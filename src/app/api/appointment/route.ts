@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     configured = true;
     try {
       const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: process.env.CONTACT_FROM || "Meekitaz <sales@meekitaz.com>", to: [TO], reply_to: email, subject, text, html }) });
+        body: JSON.stringify({ from: process.env.CONTACT_FROM || "Her Carats <sales@meekitaz.com>", to: [TO], reply_to: email, subject, text, html }) });
       sent = sent || r.ok;
       if (!r.ok) console.error("[appointment] Resend refused:", r.status, await r.text().catch(() => ""));
     } catch (e) { console.error("[appointment] Resend failed:", e); }
@@ -35,7 +35,7 @@ export async function POST(req: Request) {
     configured = true;
     try {
       const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: process.env.WEB3FORMS_KEY, subject, from_name: "Meekitaz website", name, email, replyto: email, appointment: way, looking_for: looking || "(not said)", message: text }) });
+        body: JSON.stringify({ access_key: process.env.WEB3FORMS_KEY, subject, from_name: "Her Carats website", name, email, replyto: email, appointment: way, looking_for: looking || "(not said)", message: text }) });
       const j = (await r.json().catch(() => ({}))) as { success?: boolean };
       sent = sent || (r.ok && j.success !== false);
     } catch (e) { console.error("[appointment] Web3Forms failed:", e); }

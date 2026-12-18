@@ -25,7 +25,7 @@ export default function DreamList() {
     setBusy(true); const id = await shareList(name); setBusy(false);
     if (!id) { toast("Couldn’t create the link. Try again."); return; }
     const u = `${location.origin}/dream/${id}`; setLink(u);
-    if (navigator.share) { try { await navigator.share({ title: `${name ? name + "’s" : "My"} Dream list · Meekitaz`, text: "Help me choose! Tap ♥ on your favourite.", url: u }); return; } catch { /* cancelled */ } }
+    if (navigator.share) { try { await navigator.share({ title: `${name ? name + "’s" : "My"} Dream list · Her Carats`, text: "Help me choose! Tap ♥ on your favourite.", url: u }); return; } catch { /* cancelled */ } }
     try { await navigator.clipboard.writeText(u); toast("Link copied ✓ Send it to your friends"); } catch { /* */ }
   };
   const sorted = [...items].sort((a, b) => (votes[b.handle] || 0) - (votes[a.handle] || 0));

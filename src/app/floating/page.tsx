@@ -6,7 +6,7 @@ import { floatingQuery } from "@/lib/ringfilters";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Floating Collection — MEEKITAZ",
+  title: "Floating Collection — HER CARATS",
   description: "No prongs, no bezel: each lab-grown diamond threaded onto the gold through a tiny drilled channel, so light comes in from every side.",
 };
 

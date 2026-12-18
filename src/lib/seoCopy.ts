@@ -1,4 +1,4 @@
-/** Search copy written for Meekitaz, one entry per design (the NS code). It sits in the site, not in Shopify: the product page, the schema.org data and the
+/** Search copy written for Her Carats, one entry per design (the NS code). It sits in the site, not in Shopify: the product page, the schema.org data and the
  *  Google/Meta feed read it first and fall back to the Shopify text for a design that has no entry yet. Nothing in Shopify changes.
  *  Placeholders: {stone} = the center stone as the product title names it ("Cushion", "Fancy Blue Cushion Cut"), {metal} = the metal in lower case.
  *  Only facts that are in the product's own title and tags go in; the shape sentences are general knowledge about the cut. */

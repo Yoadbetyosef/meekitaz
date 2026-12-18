@@ -19,7 +19,7 @@ export default function DailyMode({ children }: { children: React.ReactNode }) {
   return (
     <Ctx.Provider value={on}>
       {children}
-      {on && <a className="daily-flag" href="/?daily=off" title="Turn the preview off">Preview · Meekitaz Daily ✕</a>}
+      {on && <a className="daily-flag" href="/?daily=off" title="Turn the preview off">Preview · Her Carats Daily ✕</a>}
     </Ctx.Provider>
   );
 }

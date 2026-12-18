@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 
 /* Below the Floating section (approved 2026-11-04, "B"): the brand reel centred, in the shape of the ring-grid photo tiles (370×900 on
-   computers; full width, 3:5.2 on phones), with plus marks in the corners and "MEEKITAZ · FROM THE FEED" vertical on the side.
+   computers; full width, 3:5.2 on phones), with plus marks in the corners and "HER CARATS · FROM THE FEED" vertical on the side.
    Loads and plays only while on screen. */
 export default function FeedStrip() {
   const v = useRef<HTMLVideoElement>(null);
@@ -19,7 +19,7 @@ export default function FeedStrip() {
       <div className="fl-reel">
         <video ref={v} muted loop playsInline preload="none" poster="/media/feed-strip-poster.jpg" aria-hidden="true" />
         <i className="fl-plus p1" /><i className="fl-plus p2" /><i className="fl-plus p3" />
-        <span>Meekitaz &middot; From the feed</span>
+        <span>Her Carats &middot; From the feed</span>
       </div>
     </section>
   );

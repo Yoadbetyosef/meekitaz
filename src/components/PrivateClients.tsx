@@ -26,7 +26,7 @@ export default function PrivateClients() {
   return (
     <section className="sec" id="contact" aria-label="Private clients">
       <div className="wrap"><div className="pc-grid">
-        <div className="pc-img"><Image src={showroomImage} alt="Meekitaz showroom, Fifth Avenue" fill sizes="(max-width:767px) 100vw, 1200px" quality={78} /></div>
+        <div className="pc-img"><Image src={showroomImage} alt="Her Carats showroom, Fifth Avenue" fill sizes="(max-width:767px) 100vw, 1200px" quality={78} /></div>
         <div className={`pc-body${done ? " pc-gotit" : ""}`}>
           <small className="eyebrow">Private clients</small>
           {!done && <h2>See it before you say yes</h2>}

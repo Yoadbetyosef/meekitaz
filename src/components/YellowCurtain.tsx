@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import Logo from "./Logo";
 
-/* Home (2026-11-03): the page opens on a butter-yellow curtain covering the top three-quarters of the hero, with a huge white Meekitaz
+/* Home (2026-11-03): the page opens on a butter-yellow curtain covering the top three-quarters of the hero, with a huge white Her Carats
    watermark and nothing else — not even the menu pill. The moment you start to scroll, the menu and bag fade in and the curtain lifts
    away, uncovering the hero photo underneath (which stays put). */
 export default function YellowCurtain() {

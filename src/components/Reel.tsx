@@ -67,7 +67,7 @@ export default function Reel({ initial, hasNext: h0, cursor: c0 }: { initial: Re
         <div className="rl-arrows"><button onClick={() => go(-1)} aria-label="Previous">&uarr;</button><button onClick={() => go(1)} aria-label="Next">&darr;</button></div>
       </aside>
       <div className="rl-phone">
-      <div className="rl-top"><Link href="/" className="rl-wm">Meekitaz</Link><span className="rl-tag rl-tag-m"><i />Ready to ship</span><span className="rl-n">{items.length ? `${i + 1}/${items.length}${hasNext ? "+" : ""}` : ""}</span></div>
+      <div className="rl-top"><Link href="/" className="rl-wm">Her Carats</Link><span className="rl-tag rl-tag-m"><i />Ready to ship</span><span className="rl-n">{items.length ? `${i + 1}/${items.length}${hasNext ? "+" : ""}` : ""}</span></div>
       <div className="rl-wrap" ref={wrap}>
         {items.map((it, k) => (
           <div className="rl-slide" key={it.handle} data-i={k} data-handle={it.handle}>
