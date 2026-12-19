@@ -3462,3 +3462,32 @@ html{background:#E3E1E3}
 .rh{background:#E3E1E3 !important}
 .catbody{background:#E3E1E3}
 .hc-open{background:#E3E1E3}
+
+/* ===== Home opening as approved 2026-12-19 ("She steps right", all clear on top, brighter, ink button):
+   the photo is lifted a little brighter and moved to the right, its left edge melting into the wall colour; the words sit centred in the open wall.
+   On phones she stands in the lower part of the screen and the words sit centred above her. The site ground follows the brighter wall, #F3F1F3
+   (was #E3E1E3, the wall as shot). Delete this block to return to the previous placement. ===== */
+html:root{--home-bg:#F3F1F3;--blue-light:#F3F1F3}
+html{background:#F3F1F3}
+@media(max-width:767px){html{background:#F3F1F3}.edge-t,.edge-b{background:#F3F1F3}}
+.rh{background:#F3F1F3 !important}
+.catbody,.hc-open{background:#F3F1F3}
+.hc-open.still-hand .hc-open-still{filter:brightness(1.065) contrast(1.02)}
+.hc-open.still-hand .hc-open-foot{display:none}
+.hc-open.still-hand .hc-pill.fill{background:#1E1C1B;color:#fff;border-color:#1E1C1B}
+.hc-open.still-hand .hc-pill.fill:hover{background:#fff;color:#1E1C1B}
+@media(min-width:768px){
+  .hc-open.still-hand .hc-open-still{inset:0 auto 0 17%;width:100%;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}
+  .hc-open.still-hand .hc-open-copy{left:27%;right:auto;top:50%;transform:translate(-50%,-46%);width:min(40vw,520px);text-align:center}
+  .hc-open.still-hand .hc-open-copy h1{font-size:clamp(24px,2.9vw,46px);line-height:1.08}
+  .hc-open.still-hand .hc-open-cta{justify-content:center}
+}
+@media(max-width:767px){
+  .hc-open.still-hand{color:#1E1C1B}
+  .hc-open.still-hand .hc-open-still{inset:auto 0 0 0;height:64%;object-position:50% 22%;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 9%);mask-image:linear-gradient(to bottom,transparent,#000 9%)}
+  .hc-open.still-hand .hc-open-copy{left:50%;right:auto;top:74px;bottom:auto;transform:translateX(-50%);width:88vw;text-align:center;text-shadow:none}
+  .hc-open.still-hand .hc-open-copy h1{font-size:25px}
+  .hc-open.still-hand .hc-open-eb span{border-color:currentColor}
+}
+/* "All categories" is a white button (2026-12-19) */
+.crb-all{background:#fff;color:#1E1C1B;border-color:rgba(30,28,27,.06);box-shadow:0 4px 18px rgba(40,30,30,.09);text-shadow:none}
