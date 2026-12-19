@@ -3688,3 +3688,32 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
 .fc3-cap i{display:inline-flex;gap:.8em;font-size:13px;letter-spacing:-.01em;background:#fff;color:#1E1C1B;border-radius:999px;padding:1.05em 1.7em;box-shadow:0 4px 18px rgba(40,30,30,.09);transition:transform .3s}
 .fc3-card:hover .fc3-cap i{transform:translateY(-2px)}
 @media(max-width:767px){.fc3-ph{aspect-ratio:4/5}.fc3-cap i{font-size:12.5px}}
+
+/* ===== Home · One of One, "Four in her gaze" (approved 2026-12-19) ===== */
+.oo1{position:relative;z-index:6;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--home-bg,#F3F1F3);color:#1E1C1B}
+.oo1-her{position:absolute;left:0;bottom:0;height:min(100%,72vw);aspect-ratio:3/4;overflow:hidden}
+.oo1-her img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:brightness(1.145) contrast(1.03);-webkit-mask-image:linear-gradient(to right,#000 72%,transparent 100%);mask-image:linear-gradient(to right,#000 72%,transparent 100%)}
+.oo1-zone{position:absolute;left:60vw;top:8vh;width:28vw;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,30px)}
+.oo1-p{display:flex;flex-direction:column;gap:6px;min-width:0;color:inherit;text-decoration:none}
+.oo1-im{position:relative;display:block;aspect-ratio:3/2;border-radius:18px;background:#fff;overflow:hidden}
+.oo1-im img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.oo1-p:hover .oo1-im img{transform:scale(1.06)}
+.oo1-im em{position:absolute;left:10px;top:10px;font-style:normal;font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.095em;background:#1E1C1B;color:#fff;border-radius:999px;padding:.35em .9em}
+.oo1-p.is-claimed .oo1-im img{opacity:.45}
+.oo1-p b{font-family:var(--f-title);font-weight:400;font-size:clamp(14px,1.1vw,17px);line-height:1.3;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oo1-m{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.095em}
+.oo1-m i{font-style:normal;opacity:.55}
+.oo1-copy{position:absolute;left:60vw;bottom:6vh;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.8vh,16px)}
+.oo1-lab{margin:0;display:inline-flex;align-items:center;gap:8px;font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6}
+.oo1-lab::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.oo1-copy h2{margin:0;font-family:var(--f-title);font-weight:400;font-size:clamp(24px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em}
+.oo1-btn{display:inline-flex;gap:.8em;font-family:var(--f-body);font-size:13px;text-transform:uppercase;letter-spacing:-.01em;background:#1E1C1B;color:#fff;border-radius:999px;padding:1.05em 1.7em;white-space:nowrap;text-decoration:none}
+@media(max-width:767px){
+  .oo1{height:auto;min-height:0;padding-bottom:48px}
+  .oo1-her{position:relative;height:auto;width:100%}
+  .oo1-her img{-webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);mask-image:linear-gradient(to bottom,#000 86%,transparent 100%)}
+  .oo1-zone,.oo1-copy{position:static;width:auto;margin:22px 16px 0}
+  .oo1-zone{gap:16px 12px}
+  .oo1-btn{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.oo1-im img{transition:none}}
