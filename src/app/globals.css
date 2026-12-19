@@ -3792,3 +3792,7 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
   .oo1-col{position:static;width:auto;margin:24px 16px 0;padding:0;gap:20px}
   .oo1-col .oo1-zone,.oo1-col .oo1-copy{margin:0}
 }
+/* 2026-12-19: one corner for every card, the same small corner as the photo with the three shop buttons (10px).
+   Before: Fancy colors photos 22px, One of One tiles 18px, review cards 20px, Private clients 36/32px (26px on phones), product photos 14 to 22px.
+   Delete this block to get those back. */
+.fc3-ph,.oo1-im,.rv,.pc-grid,.pc-body,.pc-rcpt,.pcard-img{border-radius:10px!important}
