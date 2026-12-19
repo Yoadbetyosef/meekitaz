@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carat Reign · Ready to ship, less black</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none;--g:#fff}
+.stage[data-g="p"]{--g:#F3F1F3;background:#F3F1F3}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:16cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;border-bottom:1px solid rgba(30,28,27,.08)}
+.next{height:26cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;border-top:1px solid rgba(30,28,27,.08);background:#F3F1F3}
+.d{display:none;padding:clamp(40px,8cqh,84px) clamp(20px,3.75cqw,48px) clamp(48px,9cqh,96px)}
+.stage[data-d="1"] .d1,.stage[data-d="2"] .d2,.stage[data-d="3"] .d3,.stage[data-d="4"] .d4,.stage[data-d="5"] .d5{display:block}
+
+.lab{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6;margin:0;display:flex;align-items:center;gap:8px}
+.lab::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+h2{font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.nm{font-size:clamp(15px,1.3cqw,20px);line-height:1.3;letter-spacing:-.01em}
+.pr{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.7;white-space:nowrap}
+.btn{display:inline-flex;gap:.8em;font-family:"DMMono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:-.01em;background:#1E1C1B;color:#fff;border-radius:999px;padding:1.05em 1.7em;white-space:nowrap}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(22px,4cqh,40px)}
+.head .t{display:flex;flex-direction:column;gap:10px}
+.blk{background:#000;position:relative;overflow:hidden}
+video{display:block;width:100%;height:100%;object-fit:cover}
+/* a stack of films, one showing */
+.stack{position:absolute;inset:0}
+.stack video{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.stack video.on{opacity:1}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px 0}
+
+/* 1 · Dark tiles on a light page */
+.d1 .row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.4cqw,20px)}
+.d1 .blk{aspect-ratio:1/1;border-radius:22px}
+.d1 .blk video{transform:scale(.9)}
+
+/* 2 · One stage: the black screen as a card */
+.d2 .blk{border-radius:28px;height:min(60cqh,44cqw)}
+.d2 .stack{left:50%;right:auto;width:min(60cqh,44cqw);transform:translateX(-50%)}
+.d2 .side{position:absolute;top:50%;width:min(19cqh,14cqw);aspect-ratio:1;transform:translateY(-50%);opacity:.55}
+.d2 .side.l{left:9%}.d2 .side.r{right:9%}
+.d2 .cap{justify-content:center;gap:18px}
+
+/* 3 · Split: words on light, one black panel */
+.d3 .grid{display:grid;grid-template-columns:minmax(0,38cqw) 1fr;gap:clamp(20px,3.5cqw,56px);align-items:stretch}
+.d3 .txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(12px,2.2cqh,20px)}
+.d3 .now{display:flex;flex-direction:column;gap:4px;padding:clamp(8px,1.6cqh,16px) 0}
+.d3 .blk{border-radius:28px;height:min(68cqh,52cqw)}
+.d3 .stack{left:50%;right:auto;width:min(68cqh,52cqw);transform:translateX(-50%)}
+.d3 .th{display:flex;gap:10px}
+.d3 .th span{width:58px;height:58px;border-radius:50%;background:#000;overflow:hidden;opacity:.45;transition:opacity .4s,box-shadow .4s}
+.d3 .th span.on{opacity:1;box-shadow:0 0 0 2px var(--g),0 0 0 3px #1E1C1B}
+.d3 .th video{transform:scale(1.25)}
+
+/* 4 · Portholes */
+.d4 .ring{position:relative;height:min(58cqh,40cqw);margin-top:clamp(8px,2cqh,20px)}
+.d4 .blk{border-radius:50%;position:absolute;top:50%;transform:translate(-50%,-50%)}
+.d4 .c{left:50%;width:min(58cqh,40cqw);height:min(58cqh,40cqw)}
+.d4 .s{width:min(26cqh,18cqw);height:min(26cqh,18cqw);opacity:.9}
+.d4 .s.l{left:20%}.d4 .s.r{left:80%}
+.d4 .blk video{transform:scale(.82)}
+.d4 .cap{justify-content:center;gap:18px}
+
+/* 5 · Slim band */
+.d5{padding-left:0;padding-right:0}
+.d5 .head{padding:0 clamp(20px,3.75cqw,48px)}
+.d5 .band{background:#000;height:36cqh;min-height:220px;display:flex;justify-content:center;gap:clamp(6px,2cqw,30px);overflow:hidden}
+.d5 .band video{height:100%;width:auto;aspect-ratio:1;flex:none}
+
+.phone .head{flex-direction:column;align-items:flex-start}
+.phone .d1 .row{grid-template-columns:1fr 1fr}
+.phone .d2 .blk{height:86cqw}.phone .d2 .stack{width:86cqw}.phone .d2 .side{display:none}
+.phone .d3 .grid{grid-template-columns:1fr}.phone .d3 .blk{order:-1;height:86cqw}.phone .d3 .stack{width:86cqw}
+.phone .d4 .ring{height:82cqw}.phone .d4 .c{width:82cqw;height:82cqw}.phone .d4 .s{display:none}
+.phone .d5 .band{height:44cqw;min-height:0;justify-content:flex-start}
+
+.ctl{position:fixed;left:0;right:0;bottom:0;height:58px;background:#1c1817;color:#EDE8E3;display:flex;align-items:center;justify-content:center;gap:26px;padding:0 18px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px}.grp>span{opacity:.55;margin-right:4px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.grp button{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.grp button.on{background:#F7E9A8;color:#1c1817;border-color:#F7E9A8}
+</style>
+</head>
+<body>
+<div class="back" id="back">
+  <div class="stage" id="stage" data-d="1" data-g="w">
+    <div class="prev">Shop by category · the section above</div>
+
+    <section class="d d1">
+      <div class="head"><div class="t"><p class="lab">In stock</p><h2>Ready to ship.</h2></div><a class="btn" href="#">Shop in-stock jewelry →</a></div>
+      <div class="row" data-tiles="4"></div>
+    </section>
+
+    <section class="d d2">
+      <div class="head"><div class="t"><p class="lab">In stock</p><h2>Ready to ship.</h2></div><a class="btn" href="#">Shop in-stock jewelry →</a></div>
+      <div class="blk"><video class="side l" data-side="-1" muted loop playsinline></video><div class="stack" data-stack></div><video class="side r" data-side="1" muted loop playsinline></video></div>
+      <div class="cap"><span class="nm" data-nm></span><span class="pr" data-pr></span></div>
+    </section>
+
+    <section class="d d3">
+      <div class="grid">
+        <div class="txt"><p class="lab">In stock</p><h2>Ready to ship.</h2><div class="now"><span class="nm" data-nm></span><span class="pr" data-pr></span></div><a class="btn" href="#">Shop in-stock jewelry →</a><div class="th" data-th></div></div>
+        <div class="blk"><div class="stack" data-stack></div></div>
+      </div>
+    </section>
+
+    <section class="d d4">
+      <div class="head"><div class="t"><p class="lab">In stock</p><h2>Ready to ship.</h2></div><a class="btn" href="#">Shop in-stock jewelry →</a></div>
+      <div class="ring"><div class="blk s l"><video data-side="-1" muted loop playsinline></video></div><div class="blk c"><div class="stack" data-stack></div></div><div class="blk s r"><video data-side="1" muted loop playsinline></video></div></div>
+      <div class="cap"><span class="nm" data-nm></span><span class="pr" data-pr></span></div>
+    </section>
+
+    <section class="d d5">
+      <div class="head"><div class="t"><p class="lab">In stock</p><h2>Ready to ship.</h2></div><a class="btn" href="#">Shop in-stock jewelry →</a></div>
+      <div class="band" data-band="6"></div>
+    </section>
+
+    <div class="next">Floating collection · the section below</div>
+  </div>
+</div>
+<div class="ctl">
+  <div class="grp" data-g="d"><span>Design</span><button data-v="1" class="on">1 · Dark tiles</button><button data-v="2">2 · One stage</button><button data-v="3">3 · Split</button><button data-v="4">4 · Portholes</button><button data-v="5">5 · Slim band</button></div>
+  <div class="grp" data-g="g"><span>Ground</span><button data-v="w" class="on">White</button><button data-v="p">Page grey</button></div>
+  <div class="grp" data-g="v"><span>View</span><button data-v="d" class="on">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var B="https://im.lgdus.co/Jwl/";
+var F=[{v:B+"ER24721/ER24721.mp4",n:"Yellow gold Diamond Studs · 5.49 ct",p:"$3,430"},{v:B+"EB3319/EB3319.mp4",n:"Eternity band",p:"In stock"},{v:B+"RG8537/RG8537.mp4",n:"Diamond ring",p:"In stock"},{v:B+"PD2891/PD2891.mp4",n:"Diamond pendant",p:"In stock"},{v:B+"RG9248/RG9248.mp4",n:"Diamond ring",p:"In stock"},{v:B+"EB8786/EB8786.mp4",n:"Eternity band",p:"In stock"}];
+function vid(i,cls){var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload="metadata";v.dataset.src=F[i].v;if(cls)v.className=cls;return v}
+document.querySelectorAll('[data-tiles]').forEach(function(r){for(var i=0;i<+r.dataset.tiles;i++){var a=document.createElement('a');a.href="#";var b=document.createElement('div');b.className='blk';b.appendChild(vid(i));a.appendChild(b);var c=document.createElement('div');c.className='cap';c.innerHTML='<span class="nm">'+F[i].n+'</span><span class="pr">'+F[i].p+'</span>';a.appendChild(c);r.appendChild(a)}});
+document.querySelectorAll('[data-band]').forEach(function(r){for(var i=0;i<+r.dataset.band;i++)r.appendChild(vid(i))});
+document.querySelectorAll('[data-stack]').forEach(function(s){for(var i=0;i<4;i++)s.appendChild(vid(i,i===0?'on':''))});
+document.querySelectorAll('[data-th]').forEach(function(t){for(var i=0;i<4;i++){var sp=document.createElement('span');sp.appendChild(vid(i));t.appendChild(sp)}});
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={d:'1',g:'w',v:'d'},front=0;
+try{var q=new URLSearchParams(location.search);['d','g','v'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function show(){ // only the films of the design on screen are loaded and played
+  var cur=stage.querySelector('.d'+st.d);
+  document.querySelectorAll('.d video').forEach(function(v){var mine=cur.contains(v);if(mine){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;v.play().catch(function(){})}else v.pause()});
+  setFront(front);
+}
+function setFront(k){front=k;var cur=stage.querySelector('.d'+st.d);
+  cur.querySelectorAll('[data-stack] video').forEach(function(v,i){v.classList.toggle('on',i===k)});
+  cur.querySelectorAll('[data-th] span').forEach(function(s,i){s.classList.toggle('on',i===k)});
+  cur.querySelectorAll('[data-nm]').forEach(function(e){e.textContent=F[k].n});cur.querySelectorAll('[data-pr]').forEach(function(e){e.textContent=F[k].p});
+  cur.querySelectorAll('[data-side]').forEach(function(v){var j=(k+(+v.dataset.side)+4)%4;if(v.getAttribute('src')!==F[j].v){v.src=F[j].v;v.play().catch(function(){})}});
+}
+setInterval(function(){setFront((front+1)%4)},3500);
+function apply(){stage.dataset.d=st.d;stage.dataset.g=st.g;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});show()}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+apply();
+</script>
+</body>
+</html>
