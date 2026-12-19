@@ -3354,3 +3354,17 @@ p{letter-spacing:-.01em}
   .hc-open-cta{flex-direction:column;gap:9px}.hc-pill{justify-content:space-between;font-size:12.5px;padding:1.05em 1.5em}
   .hc-open-foot{left:20px;bottom:26px;font-size:10px}
 }
+
+/* ===== Her Carats · Shop by category (2026-12-19): every tile in colour, and on computers all eight in one row with nothing cut off.
+   The earlier look (black and white until hover, a sliding row of wide tiles) is the block above (".ct.pt …"); delete this block to go back to it. ===== */
+.ct.pt img{filter:none}
+@media(hover:none){.ct.pt:hover img{filter:none}}
+@media(min-width:768px){
+  .ct-row{overflow:visible;gap:clamp(8px,.8vw,14px);padding-bottom:0;scroll-snap-type:none}
+  .ct-row .ct.pt{flex:1 1 0;min-width:0;aspect-ratio:3/5;border-radius:16px}
+  .ct.pt .pt-t{left:12px;right:10px;bottom:14px;font-size:clamp(12px,1.05vw,18px);line-height:1.05;letter-spacing:.03em}
+  .ct.pt .pt-s{left:12px;right:10px;bottom:calc(14px + clamp(12px,1.05vw,18px)*2.2 + 6px);font-size:clamp(11px,.85vw,13.5px);line-height:1.25}
+  .ct.pt .pt-e{right:10px;top:10px;height:26px;padding:0 10px;font-size:8.5px;letter-spacing:.14em;gap:5px}
+  .pt-plus.p1{left:10px;top:10px}.pt-plus.p2{right:10px;bottom:10px}
+  .ct.pt .pt-vl{display:none}
+}
