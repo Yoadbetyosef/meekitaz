@@ -1,10 +1,15 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 /* Home · Shop earrings, necklaces, bracelets (approved 2026-12-19): one photo in the middle of the page with small rounded corners,
    and three frosted "ice" buttons in a row on the bottom of the photo. Chosen on /lab/shop-middle.html as
-   "1 · Ice on the photo", photo Tall, corners Small, ground Page grey. The other designs of that round are still on that page,
-   and the first round (photo flush left) is on /lab/shop-three.html. */
+   "1 · Ice on the photo", photo Tall, corners Small.
+   Later the same day he had it joined with the sentence above it into one white section, design "2 · The photo opens"
+   (/lab/join-white.html): the photo starts small under the sentence and grows to full size as you scroll; the buttons appear once it is open.
+   Before that it stood as its own section on the page grey (#F3F1F3), at full size, with no motion: to go back, drop the effect below and
+   the .sh3.grow rules in globals.css. Phones show it at full size with no motion. */
 const LINKS = [
   { href: "/earrings", label: "Shop earrings" },
   { href: "/necklaces", label: "Shop necklaces" },
@@ -12,9 +17,29 @@ const LINKS = [
 ];
 
 export default function ShopThree() {
+  const ph = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ph.current;
+    if (!el) return;
+    const mq = window.matchMedia("(min-width:768px) and (prefers-reduced-motion:no-preference)");
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      if (!mq.matches) { el.style.removeProperty("--k"); el.style.setProperty("--o", "1"); return; }
+      const h = window.innerHeight;
+      const t = Math.max(0, Math.min(1, 1 - (el.getBoundingClientRect().top - h * 0.14) / (h * 0.42)));
+      el.style.setProperty("--k", (0.42 + 0.58 * t).toFixed(3));
+      el.style.setProperty("--o", t > 0.9 ? "1" : "0");
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(run); };
+    run();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); if (raf) cancelAnimationFrame(raf); };
+  }, []);
   return (
-    <section className="sh3" aria-label="Shop earrings, necklaces and bracelets">
-      <div className="sh3-ph">
+    <section className="sh3 grow" aria-label="Shop earrings, necklaces and bracelets">
+      <div className="sh3-ph" ref={ph}>
         <Image src="/media/hercarats/shop-three-sq.webp" alt="Stud and hoop earrings, a tennis necklace with a gold chain, and a station bracelet" fill sizes="(max-width:767px) 92vw, 60vw" quality={78} />
         <div className="sh3-row">
           {LINKS.map((l) => (

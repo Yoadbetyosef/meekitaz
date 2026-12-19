@@ -3768,3 +3768,8 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .sh3-btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.62)}
 @media(max-width:767px){.sh3{padding:28px 16px}.sh3-ph{height:auto;min-height:0;width:100%;max-width:none}.sh3-row{flex-direction:column;align-items:center;gap:8px;bottom:14px}.sh3-btn{width:210px;padding:.9em 1.2em}}
 @media(min-width:768px) and (max-height:860px){.sh3-row{gap:8px}.sh3-btn{font-size:12px;padding:1em 1.1em;gap:.6em}}
+/* 2026-12-19: the sentence and this photo are one white section; the photo opens as you scroll (see ShopThree.tsx) */
+.sh3.grow{background:#fff;padding-top:0}
+.home-page .abl:has(+ .sh3.grow){padding-bottom:clamp(28px,5vh,56px)}
+@media(min-width:768px){.sh3.grow .sh3-ph{transform:scale(var(--k,.42));transform-origin:50% 0;border-radius:calc(10px/var(--k,.42));will-change:transform}.sh3.grow .sh3-row{opacity:var(--o,0);transition:opacity .3s}}
+@media(max-width:767px){.sh3.grow{padding-top:0}.home-page .abl:has(+ .sh3.grow){padding-bottom:28px}}
