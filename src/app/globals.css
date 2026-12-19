@@ -3589,3 +3589,7 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
   .rf-btn{position:absolute;top:calc(100svh - 78px - 66px);left:0}
   .rf-cap{bottom:92px;padding:0 20px;font-size:15px}
 }
+/* Ready to ship, floating: the name and price are simply there (no fade), and the small title sits at the left middle, clear of the "Free" sticker */
+.rf-cap{animation:none;opacity:1}
+@media(min-width:768px){.rf-side{bottom:auto;top:50%;transform:translateY(-50%)}}
+@media(max-width:767px){.rf-btn{position:static;margin-top:8px}}
