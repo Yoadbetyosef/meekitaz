@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carat Reign · Shop by category with the model photos</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none;--g:#fff}
+.stage[data-g="p"]{--g:#F3F1F3;background:#F3F1F3}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:16cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;background:#E9E7EA}
+.next{height:26cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#fff;background:#000;border-radius:34px 34px 0 0}
+.lab{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6;margin:0}
+h2{font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:clamp(24px,4.5cqh,46px)}
+.nm{font-size:clamp(15px,1.3cqw,20px);line-height:1.2;letter-spacing:-.01em}
+.d{display:none;padding:clamp(48px,9cqh,96px) clamp(20px,3.75cqw,48px) clamp(56px,10cqh,110px)}
+.stage[data-d="1"] .d1,.stage[data-d="2"] .d2,.stage[data-d="3"] .d3,.stage[data-d="4"] .d4,.stage[data-d="5"] .d5{display:block}
+.c{display:block;position:relative;color:inherit}
+.ph{display:block;position:relative;overflow:hidden;background:#e7e3e2}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.c:hover .ph img{transform:scale(1.05)}
+.arrow{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#1E1C1B;font-family:"DMMono",monospace;font-size:13px;flex:none;box-shadow:0 4px 18px rgba(40,30,30,.12)}
+
+/* 1 · Filmstrip: seven photos touching, edge to edge */
+.d1{padding-left:0;padding-right:0;padding-bottom:0}
+.d1 .row{display:flex;height:min(62cqh,40cqw)}
+.d1 .c{flex:1 1 0;min-width:0;transition:flex-grow .7s cubic-bezier(.2,.7,.2,1);color:#fff}
+.d1 .c:hover{flex-grow:1.7}
+.d1 .ph{height:100%}
+.d1 .ph::after,.d2 .ph::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(to top,rgba(20,14,12,.6),transparent)}
+.d1 .nm{position:absolute;z-index:2;left:0;right:0;bottom:18px;text-align:center;padding:0 6px}
+
+/* 2 · Portrait cards: name and a round arrow on the photo */
+.d2 .row{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1cqw,14px)}
+.d2 .ph{aspect-ratio:3/4.4;border-radius:20px}
+.d2 .cap{position:absolute;z-index:2;left:14px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;color:#fff}
+.d2 .nm{font-size:clamp(13px,1.15cqw,18px)}
+
+/* 3 · Arches */
+.d3 .row{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.4cqw,20px);align-items:end}
+.d3 .ph{aspect-ratio:1/1.75;border-radius:999px 999px 16px 16px}
+.d3 .c:nth-child(even) .ph{aspect-ratio:1/2}
+.d3 .c{text-align:center}.d3 .nm{display:block;margin-top:14px}
+
+/* 4 · Names and one photo: the names in a column, the photo of the one you point at beside them */
+.d4 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(34cqw,52cqh));gap:clamp(24px,6cqw,90px);align-items:center;max-width:1100px;margin:0 auto}
+.d4 .names{display:flex;flex-direction:column}
+.d4 .names a{display:flex;align-items:baseline;gap:18px;padding:clamp(8px,1.5cqh,14px) 0;border-bottom:1px solid rgba(30,28,27,.12);font-size:clamp(20px,2.3cqw,34px);font-weight:300;letter-spacing:-.02em;opacity:.38;transition:opacity .3s,padding-left .3s}
+.d4 .names a i{font-style:normal;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;opacity:.7}
+.d4 .names a.on{opacity:1;padding-left:10px}
+.d4 .frame{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#e7e3e2}
+.d4 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.d4 .frame img.on{opacity:1}
+.d4 .head{align-items:flex-start;text-align:left;max-width:1100px;margin-left:auto;margin-right:auto}
+
+/* 5 · Mosaic: three large on top, four under */
+.d5 .row{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(8px,1cqw,14px)}
+.d5 .c{grid-column:span 3}.d5 .c:nth-child(-n+3){grid-column:span 4}
+.d5 .ph{aspect-ratio:4/3;border-radius:20px}.d5 .c:nth-child(-n+3) .ph{aspect-ratio:4/3.3}
+.d5 .ph img{object-position:50% 62%}
+.d5 .cap{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 6px}
+.d5 .cap .go{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+
+.phone .d1 .row{flex-wrap:wrap;height:auto}.phone .d1 .c{flex:0 0 50%;height:62cqw}.phone .d1 .c:last-child{flex-basis:100%}
+.phone .d2 .row{grid-template-columns:1fr 1fr}
+.phone .d3 .row{grid-template-columns:repeat(3,1fr);gap:18px 10px}
+.phone .d4 .grid{grid-template-columns:1fr}.phone .d4 .frame{order:-1}
+.phone .d5 .c,.phone .d5 .c:nth-child(-n+3){grid-column:span 6}.phone .d5 .c:first-child{grid-column:span 12}
+.ctl{position:fixed;left:0;right:0;bottom:0;height:58px;background:#1c1817;color:#EDE8E3;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 18px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px}.grp>span{opacity:.55;margin-right:4px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.grp button{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.grp button.on{background:#F7E9A8;color:#1c1817;border-color:#F7E9A8}
+</style>
+</head>
+<body>
+<div class="back" id="back"><div class="stage" id="stage" data-d="1">
+<div class="prev">The opening film · above</div>
+<section class="d d1"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="on"></div></section>
+<section class="d d2"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="card"></div></section>
+<section class="d d3"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="under"></div></section>
+<section class="d d4"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="grid"><div class="names" id="names"></div><div class="frame" id="frame"></div></div></section>
+<section class="d d5"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="cap"></div></section>
+<div class="next">Ready to ship · below</div></div></div>
+<div class="ctl"><div class="grp" data-g="d"><span>Design</span><button data-v="1">1 · Filmstrip</button><button data-v="2">2 · Portrait cards</button><button data-v="3">3 · Arches</button><button data-v="4">4 · Names + photo</button><button data-v="5">5 · Mosaic</button></div><div class="grp" data-g="v"><span>View</span><button data-v="d">Desktop</button><button data-v="p">Phone</button></div></div>
+<script>
+var C=[["Engagement rings","engagement-rings"],["Earrings","earrings"],["Necklaces","necklaces"],["Bracelets","bracelets"],["Bands","bands"],["Fancy colors","fancy-colors"],["One of One","one-of-one"]];
+function img(x){return '<img src="/media/cats/'+x[1]+'.webp" alt="">'}
+document.querySelectorAll('[data-k]').forEach(function(r){var k=r.dataset.k;C.forEach(function(x){var a=document.createElement('a');a.href="#";a.className='c';
+  a.innerHTML=k==='on'?'<span class="ph">'+img(x)+'</span><span class="nm">'+x[0]+'</span>':k==='card'?'<span class="ph">'+img(x)+'</span><span class="cap"><span class="nm">'+x[0]+'</span><span class="arrow">→</span></span>':k==='cap'?'<span class="ph">'+img(x)+'</span><span class="cap"><span class="nm">'+x[0]+'</span><span class="go">Shop →</span></span>':'<span class="ph">'+img(x)+'</span><span class="nm">'+x[0]+'</span>';
+  r.appendChild(a)})});
+var names=document.getElementById('names'),frame=document.getElementById('frame');
+C.forEach(function(x,i){var a=document.createElement('a');a.href="#";a.innerHTML='<i>0'+(i+1)+'</i><span>'+x[0]+'</span>';if(i===0)a.className='on';names.appendChild(a);
+  var im=document.createElement('img');im.src='/media/cats/'+x[1]+'.webp';im.alt='';if(i===0)im.className='on';frame.appendChild(im);
+  function on(){names.querySelectorAll('a').forEach(function(e,j){e.classList.toggle('on',j===i)});frame.querySelectorAll('img').forEach(function(e,j){e.classList.toggle('on',j===i)})}
+  a.addEventListener('mouseenter',on);a.addEventListener('click',function(e){e.preventDefault();on()})});
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={d:'1',v:'d'};
+try{var q=new URLSearchParams(location.search);['d','v'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){stage.dataset.d=st.d;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  stage.scrollTop=stage.querySelector('.d'+st.d).offsetTop-10}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+setTimeout(apply,60);
+</script>
+</body>
+</html>
