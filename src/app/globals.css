@@ -3775,3 +3775,5 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 @media(max-width:767px){.sh3.grow{padding-top:0}.home-page .abl:has(+ .sh3.grow){padding-bottom:28px}}
 /* the photo is fully open, with room under it, before the black screen starts to rise over it */
 @media(min-width:768px){.sh3.grow{padding-bottom:12vh}.sh3.grow .sh3-ph{height:78vh}}
+/* 2026-12-19: no hard line between the white section and Fancy colors: the white fades into the page grey below the photo */
+.sh3.grow{background:linear-gradient(180deg,#fff 0%,#fff 45%,#F3F1F3 100%)}
