@@ -5,7 +5,6 @@ import ShopThree from "@/components/ShopThree";
 import NewFancy from "@/components/NewFancy";
 import OneOfOne from "@/components/OneOfOne";
 import ReelStrip from "@/components/ReelStrip";
-import PressRow from "@/components/PressRow";
 import Reviews from "@/components/Reviews";
 import PrivateClients from "@/components/PrivateClients";
 import { StageA, Hold, BlackRise } from "@/components/HomeStage";
@@ -34,7 +33,7 @@ export default function Home() {
         <BlackRise><ReelStrip /></BlackRise>
       </StageA>
       {/* 2026-12-19: taken off the home page (the component is still in the code): <HouseCodes /> */}
-      <PressRow />
+      {/* 2026-12-19: "As seen in" taken off the home page (the component is still in the code): <PressRow /> */}
       {/* 2026-12-19: taken off the home page (the component is still in the code): <BrandStories /> */}
       <Reviews />
       <PrivateClients />
