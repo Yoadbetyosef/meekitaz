@@ -22,7 +22,7 @@ export default function Footer() {
           <nav className="mkf-l" aria-label="Shop">{categories.filter(c => c.slug !== "diamonds" /* 2026-12-19: Diamonds is no longer shown as a category */).map(c => <Link key={c.slug} href={`/${c.slug}`}>{c.nav}</Link>)}</nav>
           <p className="mkf-base">&copy; {new Date().getFullYear()} Carat Reign &middot; New York</p>
           <div className="mkf-r">
-            <nav aria-label="House"><Link href="/#codes">House codes</Link><Link href="/#reviews">Reviews</Link><Link href="/#contact">Private clients</Link></nav>
+            <nav aria-label="House">{/* 2026-12-19: House codes is off the home page: <Link href="/#codes">House codes</Link> */}<Link href="/#reviews">Reviews</Link><Link href="/#contact">Private clients</Link></nav>
             <nav aria-label="Contact"><a href="mailto:sales@meekitaz.com">sales@meekitaz.com</a><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></nav>
             <nav aria-label="Legal">{legalLinks.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>
           </div>

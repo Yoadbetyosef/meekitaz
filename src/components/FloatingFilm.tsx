@@ -1,19 +1,15 @@
-/* Home · Floating collection (minimal "A", 2026-11-01: headline, one line, button; the white M at 22% cut off on the right edge, clear of the text) (sits right under Shop by category): a film of the threaded marquise, same square as the photo it replaced, and copy set exactly like the film section above
-   (same headline size, same italic text, same button), with a hand-drawn marker circle around "Only". */
+/* Home · Floating collection, "Centre stage" (approved 2026-12-19): the film of the threaded marquise sits in the middle and melts into the page
+   (no box around it), the headline is split either side of it, and the tag, the small mono line and the button sit under it.
+   The earlier layout (film left, italic blue note, big headline, the white M) is kept whole in FloatingFilm.old.tsx.txt; its styles are still in globals.css. */
 export default function FloatingFilm() {
   return (
-    <section className="mkfilm flip fl fl-min" aria-label="Floating collection">
-      <img className="fl-m" src="/brand/meekitaz-m-white.png" alt="" aria-hidden="true" loading="lazy" />{/* our M, 22%, on the right edge — never under the words */}
-      <div className="mkfilm-in">
-        <div className="mkfilm-vid fl-img"><video src="/media/floating-diamond.mp4" poster="/media/floating-diamond-poster.webp" muted loop playsInline autoPlay preload="metadata" aria-label="A marquise diamond threaded onto a gold chain through a drilled channel, with no prongs" /></div>
-        <div className="mkfilm-txt fl-txt">
-          <span className="fl-note">
-            Only at Carat Reign.
-          </span>
-          <h2>Light, all the<br />way through.</h2>
-          <p className="fl-one">No prongs. 360&deg; of light.</p>
-          <a href="/floating" className="pill fl-btn">Shop floating</a>
-        </div>
+    <section className="flc" aria-label="Floating collection">
+      <div className="flc-film"><video src="/media/floating-diamond.mp4" poster="/media/floating-diamond-poster.webp" muted loop playsInline autoPlay preload="metadata" aria-label="A marquise diamond threaded onto a gold chain through a drilled channel, with no prongs" /></div>
+      <h2 className="flc-h"><span className="flc-l">Light, <br />all the</span> <span className="flc-r">way <br />through.</span></h2>
+      <div className="flc-b">
+        <span className="flc-eb">only at Carat Reign</span>
+        <p className="flc-lab">No prongs &middot; 360&deg; of light</p>
+        <a href="/floating" className="flc-cta">Shop floating <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
   );

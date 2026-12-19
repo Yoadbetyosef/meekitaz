@@ -2,12 +2,10 @@ import OpeningFilm from "@/components/OpeningFilm";
 import FloatingFilm from "@/components/FloatingFilm";
 import FeedStrip from "@/components/FeedStrip";
 import Categories from "@/components/Categories";
-import HouseCodes from "@/components/HouseCodes";
 import NewFancy from "@/components/NewFancy";
 import OneOfOne from "@/components/OneOfOne";
 import ReelStrip from "@/components/ReelStrip";
 import PressRow from "@/components/PressRow";
-import BrandStories from "@/components/BrandStories";
 import Reviews from "@/components/Reviews";
 import PrivateClients from "@/components/PrivateClients";
 import { StageA, Hold, BlackRise } from "@/components/HomeStage";
@@ -30,9 +28,9 @@ export default function Home() {
       <FeedStrip />
       <NewFancy />
       <OneOfOne />
-      <HouseCodes />
+      {/* 2026-12-19: taken off the home page (the component is still in the code): <HouseCodes /> */}
       <PressRow />
-      <BrandStories />
+      {/* 2026-12-19: taken off the home page (the component is still in the code): <BrandStories /> */}
       <Reviews />
       <PrivateClients />
     </main>
