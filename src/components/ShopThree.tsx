@@ -27,7 +27,7 @@ export default function ShopThree() {
       raf = 0;
       if (!mq.matches) { el.style.removeProperty("--k"); el.style.setProperty("--o", "1"); return; }
       const h = window.innerHeight;
-      const t = Math.max(0, Math.min(1, 1 - (el.getBoundingClientRect().top - h * 0.14) / (h * 0.42)));
+      const t = Math.max(0, Math.min(1, 1 - (el.getBoundingClientRect().top - h * 0.2) / (h * 0.42)));
       el.style.setProperty("--k", (0.42 + 0.58 * t).toFixed(3));
       el.style.setProperty("--o", t > 0.9 ? "1" : "0");
     };
