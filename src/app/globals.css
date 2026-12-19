@@ -3758,3 +3758,12 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .abl-h img{object-fit:cover;object-position:50% 30%}
 .abl-para{margin:clamp(22px,4vh,40px) auto 0;max-width:34em;font-family:var(--f-title);font-size:clamp(13px,1.05vw,16px);line-height:1.5;letter-spacing:-.01em;opacity:.8}
 @media(max-width:767px){.abl{padding:56px 20px 60px}.abl-line{font-size:27px}}
+
+/* Home · Shop earrings, necklaces, bracelets: photo in the middle, ice buttons on it (ShopThree.tsx, 2026-12-19) */
+.sh3{background:#F3F1F3;display:flex;justify-content:center;padding:8vh 4vw}
+.sh3-ph{position:relative;height:84vh;min-height:520px;aspect-ratio:4/5;max-width:92vw;border-radius:10px;overflow:hidden;background:#b9cfe9}
+.sh3-ph img{object-fit:cover}
+.sh3-row{position:absolute;left:0;right:0;bottom:clamp(16px,3.4vh,30px);display:flex;justify-content:center;gap:10px;z-index:2}
+.sh3-btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;border-radius:999px;padding:1.05em 1.5em;font-family:var(--f-body);font-size:13px;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;color:#1E1C1B;text-decoration:none;background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35);border:1px solid rgba(255,255,255,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 30px rgba(40,50,70,.14);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.sh3-btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.62)}
+@media(max-width:767px){.sh3{padding:28px 16px}.sh3-ph{height:auto;min-height:0;width:100%;max-width:none}.sh3-row{flex-direction:column;align-items:center;gap:8px;bottom:14px}.sh3-btn{width:210px;padding:.9em 1.2em}}

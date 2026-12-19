@@ -1,6 +1,7 @@
 import OpeningFilm from "@/components/OpeningFilm";
 import FloatingFilm from "@/components/FloatingFilm";
 import AboutLine from "@/components/AboutLine";
+import ShopThree from "@/components/ShopThree";
 import NewFancy from "@/components/NewFancy";
 import OneOfOne from "@/components/OneOfOne";
 import ReelStrip from "@/components/ReelStrip";
@@ -20,6 +21,7 @@ export default function Home() {
         <Hold>
           <OpeningFilm />{/* the opening; the earlier opening (Intro, yellow curtain + Hero, Film) is kept in the code — see OpeningFilm.tsx */}
           {/* 2026-12-19: the line about us replaces Shop by category here; <Categories /> is still in the code */}<AboutLine />
+          <ShopThree />{/* 2026-12-19: photo in the middle with Shop earrings / necklaces / bracelets */}
         </Hold>
         <BlackRise><ReelStrip /></BlackRise>
       </StageA>
