@@ -3658,3 +3658,23 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
   .flc-film{--s:92vw}
   .flc-l,.flc-r{font-size:14px}
 }
+
+/* ===== Home · Fancy colors, "Three portraits" (approved 2026-12-19) ===== */
+.fc3{position:relative;z-index:6;background:var(--home-bg,#F3F1F3);color:#1E1C1B;padding:clamp(48px,9vh,96px) clamp(20px,3.75vw,48px) clamp(56px,10vh,110px)}
+.fc3-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.fc3-head small{font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6}
+.fc3-head h2{margin:0;font-family:var(--f-title);font-weight:400;font-size:clamp(24px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em}
+.fc3-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px);margin-top:clamp(28px,5vh,52px)}
+.fc3-card{display:block;color:inherit;text-decoration:none}
+.fc3-ph{position:relative;display:block;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#e7e3e2}
+.fc3-ph img{object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.fc3-card:hover .fc3-ph img{transform:scale(1.045)}
+.fc3-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 4px 0}
+.fc3-cap b{font-family:var(--f-title);font-weight:400;font-size:clamp(15px,1.3vw,20px);line-height:1.3;letter-spacing:-.01em}
+.fc3-cap i{font-style:normal;font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.095em;white-space:nowrap}
+@media(max-width:767px){
+  .fc3{padding:44px 16px 56px}
+  .fc3-row{grid-template-columns:1fr;gap:22px}
+  .fc3-ph{aspect-ratio:16/11}
+}
+@media(prefers-reduced-motion:reduce){.fc3-ph img{transition:none}}
