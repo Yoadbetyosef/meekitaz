@@ -3360,8 +3360,9 @@ p{letter-spacing:-.01em}
 .ct.pt img{filter:none}
 @media(hover:none){.ct.pt:hover img{filter:none}}
 @media(min-width:768px){
-  .ct-row{overflow:visible;gap:clamp(8px,.8vw,14px);padding-bottom:0;scroll-snap-type:none}
-  .ct-row .ct.pt{flex:1 1 0;min-width:0;aspect-ratio:3/5;border-radius:16px}
+  /* the row runs the full width of the screen (the section's text column is narrower), so eight tiles stay a comfortable size */
+  .ct-row{overflow:visible;gap:clamp(8px,.8vw,14px);padding-bottom:0;scroll-snap-type:none;width:calc(100vw - 2*clamp(20px,3.2vw,56px));margin-left:calc(50% - 50vw + clamp(20px,3.2vw,56px))}
+  .ct-row .ct.pt{flex:1 1 0;min-width:0;aspect-ratio:9/16;border-radius:16px}
   .ct.pt .pt-t{left:12px;right:10px;bottom:14px;font-size:clamp(12px,1.05vw,18px);line-height:1.05;letter-spacing:.03em}
   .ct.pt .pt-s{left:12px;right:10px;bottom:calc(14px + clamp(12px,1.05vw,18px)*2.2 + 6px);font-size:clamp(11px,.85vw,13.5px);line-height:1.25}
   .ct.pt .pt-e{right:10px;top:10px;height:26px;padding:0 10px;font-size:8.5px;letter-spacing:.14em;gap:5px}
