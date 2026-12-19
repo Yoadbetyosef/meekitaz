@@ -12,31 +12,35 @@ const STILLS = {
   hand: { d: "/media/hercarats/opening-hand.webp", m: "/media/hercarats/opening-hand-m.webp", light: true, alt: "A woman with slicked-back hair covering half her face with her hand, wearing an emerald-cut diamond ring and a diamond stud" },
   red: { d: "/media/hercarats/opening-still.webp", m: "/media/hercarats/opening-still-m.webp", light: false, alt: "A woman in red and dark sunglasses lying on a red-striped towel, wearing diamond studs, a tennis bracelet and a large diamond ring" },
 };
-const STILL: keyof typeof STILLS | null = "hand";
+// 2026-12-19 (later): the laughing film opens the page now, "As filmed, Centred, Soft shade": she fills the screen in the middle and the words sit
+// on her in white, small and low. To go back to the hand portrait set STILL to "hand"; FILM is only used while STILL is null.
+const STILL = null as keyof typeof STILLS | null;
+const FILM = { cls: "film-laugh", d: "/media/hercarats/opening-laugh.mp4", m: "/media/hercarats/opening-laugh.mp4", poster: "/media/hercarats/opening-laugh-poster.webp" };
+// the brand film that was here before: { cls: "", d: "/media/hercarats/opening.mp4", m: "/media/hercarats/opening-720.mp4", poster: "/media/hercarats/opening-poster.jpg" }
 
 export default function OpeningFilm() {
   const v = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = v.current; if (!el) return;
     el.muted = true; // React drops the attribute; without it phones refuse to autoplay
-    el.src = window.matchMedia("(max-width:767px)").matches ? "/media/hercarats/opening-720.mp4" : "/media/hercarats/opening.mp4";
+    el.src = window.matchMedia("(max-width:767px)").matches ? FILM.m : FILM.d;
     el.play().catch(() => {});
   }, []);
   return (
-    <section className={`hc-open${STILL ? ` still-${STILL}` : ""}${STILL && STILLS[STILL].light ? " light" : ""}`} aria-label="Carat Reign">
+    <section className={`hc-open${STILL ? ` still-${STILL}` : FILM.cls ? ` ${FILM.cls}` : ""}${STILL && STILLS[STILL].light ? " light" : ""}`} aria-label="Carat Reign">
       {STILL ? (
         <picture>
           <source media="(max-width:767px)" srcSet={STILLS[STILL].m} />
           <img className="hc-open-still" src={STILLS[STILL].d} alt={STILLS[STILL].alt} fetchPriority="high" />
         </picture>
       ) : (
-        <video ref={v} muted loop playsInline autoPlay preload="auto" poster="/media/hercarats/opening-poster.jpg" />
+        <video ref={v} muted loop playsInline autoPlay preload="auto" poster={FILM.poster} />
       )}
       <div className="hc-open-shade" aria-hidden="true" />
       <div className="hc-open-copy">
         <p className="hc-open-eb"><span>holiday sale</span></p>
         <h1>50% off lab-grown diamond jewelry</h1>
-        <p className="hc-open-body"><b>Every piece at half price.</b><br />Rings, bands, earrings and more.</p>
+        <p className="hc-open-body"><b>Every piece at half price.</b>{" "}<br />Rings, bands, earrings and more.</p>
         <div className="hc-open-cta">
           <Link className="hc-pill fill" href="/engagement-rings">Shop engagement rings <span aria-hidden="true">→</span></Link>
           {/* 2026-12-19: one button only. The second one was:

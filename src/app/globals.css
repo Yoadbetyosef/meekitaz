@@ -3717,3 +3717,22 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
   .oo1-btn{font-size:12.5px}
 }
 @media(prefers-reduced-motion:reduce){.oo1-im img{transition:none}}
+
+/* ===== Home opening with the laughing film (approved 2026-12-19 on /lab/home-film.html: "As filmed", text 1 Centred, soft shade).
+   She fills the screen in the middle; the tag, the headline, one small line and the white button sit on her, low, in white.
+   Over this film the top bar takes the opposite of whatever is behind it (dark on the pale wall, light on her hair). ===== */
+.hc-open.film-laugh{color:#fff;background:#E9E7EA}
+.hc-open.film-laugh video{object-position:50% 100%}
+.hc-open.film-laugh .hc-open-shade{display:block;position:absolute;z-index:1;inset:auto 0 0 0;height:52%;opacity:1;background:linear-gradient(to top,rgba(24,14,10,.5),rgba(24,14,10,.16) 55%,transparent);pointer-events:none}
+.hc-open.film-laugh .hc-open-copy{left:0;right:0;top:auto;bottom:clamp(22px,5vh,48px);transform:none;width:auto;padding:0 clamp(18px,3.75vw,48px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vh,14px);text-align:center;text-shadow:0 1px 14px rgba(20,10,6,.35)}
+.hc-open.film-laugh .hc-open-eb,.hc-open.film-laugh .hc-open-copy h1,.hc-open.film-laugh .hc-open-body{margin:0}
+.hc-open.film-laugh .hc-open-eb span{font-size:clamp(14px,1.3vw,19px);padding:.28em 1em .38em;line-height:1.2}
+.hc-open.film-laugh .hc-open-copy h1{font-family:var(--f-title);font-size:clamp(20px,2.1vw,32px);line-height:1.12}
+.hc-open.film-laugh .hc-open-body{font-size:clamp(13px,1.05vw,16px);line-height:1.4;letter-spacing:-.01em;opacity:.92}
+.hc-open.film-laugh .hc-open-body b{font-weight:400}
+.hc-open.film-laugh .hc-open-body br{display:none}
+.hc-open.film-laugh .hc-open-cta{justify-content:center}
+.hc-open.film-laugh .hc-pill.fill{background:#fff;color:#1E1C1B;border-color:#fff;box-shadow:0 6px 24px rgba(30,16,10,.18);text-shadow:none}
+.hc-open.film-laugh .hc-open-foot{display:none}
+body:has(.hc-open.film-laugh) .crb.clear{color:#fff;mix-blend-mode:difference;text-shadow:none}
+body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:inherit;border:1px solid currentColor;box-shadow:none}
