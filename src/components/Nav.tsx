@@ -8,6 +8,10 @@ import { menuTiles } from "@/lib/data";
 import { useCart } from "./CartProvider";
 import SearchPalette from "./SearchPalette";
 
+const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/diamonds", label: "Diamonds" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }];
+const SUBS: Record<string, string> = { "/engagement-rings": "One stone. The whole conversation.", "/diamonds": "Loose stones, serious sizes.", "/earrings": "A ball cap. Two carats.", "/necklaces": "Layered. Then layered again.", "/bracelets": "Stacked for breakfast.", "/bands": "The one you never take off.", "/gemstones": "Emerald, sapphire, ruby." };
+const t_sub = (t: { href: string; sub?: string }) => t.sub || SUBS[t.href] || "";
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [searching, setSearching] = useState(false);
@@ -23,36 +27,55 @@ export default function Nav() {
     window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
   }, [openCart]);
   useEffect(() => { document.body.style.overflow = open || searching ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [open, searching]);
+  // The bar is clear with white lettering only at the very top of the home page (over the film); anywhere else it is frosted light with ink lettering.
+  const [top, setTop] = useState(true);
+  useEffect(() => { const f = () => setTop(window.scrollY < 40); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
+  const [on, setOn] = useState(0); // which category's photo shows in the frame of the open menu
+  const clear = pathname === "/" && top && !open;
   return (
     <>
-      <nav className="nav" aria-label="Main">
-        <Link href="/" className="brand" aria-label="Carat Reign, home"><Logo className="brand-logo" /></Link>
-        <div className="nav-r">
-          <button className="nav-wish" aria-label={`My Dream list${wishN ? `, ${wishN} saved` : ""}`} onClick={() => { setOpen(false); openCart(false); window.dispatchEvent(new Event("mk-dream-open")); }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.6 7 4.6c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.7-1.8 4.6-9.3 9.2-9.3 9.2z" /></svg>
+      {/* Carat Reign top bar (approved 2026-12-19): logo on the left, categories in the middle, "All categories" opens the menu.
+          The pink glass pill that stood here before is kept whole in NavPill.old.tsx.txt (and its styles are still in globals.css). */}
+      <nav className={`crb${clear ? " clear" : ""}${open ? " open" : ""}`} aria-label="Main">
+        <Link href="/" className="crb-logo" aria-label="Carat Reign, home"><Logo className="crb-logo-svg" /></Link>
+        <div className="crb-mid">
+          {BAR_LINKS.map(l => <Link key={l.href} href={l.href} className="crb-link">{l.label}</Link>)}
+          <button className="crb-all" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}>
+            <span className="crb-all-d">{open ? "Close" : "All categories"}</span><span className="crb-all-m">{open ? "Close" : "Shop"}</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+          </button>
+        </div>
+        <div className="crb-r">
+          <button className="nav-wish crb-ic" aria-label={`My Dream list${wishN ? `, ${wishN} saved` : ""}`} onClick={() => { setOpen(false); openCart(false); window.dispatchEvent(new Event("mk-dream-open")); }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.6 7 4.6c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.7-1.8 4.6-9.3 9.2-9.3 9.2z" /></svg>
             {wishN > 0 && <b>{wishN}</b>}
           </button>
-          <button className="nav-search" aria-label="Search" onClick={() => { setOpen(false); openCart(false); setSearching(true); }}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+          <button className="crb-ic" aria-label="Search" onClick={() => { setOpen(false); openCart(false); setSearching(true); }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
           </button>
-          <button className="burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}><i /><i /><i /></button>
+          <button className="crb-ic" aria-label={`Open bag${count ? `, ${count} items` : ""}`} onClick={() => { setOpen(false); openCart(true); }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M5 8h14l-1.2 12H6.2L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+            {count > 0 && <b>{count}</b>}
+          </button>
         </div>
       </nav>
-      <button className="cart" aria-label={`Open bag${count ? `, ${count} items` : ""}`} onClick={() => { setOpen(false); openCart(true); }}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
-        {count > 0 && <b>{count}</b>}
-      </button>
       <SearchPalette open={searching} onClose={() => setSearching(false)} />
-      <div id="menu" className={`menu${open ? " open" : ""}`} aria-hidden={!open}>
-        <div className="menu-in">
-          <div className="mgrid">
+      {/* The open menu (approved 2026-12-19, "Names + frame" on Sky): the category names on the left, one framed photo on the right that follows the name under the pointer. */}
+      <div id="menu" className={`crm${open ? " open" : ""}`} aria-hidden={!open}>
+        <div className="crm-in">
+          <div className="crm-names">
             {menuTiles.map((t, i) => (
-              <Link key={t.href} href={t.href} style={{ transitionDelay: `${80 + i * 60}ms`, "--pos": t.pos, "--pos-m": t.posM } as React.CSSProperties}>
-                {open && <Image src={t.img} alt="" fill sizes="(max-width:767px) 50vw, 33vw" />}
-                <span>{t.sub && <small>{t.sub}</small>}{t.label}</span>
+              <Link key={t.href} href={t.href} className={on === i ? "on" : ""} tabIndex={open ? 0 : -1} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
+                <small>{String(i + 1).padStart(2, "0")}</small>{t.label}
               </Link>
             ))}
           </div>
+          <Link href={menuTiles[on].href} className="crm-frame" tabIndex={-1} aria-hidden="true">
+            <span className="crm-ph">
+              {open && menuTiles.map((t, i) => <Image key={t.href} src={t.img} alt="" fill sizes="(max-width:767px) 92vw, 46vw" className={on === i ? "on" : ""} style={{ objectPosition: t.pos || "50% 50%" }} />)}
+            </span>
+            <span className="crm-sub">{t_sub(menuTiles[on])}</span>
+          </Link>
         </div>
       </div>
     </>
