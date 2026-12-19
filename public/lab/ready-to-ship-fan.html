@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carat Reign · Ready to ship, the black cards on a light ground</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none;--g:#fff}
+.stage[data-g="p"]{--g:#F3F1F3;background:#F3F1F3}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:14cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;border-bottom:1px solid rgba(30,28,27,.08);background:#fff}
+.next{height:24cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;border-top:1px solid rgba(30,28,27,.08);background:#F3F1F3}
+.lab{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6;margin:0;display:inline-flex;align-items:center;gap:8px}
+.lab::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+h2{font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.btn{display:inline-flex;gap:.8em;font-family:"DMMono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:-.01em;background:#1E1C1B;color:#fff;border-radius:999px;padding:1.05em 1.7em;white-space:nowrap}
+/* the section: the fan of black film cards, as it first was, on a light ground */
+.rts{--w:300px;position:relative;background:var(--g);padding:clamp(44px,8cqh,90px) clamp(20px,3.75cqw,48px) clamp(52px,9cqh,100px);overflow:hidden}
+.stage[data-s="b"] .rts{--w:350px}.stage[data-s="x"] .rts{--w:410px}
+.copy{display:flex;flex-direction:column;gap:12px}
+.hand{position:relative;height:calc(var(--w)*1.433 + 90px)}
+.card{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:3/4.3;margin:calc(var(--w)*-.7165) 0 0 calc(var(--w)*-.5);border-radius:22px;overflow:hidden;background:#000;box-shadow:0 34px 70px rgba(28,26,27,.22);transform-origin:50% 120%;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s,filter .6s}
+.card video{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;inset:auto 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;opacity:0;transition:opacity .5s .3s;display:flex;flex-direction:column;gap:6px}
+.cap b{font-weight:400;font-size:clamp(15px,1.3cqw,20px);line-height:1.25;letter-spacing:-.01em}
+.cap em{font-style:normal;font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;color:#F7E9A8}
+.card[data-pos="0"]{transform:rotate(0);z-index:5}.card[data-pos="0"] .cap{opacity:1}
+.card[data-pos="1"]{transform:rotate(-9deg) translate(calc(var(--w)*-.087),8px);z-index:4;filter:brightness(.85)}
+.card[data-pos="2"]{transform:rotate(9deg) translate(calc(var(--w)*.087),8px);z-index:3;filter:brightness(.75)}
+.card[data-pos="3"]{transform:rotate(-17deg) translate(calc(var(--w)*-.173),22px);z-index:2;filter:brightness(.6)}
+.card[data-pos="4"]{transform:rotate(17deg) translate(calc(var(--w)*.173),22px);z-index:1;filter:brightness(.5)}
+.card[data-pos="out"]{transform:rotate(-28deg) translate(calc(var(--w)*-.47),calc(var(--w)*-1.7));opacity:0;z-index:6}
+.card[data-pos="h"]{transform:translateY(40px) scale(.9);opacity:0;z-index:0}
+/* layout A · centred: title over the fan, button under it */
+.stage[data-l="c"] .rts{text-align:center}
+.stage[data-l="c"] .copy{align-items:center}
+.stage[data-l="c"] .btn{margin-top:clamp(6px,1.6cqh,16px)}
+.stage[data-l="c"] .foot{display:flex;justify-content:center}
+.stage[data-l="c"] .copy .btn{display:none}
+/* layout B · side: title and button left, fan right (as it first was) */
+.stage[data-l="s"] .rts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(20px,4cqw,60px)}
+.stage[data-l="s"] .copy{align-items:flex-start}
+.stage[data-l="s"] .copy .btn{margin-top:14px}
+.stage[data-l="s"] .foot{display:none}
+/* layout C · title in the two top corners, fan in the middle */
+.stage[data-l="k"] .copy{flex-direction:row;justify-content:space-between;align-items:flex-end}
+.stage[data-l="k"] .copy .t{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.stage[data-l="k"] .foot{display:none}
+.copy .t{display:contents}
+.phone .rts{--w:210px !important;display:block !important;text-align:center}
+.phone .copy{flex-direction:column !important;align-items:center !important}
+.phone .copy .btn{display:none !important}.phone .foot{display:flex !important;justify-content:center}
+.phone .card{border-radius:18px}
+.ctl{position:fixed;left:0;right:0;bottom:0;height:58px;background:#1c1817;color:#EDE8E3;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 18px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px}.grp>span{opacity:.55;margin-right:4px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.grp button{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.grp button.on{background:#F7E9A8;color:#1c1817;border-color:#F7E9A8}
+</style>
+</head>
+<body>
+<div class="back" id="back">
+  <div class="stage" id="stage" data-g="w" data-s="b" data-l="c">
+    <div class="prev">Shop by category · the section above</div>
+    <section class="rts">
+      <div class="copy"><div class="t"><p class="lab">In stock</p><h2>Ready to ship.</h2></div><a class="btn" href="#">Shop in-stock jewelry →</a></div>
+      <div class="hand" id="hand"></div>
+      <div class="foot"><a class="btn" href="#">Shop in-stock jewelry →</a></div>
+    </section>
+    <div class="next">Floating collection · the section below</div>
+  </div>
+</div>
+<div class="ctl">
+  <div class="grp" data-g="g"><span>Ground</span><button data-v="w">White</button><button data-v="p">Page grey</button></div>
+  <div class="grp" data-g="s"><span>Size</span><button data-v="a">As it was</button><button data-v="b">A little bigger</button><button data-v="x">Bigger</button></div>
+  <div class="grp" data-g="l"><span>Title</span><button data-v="c">Centred above</button><button data-v="s">At the side</button><button data-v="k">In the corners</button></div>
+  <div class="grp" data-g="v"><span>View</span><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var B="https://im.lgdus.co/Jwl/";
+var F=[{v:B+"ER24721/ER24721.mp4",n:"Yellow gold Diamond Studs · 5.49 ct",p:"$3,430"},{v:B+"EB3319/EB3319.mp4",n:"Eternity band",p:"In stock"},{v:B+"RG8537/RG8537.mp4",n:"Diamond ring",p:"In stock"},{v:B+"PD2891/PD2891.mp4",n:"Diamond pendant",p:"In stock"},{v:B+"RG9248/RG9248.mp4",n:"Diamond ring",p:"In stock"},{v:B+"EB8786/EB8786.mp4",n:"Eternity band",p:"In stock"},{v:B+"EB6543/EB6543.mp4",n:"Eternity band",p:"In stock"}];
+var hand=document.getElementById('hand'),n=F.length,front=0,leaving=-1,cards=[];
+F.forEach(function(f,i){var a=document.createElement('a');a.href="#";a.className='card';var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload=i<3?"auto":"metadata";v.src=f.v;a.appendChild(v);var c=document.createElement('span');c.className='cap';c.innerHTML='<b>'+f.n+'</b><em>'+f.p+'</em>';a.appendChild(c);hand.appendChild(a);cards.push(a)});
+function lay(){cards.forEach(function(c,k){var pos=k===leaving?'out':(k-front+n)%n;c.dataset.pos=pos==='out'?'out':(pos<5?pos:'h');var v=c.firstChild;if(k===front){v.play().catch(function(){})}else v.pause()})}
+setInterval(function(){leaving=front;front=(front+1)%n;lay();setTimeout(function(){leaving=-1;lay()},900)},3500);
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={g:'w',s:'b',l:'c',v:'d'};
+try{var q=new URLSearchParams(location.search);['g','s','l','v'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){stage.dataset.g=st.g;stage.dataset.s=st.s;stage.dataset.l=st.l;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})})}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+apply();lay();setTimeout(function(){stage.scrollTop=stage.querySelector('.rts').offsetTop-20},80);
+</script>
+</body>
+</html>
