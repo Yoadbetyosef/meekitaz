@@ -3678,3 +3678,13 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
   .fc3-ph{aspect-ratio:16/11}
 }
 @media(prefers-reduced-motion:reduce){.fc3-ph img{transition:none}}
+
+/* ===== Fancy colors: name and button on the photo, in white (approved 2026-12-19 on /lab/fancy-captions.html, design 3).
+   Remove this block to put the name and the small mono link back under each photo. ===== */
+.fc3-card{position:relative}
+.fc3-ph::after{content:"";position:absolute;inset:auto 0 0 0;height:48%;background:linear-gradient(to top,rgba(20,14,12,.6),transparent);pointer-events:none}
+.fc3-cap{position:absolute;z-index:2;left:clamp(16px,1.8vw,28px);right:16px;bottom:clamp(18px,2vw,30px);padding:0;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:14px;color:#fff}
+.fc3-cap b{font-size:clamp(24px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em}
+.fc3-cap i{display:inline-flex;gap:.8em;font-size:13px;letter-spacing:-.01em;background:#fff;color:#1E1C1B;border-radius:999px;padding:1.05em 1.7em;box-shadow:0 4px 18px rgba(40,30,30,.09);transition:transform .3s}
+.fc3-card:hover .fc3-cap i{transform:translateY(-2px)}
+@media(max-width:767px){.fc3-ph{aspect-ratio:4/5}.fc3-cap i{font-size:12.5px}}

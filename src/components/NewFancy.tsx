@@ -19,6 +19,7 @@ export default function NewFancy() {
         {CARDS.map((c) => (
           <Link key={c.href} href={c.href} className="fc3-card">
             <span className="fc3-ph"><Image src={c.img} alt={c.alt} fill sizes="(max-width:767px) 92vw, 33vw" quality={78} /></span>
+            {/* name and button sit on the photo in white ("On the photo, white", approved 2026-12-19); the first version had them under the photo */}
             <span className="fc3-cap"><b>{c.name}</b><i>{c.go} <span aria-hidden="true">&rarr;</span></i></span>
           </Link>
         ))}
