@@ -3426,3 +3426,10 @@ p{letter-spacing:-.01em}
   .crmn-names a{font-size:23px;padding:6px 0}
 }
 .crb .nav-wish{color:inherit !important;width:24px;height:24px}.crb .nav-wish svg{width:21px;height:21px}
+
+/* ===== Home opening: the film shows at its own brightness (2026-12-19). The dark layer over it is off; the words carry a soft shadow instead.
+   To bring the dark layer back, delete this block. ===== */
+.hc-open-shade{display:none}
+.hc-open-copy,.hc-open-foot{text-shadow:0 1px 18px rgba(0,0,0,.45),0 0 2px rgba(0,0,0,.25)}
+.hc-open-copy .hc-pill{text-shadow:none}
+.crb.clear{text-shadow:0 1px 12px rgba(0,0,0,.35)}
