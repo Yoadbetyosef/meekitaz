@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carat Reign · Shop earrings, necklaces, bracelets: ice buttons</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none;--g:#fff}
+.stage[data-g="p"]{--g:#F3F1F3;background:#F3F1F3}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:14cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;background:#fff;border-bottom:1px solid rgba(30,28,27,.08)}
+.next{height:24cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#fff;background:#000;border-radius:34px 34px 0 0}
+.lab{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6;margin:0}
+h2{font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.sub{font-size:clamp(15px,1.3cqw,20px);line-height:1.38;letter-spacing:-.01em;margin:0}
+/* the section: the photo is flush with the left edge, full height */
+.sec{position:relative;height:100cqh;min-height:560px;overflow:hidden;background:var(--g);--pw:min(75cqh,56cqw)}
+.stage[data-g="w"] .sec{--g:#fff}.stage[data-g="p"] .sec{--g:#F3F1F3}.stage[data-g="s"] .sec{--g:#B9D0EC}
+.photo{position:absolute;left:0;top:0;bottom:0;width:var(--pw);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.right{position:absolute;left:var(--pw);right:0;top:0;bottom:0}
+.d{display:none}
+.stage[data-d="1"] .d1,.stage[data-d="2"] .d2,.stage[data-d="3"] .d3,.stage[data-d="4"] .d4,.stage[data-d="5"] .d5,.stage[data-d="6"] .d6{display:block}
+/* ice: frosted glass */
+.ice{background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35);border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 34px rgba(40,50,70,.14);color:#1E1C1B}
+.ice.dk{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 34px rgba(20,14,10,.2);text-shadow:0 1px 10px rgba(30,16,8,.3)}
+.mono{font-family:"DMMono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:.9em;border-radius:999px;padding:1.05em 1.6em;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.5)}
+.btn.dk:hover{background:rgba(255,255,255,.28)}
+.copy{display:flex;flex-direction:column;gap:clamp(10px,1.8cqh,16px)}
+.thumb{flex:none;border-radius:50%;overflow:hidden;background:#d9c2b0 url(/media/hercarats/shop-three.webp) no-repeat}
+.te{background-size:520% auto;background-position:50% 12.5%}
+.tn{background-size:300% auto;background-position:78% 52%}
+.tb{background-size:420% auto;background-position:22% 83%}
+
+/* 1 · Ice tags beside each piece, on the photo */
+.d1 .tag{position:absolute;z-index:2;display:flex;align-items:center;gap:10px}
+.d1 .tag i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.3);flex:none}
+.d1 .tag u{width:clamp(18px,3cqw,44px);height:1px;background:rgba(255,255,255,.8);flex:none}
+.d1 .t1{left:calc(var(--pw)*.52);top:13%}.d1 .t2{left:calc(var(--pw)*.76);top:47%}.d1 .t3{left:calc(var(--pw)*.42);top:76%}
+.d1 .copy{position:absolute;left:calc(var(--pw) + 8cqw);right:6cqw;bottom:12cqh;align-items:flex-start}
+
+/* 2 · Three large ice buttons, stacked on the right */
+.d2 .right{display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,7cqw,110px);gap:clamp(10px,1.8cqh,16px)}
+.d2 .copy{margin-bottom:clamp(10px,2.4cqh,24px)}
+.d2 .btn{justify-content:space-between;padding:1.45em 1.8em;border-radius:26px;font-size:14px}
+.d2 .btn .n{opacity:.5;margin-right:1.4em}
+
+/* 3 · One ice bar that starts on the photo and runs into the page */
+.d3 .bar{position:absolute;z-index:2;left:calc(var(--pw)*.34);right:clamp(20px,5cqw,80px);bottom:11cqh;display:grid;grid-template-columns:repeat(3,1fr);border-radius:999px;padding:8px}
+.d3 .bar a{display:flex;justify-content:center;align-items:center;gap:.9em;padding:1.1em 1em;border-radius:999px;transition:background .3s}
+.d3 .bar a:hover{background:rgba(255,255,255,.55)}
+.d3 .bar a+a{box-shadow:-1px 0 0 rgba(30,28,27,.1)}
+.d3 .copy{position:absolute;left:calc(var(--pw) + 8cqw);right:6cqw;top:22cqh;align-items:flex-start}
+
+/* 4 · Three ice cards, each with a close-up of its piece from the same photo */
+.d4 .right{display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,5cqw,80px)}
+.d4 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2cqw,18px);margin-top:clamp(18px,3.4cqh,34px)}
+.d4 .card{border-radius:26px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:14px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.d4 .card:hover{transform:translateY(-5px)}
+.d4 .card .thumb{width:100%;aspect-ratio:1;border-radius:18px}
+.d4 .card .mono{display:flex;justify-content:space-between;padding:0 6px;font-size:12.5px}
+
+/* 5 · Ice buttons in a row along the bottom of the photo and the page (a small close-up in each) */
+.d5 .rowb{position:absolute;z-index:2;left:clamp(16px,2.5cqw,36px);right:clamp(16px,2.5cqw,36px);bottom:clamp(18px,4cqh,36px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1cqw,14px)}
+.d5 .rowb a{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:22px;padding:10px 10px 10px 22px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.d5 .rowb a:hover{transform:translateY(-4px)}
+.d5 .rowb .thumb{width:clamp(44px,4.6cqw,64px);aspect-ratio:1;border-radius:14px}
+.d5 .copy{position:absolute;left:calc(var(--pw) + 8cqw);right:6cqw;top:50%;transform:translateY(-70%);align-items:flex-start}
+
+/* 6 · Ice circles */
+.d6 .right{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(18px,4cqh,40px);text-align:center}
+.d6 .copy{align-items:center}
+.d6 .circles{display:flex;gap:clamp(10px,1.6cqw,24px)}
+.d6 .circ{width:clamp(110px,13cqw,190px);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.d6 .circ:hover{transform:scale(1.06)}
+.d6 .circ .mono{font-size:12px}
+
+.phone .sec{height:auto;min-height:0;--pw:100cqw;padding-bottom:36px}
+.phone .photo{position:relative;width:100%;aspect-ratio:3/4}
+.phone .right{position:static}
+.phone .d1 .copy,.phone .d3 .copy,.phone .d5 .copy{position:static;transform:none;padding:26px 20px 0}
+.phone .d1 .tag u{display:none}.phone .d1 .t2{left:auto;right:10px}
+.phone .d2 .right,.phone .d4 .right,.phone .d6 .right{padding:26px 20px 0}
+.phone .d3 .bar{position:static;margin:18px 16px 0;grid-template-columns:1fr;border-radius:26px}.phone .d3 .bar a+a{box-shadow:0 -1px 0 rgba(30,28,27,.1)}
+.phone .d4 .cards{grid-template-columns:1fr}.phone .d4 .card{flex-direction:row;align-items:center}.phone .d4 .card .thumb{width:76px}.phone .d4 .card .mono{flex:1}
+.phone .d5 .rowb{position:static;grid-template-columns:1fr;margin:18px 16px 0}
+.phone .d5 .rowb a.dk{color:#1E1C1B;text-shadow:none;background:rgba(255,255,255,.34);border-color:rgba(255,255,255,.62)}
+.phone .d6 .circ{width:27cqw}.phone .d6 .circ .mono{font-size:10px;white-space:normal}
+.ctl{position:fixed;left:0;right:0;bottom:0;height:58px;background:#1c1817;color:#EDE8E3;display:flex;align-items:center;justify-content:center;gap:22px;padding:0 18px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px}.grp>span{opacity:.55;margin-right:4px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.grp button{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.grp button.on{background:#F7E9A8;color:#1c1817;border-color:#F7E9A8}
+</style>
+</head>
+<body>
+<div class="back" id="back"><div class="stage" id="stage" data-d="1" data-g="s">
+<div class="prev">Lab-grown diamonds made for your biggest yes · above</div>
+<section class="sec">
+  <div class="photo"><img src="/media/hercarats/shop-three.webp" alt=""></div>
+  <div class="d d1">
+    <a href="#" class="tag t1"><i></i><u></u><span class="btn ice dk mono">Shop earrings →</span></a>
+    <a href="#" class="tag t2"><i></i><u></u><span class="btn ice mono">Shop necklaces →</span></a>
+    <a href="#" class="tag t3"><i></i><u></u><span class="btn ice dk mono">Shop bracelets →</span></a>
+    <div class="copy"><p class="lab">Worn together</p><h2>One look, three ways in.</h2></div>
+  </div>
+  <div class="d d2"><div class="right"><div class="copy"><p class="lab">Worn together</p><h2>One look, three ways in.</h2></div><a href="#" class="btn ice mono"><span><span class="n">01</span>Shop earrings</span><span>→</span></a><a href="#" class="btn ice mono"><span><span class="n">02</span>Shop necklaces</span><span>→</span></a><a href="#" class="btn ice mono"><span><span class="n">03</span>Shop bracelets</span><span>→</span></a></div></div>
+  <div class="d d3"><div class="copy"><p class="lab">Worn together</p><h2>One look, three ways in.</h2></div><div class="bar ice mono"><a href="#">Shop earrings <span>→</span></a><a href="#">Shop necklaces <span>→</span></a><a href="#">Shop bracelets <span>→</span></a></div></div>
+  <div class="d d4"><div class="right"><div class="copy"><p class="lab">Worn together</p><h2>One look, three ways in.</h2></div><div class="cards"><a href="#" class="card ice"><span class="thumb te"></span><span class="mono"><span>Shop earrings</span><span>→</span></span></a><a href="#" class="card ice"><span class="thumb tn"></span><span class="mono"><span>Shop necklaces</span><span>→</span></span></a><a href="#" class="card ice"><span class="thumb tb"></span><span class="mono"><span>Shop bracelets</span><span>→</span></span></a></div></div></div>
+  <div class="d d5"><div class="copy"><p class="lab">Worn together</p><h2>One look, three ways in.</h2></div><div class="rowb"><a href="#" class="ice dk mono"><span>Shop earrings →</span><span class="thumb te"></span></a><a href="#" class="ice mono"><span>Shop necklaces →</span><span class="thumb tn"></span></a><a href="#" class="ice mono"><span>Shop bracelets →</span><span class="thumb tb"></span></a></div></div>
+  <div class="d d6"><div class="right"><div class="copy"><p class="lab">Worn together</p><h2>One look, three ways in.</h2></div><div class="circles"><a href="#" class="circ ice"><span class="mono">Shop</span><span class="mono">earrings →</span></a><a href="#" class="circ ice"><span class="mono">Shop</span><span class="mono">necklaces →</span></a><a href="#" class="circ ice"><span class="mono">Shop</span><span class="mono">bracelets →</span></a></div></div></div>
+</section>
+<div class="next">Ready to ship · below</div></div></div>
+<div class="ctl"><div class="grp" data-g="d"><span>Design</span><button data-v="1">1 · Tags on the pieces</button><button data-v="2">2 · Stacked</button><button data-v="3">3 · One ice bar</button><button data-v="4">4 · Close-up cards</button><button data-v="5">5 · Row along the bottom</button><button data-v="6">6 · Ice circles</button></div><div class="grp" data-g="g"><span>Ground</span><button data-v="s">Sky from the photo</button><button data-v="w">White</button><button data-v="p">Page grey</button></div><div class="grp" data-g="v"><span>View</span><button data-v="d">Desktop</button><button data-v="p">Phone</button></div></div>
+<script>
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={d:'1',g:'s',v:'d'};
+try{var q=new URLSearchParams(location.search);['d','g','v'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){stage.dataset.d=st.d;stage.dataset.g=st.g;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  stage.scrollTop=stage.querySelector('.sec').offsetTop}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+setTimeout(apply,60);
+</script>
+</body>
+</html>
