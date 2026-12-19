@@ -3491,3 +3491,24 @@ html{background:#F3F1F3}
 }
 /* "All categories" is a white button (2026-12-19) */
 .crb-all{background:#fff;color:#1E1C1B;border-color:rgba(30,28,27,.06);box-shadow:0 4px 18px rgba(40,30,30,.09);text-shadow:none}
+
+/* ===== Home · Shop by category as "Circles" (2026-12-19): round photos in one row, the name under each, title centred, on the site's pale ground.
+   On phones the row slides sideways. ===== */
+.cc-sec{padding:clamp(56px,9vh,110px) clamp(20px,3.75vw,48px) clamp(70px,11vh,130px)}
+.cc-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin:0 auto clamp(26px,4.5vh,46px)}
+.cc-head small{font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.02em;opacity:.55}
+.cc-head h2{font-family:var(--f-title);font-weight:400;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0}
+.cc-row{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(14px,2.2vw,34px);max-width:1380px;margin:0 auto}
+.cc{display:block;min-width:0;text-align:center;text-decoration:none;color:var(--ink);transition:transform .4s}
+.cc:hover{transform:translateY(-4px)}
+.cc-ph{display:block;position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#dcd8d6}
+.cc-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cc:hover .cc-ph img{transform:scale(1.05)}
+.cc b{display:block;padding-top:14px;font-family:var(--f-title);font-weight:400;font-size:clamp(14px,1.25vw,18px);letter-spacing:-.01em;white-space:nowrap}
+@media(max-width:767px){
+  .cc-sec{padding:44px 16px 60px}
+  .cc-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none}
+  .cc-row::-webkit-scrollbar{display:none}
+  .cc{flex:0 0 27%;scroll-snap-align:start}
+  .cc b{font-size:14px}
+}
