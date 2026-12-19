@@ -1,5 +1,5 @@
 import { getReelByHandles } from "@/lib/shopify";
-import ReelHand from "@/components/ReelHand";
+import ReelFloat from "@/components/ReelFloat"; // 2026-12-19: was ReelHand (the fan of cards), which is still in the code
 
 /* Home · Ready to Ship, under One of One: "The Hand" — a fanned deck of filmed pieces on the same Mist as One of One
    with the big white M behind it; every few seconds the front card is dealt away and the next one comes forward
@@ -12,5 +12,5 @@ const PICKS = [
 export default async function ReelStrip() {
   const items = await getReelByHandles(PICKS).catch(() => []);
   if (!items.length) return null;
-  return <ReelHand items={items.map(i => ({ handle: i.handle, title: i.title, price: i.price, video: i.video, image: i.image, detail: i.detail }))} />;
+  return <ReelFloat items={items.map(i => ({ handle: i.handle, title: i.title, price: i.price, video: i.video, image: i.image, detail: i.detail }))} />;
 }
