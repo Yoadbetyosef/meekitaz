@@ -24,7 +24,8 @@ export default function OpeningFilm() {
         <p className="hc-open-body"><b>Every piece at half price.</b><br />Rings, bands, earrings and more.</p>
         <div className="hc-open-cta">
           <Link className="hc-pill fill" href="/engagement-rings">Shop engagement rings <span aria-hidden="true">→</span></Link>
-          <Link className="hc-pill line" href="/earrings">Shop earrings <span aria-hidden="true">→</span></Link>
+          {/* 2026-12-19: one button only. The second one was:
+          <Link className="hc-pill line" href="/earrings">Shop earrings <span aria-hidden="true">→</span></Link> */}
         </div>
       </div>
       <p className="hc-open-foot">Holiday sale · <b>50% off</b> · Limited time</p>

@@ -3369,3 +3369,15 @@ p{letter-spacing:-.01em}
   .pt-plus.p1{left:10px;top:10px}.pt-plus.p2{right:10px;bottom:10px}
   .ct.pt .pt-vl{display:none}
 }
+
+/* ===== Carat Reign home opening: the words sit in the middle of the film, centred, with one button (2026-12-19).
+   The earlier low-left placement is the block above; delete this block to return to it. ===== */
+.hc-open-shade{background:radial-gradient(ellipse 70% 62% at 50% 54%,rgba(20,14,12,.62) 0,rgba(20,14,12,.38) 55%,rgba(20,14,12,.14) 100%)}
+.hc-open-copy{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-44%);width:min(86vw,680px);text-align:center}
+.hc-open-cta{justify-content:center}
+.hc-open-foot{left:0;right:0;text-align:center}
+@media(max-width:767px){
+  .hc-open-copy{left:50%;right:auto;top:50%;bottom:auto;width:calc(100vw - 40px)}
+  .hc-open-cta{flex-direction:row}.hc-open-cta .hc-pill{justify-content:center;gap:.7em}
+  .hc-open-foot{left:0}
+}
