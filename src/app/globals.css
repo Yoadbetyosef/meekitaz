@@ -3640,3 +3640,7 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
   .flc-h br{display:none}
   .flc-cta{font-size:12.5px}
 }
+
+/* ===== Shop by category on white (2026-12-19): from under the opening photo down to where the black rises, the ground is white.
+   The first strip fades from the page ground into white so there is no line under the photo. To go back to the page ground, remove this block. ===== */
+.cc-sec{background:linear-gradient(to bottom,var(--home-bg,#F3F1F3) 0,#fff clamp(40px,7vh,84px),#fff 100%)}
