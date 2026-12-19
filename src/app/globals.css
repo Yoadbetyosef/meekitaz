@@ -3599,3 +3599,22 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
    simply carries on. On phones nothing freezes either: the black screen arrives in plain scrolling. (Before: .br-pin was 250vh tall, which held the scroll.) ===== */
 .br-pin{height:100vh;height:100svh}
 @media(max-width:767px){.stage-hold{position:static}}
+
+/* ===== Carat Reign type roles, put in order across the new sections (2026-12-19), after the Heal'o hierarchy:
+   · opening headline — Jost 400, clamp(24px,2.9vw,46px), tracking -2%
+   · section heading — Jost 400, clamp(24px,2.6vw,40px), tracking -2%
+   · sub-heading / card title / names — Jost 400, clamp(15px,1.3vw,20px), tracking -1%
+   · eyebrow in an oval — Jost, lower case
+   · small label — mono, 11px, ALL CAPS, tracking 9.5%
+   · button — mono, 13px, ALL CAPS, tracking -1%
+   Only spacing and sizes that had drifted are corrected here; nothing is restyled. ===== */
+.cc-head small,.rf-eye,.crmn-names a small{font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.095em}
+.crmn-names a small{width:26px}
+.rf-btn,.hc-pill{font-family:var(--f-body);font-size:13px;text-transform:uppercase;letter-spacing:-.01em}
+.rf-btn{padding:1.05em 1.7em}
+.cc-head h2{font-size:clamp(24px,2.6vw,40px);letter-spacing:-.02em;line-height:1.1}
+.cc b,.rf-cap,.crmn-sub{font-size:clamp(15px,1.3vw,20px);letter-spacing:-.01em}
+.crmn-sub{font-size:clamp(15px,1.2vw,18px)}
+.rf-cap em{font-size:1em}
+.hc-open.still-hand .hc-open-body{font-size:clamp(15px,1.3vw,20px);letter-spacing:-.01em}
+@media(max-width:767px){.rf-btn,.hc-pill{font-size:12.5px}.cc b{font-size:14px}.rf-cap{font-size:15px}}
