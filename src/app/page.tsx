@@ -22,12 +22,15 @@ export default function Home() {
           <OpeningFilm />{/* the opening; the earlier opening (Intro, yellow curtain + Hero, Film) is kept in the code — see OpeningFilm.tsx */}
           {/* 2026-12-19: the line about us replaces Shop by category here; <Categories /> is still in the code */}<AboutLine />
           <ShopThree />{/* 2026-12-19: photo in the middle with Shop earrings / necklaces / bracelets */}
+          {/* 2026-12-19 evening: Fancy colors and the black Ready to ship screen swapped places. Before: Hold ended after <ShopThree />,
+              then the black screen, then <FloatingFilm />, then <NewFancy />. Now Fancy colors comes where the black screen was,
+              and the black screen rises where Fancy colors was (after the Floating collection). */}
+          <NewFancy />
+          <FloatingFilm />
+          {/* 2026-12-19: taken off the home page (the component is still in the code): <FeedStrip /> */}
         </Hold>
         <BlackRise><ReelStrip /></BlackRise>
       </StageA>
-      <FloatingFilm />
-      {/* 2026-12-19: taken off the home page (the component is still in the code): <FeedStrip /> */}
-      <NewFancy />
       <OneOfOne />
       {/* 2026-12-19: taken off the home page (the component is still in the code): <HouseCodes /> */}
       <PressRow />
