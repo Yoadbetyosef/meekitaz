@@ -28,10 +28,11 @@ export default function Home() {
           <NewFancy />
           <FloatingFilm />
           {/* 2026-12-19: taken off the home page (the component is still in the code): <FeedStrip /> */}
+          {/* 2026-12-19 evening, later: One of One and the black screen swapped places too (before: black screen, then <OneOfOne />) */}
+          <OneOfOne />
         </Hold>
         <BlackRise><ReelStrip /></BlackRise>
       </StageA>
-      <OneOfOne />
       {/* 2026-12-19: taken off the home page (the component is still in the code): <HouseCodes /> */}
       <PressRow />
       {/* 2026-12-19: taken off the home page (the component is still in the code): <BrandStories /> */}
