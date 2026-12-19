@@ -3652,6 +3652,7 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
 .flc-l,.flc-r{font-size:clamp(20px,2.07vw,34px)}
 .flc-l{right:calc(50% + min(69.7vh,52vw)*.36)}
 .flc-r{left:calc(50% + min(69.7vh,52vw)*.36)}
+@media(min-width:768px){.flc-film{top:calc(40% - var(--s)/2)}.flc-l,.flc-r{top:40%}}
 @media(max-width:767px){
   .flc{min-height:0}
   .flc-film{--s:92vw}
