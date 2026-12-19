@@ -10,19 +10,26 @@ import PressRow from "@/components/PressRow";
 import BrandStories from "@/components/BrandStories";
 import Reviews from "@/components/Reviews";
 import PrivateClients from "@/components/PrivateClients";
+import { StageA, Hold, BlackRise } from "@/components/HomeStage";
 
 export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <main className="home-page">
-      <OpeningFilm />{/* the opening film; the earlier opening (Intro, yellow curtain + Hero, Film) is kept in the code — see OpeningFilm.tsx */}
-      <Categories />
+      {/* 2026-12-19: the opening and Shop by category freeze, a black screen rises over them and Ready to ship climbs onto it (see HomeStage.tsx).
+          Ready to ship used to sit lower down, after One of One. */}
+      <StageA>
+        <Hold>
+          <OpeningFilm />{/* the opening; the earlier opening (Intro, yellow curtain + Hero, Film) is kept in the code — see OpeningFilm.tsx */}
+          <Categories />
+        </Hold>
+        <BlackRise><ReelStrip /></BlackRise>
+      </StageA>
       <FloatingFilm />
       <FeedStrip />
       <NewFancy />
       <OneOfOne />
-      <ReelStrip />
       <HouseCodes />
       <PressRow />
       <BrandStories />
