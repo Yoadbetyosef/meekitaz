@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
-/* Home opening (2026-12-18, Her Carats): Yoad's brand film fills the first screen, silent and looping; Shop by category follows straight after.
-   It replaces the earlier opening (blue intro, yellow curtain, hero and the film card) — those components are all still in the code:
-   to bring them back, put <Intro />, the ycur-stage block and <Film /> back in src/app/page.tsx in place of <OpeningFilm />. */
+/* Home opening (Her Carats): Yoad's brand film fills the first screen, silent and looping, with the Holiday Sale words on it (2026-12-19);
+   Shop by category follows straight after. The site's own menu stays as it is.
+   The earlier opening (blue intro, yellow curtain, hero and the film card) is still in the code: to bring it back, put <Intro />, the ycur-stage block
+   and <Film /> back in src/app/page.tsx in place of <OpeningFilm />. To take the words off the film, remove the hc-open-copy block and the two shades below. */
 export default function OpeningFilm() {
   const v = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -15,6 +17,17 @@ export default function OpeningFilm() {
   return (
     <section className="hc-open" aria-label="Her Carats, the film">
       <video ref={v} muted loop playsInline autoPlay preload="auto" poster="/media/hercarats/opening-poster.jpg" />
+      <div className="hc-open-shade" aria-hidden="true" />
+      <div className="hc-open-copy">
+        <p className="hc-open-eb"><span>holiday sale</span></p>
+        <h1>50% off lab-grown diamond jewelry</h1>
+        <p className="hc-open-body"><b>Every piece at half price.</b><br />Rings, bands, earrings and more.</p>
+        <div className="hc-open-cta">
+          <Link className="hc-pill fill" href="/engagement-rings">Shop engagement rings <span aria-hidden="true">→</span></Link>
+          <Link className="hc-pill line" href="/earrings">Shop earrings <span aria-hidden="true">→</span></Link>
+        </div>
+      </div>
+      <p className="hc-open-foot">Holiday sale · <b>50% off</b> · Limited time</p>
     </section>
   );
 }

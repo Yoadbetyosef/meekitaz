@@ -3327,3 +3327,30 @@ html:root{
 }
 h1,h2,h3{letter-spacing:-.02em}
 p{letter-spacing:-.01em}
+
+/* ===== Her Carats home opening: the Holiday Sale words on the film (2026-12-19) — "holiday sale" in the outlined oval, wide headline, text in the sans,
+   mono buttons, small caps line at the bottom; low-left on computers, at the bottom on phones ===== */
+.hc-open{color:#fff}
+.hc-open-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(72deg,rgba(20,14,12,.74) 0,rgba(20,14,12,.48) 28%,rgba(20,14,12,0) 60%)}
+.hc-open-copy{position:absolute;z-index:2;left:clamp(20px,4.6vw,72px);bottom:clamp(64px,10.5vh,112px);width:min(42vw,640px)}
+.hc-open-eb{margin:0 0 clamp(14px,2vh,22px)}
+.hc-open-eb span{display:inline-block;font-family:var(--f-title);font-size:clamp(17px,1.5vw,23px);letter-spacing:-.01em;text-transform:lowercase;border:1px solid currentColor;border-radius:999px;padding:.3em 1.05em .4em}
+.hc-open-copy h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.2vw,68px);line-height:1.05;letter-spacing:-.02em;margin:0 0 clamp(16px,2.4vh,26px);text-wrap:balance}
+.hc-open-body{font-family:var(--f-title);font-size:clamp(16px,1.32vw,20px);line-height:1.38;letter-spacing:-.03em;margin:0 0 clamp(20px,3vh,32px)}
+.hc-open-body b{font-weight:500}
+.hc-open-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hc-pill{display:inline-flex;align-items:center;gap:.8em;font-family:var(--body);font-weight:400;font-size:13px;letter-spacing:-.01em;text-transform:uppercase;text-decoration:none;padding:1.05em 1.7em;border-radius:999px;border:1px solid #fff;color:#fff;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.hc-pill.fill{background:#fff;color:#242424}
+.hc-pill.fill:hover{background:#242424;color:#fff;border-color:#242424}
+.hc-pill.line:hover{background:#fff;color:#242424}
+.hc-open-foot{position:absolute;z-index:2;left:clamp(20px,4.6vw,72px);bottom:clamp(20px,3.4vh,34px);margin:0;font-family:var(--f-title);font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
+.hc-open-foot b{font-weight:600}
+@media(max-width:767px){
+  .hc-open-shade{background:linear-gradient(0deg,rgba(20,14,12,.86) 0,rgba(20,14,12,.6) 34%,rgba(20,14,12,0) 62%)}
+  .hc-open-copy{left:20px;right:20px;width:auto;bottom:62px}
+  .hc-open-copy h1{font-size:33px;margin-bottom:14px}
+  .hc-open-eb{margin-bottom:12px}.hc-open-eb span{font-size:16px}
+  .hc-open-body{font-size:16px;margin-bottom:18px}
+  .hc-open-cta{flex-direction:column;gap:9px}.hc-pill{justify-content:space-between;font-size:12.5px;padding:1.05em 1.5em}
+  .hc-open-foot{left:20px;bottom:26px;font-size:10px}
+}
