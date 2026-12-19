@@ -61,20 +61,20 @@ export default function Nav() {
       </nav>
       <SearchPalette open={searching} onClose={() => setSearching(false)} />
       {/* The open menu (approved 2026-12-19, "Names + frame" on Sky): the category names on the left, one framed photo on the right that follows the name under the pointer. */}
-      <div id="menu" className={`crm${open ? " open" : ""}`} aria-hidden={!open}>
-        <div className="crm-in">
-          <div className="crm-names">
+      <div id="menu" className={`crmn${open ? " open" : ""}`} aria-hidden={!open}>
+        <div className="crmn-in">
+          <div className="crmn-names">
             {menuTiles.map((t, i) => (
               <Link key={t.href} href={t.href} className={on === i ? "on" : ""} tabIndex={open ? 0 : -1} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
                 <small>{String(i + 1).padStart(2, "0")}</small>{t.label}
               </Link>
             ))}
           </div>
-          <Link href={menuTiles[on].href} className="crm-frame" tabIndex={-1} aria-hidden="true">
-            <span className="crm-ph">
+          <Link href={menuTiles[on].href} className="crmn-frame" tabIndex={-1} aria-hidden="true">
+            <span className="crmn-ph">
               {open && menuTiles.map((t, i) => <Image key={t.href} src={t.img} alt="" fill sizes="(max-width:767px) 92vw, 46vw" className={on === i ? "on" : ""} style={{ objectPosition: t.pos || "50% 50%" }} />)}
             </span>
-            <span className="crm-sub">{t_sub(menuTiles[on])}</span>
+            <span className="crmn-sub">{t_sub(menuTiles[on])}</span>
           </Link>
         </div>
       </div>
