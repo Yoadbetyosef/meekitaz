@@ -3381,3 +3381,7 @@ p{letter-spacing:-.01em}
   .hc-open-cta{flex-direction:row}.hc-open-cta .hc-pill{justify-content:center;gap:.7em}
   .hc-open-foot{left:0}
 }
+
+/* ===== Carat Reign logo drawing (2026-12-19): the wordmark is wide capitals, so it sits lower in the menu pill than the old text wordmark did. ===== */
+.nav .brand-logo{height:24px}
+@media(max-width:767px){.nav .brand-logo{height:19px}}
