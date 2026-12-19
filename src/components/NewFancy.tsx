@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { newFancy } from "@/lib/data";
 
 /* Home · Fancy colors, "Three portraits" (approved 2026-12-19): the three colours side by side on the page ground, all seen at once, nothing pinned
    and nothing swapping while you scroll. The colour comes from the photos only. The earlier block (one card pinned to the screen, the next colour
    flooding in from the NEW badge) is kept whole in NewFancy.pinned.old.tsx.txt; its styles (.nf-*) are still in globals.css. */
 const CARDS: { href: string; img: string; alt: string; name: string; go: string; pos?: string }[] = [
-  { href: "/fancy-colors", img: newFancy.img, alt: "Fancy yellow cushion diamond ring", name: "Fancy colors.", go: "Shop fancy colors" },
+  // 2026-12-19: the same photo with its flat yellow backdrop swapped for the pale grey of the pink photo (edited in Higgsfield); the yellow original is newFancy.img in data.ts
+  { href: "/fancy-colors", img: "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261219_193515_9f7c2e62-71a3-45ba-b86c-c6f7960c5fe9.png", alt: "Fancy yellow cushion diamond ring", name: "Fancy colors.", go: "Shop fancy colors" },
   // 2026-12-19: his own photo replaces the earlier pink one (newPink.img, the woman in the pink scarf), which is still in data.ts
   { href: "/fancy-colors?color=Pink", img: "/media/hercarats/fancy-pink.webp", alt: "Oval pink diamond ring worn with a diamond band", name: "Pink, obviously.", go: "Shop pink", pos: "50% 55%" },
   // 2026-12-19: his own photo replaces the earlier green one (newGreen.img, the woman with the ice cream), which is still in data.ts
