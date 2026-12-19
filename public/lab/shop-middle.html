@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carat Reign · Photo in the middle: shop earrings, necklaces, bracelets</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:12cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;background:#fff;border-bottom:1px solid rgba(30,28,27,.08)}
+.next{height:22cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#fff;background:#000;border-radius:34px 34px 0 0}
+.mono{font-family:"DMMono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+
+/* the section: the photo in the middle, rounded corners */
+.sec{position:relative;min-height:100cqh;background:var(--g);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3cqh,30px);padding:5cqh 4cqw;
+  --g:#fff;--r:22px;--w:min(80cqh,60cqw);--h:var(--w);--op:50% 50%;--ex:.62;--ey:.18;--nx:.79;--ny:.46;--bx:.42;--by:.80}
+.stage[data-g="p"] .sec{--g:#F3F1F3}.stage[data-g="s"] .sec{--g:#B9D0EC}
+.stage[data-c="r"] .sec{--r:40px}.stage[data-c="x"] .sec{--r:10px}
+.stage[data-s="t"] .sec{--h:84cqh;--w:67.2cqh;--ex:.65;--nx:.86;--bx:.40}
+.stage[data-s="w"] .sec{--w:86cqw;--h:78cqh;--op:50% 30%}
+.stage[data-s="w"][data-d="3"] .sec{--w:54cqw;--ey:.12;--ny:.47;--by:.93}
+.stage[data-d="2"] .sec,.stage[data-d="5"] .sec{--k:.86}
+.phw{position:relative;flex:none;width:calc(var(--w)*var(--k,1));height:calc(var(--h)*var(--k,1))}
+.ph{position:absolute;inset:0;border-radius:var(--r);overflow:hidden;background:#b9cfe9}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:var(--op);display:block}
+.d{display:none}
+/* ice */
+.ice{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35);border:1px solid rgba(255,255,255,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 30px rgba(40,50,70,.14);color:#1E1C1B}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.8em;border-radius:999px;padding:1.05em 1.5em;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.62)}
+
+/* 1 · Three ice buttons on the photo */
+.stage[data-d="1"] .d1{display:flex}
+.d1{position:absolute;left:0;right:0;bottom:clamp(16px,3.4cqh,30px);justify-content:center;gap:10px;z-index:2}
+
+/* 2 · Three buttons under the photo */
+.stage[data-d="2"] .d2{display:flex}
+.d2{gap:10px;justify-content:center}
+.d2 .btn{background:rgba(255,255,255,.55);border:1px solid rgba(30,28,27,.16);box-shadow:0 8px 24px rgba(40,50,70,.08)}
+.d2 .btn:hover{background:#1E1C1B;color:#fff}
+
+/* 3 · A line from each piece to its link */
+.stage[data-d="3"] .d3{display:flex}
+.d3{position:absolute;align-items:center;z-index:2;transform:translateY(-50%)}
+.d3 i{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.32);flex:none}
+.d3 u{height:1px;background:rgba(255,255,255,.85);flex:none}
+.d3 s{height:1px;width:clamp(20px,3cqw,48px);background:rgba(30,28,27,.4);flex:none}
+.d3 a{padding:.5em 0 .5em 1em;border-bottom:0}
+.d3 a span{border-bottom:1px solid rgba(30,28,27,.35);padding-bottom:3px}
+.d3.e{left:calc(var(--ex)*100%);top:calc(var(--ey)*100%)}.d3.e u{width:calc(var(--w)*(1 - var(--ex)) - 9px)}
+.d3.n{left:calc(var(--nx)*100%);top:calc(var(--ny)*100%)}.d3.n u{width:calc(var(--w)*(1 - var(--nx)) - 9px)}
+.d3.b{right:calc((1 - var(--bx))*100%);top:calc(var(--by)*100%);flex-direction:row-reverse}.d3.b u{width:calc(var(--w)*var(--bx) - 9px)}
+.d3.b a{padding:.5em 1em .5em 0}
+
+/* 4 · One ice bar on the bottom edge of the photo */
+.stage[data-d="4"] .d4{display:grid}
+.d4{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);width:min(calc(100% - 48px),620px);grid-template-columns:repeat(3,1fr);border-radius:999px;padding:7px;z-index:2}
+.d4 a{display:flex;align-items:center;justify-content:center;gap:.7em;padding:1.05em .6em;border-radius:999px;transition:background .3s}
+.d4 a+a{box-shadow:-1px 0 0 rgba(30,28,27,.12)}
+.d4 a:hover{background:rgba(255,255,255,.7);box-shadow:none}
+.stage[data-d="4"] .sec{padding-bottom:9cqh}
+
+/* 5 · The three names under the photo */
+.stage[data-d="5"] .d5{display:grid}
+.d5{grid-template-columns:repeat(3,1fr);width:calc(var(--w)*var(--k,1));min-width:min(560px,92cqw);border-top:1px solid rgba(30,28,27,.16)}
+.d5 a{display:flex;flex-direction:column;gap:6px;padding:14px 16px 4px 0}
+.d5 a+a{padding-left:16px;border-left:1px solid rgba(30,28,27,.16)}
+.d5 b{font-weight:400;font-size:clamp(20px,2cqw,30px);letter-spacing:-.02em;line-height:1.1}
+.d5 em{font-style:normal;font-size:11px;letter-spacing:.095em;opacity:.6;display:flex;justify-content:space-between}
+.d5 a:hover em{opacity:1}
+
+/* phone */
+.phone .sec{--w:calc(100cqw - 32px);--h:var(--w);--k:1;padding:28px 16px;min-height:0;--ex:.62;--ey:.18;--nx:.79;--ny:.46;--bx:.42;--by:.80}
+.phone .stage[data-s="t"] .sec{--h:calc(var(--w)*1.25)}
+.phone .stage[data-s="w"] .sec{--h:calc(var(--w)*.8)}
+.phone .d1{flex-direction:column;align-items:center;gap:8px;bottom:14px}
+.phone .d1 .btn{width:210px;padding:.9em 1.2em}
+.phone .d2{flex-direction:column;width:100%}
+.phone .d3 a{font-size:11px;padding-left:.6em}.phone .d3.b a{padding-right:.6em}
+.phone .d3.e,.phone .d3.n{flex-direction:row}.phone .d3 u{display:none}.phone .d3 s{width:14px;background:rgba(255,255,255,.85)}
+.phone .d3 a{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.66);border-radius:999px;padding:.6em 1em!important}
+.phone .d3 a span{border:0;padding:0}
+.phone .d3.n{left:auto;right:calc((1 - var(--nx))*100%);flex-direction:row-reverse}
+.phone .d3.b{right:auto;left:calc(var(--bx)*100% + 30px);flex-direction:row}
+.phone .d4{left:12px;right:12px;bottom:12px;transform:none;width:auto;grid-template-columns:1fr;border-radius:24px}
+.phone .d4 a+a{box-shadow:0 -1px 0 rgba(30,28,27,.1)}
+.phone .stage[data-d="4"] .sec{padding-bottom:28px}
+.phone .d5{grid-template-columns:1fr;width:100%;min-width:0;border-top:0}
+.phone .d5 a,.phone .d5 a+a{padding:14px 0;border-left:0;border-top:1px solid rgba(30,28,27,.16);flex-direction:row;justify-content:space-between;align-items:baseline}
+.phone .d5 em span:first-child{display:none}
+
+/* switches */
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F7E9A8;color:#141110;border-color:transparent}
+</style>
+</head>
+<body>
+<div class="back" id="back">
+<div class="stage" id="stage" data-d="1" data-s="q" data-c="s" data-g="w">
+  <div class="prev">The sentence section ends here</div>
+  <section class="sec">
+    <div class="phw">
+      <div class="ph"><img src="/media/hercarats/shop-three-sq.webp" alt=""></div>
+      <div class="d d1">
+        <a class="btn ice mono" href="/earrings">Shop earrings →</a>
+        <a class="btn ice mono" href="/necklaces">Shop necklaces →</a>
+        <a class="btn ice mono" href="/bracelets">Shop bracelets →</a>
+      </div>
+      <div class="d d3 e"><i></i><u></u><s></s><a class="mono" href="/earrings"><span>Shop earrings →</span></a></div>
+      <div class="d d3 n"><i></i><u></u><s></s><a class="mono" href="/necklaces"><span>Shop necklaces →</span></a></div>
+      <div class="d d3 b"><i></i><u></u><s></s><a class="mono" href="/bracelets"><span>← Shop bracelets</span></a></div>
+      <div class="d d4 ice">
+        <a class="mono" href="/earrings">Shop earrings →</a>
+        <a class="mono" href="/necklaces">Shop necklaces →</a>
+        <a class="mono" href="/bracelets">Shop bracelets →</a>
+      </div>
+    </div>
+    <div class="d d2">
+      <a class="btn mono" href="/earrings">Shop earrings →</a>
+      <a class="btn mono" href="/necklaces">Shop necklaces →</a>
+      <a class="btn mono" href="/bracelets">Shop bracelets →</a>
+    </div>
+    <div class="d d5">
+      <a href="/earrings"><b>Earrings</b><em class="mono"><span>Shop earrings</span><span>→</span></em></a>
+      <a href="/necklaces"><b>Necklaces</b><em class="mono"><span>Shop necklaces</span><span>→</span></em></a>
+      <a href="/bracelets"><b>Bracelets</b><em class="mono"><span>Shop bracelets</span><span>→</span></em></a>
+    </div>
+  </section>
+  <div class="next">The black screen with Ready to ship rises here</div>
+</div>
+</div>
+<div class="bar0">
+  <div class="grp" data-g="d"><b>Design</b>
+    <button data-v="1">1 · Ice on the photo</button><button data-v="2">2 · Under the photo</button><button data-v="3">3 · Lines to the pieces</button><button data-v="4">4 · One ice bar</button><button data-v="5">5 · Three names</button></div>
+  <div class="grp" data-g="s"><b>Photo</b><button data-v="q">Square</button><button data-v="t">Tall</button><button data-v="w">Wide</button></div>
+  <div class="grp" data-g="c"><b>Corners</b><button data-v="x">Small</button><button data-v="s">Soft</button><button data-v="r">Round</button></div>
+  <div class="grp" data-g="g"><b>Ground</b><button data-v="w">White</button><button data-v="p">Page grey</button><button data-v="s">Sky</button></div>
+  <div class="grp" data-g="v"><b>View</b><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={d:'1',s:'q',c:'s',g:'w',v:'d'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){stage.dataset.d=st.d;stage.dataset.s=st.s;stage.dataset.c=st.c;stage.dataset.g=st.g;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  stage.scrollTop=stage.querySelector('.sec').offsetTop}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+setTimeout(apply,60);
+</script>
+</body>
+</html>
