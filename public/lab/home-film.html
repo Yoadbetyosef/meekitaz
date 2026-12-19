@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carat Reign · Home opening with the film</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#F3F1F3;container-type:size;scrollbar-width:none;--k:1.18}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+
+/* the top bar: its words turn white over her hair and stay dark over the pale wall */
+.bar{position:absolute;z-index:8;left:0;right:0;top:0;height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 48px;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.bar .lg{height:19px;width:160px;background:currentColor;-webkit-mask:url(/brand/carat-reign-logo.svg) left center/contain no-repeat;mask:url(/brand/carat-reign-logo.svg) left center/contain no-repeat}
+.bar .mid{display:flex;gap:26px;font-size:16px;font-weight:300;padding-right:150px}
+.bar .r{justify-self:end;display:flex;gap:18px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.allc{position:absolute;z-index:9;top:14px;left:calc(50% + 96px);background:#fff;color:#1E1C1B;border-radius:999px;padding:7px 16px;font-size:16px;font-weight:300;box-shadow:0 4px 18px rgba(40,30,30,.09)}
+.phone .bar{height:60px;padding:0 18px;grid-template-columns:1fr auto}.phone .bar .mid{display:none}.phone .bar .lg{height:15px;width:120px}.phone .allc{left:auto;right:92px;top:15px;font-size:12px;padding:5px 12px}
+
+/* the opening: the film fills the screen, she is in the middle, enlarged from the bottom edge so her hair runs off the top */
+.hero{position:relative;height:100cqh;min-height:520px;overflow:hidden;background:#E9E7EA;color:#fff}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(var(--k));transform-origin:50% 100%;display:block}
+.shade{position:absolute;inset:auto 0 0 0;height:52%;background:linear-gradient(to top,rgba(24,14,10,.5),rgba(24,14,10,.16) 55%,transparent);opacity:0;transition:opacity .4s;pointer-events:none}
+.stage[data-s="s"] .shade{opacity:1}
+.stage[data-s="x"] .shade{opacity:1;height:64%;background:linear-gradient(to top,rgba(24,14,10,.7),rgba(24,14,10,.24) 55%,transparent)}
+.t{display:none;position:absolute;z-index:3;left:0;right:0;bottom:clamp(22px,5cqh,48px);padding:0 clamp(18px,3.75cqw,48px);text-shadow:0 1px 14px rgba(20,10,6,.35)}
+.stage[data-d="1"] .t1,.stage[data-d="2"] .t2,.stage[data-d="3"] .t3,.stage[data-d="4"] .t4{display:flex}
+.tag{display:inline-block;font-size:clamp(14px,1.3cqw,19px);border:1px solid currentColor;border-radius:999px;padding:.28em 1em .38em;line-height:1.2;white-space:nowrap}
+h1{margin:0;font-weight:400;font-size:clamp(20px,2.1cqw,32px);line-height:1.12;letter-spacing:-.02em}
+.sub{margin:0;font-size:clamp(13px,1.05cqw,16px);line-height:1.4;opacity:.92}
+.btn{display:inline-flex;gap:.8em;font-family:"DMMono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:-.01em;background:#fff;color:#1E1C1B;border-radius:999px;padding:1.05em 1.7em;white-space:nowrap;text-shadow:none;box-shadow:0 6px 24px rgba(30,16,10,.18)}
+/* 1 · centred stack */
+.t1{flex-direction:column;align-items:center;text-align:center;gap:clamp(8px,1.4cqh,14px)}
+/* 2 · the fewest words: one line and the button */
+.t2{flex-direction:column;align-items:center;text-align:center;gap:14px}
+/* 3 · one row along the bottom edge */
+.t3{justify-content:space-between;align-items:center;gap:20px}
+.t3 .c{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+/* 4 · a dark glass bar */
+.t4{justify-content:center}
+.t4 .g{display:flex;align-items:center;gap:clamp(14px,2cqw,28px);padding:10px 10px 10px clamp(18px,2cqw,28px);border-radius:999px;background:rgba(30,20,16,.3);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);border:1px solid rgba(255,255,255,.22)}
+.phone .t3{flex-direction:column;gap:12px}
+.phone .t4 .g{flex-direction:column;border-radius:26px;padding:16px 18px;text-align:center}
+.phone .hero video{object-position:50% 100%;transform:scale(calc(1 + (var(--k) - 1)*.4))}
+.next{height:30cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;background:#fff}
+.ctl{position:fixed;left:0;right:0;bottom:0;height:58px;background:#1c1817;color:#EDE8E3;display:flex;align-items:center;justify-content:center;gap:22px;padding:0 18px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px}.grp>span{opacity:.55;margin-right:4px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.grp button{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.grp button.on{background:#F7E9A8;color:#1c1817;border-color:#F7E9A8}
+</style>
+</head>
+<body>
+<div class="back" id="back">
+  <div class="stage" id="stage" data-d="1" data-s="s">
+    <section class="hero">
+      <video src="/media/hercarats/opening-laugh.mp4" poster="/media/hercarats/opening-laugh-poster.webp" muted loop playsinline autoplay></video>
+      <div class="shade"></div>
+      <div class="bar"><span class="lg"></span><span class="mid"><span>Engagement rings</span><span>Earrings</span><span>Necklaces</span></span><span class="r"><span>Wish</span><span>Search</span><span>Bag</span></span></div>
+      <span class="allc">All categories</span>
+      <div class="t t1"><span class="tag">holiday sale</span><h1>50% off lab-grown diamond jewelry</h1><p class="sub">Every piece at half price. Rings, bands, earrings and more.</p><a class="btn" href="#">Shop engagement rings →</a></div>
+      <div class="t t2"><h1>Holiday sale · 50% off lab-grown diamond jewelry</h1><a class="btn" href="#">Shop engagement rings →</a></div>
+      <div class="t t3"><span class="tag">holiday sale</span><div class="c"><h1>50% off lab-grown diamond jewelry</h1><p class="sub">Every piece at half price.</p></div><a class="btn" href="#">Shop engagement rings →</a></div>
+      <div class="t t4"><div class="g"><span class="tag">holiday sale</span><h1>50% off lab-grown diamond jewelry</h1><a class="btn" href="#">Shop engagement rings →</a></div></div>
+    </section>
+    <div class="next">Shop by category · the section below</div>
+  </div>
+</div>
+<div class="ctl">
+  <div class="grp" data-g="k"><span>Her size</span><button data-v="1">As filmed</button><button data-v="1.1">Big</button><button data-v="1.18">Bigger</button><button data-v="1.28">Biggest</button></div>
+  <div class="grp" data-g="d"><span>Text</span><button data-v="1">1 · Centred</button><button data-v="2">2 · Fewest words</button><button data-v="3">3 · One row</button><button data-v="4">4 · Glass bar</button></div>
+  <div class="grp" data-g="s"><span>Shade under the text</span><button data-v="n">None</button><button data-v="s">Soft</button><button data-v="x">Stronger</button></div>
+  <div class="grp" data-g="v"><span>View</span><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={k:'1.18',d:'1',s:'s',v:'d'};
+try{var q=new URLSearchParams(location.search);['k','d','s','v'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){stage.style.setProperty('--k',st.k);stage.dataset.d=st.d;stage.dataset.s=st.s;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})})}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+apply();
+</script>
+</body>
+</html>
