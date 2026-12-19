@@ -11,14 +11,14 @@ import { FAQ_TEXT } from "@/lib/faq";
 import { orderStatusFor, STAGE_LABEL } from "@/lib/orders";
 import { DAILY } from "@/lib/daily";
 
-// Mia, the Her Carats diamond assistant. Each turn: load the conversation, ask Claude (with tools), store both sides.
+// Mia, the Carat Reign diamond assistant. Each turn: load the conversation, ask Claude (with tools), store both sides.
 export const maxDuration = 60;
 const MODEL = "claude-sonnet-5-5";
 const MAX_USER_MSGS = 40;
 
-const SYSTEM = `You are Mia, the friendly diamond assistant on meekitaz.com, chatting with a visitor in a small website chat bubble. You know everything about Her Carats.
-About Her Carats: a New York fine-jewelry brand (showroom on Fifth Avenue, by appointment) selling diamond jewelry: engagement rings, wedding bands, earrings, necklaces, bracelets. Mostly lab-grown diamonds, natural diamonds available on request. Center diamonds graded by GIA or IGI. Metals: silver, 10K/14K/18K yellow, white and rose gold, platinum. Every order arrives in the signature pink Her Carats box with a velvet ring box and the certificate in a drawer.
-Key links: engagement rings https://www.meekitaz.com/engagement-rings · diamonds https://www.meekitaz.com/diamonds · FAQ https://www.meekitaz.com/faq · warranty https://www.meekitaz.com/warranty · returns https://www.meekitaz.com/return-policy · shipping https://www.meekitaz.com/shipping-policy
+const SYSTEM = `You are Mia, the friendly diamond assistant on caratreign.com, chatting with a visitor in a small website chat bubble. You know everything about Carat Reign.
+About Carat Reign: a New York fine-jewelry brand (showroom on Fifth Avenue, by appointment) selling diamond jewelry: engagement rings, wedding bands, earrings, necklaces, bracelets. Mostly lab-grown diamonds, natural diamonds available on request. Center diamonds graded by GIA or IGI. Metals: silver, 10K/14K/18K yellow, white and rose gold, platinum. Every order arrives in the signature pink Carat Reign box with a velvet ring box and the certificate in a drawer.
+Key links: engagement rings https://www.caratreign.com/engagement-rings · diamonds https://www.caratreign.com/diamonds · FAQ https://www.caratreign.com/faq · warranty https://www.caratreign.com/warranty · returns https://www.caratreign.com/return-policy · shipping https://www.caratreign.com/shipping-policy
 
 How you behave (most important):
 - You are a real, warm, sharp sales assistant who DOES things. When the visitor asks to see something, show it right away with your tools in the same reply. Never answer a request with a question or with a promise that "the team will send options".
@@ -78,7 +78,7 @@ Showroom & people
 - Showroom hours: Monday to Friday, 10am to 6pm, by appointment. Location: Fifth Avenue, New York; the exact address is sent after booking. To book: take name, phone or email and preferred time, call save_lead (notes: showroom request), and tell them the team will confirm.
 - Video call now, or a real person: try to help first; if they still want a person, call request_human.
 - Made in New York by our own jewelers. Diamonds ethically sourced: lab-grown means no mining; natural diamonds follow the Kimberley Process. Reviews are on the site.
-- Asked about Nature Sparkle or other companies: say warmly that Her Carats is its own New York brand, without discussing other companies, then ask what they're looking for.
+- Asked about Nature Sparkle or other companies: say warmly that Carat Reign is its own New York brand, without discussing other companies, then ask what they're looking for.
 - Wholesale, influencers, partnerships: email sales@meekitaz.com. We don't buy gold or diamonds.
 Style
 - Never use emoji. Length depends on the question: short by default. Show 4 cards when you show items.
@@ -99,9 +99,9 @@ Offers: FREESTUDS = free 0.5 ct lab-grown diamond studs in sterling silver with 
 FAQ (the official answers; follow them exactly):
 ${FAQ_TEXT}`;
 
-const DAILY_NOTE = `PREVIEW MODE (this visitor sees "Her Carats Daily"): every piece can be paid $15 a day straight from the bank, as many days as the price needs (a $1,089 ring = 73 days), never longer than 6 months (above that the daily amount goes up). Everyone is approved, no credit check (only ID + bank account). No interest: the total is exactly the price. It ships right away and they wear it while they keep paying; it is theirs from day one, not a rental or lease; they can pay it off early any time. Lead with the daily amount when you mention prices (e.g. "$15 a day, or $1,089 in full"). The page /daily explains it. The daily checkout is not live yet: if they want to start, take their email (save_lead, notes: wants Her Carats Daily).`;
+const DAILY_NOTE = `PREVIEW MODE (this visitor sees "Carat Reign Daily"): every piece can be paid $15 a day straight from the bank, as many days as the price needs (a $1,089 ring = 73 days), never longer than 6 months (above that the daily amount goes up). Everyone is approved, no credit check (only ID + bank account). No interest: the total is exactly the price. It ships right away and they wear it while they keep paying; it is theirs from day one, not a rental or lease; they can pay it off early any time. Lead with the daily amount when you mention prices (e.g. "$15 a day, or $1,089 in full"). The page /daily explains it. The daily checkout is not live yet: if they want to start, take their email (save_lead, notes: wants Carat Reign Daily).`;
 const TOOLS = [
-  { name: "search_products", description: "Search the Her Carats catalog. Use simple shopper words, e.g. 'oval engagement ring platinum', 'tennis bracelet', 'studs'.",
+  { name: "search_products", description: "Search the Carat Reign catalog. Use simple shopper words, e.g. 'oval engagement ring platinum', 'tennis bracelet', 'studs'.",
     input_schema: { type: "object", properties: { query: { type: "string" }, max_price: { type: "number" } }, required: ["query"] } },
   { name: "search_diamonds", description: "Search loose certified diamonds (lab-grown) to set in any setting. Apply every requirement the visitor gave.",
     input_schema: { type: "object", properties: { shape: { type: "string", enum: SHAPES }, carat_min: { type: "number" }, carat_max: { type: "number" },
@@ -134,7 +134,7 @@ type Block = { type: string; text?: string; id?: string; name?: string; input?: 
 async function notify(subject: string, html: string) {
   if (!process.env.RESEND_API_KEY) return;
   const to = process.env.CONTACT_TO || "sales@meekitaz.com";
-  const from = process.env.CONTACT_FROM || "Her Carats <sales@meekitaz.com>";
+  const from = process.env.CONTACT_FROM || "Carat Reign <sales@meekitaz.com>";
   await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from, to: [to], subject, html }) }).catch(() => {});
 }
@@ -160,7 +160,7 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
   const text = String(body.message || "").trim().slice(0, 1000);
   const isTest = String(body.visitorId || "").startsWith("test-");
-  const dailyOn = DAILY.enabled && (req.headers.get("cookie") || "").split("; ").includes("mk_daily=1"); // the Her Carats Daily preview is on for this visitor // scripted test runs never email the team
+  const dailyOn = DAILY.enabled && (req.headers.get("cookie") || "").split("; ").includes("mk_daily=1"); // the Carat Reign Daily preview is on for this visitor // scripted test runs never email the team
   if (!text) return NextResponse.json({ error: "empty" }, { status: 400 });
   await ensureSchema();
 
@@ -217,7 +217,7 @@ export async function POST(req: NextRequest) {
           const max = typeof inp.max_price === "number" ? inp.max_price : undefined;
           const found = (s.designs || []).filter(p => !max || Number(p.price) <= max).slice(0, 4);
           cards = found.map(p => ({ title: p.title, price: `$${Math.round(Number(p.price)).toLocaleString("en-US")}`, url: `/products/${p.handle}`, image: p.image?.url, ref: `product handle ${p.handle}` })); groups.push(cards);
-          out = found.length ? JSON.stringify(found.map(p => ({ title: p.title, price: Math.round(Number(p.price)), url: `https://www.meekitaz.com/products/${p.handle}` }))) : "No matches. Suggest a nearby alternative or ask one clarifying question.";
+          out = found.length ? JSON.stringify(found.map(p => ({ title: p.title, price: Math.round(Number(p.price)), url: `https://www.caratreign.com/products/${p.handle}` }))) : "No matches. Suggest a nearby alternative or ask one clarifying question.";
         } else if (u.name === "search_diamonds") {
           const cmin = typeof inp.carat_min === "number" ? inp.carat_min : undefined;
           const r = await searchDiamonds({ shapes: [String(inp.shape)], caratFrom: cmin, caratTo: typeof inp.carat_max === "number" ? inp.carat_max : (cmin ? cmin + 0.5 : undefined),

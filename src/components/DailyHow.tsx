@@ -26,7 +26,7 @@ export default function DailyHow() {
   return (
     <main className="dh">
       <section className="dh-hero"><div className="wrap">
-        <small className="eyebrow">Her Carats Daily</small>
+        <small className="eyebrow">Carat Reign Daily</small>
         <h1><span>${DAILY.perDay}</span> a day.<br />Yours to keep.</h1>
         <p className="dh-lead">The easiest way to own fine jewelry. Everyone&rsquo;s approved, no credit check, no interest, and it&rsquo;s yours, not a rental.</p>
         <div className="dh-ctas"><Link href="/engagement-rings" className="pill dk">Find your ring</Link><Link href="/daily/my-ring" className="pill">See a “My ring” page</Link></div>

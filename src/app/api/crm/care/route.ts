@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
       await sql!`INSERT INTO messages (conversation_id, role, content, meta) VALUES (${id}, 'agent', ${text}, ${JSON.stringify({ via: "email" })}::jsonb)`;
     } else if (b.via === "email") {
       if (!c.email) return NextResponse.json({ error: "no email" }, { status: 400 });
-      const ok = await careMail(String(c.email), `Re: your request #C-${c.ticket_no}`, `<div style="font-family:Arial,sans-serif;color:#1C1A1B;max-width:560px;margin:auto;padding:28px;background:#FDF8F3;font-size:15px;line-height:1.6">${esc(text).replace(/\n/g, "<br>")}<p style="margin-top:24px;font-family:Georgia,serif;font-style:italic">Her Carats Customer Care · #C-${c.ticket_no}</p></div>`);
+      const ok = await careMail(String(c.email), `Re: your request #C-${c.ticket_no}`, `<div style="font-family:Arial,sans-serif;color:#1C1A1B;max-width:560px;margin:auto;padding:28px;background:#FDF8F3;font-size:15px;line-height:1.6">${esc(text).replace(/\n/g, "<br>")}<p style="margin-top:24px;font-family:Georgia,serif;font-style:italic">Carat Reign Customer Care · #C-${c.ticket_no}</p></div>`);
       if (!ok) return NextResponse.json({ error: "send failed" }, { status: 502 });
       await sql!`INSERT INTO messages (conversation_id, role, content, meta) VALUES (${id}, 'agent', ${text}, ${JSON.stringify({ via: "email" })}::jsonb)`;
     } else {

@@ -9,7 +9,7 @@ import { getProductsByQuery } from "@/lib/shopify";
 import OooPhoto from "@/components/OooPhoto";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "One of One — HER CARATS", description: "Made once. Never again. One stone, one setting, one ring; when it’s claimed, it’s gone." };
+export const metadata = { title: "One of One — CARAT REIGN", description: "Made once. Never again. One stone, one setting, one ring; when it’s claimed, it’s gone." };
 
 /* /one-of-one — the one-of-ones, in the supplier's order (newest first). The hero repeats the home-page block: the model coming in from the right,
    the big M behind her; the rings follow in the usual grid with "Show more". */

@@ -77,7 +77,7 @@ export default function ImmersiveHero({ title, bigTitle, images, model, stone, s
     const m = model ? list.findIndex(s => s.url === model) : -1;
     if (m > 0) { const [x] = list.splice(m, 1); list.unshift(x); } // the worn photo opens the page
     let n = 0; list.forEach(s => { s.label = s.url === model ? "Worn" : VIEW_NAMES[Math.min(n++, VIEW_NAMES.length - 1)]; });
-    return [...list, ...(clipSrc ? [{ kind: "clip" as const, alt: "The piece in motion", label: "In motion" }] : []), ...(boxSrc ? [{ kind: "box" as const, alt: boxPic?.alt || "How it arrives", label: "How it arrives" }] : []), ...(stoneSlide ? [{ kind: "stone" as const, alt: "The stone", label: "The stone" }] : []), ...(filmSlide ? [{ kind: "film" as const, alt: "Her Carats, a short film", label: "The film" }] : [])];
+    return [...list, ...(clipSrc ? [{ kind: "clip" as const, alt: "The piece in motion", label: "In motion" }] : []), ...(boxSrc ? [{ kind: "box" as const, alt: boxPic?.alt || "How it arrives", label: "How it arrives" }] : []), ...(stoneSlide ? [{ kind: "stone" as const, alt: "The stone", label: "The stone" }] : []), ...(filmSlide ? [{ kind: "film" as const, alt: "Carat Reign, a short film", label: "The film" }] : [])];
   }, [images, model, clipSrc, boxSrc, stoneSlide, filmSlide]);
   const N = slides.length;
   const [i, setI] = useState(0);
@@ -269,7 +269,7 @@ export default function ImmersiveHero({ title, bigTitle, images, model, stone, s
             {appt && <div className="ih-appt">{appt}</div>}
           </div>
         </div>
-        <div className="ih-foot"><div className="ih-hm"><i className="mkm" aria-hidden="true" /><span><b>By Her Carats</b>, Graded by IGI or GIA</span></div>{cta}</div>
+        <div className="ih-foot"><div className="ih-hm"><i className="mkm" aria-hidden="true" /><span><b>By Carat Reign</b>, Graded by IGI or GIA</span></div>{cta}</div>
       </div>
     </section>
   );

@@ -1,11 +1,11 @@
 import primaries from "./seoPrimary.json";
 
 /** The one public address of the site: every canonical, the sitemap and the schema.org data use it. */
-export const SITE = "https://www.meekitaz.com";
+export const SITE = "https://www.caratreign.com";
 export const abs = (path = "/") => `${SITE}${path.startsWith("/") ? path : `/${path}`}`;
 
 /** True for the real domain (with or without www); false for *.vercel.app copies and previews. */
-export const isPublicHost = (host: string) => { const h = host.toLowerCase().split(":")[0]; return h === "meekitaz.com" || h === "www.meekitaz.com"; };
+export const isPublicHost = (host: string) => { const h = host.toLowerCase().split(":")[0]; return h === "caratreign.com" || h === "www.caratreign.com"; };
 
 // ---- one indexable page per design: the metal versions of a piece point at one page ---------------------------------------------------------
 // seoPrimary.json is built from the Shopify export by scripts/gen-seo-primaries.py (yellow gold first, then white, rose, platinum, silver).

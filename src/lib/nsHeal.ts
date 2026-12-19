@@ -4,7 +4,7 @@ import { OPTIONS_KEY, OPTIONS_NS, parseNsOptions, type ProductOptions } from "./
 /** A piece (earrings, necklace, bracelet, pendant) whose weight / colour / clarity options were never copied from the supplier page: copy them now, once,
  *  and keep them on the product so every later visit is instant. The page is only accepted if it carries the piece's own NS code, so two designs that
  *  share a title can never take each other's prices. A short time budget keeps the first visit from waiting long; a failure is remembered for ten minutes. */
-const UA = "Mozilla/5.0 (Her Carats catalogue sync)";
+const UA = "Mozilla/5.0 (Carat Reign catalogue sync)";
 const TYPES = /^(earrings?|necklaces?|bracelets?|pendants?)$/i;
 const failed = new Map<string, number>();
 const get = async (url: string, ms: number): Promise<string | null> => {

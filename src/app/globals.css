@@ -1318,7 +1318,7 @@ a.rp-mt{text-decoration:none}
   .ih-pc.clip video{height:100%;width:auto;border-radius:28px}
 }
 
-/* ===== the Her Carats mark (public/brand/meekitaz-mark.png): a shape that takes the colour of the text around it ===== */
+/* ===== the Carat Reign mark (public/brand/meekitaz-mark.png): a shape that takes the colour of the text around it ===== */
 .mkm{display:inline-block;aspect-ratio:1;background:currentColor;-webkit-mask:url(/brand/meekitaz-mark.png) center/contain no-repeat;mask:url(/brand/meekitaz-mark.png) center/contain no-repeat;vertical-align:middle;flex:none}
 /* the footer: the mark, big and quiet, behind her */
 .foot-mark{position:absolute;z-index:1;left:50%;top:6%;width:min(70vw,860px);aspect-ratio:1;transform:translateX(-50%);background:url(/brand/meekitaz-mark-soft.png) center/contain no-repeat;pointer-events:none}
@@ -1343,7 +1343,7 @@ a.rp-mt{text-decoration:none}
 }
 
 
-/* Her Carats box on every product page: photo with a floating card */
+/* Carat Reign box on every product page: photo with a floating card */
 .pp-box{position:relative;margin:30px auto 10px;max-width:760px}
 .pp-box img{width:100%;height:auto;border-radius:20px;display:block}
 .pp-box-card{position:absolute;left:24px;bottom:24px;max-width:320px;background:var(--ivory);border-radius:16px;padding:20px 22px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
@@ -1372,7 +1372,7 @@ a.rp-mt{text-decoration:none}
   .ih[data-mode=photo] .ih-tt h1[class],.ih[data-mode=piece] .ih-tt h1[class],.ih[data-clip] .ih-tt h1[class]{font-size:clamp(20px,1.9vw,28px)}
 }
 
-/* the Her Carats box: a transparent picture, so it needs no rectangle, no rounded corners and no blending */
+/* the Carat Reign box: a transparent picture, so it needs no rectangle, no rounded corners and no blending */
 .ih-pc.box{mix-blend-mode:normal}
 .pp-box img{border-radius:0}
 @media(max-width:767px){.pp-box img{border-radius:0}}
@@ -1793,7 +1793,7 @@ body:has(.home-page){--blue-light:#E4E8EC}
 .ss-note{position:relative;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#F7D3DA,#E9DDF3 55%,#DCEBF4);border-radius:22px;padding:14px;overflow:hidden}
 .ss-note .ph{width:116px;height:116px;border-radius:16px;background:#fff center/86% no-repeat;flex:none;box-shadow:0 10px 24px rgba(28,26,27,.12)}
 .ss-note .tx{font:italic 21px/1.25 var(--sub)}.ss-note .tx em{display:block;font-size:.8em;margin-top:4px}.ss-note .tx small{display:block;font:800 9.5px var(--body);font-style:normal;letter-spacing:.2em;text-transform:uppercase;margin-top:8px;opacity:.7}
-.ss-note::after{content:"Her Carats";position:absolute;right:14px;bottom:10px;font:400 15px var(--display);opacity:.35}
+.ss-note::after{content:"Carat Reign";position:absolute;right:14px;bottom:10px;font:400 15px var(--display);opacity:.35}
 .ss-size{display:flex;align-items:center;gap:8px;margin-top:12px;font:13.5px var(--body)}.ss-size select{border:1px solid rgba(28,26,27,.14);border-radius:999px;padding:5px 10px;font:13px var(--body)}
 .ss-ways{display:flex;justify-content:space-between;margin-top:16px;border-top:1px solid rgba(28,26,27,.12);border-bottom:1px solid rgba(28,26,27,.12);padding:16px 4px}
 .ss-ways a,.ss-ways button{border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:9px;color:var(--ink);text-decoration:none;font:700 9.5px var(--body);letter-spacing:.14em;text-transform:uppercase;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
@@ -1840,7 +1840,7 @@ body:has(.home-page){--blue-light:#E4E8EC}
 .df-sum{position:relative}.df-acts{position:absolute;top:18px;right:18px;display:flex;gap:8px;z-index:2}
 @media(max-width:767px){.df-acts{top:14px;right:14px}.df-acts .wh,.df-acts .wsh{width:38px;height:38px}}
 
-/* ===== Her Carats Daily (preview layer, only with html.daily-on) ===== */
+/* ===== Carat Reign Daily (preview layer, only with html.daily-on) ===== */
 /* Daily hero: no lines at all — the slide bars and the masthead rule are hidden (regular site untouched) */
 .daily-on .cv-bars{display:none}
 .dly-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
@@ -2616,7 +2616,7 @@ body.reel-open .mk-page{min-height:0}
 .cd-li-size{grid-column:1/-1;margin-top:10px}
 
 /* ===== Home colours: back to the original (2026-10-30, the plum #4B1425 trial was reverted) — Mist #E4E8EC page, #DFE4EA One of One / Ready to Ship.
-   meekitaz.com/?palette can still try other colours in your own browser only; the rules below act only while a colour is picked there (body.home-custom). ===== */
+   caratreign.com/?palette can still try other colours in your own browser only; the rules below act only while a colour is picked there (body.home-custom). ===== */
 body:has(.home-page){--blue-light:var(--home-bg,#E4E8EC)}
 .home-page .ooo-wrap,.home-page .ooo-circ-wrap,.home-page .rh-wrap{background:var(--home-bg,#DFE4EA)}
 body.home-custom:has(.home-page){--home-fg-auto:#FBF8F3;--home-accent-auto:#EFC5CA}
@@ -2760,7 +2760,7 @@ body.navfg-custom .nav .burger i{background:var(--nav-fg) !important}
 }
 
 /* ===== Home film ("Made, not mined."): the film as a holographic collector's card on the right, a handwritten
-   Her Carats signature that writes itself in glowing white across its lower edge; smaller, cleaner text on the left ===== */
+   Carat Reign signature that writes itself in glowing white across its lower edge; smaller, cleaner text on the left ===== */
 #film .mkfilm-txt h2{font-size:clamp(28px,3vw,44px)}
 #film .mkfilm-txt p{font-size:16px;max-width:36ch}
 #film .hc-wrap{perspective:1100px;display:flex;justify-content:center}
@@ -3047,7 +3047,7 @@ html{background:#E4E8EC}
 
 /* One of One hero on phones: the tall lipstick portrait, sunglasses at the top */
 @media(max-width:767px){.cat-ooo img{object-position:50% 0% !important}}
-/* home hero on computers (2026-11-01): the big vertical Her Carats watermark is back up the right edge — same size and place as before
+/* home hero on computers (2026-11-01): the big vertical Carat Reign watermark is back up the right edge — same size and place as before
    (124vh long, cut off top and bottom, white at 60%); on the lavender it reads all the way down, no letter lost in a white glare */
 @media(min-width:768px){
 .cover.one .cv-edge{display:block !important;position:absolute;z-index:2;top:-12vh;left:calc(100% + 3vh);width:124vh;transform:rotate(90deg);transform-origin:0 0;color:#fff;opacity:.6;pointer-events:none}
@@ -3297,7 +3297,7 @@ html.mk-intro-on .mk-intro{display:block}
 .rh-plus.p1{right:22px;top:22px}.rh-plus.p2{left:22px;bottom:22px}
 @media(max-width:767px){.rh-wm{font-size:min(44vw,170px)}.rh-plus.p1{right:16px;top:16px}.rh-plus.p2{left:16px;bottom:16px}}
 
-/* ===== Her Carats signature (2026-12-18): the name in the script face, written in left to right ===== */
+/* ===== Carat Reign signature (2026-12-18): the name in the script face, written in left to right ===== */
 .mk-sig.hc{clip-path:inset(-30% 100% -30% -5%)}
 .mk-sig.hc text{font-family:var(--f-script),cursive;font-size:230px}
 .mk-sig.hc text.g{fill:#fff2d9;opacity:.65;filter:url(#mkSigGlow)}
@@ -3306,11 +3306,11 @@ html.mk-intro-on .mk-intro{display:block}
 @keyframes hcSigW{to{clip-path:inset(-30% -5% -30% -5%)}}
 @media(prefers-reduced-motion:reduce){.mk-sig.hc.on{animation:none;clip-path:none}}
 
-/* ===== Her Carats home opening (2026-12-18): the brand film fills the first screen, Shop by category right under it ===== */
+/* ===== Carat Reign home opening (2026-12-18): the brand film fills the first screen, Shop by category right under it ===== */
 .hc-open{position:relative;width:100%;height:100vh;height:100svh;overflow:hidden;background:#1C1A1B}
 .hc-open video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 
-/* ===== Her Carats type (2026-12-18): the Heal'o type rules — wide grotesque headings (sentence case, -2%), a geometric sans for text (-3% on body copy),
+/* ===== Carat Reign type (2026-12-18): the Heal'o type rules — wide grotesque headings (sentence case, -2%), a geometric sans for text (-3% on body copy),
    a light mono for labels, buttons and prices — set in open-licence faces: Archivo Expanded / Jost / DM Mono (files in public/fonts/hc).
    The Heal'o faces themselves (Söhne Breit, Supreme LL, PP Supply Mono) are licensed to gethealo.com only, so they are not used here.
    To go back to Marcellus / Cormorant: delete this block. ===== */
@@ -3328,7 +3328,7 @@ html:root{
 h1,h2,h3{letter-spacing:-.02em}
 p{letter-spacing:-.01em}
 
-/* ===== Her Carats home opening: the Holiday Sale words on the film (2026-12-19) — "holiday sale" in the outlined oval, wide headline, text in the sans,
+/* ===== Carat Reign home opening: the Holiday Sale words on the film (2026-12-19) — "holiday sale" in the outlined oval, wide headline, text in the sans,
    mono buttons, small caps line at the bottom; low-left on computers, at the bottom on phones ===== */
 .hc-open{color:#fff}
 .hc-open-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(72deg,rgba(20,14,12,.74) 0,rgba(20,14,12,.48) 28%,rgba(20,14,12,0) 60%)}
@@ -3355,7 +3355,7 @@ p{letter-spacing:-.01em}
   .hc-open-foot{left:20px;bottom:26px;font-size:10px}
 }
 
-/* ===== Her Carats · Shop by category (2026-12-19): every tile in colour, and on computers all eight in one row with nothing cut off.
+/* ===== Carat Reign · Shop by category (2026-12-19): every tile in colour, and on computers all eight in one row with nothing cut off.
    The earlier look (black and white until hover, a sliding row of wide tiles) is the block above (".ct.pt …"); delete this block to go back to it. ===== */
 .ct.pt img{filter:none}
 @media(hover:none){.ct.pt:hover img{filter:none}}

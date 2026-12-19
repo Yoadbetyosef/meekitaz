@@ -20,20 +20,20 @@ export default function BrandEnd() {
     return () => io.disconnect();
   }, []);
   return (
-    <section className="be" ref={box} aria-label="About Her Carats">
+    <section className="be" ref={box} aria-label="About Carat Reign">
       <div className="wrap"><div className="be-grid">
         <div className="be-l">
           <Logo className="be-logo" />
           <p className="be-p"><i>Serious diamonds, worn lightly.</i><br />Lab-grown diamonds, certified, set the way a diamantaire sets for family, not for inventory. Come and see them first.</p>
           <div className="be-facts"><span>IGI certified</span><span>Lifetime warranty</span><span>30-day returns</span></div>
           <div className="be-show">
-            <Image src={showroomImage} alt="The Her Carats showroom" width={192} height={192} sizes="96px" quality={75} />
+            <Image src={showroomImage} alt="The Carat Reign showroom" width={192} height={192} sizes="96px" quality={75} />
             <div><b>Fifth Avenue, New York</b><span>The showroom, by appointment. Or a virtual one, with the stones on camera.</span><Link href="/#contact" className="pill">Book a visit</Link></div>
           </div>
         </div>
         <div className="be-v">
           <svg className="be-spin" viewBox="0 0 120 120" role="img" aria-label="Most trusted brand 2026"><circle cx="60" cy="60" r="58" /><defs><path id="be-cp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs><text><textPath href="#be-cp" textLength="268" lengthAdjust="spacing">Most trusted brand · 2026 ·</textPath></text></svg>
-          <div className="be-fr"><video ref={vid} muted loop playsInline preload="none" poster="/media/brand-reel-poster.jpg" aria-label="Her Carats, a short film" /></div>
+          <div className="be-fr"><video ref={vid} muted loop playsInline preload="none" poster="/media/brand-reel-poster.jpg" aria-label="Carat Reign, a short film" /></div>
         </div>
       </div></div>
     </section>

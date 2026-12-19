@@ -50,7 +50,7 @@ async function freeHandle(want: string, selfId: string): Promise<string> {
   return `${want}-${Date.now()}`;
 }
 
-const PAGE = `<!doctype html><meta charset="utf-8"><title>Her Carats · SEO handles</title>
+const PAGE = `<!doctype html><meta charset="utf-8"><title>Carat Reign · SEO handles</title>
 <style>body{font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1c1a1b}pre{background:#f6f3ee;padding:14px;border-radius:10px;max-height:60vh;overflow:auto;font-size:12px}b{font-size:18px}button{font:inherit;padding:10px 18px;border-radius:999px;border:0;background:#7a1a1a;color:#fff;cursor:pointer}</style>
 <b>Rename product handles to match titles</b>
 <p>Walks every product in the store and sets its link to its title. Diamonds and karat products made at checkout are left alone. Old links keep working.</p>

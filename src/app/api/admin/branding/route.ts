@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { adminGraphql } from "@/lib/shopifyAdmin";
 
 export const dynamic = "force-dynamic";
-// One-time task: apply the Her Carats look ("A · Ivory & oxblood") to the Shopify checkout. Open /api/admin/branding?key=ADMIN_TASK_KEY&apply=1
-// Needs the app scope write_checkout_branding_settings (Dev Dashboard → the "Her Carats site" app → Access scopes).
+// One-time task: apply the Carat Reign look ("A · Ivory & oxblood") to the Shopify checkout. Open /api/admin/branding?key=ADMIN_TASK_KEY&apply=1
+// Needs the app scope write_checkout_branding_settings (Dev Dashboard → the "Carat Reign site" app → Access scopes).
 const BRANDING = {
   designSystem: {
     colors: {
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
     const p = await adminGraphql<{ checkoutProfiles: { nodes: { id: string; name: string; isPublished: boolean }[] } }>(`{ checkoutProfiles(first: 10) { nodes { id name isPublished } } }`);
     const prof = p.checkoutProfiles.nodes.find(x => x.isPublished) || p.checkoutProfiles.nodes[0];
     if (!prof) return NextResponse.json({ error: "no checkout profile" }, { status: 502 });
-    if (!req.nextUrl.searchParams.get("apply")) return NextResponse.json({ profile: prof, note: "add &apply=1 to apply the Her Carats branding" });
+    if (!req.nextUrl.searchParams.get("apply")) return NextResponse.json({ profile: prof, note: "add &apply=1 to apply the Carat Reign branding" });
     const r = await adminGraphql<{ checkoutBrandingUpsert: { checkoutBranding: unknown; userErrors: { field: string[]; message: string }[] } }>(
       `mutation($id: ID!, $input: CheckoutBrandingInput!) { checkoutBrandingUpsert(checkoutProfileId: $id, checkoutBrandingInput: $input) { checkoutBranding { designSystem { cornerRadius { base } } } userErrors { field message } } }`,
       { id: prof.id, input: BRANDING });

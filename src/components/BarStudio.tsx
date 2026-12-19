@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 
-/* Bar studio — for Yoad only: meekitaz.com/?palette=bar opens a panel to play with the menu pill and the bag circle:
+/* Bar studio — for Yoad only: caratreign.com/?palette=bar opens a panel to play with the menu pill and the bag circle:
    size, place, corners, colours, glass, blur and brightness. Phones and computers are tuned separately (each keeps its own values).
    Everything stays in this browser (localStorage); visitors see the site's own bar until the values are copied into the code. */
 type V = Record<string, number | string | boolean>;

@@ -26,7 +26,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params; const p = categories.find(c => c.slug === category);
   const s = p && CATEGORY_SEO[p.slug];
-  return p ? { title: `${s ? s.title : p.nav} — HER CARATS`, ...(s ? { description: s.description } : {}), alternates: { canonical: `/${p.slug}` } } : { title: "HER CARATS" };
+  return p ? { title: `${s ? s.title : p.nav} — CARAT REIGN`, ...(s ? { description: s.description } : {}), alternates: { canonical: `/${p.slug}` } } : { title: "CARAT REIGN" };
 }
 
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ category: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {

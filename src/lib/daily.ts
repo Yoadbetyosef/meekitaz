@@ -1,4 +1,4 @@
-/* Her Carats Daily — a PREVIEW layer, shown only to people who unlock it (?daily=CODE). It never changes prices in Shopify:
+/* Carat Reign Daily — a PREVIEW layer, shown only to people who unlock it (?daily=CODE). It never changes prices in Shopify:
    every daily figure is worked out from the regular price on the fly, so turning it off brings the site back exactly as it was. */
 export const DAILY = {
   enabled: true,     // Preview layer on again (Oct 27, 2026) — visible only with ?daily=CODE; set false to park it.

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-/* Site colour tester (home colours + the top bar) — for Yoad only. Open meekitaz.com/?palette to show the panel; it stays on in that browser until ×.
+/* Site colour tester (home colours + the top bar) — for Yoad only. Open caratreign.com/?palette to show the panel; it stays on in that browser until ×.
    Four targets: background, headings, text, accent (the small red/pink labels). Choices apply only in your own browser
    (localStorage); visitors keep the defaults in globals.css until they are changed there. */
 const SWATCHES: { name: string; hex: string }[] = [

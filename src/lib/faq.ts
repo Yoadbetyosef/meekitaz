@@ -3,8 +3,8 @@ export type FaqItem = { q: string; a: string };
 export type FaqSection = { id: string; title: string; items: FaqItem[] };
 
 export const FAQ: FaqSection[] = [
-  { id: "about", title: "Why Her Carats", items: [
-    { q: "What makes Her Carats different from other jewelers?", a: "Transparent pricing, ethical sourcing, and real craftsmanship and customization. We source our diamonds directly and craft our jewelry in New York, which lets us offer very competitive prices, backed by a Price Match Guarantee." },
+  { id: "about", title: "Why Carat Reign", items: [
+    { q: "What makes Carat Reign different from other jewelers?", a: "Transparent pricing, ethical sourcing, and real craftsmanship and customization. We source our diamonds directly and craft our jewelry in New York, which lets us offer very competitive prices, backed by a Price Match Guarantee." },
     { q: "I'm not sure where to start with choosing an engagement ring.", a: "We're here to help. Book a free one-on-one consultation (video call or showroom) with a diamond specialist, or ask Mia in chat. We'll walk you through diamonds, settings, customization and budget." },
     { q: "Do you have a physical store?", a: "We have a showroom on Fifth Avenue in New York, open Monday to Friday, 10am to 6pm, by appointment. Most of our business is online, which lets us offer a wide selection at better prices." },
     { q: "Can I see the jewelry in person?", a: "Yes. Book an appointment at our Fifth Avenue showroom, or a video call with a diamond specialist." },
@@ -43,7 +43,7 @@ export const FAQ: FaqSection[] = [
     { q: "How long does it take?", a: "Our standard production time is about 2–3 weeks; custom designs may take a little longer. You'll get email updates throughout production and an estimated delivery date at checkout." },
     { q: "How can I track my order?", a: "Once your order ships you'll get a tracking number by email." },
     { q: "Do you ship internationally?", a: "Yes. Delivery times vary by destination, and duties or taxes at customs are paid by the customer. International orders are final sale." },
-    { q: "Does it come gift-ready?", a: "Always. Every piece arrives in our signature pink Her Carats box, with a velvet box for your piece and its certificate in a drawer below." },
+    { q: "Does it come gift-ready?", a: "Always. Every piece arrives in our signature pink Carat Reign box, with a velvet box for your piece and its certificate in a drawer below." },
   ] },
   { id: "payment", title: "Payment & financing", items: [
     { q: "Which payment methods do you accept?", a: "All major credit cards (Visa, Mastercard, American Express, Discover and more), plus Shop Pay, PayPal, Apple Pay and Google Pay." },
@@ -79,4 +79,4 @@ export const FAQ: FaqSection[] = [
 ];
 
 /** Plain text of the FAQ, for Mia's instructions. */
-export const FAQ_TEXT = FAQ.map(s => `## ${s.title}\n` + s.items.map(i => `Q: ${i.q}\nA: ${i.a.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 (https://www.meekitaz.com$2)")}`).join("\n")).join("\n\n");
+export const FAQ_TEXT = FAQ.map(s => `## ${s.title}\n` + s.items.map(i => `Q: ${i.q}\nA: ${i.a.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 (https://www.caratreign.com$2)")}`).join("\n")).join("\n\n");

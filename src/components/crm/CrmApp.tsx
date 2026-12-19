@@ -52,7 +52,7 @@ export default function CrmApp() {
     <div className="crm">
       <CrmChrome />
       <aside className="crm-side">
-        <div className="crm-brand">Her Carats<small>CRM</small></div>
+        <div className="crm-brand">Carat Reign<small>CRM</small></div>
         <nav>
           <button className={view === "closers" ? "on" : ""} onClick={() => setView("closers")}>Closers <span>{closers.filter(x => x.unread).length || ""}</span></button>
           <button className={view === "today" ? "on" : ""} onClick={() => setView("today")}>Today</button>

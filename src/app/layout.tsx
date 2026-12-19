@@ -24,20 +24,20 @@ import { categories } from "@/lib/data";
 const prata = Marcellus({ weight: "400", subsets: ["latin"], variable: "--f-display", display: "swap" }); // headings — Marcellus (2026-11-03, "White Lotus" set)
 const cormorant = Cormorant_Garamond({ weight: ["500"], style: ["italic"], subsets: ["latin"], variable: "--f-sub", display: "swap" });
 const didact = Cormorant_Garamond({ weight: ["400", "500", "600"], style: ["normal", "italic"], subsets: ["latin"], variable: "--f-title", display: "swap" }); // jewelry (product) titles and regular text — Cormorant Garamond
-const script = Mrs_Saint_Delafield({ weight: "400", subsets: ["latin"], variable: "--f-script", display: "swap" }); // handwritten Her Carats signature (home film card)
+const script = Mrs_Saint_Delafield({ weight: "400", subsets: ["latin"], variable: "--f-script", display: "swap" }); // handwritten Carat Reign signature (home film card)
 const archivo = Marcellus_SC({ weight: "400", subsets: ["latin"], variable: "--f-body", display: "swap" }); // small spaced labels, buttons, prices — Marcellus SC
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "HER CARATS — Serious diamonds, worn lightly.",
+  title: "CARAT REIGN — Serious diamonds, worn lightly.",
   description: "Lab-grown diamond jewelry. IGI / GIA certified. Engagement rings, diamonds, earrings, necklaces, bracelets and bands.",
-  openGraph: { siteName: "Her Carats", type: "website", locale: "en_US", title: "HER CARATS — Serious diamonds, worn lightly.", description: "Lab-grown diamond jewelry. IGI / GIA certified. Engagement rings, diamonds, earrings, necklaces, bracelets and bands." },
+  openGraph: { siteName: "Carat Reign", type: "website", locale: "en_US", title: "CARAT REIGN — Serious diamonds, worn lightly.", description: "Lab-grown diamond jewelry. IGI / GIA certified. Engagement rings, diamonds, earrings, necklaces, bracelets and bands." },
 };
 
 // schema.org: who we are, once per page (the product pages add their own Product data)
 const ORG_LD = [
-  { "@context": "https://schema.org", "@type": "Organization", name: "Her Carats", url: SITE, address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" } },
-  { "@context": "https://schema.org", "@type": "WebSite", name: "Her Carats", url: SITE },
+  { "@context": "https://schema.org", "@type": "Organization", name: "Carat Reign", url: SITE, address: { "@type": "PostalAddress", addressLocality: "New York", addressRegion: "NY", addressCountry: "US" } },
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Carat Reign", url: SITE },
 ];
 export const viewport: Viewport = { themeColor: "#E5E3EF", viewportFit: "cover" }; // the browser bars take the home page colour (Mist)
 

@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
       const page = async (u: string): Promise<string | null> => {
         let r: Response | null = null;
         for (let a = 0; a < 4; a++) {
-          r = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0 (Her Carats catalogue sync)" }, cache: "no-store" });
+          r = await fetch(u, { headers: { "User-Agent": "Mozilla/5.0 (Carat Reign catalogue sync)" }, cache: "no-store" });
           if (r.status !== 429 && r.status !== 503) break;
           await new Promise(res => setTimeout(res, 2500 * (a + 1)));
         }
@@ -49,7 +49,7 @@ export async function GET(req: NextRequest) {
       if (!html) {
         // no page at the handles we know (typical for the "-2" copies of a shared title): look the piece up by its title and keep the page with its NS code
         try {
-          const sr = await fetch(`https://naturesparkle.com/search/suggest.json?q=${encodeURIComponent(p.title)}&resources[type]=product&resources[limit]=10`, { headers: { "User-Agent": "Mozilla/5.0 (Her Carats catalogue sync)" }, cache: "no-store" });
+          const sr = await fetch(`https://naturesparkle.com/search/suggest.json?q=${encodeURIComponent(p.title)}&resources[type]=product&resources[limit]=10`, { headers: { "User-Agent": "Mozilla/5.0 (Carat Reign catalogue sync)" }, cache: "no-store" });
           const hits = ((await sr.json()) as { resources?: { results?: { products?: { handle: string }[] } } })?.resources?.results?.products || [];
           for (const x of hits.map(h => h.handle).filter(h => !candidates.includes(h)).slice(0, 5)) { url = `https://naturesparkle.com/products/${x}`; html = await page(url); if (html) break; }
         } catch { /* fall through to "missing" */ }
@@ -67,7 +67,7 @@ export async function GET(req: NextRequest) {
   } catch (e) { return NextResponse.json({ error: e instanceof Error ? e.message : "failed" }, { status: 502 }); }
 }
 
-const PAGE = `<!doctype html><meta charset="utf-8"><title>Her Carats · option prices</title>
+const PAGE = `<!doctype html><meta charset="utf-8"><title>Carat Reign · option prices</title>
 <style>body{font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;color:#1c1a1b}pre{background:#f6f3ee;padding:14px;border-radius:10px;max-height:60vh;overflow:auto;font-size:12px}b{font-size:18px}button{font:inherit;padding:10px 18px;border-radius:999px;border:0;background:#7a1a1a;color:#fff;cursor:pointer}</style>
 <b>Copy option prices from Nature Sparkle</b>
 <p>For every earring, necklace, bracelet and pendant: reads the Diamond Weight / Color / Clarity / Gold Purity price tree (and extras like Backing Type or Length) from the matching Nature Sparkle page and stores it on the product. Products already done are skipped.</p>

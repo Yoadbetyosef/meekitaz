@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 /* INVESTOR DEMO CONTENT (Oct 27, 2026): names, quotes and rating below are illustrative, shown only in the private
    ?daily preview. They are still flagged sample: true — replace with real reviews before Daily goes public. */
-/* Her Carats Daily · reviews strip next to "Start my plan" (preview layer only).
+/* Carat Reign Daily · reviews strip next to "Start my plan" (preview layer only).
    REAL REVIEWS ONLY: every entry below is a placeholder (sample: true) and shows a SAMPLE tag.
    Replace each one with a real customer's words, first name, age, city and photo (with her written OK),
    set sample: false, and update RATING to the real average. Do not take Daily public with sample entries. */

@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 
-/* Home opening (Her Carats): Yoad's brand film fills the first screen, silent and looping, with the Holiday Sale words on it (2026-12-19);
+/* Home opening (Carat Reign): Yoad's brand film fills the first screen, silent and looping, with the Holiday Sale words on it (2026-12-19);
    Shop by category follows straight after. The site's own menu stays as it is.
    The earlier opening (blue intro, yellow curtain, hero and the film card) is still in the code: to bring it back, put <Intro />, the ycur-stage block
    and <Film /> back in src/app/page.tsx in place of <OpeningFilm />. To take the words off the film, remove the hc-open-copy block and the two shades below. */
@@ -15,7 +15,7 @@ export default function OpeningFilm() {
     el.play().catch(() => {});
   }, []);
   return (
-    <section className="hc-open" aria-label="Her Carats, the film">
+    <section className="hc-open" aria-label="Carat Reign, the film">
       <video ref={v} muted loop playsInline autoPlay preload="auto" poster="/media/hercarats/opening-poster.jpg" />
       <div className="hc-open-shade" aria-hidden="true" />
       <div className="hc-open-copy">

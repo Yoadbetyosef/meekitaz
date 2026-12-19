@@ -4,7 +4,7 @@ import { useState } from "react";
 
 /* Home · Shop by category — "poster tiles" (approved 2026-11-04). One row that slides sideways, as before. Each tile is one of our
    editorial photos in black and white with the category name at the bottom; the tile that is "awake" (hover on computers, tap on
-   phones; the first one to begin with) shows in colour with our line above the name, two small plus marks, "HER CARATS · …" vertical
+   phones; the first one to begin with) shows in colour with our line above the name, two small plus marks, "CARAT REIGN · …" vertical
    on the side, and a small Enter. */
 const TILES = [
   { href: "/engagement-rings", title: "Engagement rings", sub: "One stone. The whole conversation.", lab: "The rings", img: "/media/cats/engagement-rings.webp" },
@@ -30,7 +30,7 @@ export default function Categories() {
               <img src={t.img} alt={t.title} loading={i < 4 ? "eager" : "lazy"} style={"pos" in t ? { objectPosition: (t as { pos: string }).pos } : undefined} />
               <span className="pt-ov" aria-hidden="true" />
               <i className="pt-plus p1" aria-hidden="true" /><i className="pt-plus p2" aria-hidden="true" />
-              <span className="pt-vl" aria-hidden="true">Her Carats &middot; {t.lab}</span>
+              <span className="pt-vl" aria-hidden="true">Carat Reign &middot; {t.lab}</span>
               <span className="pt-s">{t.sub}</span>
               <b className="pt-t">{t.title}</b>
               <span className="pt-e" aria-hidden="true">Enter <span>&rarr;</span></span>

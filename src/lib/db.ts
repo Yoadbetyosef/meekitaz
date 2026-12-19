@@ -76,12 +76,12 @@ export function guessCareCat(t: string): string {
 async function careMail(to: string, subject: string, html: string) {
   if (!process.env.RESEND_API_KEY || !to) return false;
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Her Carats <sales@meekitaz.com>", to: [to], reply_to: process.env.CONTACT_TO || "sales@meekitaz.com", subject, html }) }).catch(() => null);
+    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Carat Reign <sales@meekitaz.com>", to: [to], reply_to: process.env.CONTACT_TO || "sales@meekitaz.com", subject, html }) }).catch(() => null);
   return !!r?.ok;
 }
 const wrap = (eyebrow: string, title: string, body: string) => `<div style="font-family:Georgia,serif;color:#1C1A1B;max-width:520px;margin:auto;padding:32px;background:#FDF8F3">
 <p style="font:700 11px Arial;letter-spacing:.3em;text-transform:uppercase;color:#7E0508;margin:0 0 14px">${eyebrow}</p><h1 style="font-weight:400;font-size:30px;margin:0 0 14px">${title}</h1>
-<div style="font:15px/1.6 Arial">${body}</div><p style="margin-top:24px;font-style:italic">Her Carats Customer Care</p></div>`;
+<div style="font:15px/1.6 Arial">${body}</div><p style="margin-top:24px;font-style:italic">Carat Reign Customer Care</p></div>`;
 
 /** Makes a conversation a Customer Care ticket (number, category, 24-hour clock) and emails the customer a receipt once. */
 export async function openTicket(id: string, opts: { category?: string; orderName?: string; silent?: boolean } = {}) {

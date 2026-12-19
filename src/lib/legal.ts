@@ -1,17 +1,17 @@
 /** Legal pages. Blocks: h = section heading, h3 = sub-heading, p = paragraph, ul / ol = lists.
- *  Inline: **bold** and [label](href). Adapted from the Nature Sparkle policies for Her Carats; have counsel review before relying on them. */
+ *  Inline: **bold** and [label](href). Adapted from the Nature Sparkle policies for Carat Reign; have counsel review before relying on them. */
 export type Block = { h: string } | { h3: string } | { p: string } | { ul: string[] } | { ol: string[] };
 export type LegalPage = { slug: string; title: string; eyebrow: string; updated: string; blocks: Block[] };
 
 const EMAIL = "sales@meekitaz.com";
-const CONTACT = `Her Carats, New York, by appointment. Email: [${EMAIL}](mailto:${EMAIL})`;
+const CONTACT = `Carat Reign, New York, by appointment. Email: [${EMAIL}](mailto:${EMAIL})`;
 const UPDATED = "October 2026";
 
 export const legalPages: LegalPage[] = [
   {
     slug: "terms-and-conditions", title: "Terms & Conditions", eyebrow: "Legal", updated: UPDATED,
     blocks: [
-      { p: "Her Carats welcomes you and thanks you for choosing to browse our website at meekitaz.com (the “**Website**” or the “**Site**”)." },
+      { p: "Carat Reign welcomes you and thanks you for choosing to browse our website at caratreign.com (the “**Website**” or the “**Site**”)." },
       { p: "The Site was created with the main goal of providing a convenient platform for visitors and customers to view and/or purchase fine jewelry. It provides information about the lab-grown diamond jewelry for sale including prices, frequently asked questions, reviews and more." },
       { h: "1. Agreement to terms" },
       { ul: [
@@ -113,7 +113,7 @@ export const legalPages: LegalPage[] = [
       ] },
       { h: "15. Our warranty" },
       { ul: [
-        "Our warranty includes the first two ring cleanings and prong tightenings, first-time ring sizing and first-time rhodium plating. If damage is caused by neglect or normal wear and tear, we will carry out a repair at cost. If an accent stone falls out of place, we will replace it as long as it occurred within one year of purchase. Our warranty does not apply to international orders, unless stated otherwise. Every Her Carats piece also carries a lifetime manufacturer’s warranty against defects in materials and workmanship.",
+        "Our warranty includes the first two ring cleanings and prong tightenings, first-time ring sizing and first-time rhodium plating. If damage is caused by neglect or normal wear and tear, we will carry out a repair at cost. If an accent stone falls out of place, we will replace it as long as it occurred within one year of purchase. Our warranty does not apply to international orders, unless stated otherwise. Every Carat Reign piece also carries a lifetime manufacturer’s warranty against defects in materials and workmanship.",
         "All our jewelry comes with a detailed certificate of authenticity, and all our loose diamonds are certified. Our diamonds are certified by IGI or GIA (third parties), and each holds full responsibility for its certificates. The Site’s customers declare that they are aware of this, and that they will contact the specific certification company with any complaints regarding a certificate.",
       ] },
       { h: "16. Governing law" },
@@ -139,7 +139,7 @@ export const legalPages: LegalPage[] = [
     slug: "privacy-policy", title: "Privacy & Cookie Policy", eyebrow: "Legal", updated: UPDATED,
     blocks: [
       { h: "1. Introduction" },
-      { p: "Our website, meekitaz.com (the “website”), uses cookies and other related technologies (for convenience all technologies are referred to as “cookies”). Cookies are also placed by third parties we have engaged. In the document below we inform you about the use of cookies on our website." },
+      { p: "Our website, caratreign.com (the “website”), uses cookies and other related technologies (for convenience all technologies are referred to as “cookies”). Cookies are also placed by third parties we have engaged. In the document below we inform you about the use of cookies on our website." },
       { p: `We do not sell or share personal information to third parties for monetary consideration; however, we may disclose certain personal information to third parties under circumstances that might be deemed a “sale” or “sharing” for residents of California (CPRA), Colorado (CPA), Connecticut (CTDPA), Nevada (NRS 603A), Utah (UCPA) and Virginia (CDPA). We respect and understand that you may want to be sure that your personal information is not being sold or shared. You may request that we exclude your personal information from such arrangements, or direct us to limit the use and disclosure of possible sensitive personal information, by emailing your name and email address to [${EMAIL}](mailto:${EMAIL}). You may need to provide additional identifying information before we can process your request.` },
       { h: "2. Cookies" },
       { p: "When you visit our website it can be necessary to store and/or read certain data from your device by using technologies such as cookies." },
@@ -148,7 +148,7 @@ export const legalPages: LegalPage[] = [
       { h3: "2.2 Statistics cookies" },
       { p: "We use statistics cookies to optimize the website experience for our users. With these statistics cookies we get insights into the usage of our website." },
       { h3: "2.3 Advertising cookies" },
-      { p: "On this website we may use advertising cookies, enabling us to gain insights into the campaign results. This happens based on a profile we create based on your behavior on meekitaz.com. With these cookies you, as website visitor, are linked to a unique ID but these cookies will not profile your behavior and interests to serve personalized ads. You can object to the tracking by these cookies through your consent settings." },
+      { p: "On this website we may use advertising cookies, enabling us to gain insights into the campaign results. This happens based on a profile we create based on your behavior on caratreign.com. With these cookies you, as website visitor, are linked to a unique ID but these cookies will not profile your behavior and interests to serve personalized ads. You can object to the tracking by these cookies through your consent settings." },
       { h3: "2.4 Marketing/tracking cookies" },
       { p: "Marketing/tracking cookies are cookies or any other form of local storage, used to create user profiles to display advertising or to track the user on this website or across several websites for similar marketing purposes." },
       { h3: "2.5 Social media" },
@@ -166,7 +166,7 @@ export const legalPages: LegalPage[] = [
       { ul: ["you may submit a request for access to the data we process about you;", "you may object to the processing;", "you may request an overview, in a commonly used format, of the data we process about you;", "you may request correction or deletion of the data if it is incorrect or not or no longer relevant, or ask to restrict the processing of the data."] },
       { p: "To exercise these rights, please contact us using the details below. If you have a complaint about how we handle your data, we would like to hear from you. For more on how we handle personal data on the site, see our [Terms & Conditions](/terms-and-conditions)." },
       { h: "7. Contact details" },
-      { p: `For questions and/or comments about this policy, please contact us: ${CONTACT}. Website: meekitaz.com.` },
+      { p: `For questions and/or comments about this policy, please contact us: ${CONTACT}. Website: caratreign.com.` },
     ],
   },
   {
@@ -189,15 +189,15 @@ export const legalPages: LegalPage[] = [
     slug: "return-policy", title: "Returns", eyebrow: "Policies", updated: UPDATED,
     blocks: [
       { h: "Free 30-day returns" },
-      { p: "At Her Carats, we offer completely free returns on all orders within 30 days of package delivery date. If for any reason you aren’t completely satisfied with your order, you may return any item in its original, unworn condition within 30 days for a full refund or exchange. We stand behind our jewelry and want to ensure it’s perfect." },
-      { p: "**International customers:** international returns may be charged a shipping fee, depending on region. Please note, customs and duty fees are not the responsibility of Her Carats and are therefore non-refundable." },
+      { p: "At Carat Reign, we offer completely free returns on all orders within 30 days of package delivery date. If for any reason you aren’t completely satisfied with your order, you may return any item in its original, unworn condition within 30 days for a full refund or exchange. We stand behind our jewelry and want to ensure it’s perfect." },
+      { p: "**International customers:** international returns may be charged a shipping fee, depending on region. Please note, customs and duty fees are not the responsibility of Carat Reign and are therefore non-refundable." },
       { h: "Return policy" },
       { ul: [
         `Email us at [${EMAIL}](mailto:${EMAIL}) to initiate your return or exchange.`,
         "All products must be in original, unworn condition and include all original documents and certifications provided with the original purchase.",
         "Returns showing signs of wear or damage will not be accepted.",
         "Returns that are missing their original certificates (where applicable) are subject to a $100 replacement fee.",
-        "Items that have been engraved, resized, or modified in any way by a company other than Her Carats will not be accepted for return.",
+        "Items that have been engraved, resized, or modified in any way by a company other than Carat Reign will not be accepted for return.",
         "Rings built to order (a setting and a diamond you chose) and other custom pieces may not be eligible for a full refund. Changes to your design are allowed, within reason. Contact us about returns on custom pieces.",
         "We reserve the right to reject a return or terminate an account if return abuse is found. Customers who buy repeatedly and return most or all of what they purchase may be deemed as return abuse.",
         "Refunds are issued to your original form of payment and may take 5–10 business days to reflect in your account.",
@@ -205,7 +205,7 @@ export const legalPages: LegalPage[] = [
       ] },
       { h: "How to return" },
       { h3: "1. Contact our team" },
-      { p: `Her Carats offers a free 30-day return policy on all U.S. orders. Email [${EMAIL}](mailto:${EMAIL}) to initiate your return within 30 days of receipt of your package.` },
+      { p: `Carat Reign offers a free 30-day return policy on all U.S. orders. Email [${EMAIL}](mailto:${EMAIL}) to initiate your return within 30 days of receipt of your package.` },
       { h3: "2. Prepare your return" },
       { ul: [
         "Include all original packaging, boxes, packing slips, and any diamond certificates. Any order missing its diamond certificate will have a $100 fee withheld from the refund.",
@@ -216,12 +216,12 @@ export const legalPages: LegalPage[] = [
       ] },
       { h3: "3. Ship your return" },
       { ul: [
-        "Drop the package off with the carrier named on your return label. Her Carats is not responsible for packages dropped off at incorrect locations.",
+        "Drop the package off with the carrier named on your return label. Carat Reign is not responsible for packages dropped off at incorrect locations.",
         "Obtain a receipt from the carrier to confirm the item has been shipped. This receipt acts as proof of insurance.",
       ] },
       { h: "Refund process" },
       { ul: [
-        "Once Her Carats receives your return, our team will inspect it and verify the condition of the returned item.",
+        "Once Carat Reign receives your return, our team will inspect it and verify the condition of the returned item.",
         "Receipt and inspection may take up to 5–7 business days to process.",
         "Once cleared, your refund will be issued to your original form of payment.",
         "For credit card refunds, please allow up to one monthly billing cycle for your credit to appear.",

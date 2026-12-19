@@ -45,7 +45,7 @@ export function DailyBlock({ price, onFull }: { price: number; onFull?: () => vo
         <DailyOwn />
         <details className="dly-why"><summary>How is this different?</summary><DailyVs /></details>
         <div className="dly-yours"><b>It&rsquo;s yours from day one.</b> Not a rental, not a lease. It ships right away and you wear it now; ${d.perDay} a day straight from your bank until it&rsquo;s paid off. Pay it off early any time.</div>
-        <Link href="/daily" className="dly-more">How Her Carats Daily works →</Link>
+        <Link href="/daily" className="dly-more">How Carat Reign Daily works →</Link>
         <p className="dly-fine">Example: {usd(price)} over {d.days} days at ${d.perDay} a day; the last payment is ${d.last}. Charged each business day from your bank account. Full terms at checkout.</p>
       </>}
     </div>
@@ -110,14 +110,14 @@ export function DailyArrival({ express = false }: { express?: boolean }) {
 /** Daily vs. the old ways. */
 export function DailyVs() {
   const on = useDaily(); if (!on) return null;
-  const R: [string, string, string, string, string][] = [["", "Her Carats Daily", "Layaway", "Rental", "Store card"], ["You wear it now", "✓", "✕", "✓", "✓"], ["It’s yours to keep", "✓", "✓", "✕", "✓"], ["No credit check", "✓", "✓", "✓", "✕"], ["No interest, ever", "✓", "✓", "—", "✕"], ["Everyone’s approved", "✓", "✓", "✕", "✕"]];
+  const R: [string, string, string, string, string][] = [["", "Carat Reign Daily", "Layaway", "Rental", "Store card"], ["You wear it now", "✓", "✕", "✓", "✓"], ["It’s yours to keep", "✓", "✓", "✕", "✓"], ["No credit check", "✓", "✓", "✓", "✕"], ["No interest, ever", "✓", "✓", "—", "✕"], ["Everyone’s approved", "✓", "✓", "✕", "✕"]];
   return <div className="dly-vs" role="table">{R.map((r, i) => <div key={i} role="row" className={i === 0 ? "h" : ""}>{r.map((c, j) => <span key={j} role="cell" className={j === 1 ? "us" : c === "✕" ? "no" : ""}>{c}</span>)}</div>)}</div>;
 }
 /** The moving band on the home page. */
 export function DailyMarquee() {
   const on = useDaily(); if (!on) return null;
   const t = [`$${DAILY.perDay} a day`, "Yours today", "Not a rental", "Not layaway", "Ships right away", "Everyone’s approved", "No credit check", "No interest"];
-  return <div className="dly-mq" aria-label="Her Carats Daily"><div>{[...t, ...t].map((x, i) => <span key={i}>{x}<i>✦</i></span>)}</div></div>;
+  return <div className="dly-mq" aria-label="Carat Reign Daily"><div>{[...t, ...t].map((x, i) => <span key={i}>{x}<i>✦</i></span>)}</div></div>;
 }
 
 /** Home cover in the Daily preview — "the equation": $amount × days = the piece. Pick the piece's price, then a pace
@@ -144,7 +144,7 @@ export function DailyHeroHeadline() {
   const okOpts = opts.filter(o => o.ok);
   return (
     <div className="dly-hh dly-eqv">
-      <p className="dly-no-kick">Her Carats Daily · from $10 a day</p>
+      <p className="dly-no-kick">Carat Reign Daily · from $10 a day</p>
       <h1 className="dly-no">No <NoWord /></h1>
       <p className="dly-no-dream">It’s on your hand from day one. <em>You’ll barely feel it.</em></p>
       <div className="dly-chip">

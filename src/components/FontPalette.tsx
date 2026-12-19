@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-/* Font tester — meekitaz.com/?palette=fonts (Yoad only, this browser only). Three "White Lotus" families: classical Roman capitals for
+/* Font tester — caratreign.com/?palette=fonts (Yoad only, this browser only). Three "White Lotus" families: classical Roman capitals for
    the headings and the small spaced labels, an old-style book serif for the regular text. "Site fonts" puts ours back. */
 type Set = { id: string; name: string; note: string; href: string; display: string; body: string; title: string; sub: string; head?: string };
 const SETS: Set[] = [

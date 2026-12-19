@@ -8,7 +8,7 @@ export default function FloatingFilm() {
         <div className="mkfilm-vid fl-img"><video src="/media/floating-diamond.mp4" poster="/media/floating-diamond-poster.webp" muted loop playsInline autoPlay preload="metadata" aria-label="A marquise diamond threaded onto a gold chain through a drilled channel, with no prongs" /></div>
         <div className="mkfilm-txt fl-txt">
           <span className="fl-note">
-            Only at Her Carats.
+            Only at Carat Reign.
           </span>
           <h2>Light, all the<br />way through.</h2>
           <p className="fl-one">No prongs. 360&deg; of light.</p>
