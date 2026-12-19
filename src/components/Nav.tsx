@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { menuTiles } from "@/lib/data";
+import { menuTiles as allMenuTiles } from "@/lib/data";
+// 2026-12-19: Diamonds is no longer shown as a category. Its page still exists (the ring builder uses it to pick a stone); to show it again, drop this filter and put it back in BAR_LINKS.
+const menuTiles = allMenuTiles.filter(t => t.href !== "/diamonds");
 import { useCart } from "./CartProvider";
 import SearchPalette from "./SearchPalette";
 
-const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/diamonds", label: "Diamonds" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }];
+const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }];
 const SUBS: Record<string, string> = { "/engagement-rings": "One stone. The whole conversation.", "/diamonds": "Loose stones, serious sizes.", "/earrings": "A ball cap. Two carats.", "/necklaces": "Layered. Then layered again.", "/bracelets": "Stacked for breakfast.", "/bands": "The one you never take off.", "/gemstones": "Emerald, sapphire, ruby." };
 const t_sub = (t: { href: string; sub?: string }) => t.sub || SUBS[t.href] || "";
 

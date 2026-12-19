@@ -9,7 +9,7 @@ const num = (n: number) => String(Number(n.toFixed(2)));
 
 export const CATEGORIES: { label: string; href: string; re: RegExp }[] = [
   { label: "Engagement rings", href: "/engagement-rings", re: /engagement|\bring/ },
-  { label: "Diamonds", href: "/diamonds", re: /diamond|stone/ },
+  // 2026-12-19: Diamonds is no longer offered as a category in search: { label: "Diamonds", href: "/diamonds", re: /diamond|stone/ },
   { label: "Fancy colors", href: "/fancy-colors", re: /fancy|colou?r/ },
   { label: "Earrings", href: "/earrings", re: /earring|stud|hoop|climber|huggie/ },
   { label: "Necklaces", href: "/necklaces", re: /necklace|pendant|chain|riviere|lariat/ },
@@ -17,6 +17,7 @@ export const CATEGORIES: { label: string; href: string; re: RegExp }[] = [
   { label: "Wedding bands", href: "/bands", re: /band|wedding|eternity/ },
   { label: "Gemstones", href: "/gemstones", re: /\bgem|sapphire|ruby|emerald|amethyst|tanzanite|citrine|aquamarine|morganite|peridot|garnet|moissanite/ },
 ];
+const LOOSE_STONES = false; // 2026-12-19: no search shortcuts to the loose-diamonds page while Diamonds is not a category
 export const POPULAR = ["Oval engagement rings", "Tennis bracelet", "Studs", "Pink diamonds", "Yellow gold ring", "Necklace under $3,000"];
 
 /** Text that is safe to hand to Shopify's search: letters, digits, spaces, apostrophes and hyphens inside words; no operators, quotes, parentheses or wildcards. */
@@ -40,10 +41,10 @@ export function parseIntent(raw: string): { go: Go[]; terms: string; max?: numbe
   const isRing = /engagement|\bring|solitaire/.test(s), other = /stud|earring|necklace|pendant|bracelet|bangle|band|hoop|tennis|climber/.test(s);
   const go: Go[] = [];
   if (fancy) {
-    go.push({ label: `Fancy ${fancy.toLowerCase()} diamonds${shape ? ` · ${shape}` : ""}`, href: `/diamonds?color=${fancy}${shape ? `&sh=${shape}` : ""}`, hint: "Loose stones" });
+    if (LOOSE_STONES) go.push({ label: `Fancy ${fancy.toLowerCase()} diamonds${shape ? ` · ${shape}` : ""}`, href: `/diamonds?color=${fancy}${shape ? `&sh=${shape}` : ""}`, hint: "Loose stones" });
     go.push({ label: `Fancy ${fancy.toLowerCase()} rings${shape ? ` · ${shape}` : ""}`, href: `/fancy-colors?color=${fancy}${shape ? `&style=${shape}` : ""}`, hint: "Settings with a fancy stone" });
   } else if ((shape || ct) && !other) {
-    go.push({ label: `${shape || "All shapes"} diamonds${ct ? ` · ${ct} ct` : ""}`, href: `/diamonds?${[shape && `style=${shape}`, ct && `c=${num(ct)}-${num(ct + 0.5)}`].filter(Boolean).join("&")}`.replace(/\?$/, ""), hint: "Choose the stone first" });
+    if (LOOSE_STONES) go.push({ label: `${shape || "All shapes"} diamonds${ct ? ` · ${ct} ct` : ""}`, href: `/diamonds?${[shape && `style=${shape}`, ct && `c=${num(ct)}-${num(ct + 0.5)}`].filter(Boolean).join("&")}`.replace(/\?$/, ""), hint: "Choose the stone first" });
     go.push({ label: `${shape ? shape + " engagement rings" : "Engagement rings"}${metal ? ` · ${cap(metal)}` : ""}`, href: `/engagement-rings?${[shape && `style=${shape}`, metal && `metal=${encodeURIComponent(cap(metal))}`].filter(Boolean).join("&")}`.replace(/\?$/, ""), hint: "Choose the setting first" });
   } else if (isRing && !other) {
     go.push({ label: `Engagement rings${metal ? ` · ${cap(metal)}` : ""}`, href: `/engagement-rings${metal ? `?metal=${encodeURIComponent(cap(metal))}` : ""}`, hint: "All settings" });
