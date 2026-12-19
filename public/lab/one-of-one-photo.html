@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carat Reign · One of One with the photo, products where she looks</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#F3F1F3;container-type:size;scrollbar-width:none;--g:#fff}
+.stage[data-g="p"]{--g:#F3F1F3;background:#F3F1F3}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:10cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;border-bottom:1px solid rgba(30,28,27,.08)}
+.next{height:22cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;border-top:1px solid rgba(30,28,27,.08)}
+.lab{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6;margin:0;display:inline-flex;align-items:center;gap:8px}
+.lab::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+h2{font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.btn{display:inline-flex;gap:.8em;font-family:"DMMono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:-.01em;background:#1E1C1B;color:#fff;border-radius:999px;padding:1.05em 1.7em;white-space:nowrap}
+.mono{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em}
+.nm{font-size:clamp(14px,1.1cqw,17px);line-height:1.3;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* the section: she is on the left, looking up and to the right; the products sit where she looks */
+.oo{position:relative;height:100cqh;min-height:560px;overflow:hidden}
+.her{position:absolute;left:3cqw;bottom:0;height:94%;aspect-ratio:3/4;overflow:hidden}
+.her img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.stage[data-p="m"] .her{left:0;height:100%}
+.stage[data-p="m"] .her img{filter:brightness(1.145) contrast(1.03);-webkit-mask-image:linear-gradient(to right,#000 72%,transparent 100%);mask-image:linear-gradient(to right,#000 72%,transparent 100%)}
+.stage[data-p="c"] .her{border-radius:26px 26px 0 0}
+.copy{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.8cqh,16px)}
+.d{display:none}
+.stage[data-d="1"] .d1,.stage[data-d="2"] .d2,.stage[data-d="3"] .d3,.stage[data-d="4"] .d4{display:block}
+.px{display:block}
+.px img{display:block;width:100%;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.px:hover img{transform:scale(1.06)}
+
+/* 1 · Four in her gaze: a small grid, top right */
+.d1 .zone{position:absolute;left:60cqw;top:8cqh;width:28cqw;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2cqw,30px) clamp(14px,2cqw,30px)}
+.d1 .px{display:flex;flex-direction:column;gap:6px}
+.d1 .px img{background:#fff;border-radius:18px;mix-blend-mode:normal;aspect-ratio:3/2}
+.d1 .px .mono{display:flex;justify-content:space-between;gap:8px}.d1 .px .mono i{font-style:normal;opacity:.55}
+.d1 .copy{left:60cqw;bottom:6cqh}
+
+/* 2 · Rising: the pieces float with no tile, climbing along her gaze */
+.d2 .px{position:absolute;text-align:center}
+.d2 .px .mono{display:block;margin-top:2px;opacity:.7}
+.d2 .px:nth-child(1){left:55cqw;top:36cqh;width:11cqw}
+.d2 .px:nth-child(2){left:66cqw;top:22cqh;width:13cqw}
+.d2 .px:nth-child(3){left:78cqw;top:9cqh;width:16cqw}
+.d2 .px:nth-child(4){left:83cqw;top:42cqh;width:11cqw}
+.d2 .copy{left:60cqw;bottom:9cqh}
+
+/* 3 · One at a time: a single large piece where she looks, changing every few seconds */
+.d3 .one{position:absolute;left:60cqw;top:8cqh;width:min(30cqw,46cqh);aspect-ratio:1}
+.d3 .one .px{position:absolute;inset:0;opacity:0;transition:opacity .8s;pointer-events:none}
+.d3 .one .px.on{opacity:1;pointer-events:auto}
+.d3 .now{position:absolute;left:60cqw;top:calc(8cqh + min(30cqw,46cqh) + 6px);width:min(30cqw,46cqh);display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.d3 .dots{position:absolute;left:calc(60cqw + min(30cqw,46cqh) + 2cqw);top:calc(8cqh + min(15cqw,23cqh) - 30px);display:flex;flex-direction:column;gap:8px}
+.d3 .dots i{width:6px;height:6px;border-radius:50%;background:#1E1C1B;opacity:.22;transition:opacity .4s}.d3 .dots i.on{opacity:1}
+.d3 .copy{left:60cqw;bottom:9cqh}
+
+/* 4 · A quiet list, top right */
+.d4 .copy{left:58cqw;top:11cqh}
+.d4 .list{position:absolute;left:58cqw;top:calc(11cqh + 96px);width:34cqw;border-top:1px solid rgba(30,28,27,.14)}
+.d4 .px{display:flex;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid rgba(30,28,27,.14)}
+.d4 .px img{width:64px;flex:none}
+.d4 .px .nm{flex:1;min-width:0}
+.d4 .px .mono{white-space:nowrap}
+.d4 .foot{position:absolute;left:58cqw;bottom:9cqh}
+
+/* phone: she is on top, the pieces come straight under her */
+.phone .oo{height:auto;min-height:0;padding-bottom:44px}
+.phone .her{position:relative;left:0;height:auto;width:100%;border-radius:0 !important}
+.phone .her img{-webkit-mask-image:none !important;mask-image:none !important}
+.phone .copy,.phone .d1 .zone,.phone .d4 .list,.phone .d4 .foot,.phone .d3 .one,.phone .d3 .now{position:static;width:auto;margin:22px 16px 0}
+.phone .d2 .px{position:static;width:auto !important}
+.phone .d2 .float{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 16px 0}
+.phone .d3 .one{position:relative;left:0;top:0;aspect-ratio:1;margin:8px 40px 0}.phone .d3 .dots{display:none}
+.ctl{position:fixed;left:0;right:0;bottom:0;height:58px;background:#1c1817;color:#EDE8E3;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 18px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px}.grp>span{opacity:.55;margin-right:4px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.grp button{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.grp button.on{background:#F7E9A8;color:#1c1817;border-color:#F7E9A8}
+</style>
+</head>
+<body>
+<div class="back" id="back"><div class="stage" id="stage" data-d="1" data-p="m">
+<div class="prev">Fancy colors · the section above</div>
+<section class="oo">
+  <div class="her"><img src="/media/hercarats/one-of-one-gaze.webp" alt=""></div>
+  <div class="d d1"><div class="zone" data-list="tile"></div><div class="copy"><p class="lab">One of One</p><h2>Made once. Never again.</h2><a class="btn" href="#">See the one-of-ones →</a></div></div>
+  <div class="d d2"><div class="float" data-list="float"></div><div class="copy"><p class="lab">One of One</p><h2>Made once. Never again.</h2><a class="btn" href="#">See the one-of-ones →</a></div></div>
+  <div class="d d3"><div class="one" data-list="one"></div><div class="now"><span class="nm" id="nowN"></span><span class="mono" id="nowP"></span></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div><div class="copy"><p class="lab">One of One</p><h2>Made once. Never again.</h2><a class="btn" href="#">See the one-of-ones →</a></div></div>
+  <div class="d d4"><div class="copy"><p class="lab">One of One</p><h2>Made once. Never again.</h2></div><div class="list" data-list="row"></div><div class="foot"><a class="btn" href="#">See the one-of-ones →</a></div></div>
+</section>
+<div class="next">As seen in · the section below</div></div></div>
+<div class="ctl"><div class="grp" data-g="d"><span>Design</span><button data-v="1">1 · Four in her gaze</button><button data-v="2">2 · Rising</button><button data-v="3">3 · One at a time</button><button data-v="4">4 · Quiet list</button></div><div class="grp" data-g="p"><span>Photo</span><button data-v="m">Melts into the page</button><button data-v="c">As a card</button></div><div class="grp" data-g="v"><span>View</span><button data-v="d">Desktop</button><button data-v="p">Phone</button></div></div>
+<script>
+var S="https://cdn.shopify.com/s/files/1/0841/2905/4957/files/";
+var PR=[{i:S+"SJR63597PE_Y-YW-1.jpg?v=1793249574&width=1000",t:"Yellow Pear Toi et Moi Lab Grown Diamond Ring in 14K Yellow & White Gold, 1.86 ctw",s:"White gold",p:"$4,520"},{i:S+"SJPSE210110PEPR-Y-1.jpg?v=1793377472&width=1000",t:"Pear & Princess Lab Grown Diamond Earrings in 14K Yellow Gold, 2.93 ctw",s:"Yellow gold",p:"$2,610"},{i:S+"SJN08248-Y-1.jpg?v=1793375809&width=1000",t:"Lab Grown Diamond Necklace in 14K Yellow Gold, 3.78 ctw",s:"Yellow gold",p:"$6,090"},{i:S+"SJBR20793-Y-1.jpg?v=1793381077&width=1000",t:"Lab Grown Diamond Bracelet in 14K Yellow Gold, 2.7 ctw",s:"Yellow gold",p:"$2,670"}];
+function esc(t){var d=document.createElement('i');d.textContent=t;return d.innerHTML}
+document.querySelectorAll('[data-list]').forEach(function(z){var k=z.dataset.list;PR.forEach(function(x,i){var a=document.createElement('a');a.href="#";a.className='px'+(k==='one'&&i===0?' on':'');
+  var img='<img src="'+x.i+'" alt="">';
+  a.innerHTML=k==='tile'?img+'<span class="nm">'+esc(x.t)+'</span><span class="mono"><i>'+x.s+'</i><span>'+x.p+'</span></span>':k==='float'?img+'<span class="mono">'+x.p+'</span>':k==='row'?img+'<span class="nm">'+esc(x.t)+'</span><span class="mono">'+x.p+'</span>':img;
+  z.appendChild(a)})});
+var cur=0;function one(k){cur=k;document.querySelectorAll('.d3 .one .px').forEach(function(e,i){e.classList.toggle('on',i===k)});document.querySelectorAll('#dots i').forEach(function(e,i){e.classList.toggle('on',i===k)});document.getElementById('nowN').textContent=PR[k].t;document.getElementById('nowP').textContent=PR[k].p}
+one(0);setInterval(function(){one((cur+1)%4)},3500);
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={d:'1',p:'m',v:'d'};
+try{var q=new URLSearchParams(location.search);['d','p','v'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){stage.dataset.d=st.d;stage.dataset.p=st.p;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  stage.scrollTop=stage.querySelector('.oo').offsetTop}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+setTimeout(apply,60);
+</script>
+</body>
+</html>
