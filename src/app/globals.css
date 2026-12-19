@@ -3452,3 +3452,13 @@ body:has(.hc-open.light) .crb.clear{color:#1E1C1B;text-shadow:none}
   .hc-open.light .hc-open-foot{left:clamp(24px,4.6vw,72px);right:auto;text-align:left;text-shadow:none}
 }
 @media(max-width:767px){.hc-open.light .hc-open-foot{text-shadow:0 1px 10px rgba(0,0,0,.5)}}
+
+/* ===== Site ground = the pale wall of the opening photo, #E3E1E3 (2026-12-19): the home page and every other page continue in the photo's
+   background colour. Before this: lavender-grey #E5E3EF on the home page, sky #DCEBF4 on the other pages, butter #FBF7DF under category pages.
+   Delete this block to return to those. ===== */
+html:root{--home-bg:#E3E1E3;--blue-light:#E3E1E3}
+html{background:#E3E1E3}
+@media(max-width:767px){html{background:#E3E1E3}.edge-t,.edge-b{background:#E3E1E3}}
+.rh{background:#E3E1E3 !important}
+.catbody{background:#E3E1E3}
+.hc-open{background:#E3E1E3}
