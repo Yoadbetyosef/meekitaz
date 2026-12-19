@@ -6,7 +6,13 @@ import Link from "next/link";
    Shop by category follows straight after. The site's own menu stays as it is.
    The earlier opening (blue intro, yellow curtain, hero and the film card) is still in the code: to bring it back, put <Intro />, the ycur-stage block
    and <Film /> back in src/app/page.tsx in place of <OpeningFilm />. To take the words off the film, remove the hc-open-copy block and the two shades below. */
-const STILL = true; // 2026-12-19: Yoad's red campaign photo opens the home page in place of the film. Set to false to bring the film back.
+// What opens the home page. "hand" = the portrait with the hand over the face (2026-12-19, light photo: ink lettering on the left);
+// "red" = the red campaign photo (earlier the same day); null = Yoad's film. Change STILL to go back to any of them.
+const STILLS = {
+  hand: { d: "/media/hercarats/opening-hand.webp", m: "/media/hercarats/opening-hand-m.webp", light: true, alt: "A woman with slicked-back hair covering half her face with her hand, wearing an emerald-cut diamond ring and a diamond stud" },
+  red: { d: "/media/hercarats/opening-still.webp", m: "/media/hercarats/opening-still-m.webp", light: false, alt: "A woman in red and dark sunglasses lying on a red-striped towel, wearing diamond studs, a tennis bracelet and a large diamond ring" },
+};
+const STILL: keyof typeof STILLS | null = "hand";
 
 export default function OpeningFilm() {
   const v = useRef<HTMLVideoElement>(null);
@@ -17,11 +23,11 @@ export default function OpeningFilm() {
     el.play().catch(() => {});
   }, []);
   return (
-    <section className="hc-open" aria-label="Carat Reign">
+    <section className={`hc-open${STILL ? ` still-${STILL}` : ""}${STILL && STILLS[STILL].light ? " light" : ""}`} aria-label="Carat Reign">
       {STILL ? (
         <picture>
-          <source media="(max-width:767px)" srcSet="/media/hercarats/opening-still-m.webp" />
-          <img className="hc-open-still" src="/media/hercarats/opening-still.webp" alt="A woman in red and dark sunglasses lying on a red-striped towel, wearing diamond studs, a tennis bracelet and a large diamond ring" fetchPriority="high" />
+          <source media="(max-width:767px)" srcSet={STILLS[STILL].m} />
+          <img className="hc-open-still" src={STILLS[STILL].d} alt={STILLS[STILL].alt} fetchPriority="high" />
         </picture>
       ) : (
         <video ref={v} muted loop playsInline autoPlay preload="auto" poster="/media/hercarats/opening-poster.jpg" />
