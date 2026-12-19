@@ -6,6 +6,8 @@ import Link from "next/link";
    Shop by category follows straight after. The site's own menu stays as it is.
    The earlier opening (blue intro, yellow curtain, hero and the film card) is still in the code: to bring it back, put <Intro />, the ycur-stage block
    and <Film /> back in src/app/page.tsx in place of <OpeningFilm />. To take the words off the film, remove the hc-open-copy block and the two shades below. */
+const STILL = true; // 2026-12-19: Yoad's red campaign photo opens the home page in place of the film. Set to false to bring the film back.
+
 export default function OpeningFilm() {
   const v = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -15,8 +17,15 @@ export default function OpeningFilm() {
     el.play().catch(() => {});
   }, []);
   return (
-    <section className="hc-open" aria-label="Carat Reign, the film">
-      <video ref={v} muted loop playsInline autoPlay preload="auto" poster="/media/hercarats/opening-poster.jpg" />
+    <section className="hc-open" aria-label="Carat Reign">
+      {STILL ? (
+        <picture>
+          <source media="(max-width:767px)" srcSet="/media/hercarats/opening-still-m.webp" />
+          <img className="hc-open-still" src="/media/hercarats/opening-still.webp" alt="A woman in red and dark sunglasses lying on a red-striped towel, wearing diamond studs, a tennis bracelet and a large diamond ring" fetchPriority="high" />
+        </picture>
+      ) : (
+        <video ref={v} muted loop playsInline autoPlay preload="auto" poster="/media/hercarats/opening-poster.jpg" />
+      )}
       <div className="hc-open-shade" aria-hidden="true" />
       <div className="hc-open-copy">
         <p className="hc-open-eb"><span>holiday sale</span></p>
