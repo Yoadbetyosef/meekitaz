@@ -3593,3 +3593,4 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
 .rf-cap{animation:none;opacity:1}
 @media(min-width:768px){.rf-side{bottom:auto;top:50%;transform:translateY(-50%)}}
 @media(max-width:767px){.rf-btn{position:static;margin-top:8px}}
+@media(min-width:768px){.rf-side{top:clamp(96px,19vh,170px);transform:none}} /* above the small film that waits at the left */
