@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · The sentence and the photo as one section, on white</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:10cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;background:#e9e6e6}
+.next{height:26cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#fff;background:#000;border-radius:34px 34px 0 0}
+.sec{background:#fff;text-align:center;padding:clamp(48px,9cqh,96px) 4cqw clamp(40px,7cqh,80px);--fs:clamp(26px,3.5cqw,58px);--ph:84cqh}
+.line{margin:0 auto;font-weight:400;font-size:var(--fs);line-height:1.18;letter-spacing:-.03em;max-width:17em;text-wrap:balance}
+.end{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 .42em .06em;line-height:1.12;letter-spacing:-.02em;white-space:nowrap}
+.pic{display:inline-block;position:relative;vertical-align:-.12em;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0}.pic img.on{opacity:1}
+.pic.p{width:1.5em;height:1em;vertical-align:-.16em}.pic.p img{object-fit:contain;mix-blend-mode:multiply;transform:scale(2.3)}
+.pic.h{width:1.9em;height:.9em;border-radius:999px;background:#e7e3e2}.pic.h img{object-fit:cover;object-position:50% 30%}
+.para{margin:clamp(18px,3cqh,32px) auto 0;max-width:34em;font-size:clamp(13px,1.05cqw,16px);line-height:1.5;letter-spacing:-.01em;opacity:.8}
+.ph{position:relative;height:var(--ph);aspect-ratio:4/5;max-width:92cqw;margin:0 auto;border-radius:10px;overflow:hidden;background:#b9cfe9;flex:none}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.row{position:absolute;left:0;right:0;bottom:clamp(14px,3cqh,28px);display:flex;justify-content:center;gap:8px;z-index:2}
+.btn{display:inline-flex;align-items:center;gap:.6em;border-radius:999px;padding:1em 1.1em;font-family:"DMMono",monospace;font-size:12px;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35);border:1px solid rgba(255,255,255,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 10px 30px rgba(40,50,70,.14)}
+.words{flex:1;min-width:0}
+/* 1 · One column: the sentence, then the photo right under it */
+.stage[data-d="1"] .ph{margin-top:clamp(28px,5cqh,56px)}
+/* 2 · The photo opens as you scroll */
+.stage[data-d="2"] .ph{margin-top:clamp(28px,5cqh,56px);transform:scale(var(--k,.42));transform-origin:50% 0;border-radius:calc(10px/var(--k,.42))}
+.stage[data-d="2"] .row{opacity:var(--o,0);transition:opacity .3s}
+/* 3 · The photo between the words */
+.stage[data-d="3"] .sec,.stage[data-d="4"] .sec{display:flex;align-items:center;gap:clamp(24px,4cqw,64px);min-height:100cqh;padding:6cqh 5cqw;--fs:clamp(22px,2.7cqw,44px);--ph:80cqh}
+.stage[data-d="3"] .words{display:contents}
+.stage[data-d="3"] .line{flex:1;order:1;text-align:left;margin:0}
+.stage[data-d="3"] .ph{order:2}
+.stage[data-d="3"] .para{flex:1;order:3;text-align:left;margin:0;align-self:flex-end;padding-bottom:4cqh;max-width:20em}
+/* 4 · Side by side */
+.stage[data-d="4"] .words{text-align:left}
+.stage[data-d="4"] .line{margin:0}.stage[data-d="4"] .para{margin-left:0}
+.stage[data-d="4"] .ph{margin:0}
+/* 5 · The photo first, the sentence under it */
+.stage[data-d="5"] .sec{display:flex;flex-direction:column-reverse;gap:clamp(28px,5cqh,56px)}
+/* phone */
+.phone .sec{display:block!important;padding:48px 16px 28px!important;--fs:27px!important;min-height:0!important}
+.phone .ph{height:auto!important;width:100%;max-width:none;margin:28px 0 0!important}
+.phone .stage[data-d="5"] .ph{margin:0 0 32px!important}
+.phone .stage[data-d="5"] .sec{display:flex!important;padding-top:16px!important}
+.phone .line,.phone .para{text-align:center!important;margin-left:auto!important;margin-right:auto!important;max-width:none!important;padding:0!important}
+.phone .para{margin-top:18px!important}
+.phone .row{flex-direction:column;align-items:center;bottom:14px}.phone .btn{width:210px;justify-content:center;padding:.9em 1.2em;font-size:13px}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F7E9A8;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back" id="back"><div class="stage" id="stage" data-d="1">
+  <div class="prev">The opening film ends here</div>
+  <section class="sec">
+    <div class="words">
+      <p class="line">Lab-grown diamonds <span class="pic p" data-pic="p"></span> made for your <span class="pic h" data-pic="h"></span> <span class="end">biggest yes</span></p>
+      <p class="para">Every Carat Reign piece carries a lab-grown diamond graded by IGI or GIA, set in gold or platinum. Insured shipping is free, and so is your first resize.</p>
+    </div>
+    <div class="ph"><img src="/media/hercarats/shop-three-sq.webp" alt="">
+      <div class="row"><a class="btn" href="/earrings">Shop earrings →</a><a class="btn" href="/necklaces">Shop necklaces →</a><a class="btn" href="/bracelets">Shop bracelets →</a></div>
+    </div>
+  </section>
+  <div class="next">The black screen with Ready to ship rises here</div>
+</div></div>
+<div class="bar0">
+  <div class="grp" data-g="d"><b>Design</b><button data-v="1">1 · One column</button><button data-v="2">2 · The photo opens</button><button data-v="3">3 · Photo between the words</button><button data-v="4">4 · Side by side</button><button data-v="5">5 · Photo first</button></div>
+  <div class="grp" data-g="v"><b>View</b><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var S="https://cdn.shopify.com/s/files/1/0841/2905/4957/files/";
+var PP=["NS-2116-3-1-0.jpg?v=1792334011","NS-2495-3-11-0.jpg?v=1792311509","NS-2313-3-0-clean.jpg?v=1793609436","SJR63597PE_Y-YW-1.jpg?v=1793249574","NS-2464-3-0.jpg?v=1792311782","SJPSE210110PEPR-Y-1.jpg?v=1793377472"].map(function(x){return S+x+"&width=300"});
+var B="https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/";
+var HH=["hf_20261018_001053_3a3ed097-1610-49b4-94d0-5dc1cb932b9d.png","hf_20261018_002216_6f6c38c2-f33f-4e6a-8855-f453f15f8355.png","hf_20261018_001201_cc7c6085-9c60-4523-a56a-045684fb400b.png","hf_20261018_001110_a4a90202-8031-4f61-90c2-747ce8110875.png","hf_20261018_001116_00807b91-668b-4b38-a4f6-8860ddabfba5.png","hf_20261018_001121_c63ff674-bec5-48e9-9a0a-d9b1bee9ec30.png","hf_20261018_001128_94c1e877-fc89-4526-9e2c-e1ef942ed1fc.png","hf_20261018_001134_cd1dc866-dc32-4f4b-869a-f61beae6ba7d.png"].map(function(x){return '/_next/image?url='+encodeURIComponent(B+x)+'&w=640&q=78'});
+document.querySelectorAll('[data-pic]').forEach(function(sp){(sp.dataset.pic==='p'?PP:HH).forEach(function(u,i){var im=document.createElement('img');im.src=u;im.alt='';if(i===0)im.className='on';sp.appendChild(im)})});
+var tick=0;setInterval(function(){tick++;document.querySelectorAll('[data-pic]').forEach(function(sp){var ims=sp.children,k=(tick+(sp.dataset.pic==='h'?3:0))%ims.length;for(var i=0;i<ims.length;i++)ims[i].classList.toggle('on',i===k)})},750);
+var stage=document.getElementById('stage'),back=document.getElementById('back'),ph=document.querySelector('.ph'),st={d:'1',v:'d',y:''};
+try{var q=new URLSearchParams(location.search);['d','v','y'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function grow(){if(st.d!=='2'||st.v==='p'){ph.style.removeProperty('--k');ph.style.setProperty('--o',1);return}
+  var r=ph.getBoundingClientRect(),s=stage.getBoundingClientRect(),t=1-(r.top-s.top-s.height*.05)/(s.height*.4);t=Math.max(0,Math.min(1,t));
+  ph.style.setProperty('--k',(.42+.58*t).toFixed(3));ph.style.setProperty('--o',t>.9?1:0)}
+stage.addEventListener('scroll',grow);
+function apply(){stage.dataset.d=st.d;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  stage.scrollTop=stage.querySelector('.sec').offsetTop+(st.y?+st.y:0);grow()}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;st.y='';apply()})});
+setTimeout(apply,60);
+</script></body></html>
