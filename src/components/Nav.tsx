@@ -10,7 +10,9 @@ const menuTiles = allMenuTiles.filter(t => t.href !== "/diamonds");
 import { useCart } from "./CartProvider";
 import SearchPalette from "./SearchPalette";
 
-const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }];
+// 2026-12-19 (evening): every category sits in the bar, in mono capitals (the way the Rolu bar is set). Before that the bar had three in Jost
+// (Engagement rings, Earrings, Necklaces) and the rest behind the "All categories" button; that button now shows only where the seven do not fit.
+const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }, { href: "/bracelets", label: "Bracelets" }, { href: "/bands", label: "Bands" }, { href: "/fancy-colors", label: "Fancy colors" }, { href: "/one-of-one", label: "One of One" }];
 const SUBS: Record<string, string> = { "/engagement-rings": "One stone. The whole conversation.", "/diamonds": "Loose stones, serious sizes.", "/earrings": "A ball cap. Two carats.", "/necklaces": "Layered. Then layered again.", "/bracelets": "Stacked for breakfast.", "/bands": "The one you never take off.", "/gemstones": "Emerald, sapphire, ruby." };
 const t_sub = (t: { href: string; sub?: string }) => t.sub || SUBS[t.href] || "";
 

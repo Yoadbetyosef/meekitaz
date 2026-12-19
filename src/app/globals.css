@@ -3736,3 +3736,11 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
 .hc-open.film-laugh .hc-open-foot{display:none}
 body:has(.hc-open.film-laugh) .crb.clear{color:#fff;mix-blend-mode:difference;text-shadow:none}
 body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:inherit;border:1px solid currentColor;box-shadow:none}
+
+/* ===== Top bar: all seven categories in mono capitals (2026-12-19, evening), set like the Rolu bar: 12px, capitals, tracking .095em.
+   On screens too narrow for the seven, the links hide and the "All categories" button comes back. Remove this block and cut BAR_LINKS back to
+   three in Nav.tsx to return to the three Jost links with the button. ===== */
+.crb-mid{gap:2px}
+.crb-link{font-family:var(--f-body);font-size:12px;font-weight:400;text-transform:uppercase;letter-spacing:.095em;padding:8px 10px}
+@media(min-width:1181px){.crb-all{display:none}}
+@media(max-width:1180px){.crb-link{display:none}}
