@@ -1,6 +1,5 @@
 import OpeningFilm from "@/components/OpeningFilm";
 import FloatingFilm from "@/components/FloatingFilm";
-import FeedStrip from "@/components/FeedStrip";
 import Categories from "@/components/Categories";
 import NewFancy from "@/components/NewFancy";
 import OneOfOne from "@/components/OneOfOne";
@@ -25,7 +24,7 @@ export default function Home() {
         <BlackRise><ReelStrip /></BlackRise>
       </StageA>
       <FloatingFilm />
-      <FeedStrip />
+      {/* 2026-12-19: taken off the home page (the component is still in the code): <FeedStrip /> */}
       <NewFancy />
       <OneOfOne />
       {/* 2026-12-19: taken off the home page (the component is still in the code): <HouseCodes /> */}
