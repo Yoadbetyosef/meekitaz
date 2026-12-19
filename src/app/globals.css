@@ -3777,3 +3777,18 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 @media(min-width:768px){.sh3.grow{padding-bottom:12vh}.sh3.grow .sh3-ph{height:78vh}}
 /* 2026-12-19: no hard line between the white section and Fancy colors: the white fades into the page grey below the photo */
 .sh3.grow{background:linear-gradient(180deg,#fff 0%,#fff 45%,#F3F1F3 100%)}
+/* One of One, 2026-12-19 evening: more air above the section (the photo keeps its size), and one tidy column on the right:
+   label, heading, the four pieces, the button. The earlier placement is the .oo1-zone / .oo1-copy rules above. */
+.oo1{--oo-gap:clamp(64px,11vh,130px);height:calc(100vh + var(--oo-gap));height:calc(100svh + var(--oo-gap));min-height:calc(640px + var(--oo-gap))}
+.oo1-her{height:min(max(100svh,640px),72vw)}
+.oo1-col{position:absolute;left:60vw;width:min(28vw,54vh);top:var(--oo-gap);bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(18px,3.2vh,32px);padding:64px 0 28px}
+.oo1-col .oo1-zone,.oo1-col .oo1-copy{position:static;width:auto;left:auto;top:auto;bottom:auto}
+.oo1-col .oo1-zone{gap:clamp(14px,2.4vh,24px) clamp(12px,1.4vw,22px)}
+.oo1-col .oo1-copy{gap:clamp(8px,1.4vh,12px)}
+.oo1-col .oo1-btn{align-self:flex-start}
+@media(max-width:767px){
+  .oo1{height:auto;min-height:0;padding-top:40px}
+  .oo1-her{height:auto}
+  .oo1-col{position:static;width:auto;margin:24px 16px 0;padding:0;gap:20px}
+  .oo1-col .oo1-zone,.oo1-col .oo1-copy{margin:0}
+}

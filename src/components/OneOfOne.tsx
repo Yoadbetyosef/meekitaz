@@ -19,20 +19,24 @@ export default async function OneOfOne() {
   return (
     <section className="oo1" aria-label="One of One">
       <div className="oo1-her"><img src="/media/hercarats/one-of-one-gaze.webp" alt="" loading="lazy" /></div>
-      {items.length > 0 && (
-        <div className="oo1-zone">
-          {items.slice(0, 4).map(i => (
-            <Link key={i.handle} href={`/products/${i.handle}`} className={`oo1-p${i.claimed ? " is-claimed" : ""}`}>
-              <span className="oo1-im">{i.image && <img src={photoSrc(i.image, 500, i.title)} alt={i.title} loading="lazy" />}{i.claimed && <em>Claimed</em>}</span>
-              <b>{i.title}</b>
-              <span className="oo1-m"><i>{i.sub}</i><span>{usd(i.price)}</span></span>
-            </Link>
-          ))}
+      {/* 2026-12-19 evening: the words, the four pieces and the button are one column in reading order (label, heading, pieces, button),
+          centred in the height of the section. Before, the pieces sat top right and the heading with the button sat alone bottom right. */}
+      <div className="oo1-col">
+        <div className="oo1-copy">
+          <p className="oo1-lab">One of One{claimed ? ` · ${claimed} claimed` : ""}</p>
+          <h2>Made once. Never again.</h2>
         </div>
-      )}
-      <div className="oo1-copy">
-        <p className="oo1-lab">One of One{claimed ? ` · ${claimed} claimed` : ""}</p>
-        <h2>Made once. Never again.</h2>
+        {items.length > 0 && (
+          <div className="oo1-zone">
+            {items.slice(0, 4).map(i => (
+              <Link key={i.handle} href={`/products/${i.handle}`} className={`oo1-p${i.claimed ? " is-claimed" : ""}`}>
+                <span className="oo1-im">{i.image && <img src={photoSrc(i.image, 500, i.title)} alt={i.title} loading="lazy" />}{i.claimed && <em>Claimed</em>}</span>
+                <b>{i.title}</b>
+                <span className="oo1-m"><i>{i.sub}</i><span>{usd(i.price)}</span></span>
+              </Link>
+            ))}
+          </div>
+        )}
         <Link href="/one-of-one" className="oo1-btn">See the one-of-ones <span aria-hidden="true">&rarr;</span></Link>
       </div>
     </section>
