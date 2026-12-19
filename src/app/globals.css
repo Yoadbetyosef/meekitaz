@@ -3594,3 +3594,8 @@ body.on-black .crb:not(.open){background:transparent;-webkit-backdrop-filter:non
 @media(min-width:768px){.rf-side{bottom:auto;top:50%;transform:translateY(-50%)}}
 @media(max-width:767px){.rf-btn{position:static;margin-top:8px}}
 @media(min-width:768px){.rf-side{top:clamp(96px,19vh,170px);transform:none}} /* above the small film that waits at the left */
+
+/* ===== No scroll stop at all (2026-12-19): the black screen still rises over the frozen page on computers, but once it fills the screen the page
+   simply carries on. On phones nothing freezes either: the black screen arrives in plain scrolling. (Before: .br-pin was 250vh tall, which held the scroll.) ===== */
+.br-pin{height:100vh;height:100svh}
+@media(max-width:767px){.stage-hold{position:static}}
