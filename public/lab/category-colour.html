@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Carat Reign · Shop by category in colour</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none;--g:#fff}
+.stage[data-g="p"]{--g:#F3F1F3;background:#F3F1F3}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:18cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45;border-bottom:1px solid rgba(30,28,27,.08);background:#E9E7EA}
+.next{height:26cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#fff;background:#000;border-radius:34px 34px 0 0}
+.lab{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6;margin:0}
+h2{font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:clamp(24px,4.5cqh,46px)}
+.nm{font-size:clamp(15px,1.3cqw,20px);line-height:1.2;letter-spacing:-.01em}
+.go{font-family:"DMMono",monospace;font-size:13px}
+.d{display:none;padding:clamp(48px,9cqh,96px) clamp(20px,3.75cqw,48px) clamp(56px,10cqh,110px)}
+.stage[data-d="1"] .d1,.stage[data-d="2"] .d2,.stage[data-d="3"] .d3,.stage[data-d="4"] .d4,.stage[data-d="5"] .d5{display:block}
+/* a piece alone on a colour: the product photo's white ground disappears into the colour */
+.c{display:block;position:relative}
+.sw{display:block;position:relative;overflow:hidden;background:var(--col)}
+.sw img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.c:hover .sw img{transform:scale(1.08)}
+.stage[data-p="s"]{--c1:#F7E9A8;--c2:#F7D3DA;--c3:#DCE5D3;--c4:#DCE8F3;--c5:#E5E3EF;--c6:#F6DDCB;--c7:#E9E7EA}
+.stage[data-p="b"]{--c1:#F2D94E;--c2:#F29DB0;--c3:#A9C8A0;--c4:#9CC3E6;--c5:#B9AEE0;--c6:#F0A56B;--c7:#D8433A}
+.stage[data-p="o"]{--c1:#EFEDEF;--c2:#EFEDEF;--c3:#EFEDEF;--c4:#EFEDEF;--c5:#EFEDEF;--c6:#EFEDEF;--c7:#EFEDEF}
+.c:nth-child(1){--col:var(--c1)}.c:nth-child(2){--col:var(--c2)}.c:nth-child(3){--col:var(--c3)}.c:nth-child(4){--col:var(--c4)}.c:nth-child(5){--col:var(--c5)}.c:nth-child(6){--col:var(--c6)}.c:nth-child(7){--col:var(--c7)}
+
+/* 1 · Colour circles */
+.d1 .row{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(10px,1.6cqw,24px)}
+.d1 .sw{aspect-ratio:1;border-radius:50%}
+.d1 .c{text-align:center}.d1 .nm{display:block;margin-top:14px}
+
+/* 2 · Colour tiles, the name inside */
+.d2 .row{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1cqw,14px)}
+.d2 .sw{aspect-ratio:3/4;border-radius:20px}
+.d2 .sw img{inset:10% 8% 22% 8%;height:68%}
+.d2 .cap{position:absolute;left:14px;right:12px;bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:6px}
+.d2 .nm{font-size:clamp(13px,1.1cqw,17px)}
+
+/* 3 · Colour columns, edge to edge */
+.d3{padding-left:0;padding-right:0;padding-bottom:0}
+.d3 .row{display:flex;height:min(52cqh,34cqw)}
+.d3 .c{flex:1 1 0;min-width:0;background:var(--col);transition:flex-grow .6s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.d3 .c:hover{flex-grow:1.5}
+.d3 .sw{flex:1;background:none}
+.d3 .sw img{inset:12% 10% 4% 10%;width:80%;height:84%}
+.d3 .nm{padding:0 14px 18px;text-align:center}
+
+/* 4 · Bento: engagement rings large, the rest around it */
+.d4 .row{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:min(26cqh,17cqw);gap:clamp(8px,1cqw,14px)}
+.d4 .c{display:flex}.d4 .sw{flex:1;border-radius:20px}
+.d4 .c:nth-child(1){grid-column:span 2;grid-row:span 2}
+.d4 .sw img{inset:10% 10% 24% 10%;height:66%;width:80%}
+.d4 .cap{position:absolute;left:16px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:flex-end}
+
+/* 5 · One line of ovals: a small piece and its name in each */
+.d5 .row{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1cqw,14px)}
+.d5 .c{display:inline-flex;align-items:center;gap:10px;background:var(--col);border-radius:999px;padding:8px 22px 8px 8px}
+.d5 .sw{width:clamp(48px,4.6cqw,70px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.55);flex:none}
+.d5 .sw img{inset:10%;width:80%;height:80%}
+
+.phone .d1 .row{grid-template-columns:repeat(3,1fr);gap:18px 10px}
+.phone .d2 .row{grid-template-columns:1fr 1fr}
+.phone .d3 .row{flex-direction:column;height:auto}.phone .d3 .c{flex-direction:row;align-items:center;height:92px}.phone .d3 .sw{flex:none;width:110px;height:100%}.phone .d3 .nm{padding:0 16px;text-align:left}
+.phone .d4 .row{grid-template-columns:1fr 1fr;grid-auto-rows:44cqw}
+.phone .d5 .c{padding-right:16px}
+.ctl{position:fixed;left:0;right:0;bottom:0;height:58px;background:#1c1817;color:#EDE8E3;display:flex;align-items:center;justify-content:center;gap:24px;padding:0 18px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px}.grp>span{opacity:.55;margin-right:4px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.grp button{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16)}
+.grp button.on{background:#F7E9A8;color:#1c1817;border-color:#F7E9A8}
+</style>
+</head>
+<body>
+<div class="back" id="back"><div class="stage" id="stage" data-d="1" data-p="s">
+<div class="prev">The opening film · above</div>
+<section class="d d1"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="under"></div></section>
+<section class="d d2"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="in"></div></section>
+<section class="d d3"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="under"></div></section>
+<section class="d d4"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="in"></div></section>
+<section class="d d5"><div class="head"><p class="lab">The collection</p><h2>Shop by category</h2></div><div class="row" data-k="side"></div></section>
+<div class="next">Ready to ship · below</div></div></div>
+<div class="ctl"><div class="grp" data-g="d"><span>Design</span><button data-v="1">1 · Colour circles</button><button data-v="2">2 · Colour tiles</button><button data-v="3">3 · Columns</button><button data-v="4">4 · Bento</button><button data-v="5">5 · Ovals</button></div><div class="grp" data-g="p"><span>Colours</span><button data-v="s">Soft</button><button data-v="b">Bold</button><button data-v="o">One tone</button></div><div class="grp" data-g="v"><span>View</span><button data-v="d">Desktop</button><button data-v="p">Phone</button></div></div>
+<script>
+var S="https://cdn.shopify.com/s/files/1/0841/2905/4957/files/";
+var C=[["Engagement rings","NS-2116-3-1-0.jpg?v=1792334011"],["Earrings","NS-2495-3-11-0.jpg?v=1792311509"],["Necklaces","NS-2429-3-0.jpg?v=1792312137"],["Bracelets","NS-2464-3-0.jpg?v=1792311782"],["Bands","NS-2313-3-0-clean.jpg?v=1793609436"],["Fancy colors","SJR63607RDT_Y-YW-1.jpg?v=1793249583"],["One of One","SJR63597PE_Y-YW-1.jpg?v=1793249574"]];
+document.querySelectorAll('[data-k]').forEach(function(r){var k=r.dataset.k;C.forEach(function(x){var a=document.createElement('a');a.href="#";a.className='c';
+  var sw='<span class="sw"><img src="'+S+x[1]+'&width=800" alt=""></span>';
+  a.innerHTML=k==='in'?sw+'<span class="cap"><span class="nm">'+x[0]+'</span><span class="go">→</span></span>':sw+'<span class="nm">'+x[0]+'</span>';
+  r.appendChild(a)})});
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={d:'1',p:'s',v:'d'};
+try{var q=new URLSearchParams(location.search);['d','p','v'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){stage.dataset.d=st.d;stage.dataset.p=st.p;back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  stage.scrollTop=stage.querySelector('.d'+st.d).offsetTop-10}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+setTimeout(apply,60);
+</script>
+</body>
+</html>
