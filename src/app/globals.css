@@ -3970,3 +3970,28 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
   .rfx-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
   .rfx-row::-webkit-scrollbar{display:none}
 }
+
+/* ===== Engagement rings list: the cards (approved 2026-12-20 on /lab/ring-cards.html: 4 in a row, tall tile, white with a thin line,
+   butter sale tag, Bestseller tag, small pictures on hover, metal dots beside the name, old price crossed out, name on one line) ===== */
+@media(min-width:1024px){.cb-engagement-rings .pgrid{grid-template-columns:repeat(4,1fr);gap:clamp(22px,3.4vh,36px) clamp(12px,1.6vw,22px)}}
+.pcard.pc2 .pcard-img{aspect-ratio:4/5;background:#fff!important;box-shadow:inset 0 0 0 1px rgba(30,28,27,.08)}
+.pcard.pc2 .pcard-img img.pc-mimg,.pcard.pc2 .pcard-img>img:not(.pcard-model){object-fit:contain}
+@media(hover:hover){.pcard.pc2:hover .pcard-img.has-model:not(.hold) .pcard-model{opacity:0}.pcard.pc2 .pcard-img.on-model .pcard-model,.pcard.pc2:hover .pcard-img.on-model .pcard-model{opacity:1}}
+.pc2-sale,.pc2-tag{position:absolute;z-index:4;top:12px;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;border-radius:999px;padding:.5em .95em;color:#1E1C1B;line-height:1.2}
+.pc2-sale{left:12px;background:var(--butter)}
+.pc2-tag{right:12px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(30,28,27,.1)}
+.pcard.pc2 .pc-wish{top:auto;bottom:12px;right:12px;transition:opacity .25s}
+.pc2-strip{position:absolute;z-index:5;left:10px;right:10px;bottom:10px;display:none;gap:5px;padding:6px;border-radius:10px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(30,28,27,.08);opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.pc2-strip button{flex:1 1 0;max-width:56px;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#fff;border:0;padding:0;cursor:pointer;outline:1px solid transparent}
+.pc2-strip button.on{outline-color:#1E1C1B}
+.pc2-strip img{width:100%!important;height:100%!important;object-fit:cover!important;display:block;position:static!important;opacity:1!important}
+@media(hover:hover) and (min-width:768px){.pc2-strip{display:flex;pointer-events:none}.pcard.pc2:hover .pc2-strip{opacity:1;transform:none;pointer-events:auto}.pcard.pc2:hover .pc-wish{opacity:0;pointer-events:none}}
+.pcard.pc2 .pcard-txt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0 0}
+.pcard.pc2 .pcard-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;zoom:1}
+.pcard.pc2 .pc-metals{margin:0;gap:6px;flex-wrap:nowrap}
+.pcard.pc2 .pc-metals i{width:16px;height:16px;border:0;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--lc) 50%,color-mix(in srgb,var(--lc) 80%,#000) 100%);outline:1px solid transparent;outline-offset:2px}
+.pcard.pc2 .pc-metals i.on{outline-color:#1E1C1B;transform:none}
+.pcard.pc2 .pcard-txt .price{grid-column:1/-1;font-family:var(--f-body);font-weight:400;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.pcard.pc2 .pcard-txt .price .from{font-style:normal;margin-right:.5em}
+.pcard.pc2 .pcard-txt>*:not(b):not(.pc-metals):not(.price){grid-column:1/-1}
+@media(max-width:767px){.pc2-tag{display:none}.pc2-sale{left:8px;top:8px;font-size:10px}.pcard.pc2 .pcard-txt{grid-template-columns:1fr}.pcard.pc2 .pcard-txt b{font-size:14px}}
