@@ -3995,3 +3995,5 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .pcard.pc2 .pcard-txt .price .from{font-style:normal;margin-right:.5em}
 .pcard.pc2 .pcard-txt>*:not(b):not(.pc-metals):not(.price){grid-column:1/-1}
 @media(max-width:767px){.pc2-tag{display:none}.pc2-sale{left:8px;top:8px;font-size:10px}.pcard.pc2 .pcard-txt{grid-template-columns:1fr}.pcard.pc2 .pcard-txt b{font-size:14px}}
+/* four in a row: the film tile comes after two full rows (eight rings), not after six */
+@media(min-width:1024px){.cb-engagement-rings .pgrid>:nth-child(8):not(.gmood),.cb-engagement-rings .pgrid>:nth-child(9):not(.gmood){order:0}}
