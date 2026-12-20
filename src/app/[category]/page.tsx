@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ category: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { category } = await params;
   const sp = await searchParams;
+  const NO_HERO = ["engagement-rings"]; // pages that open with a small heading and no main picture
   const NO_FILTERS = ["earrings"]; // pages shown as one plain collection for now: no style circles, no style filter
   const plain = NO_FILTERS.includes(category);
   const one = (k: string) => { if (plain && k === "style") return ""; const v = sp[k]; return typeof v === "string" ? v : ""; };
@@ -46,20 +47,26 @@ export default async function CategoryPage({ params, searchParams }: { params: P
   const heroMobile = getImageProps({ src: p.mobile, alt: "", fill: true, sizes: "100vw", quality: 78 }).props;
   return (
     <main>
+      {/* 2026-12-20: the engagement rings page opens with no main picture, just a small heading; its "Start with the stone" circles
+          are replaced by the open Shape row inside the list (RingsBrowser). Take "engagement-rings" out of NO_HERO to get both back. */}
+      {NO_HERO.includes(p.slug) ? (
+        <section className="cat-plain" aria-label={p.nav}><div className="wrap"><small>{p.small}</small><h1>{p.nav}</h1></div></section>
+      ) : (
       <section className={`cat-hero cat-${p.slug}`} aria-label={p.nav}>
-        <picture>
-          <source media="(max-width:767px)" srcSet={heroMobile.srcSet} sizes="100vw" />
-          <Image src={p.desktop} alt="" fill loading="eager" fetchPriority="high" sizes="100vw" quality={78} style={{ "--hero-pos": p.heroPos || "50% 50%", "--hero-zoom": p.heroZoom || 1 } as React.CSSProperties} />
-        </picture>
-        {(p.videoDesktop || p.videoMobile) && <HeroVideo desktop={p.videoDesktop} mobile={p.videoMobile} />}
-        <div className="wrap"><h1><small>{p.small}</small>{p.title}</h1><DailyHeroBadge /></div>
-      </section>
+          <picture>
+            <source media="(max-width:767px)" srcSet={heroMobile.srcSet} sizes="100vw" />
+            <Image src={p.desktop} alt="" fill loading="eager" fetchPriority="high" sizes="100vw" quality={78} style={{ "--hero-pos": p.heroPos || "50% 50%", "--hero-zoom": p.heroZoom || 1 } as React.CSSProperties} />
+          </picture>
+          {(p.videoDesktop || p.videoMobile) && <HeroVideo desktop={p.videoDesktop} mobile={p.videoMobile} />}
+          <div className="wrap"><h1><small>{p.small}</small>{p.title}</h1><DailyHeroBadge /></div>
+        </section>
+      )}
       <div className={`catbody cb-${p.slug}${p.slug === "diamonds" ? " dm-page" : ""}`}>
         {p.slug === "diamonds" && <RingSteps step={2} />}
         {p.slug === "diamonds" && <Suspense fallback={null}><SettingBar /></Suspense>}
         {p.slug === "engagement-rings" && <Suspense fallback={null}><StoneBar /></Suspense>}
         <JumpToResults />
-        {n > 0 && p.styleHead && (
+        {n > 0 && p.styleHead && !NO_HERO.includes(p.slug) && (
           <section className="shapes" aria-label={p.styleHead[0]}>
             <div className="wrap">
               <div className="sp-head"><small className="eyebrow">{p.styleHead[0]}</small><h2>{p.styleHead[1]}</h2></div>

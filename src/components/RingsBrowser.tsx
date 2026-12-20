@@ -9,6 +9,12 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Product } from "@/lib/shopify";
 import { RING_METALS, RING_PRICE, RING_SHAPES, RING_STYLES } from "@/lib/ringfilters";
 import StoneSwatch from "./StoneSwatch";
+import Image from "next/image";
+import { categories } from "@/lib/data";
+import { cutFor } from "@/lib/cutouts";
+
+// The ten shape stones (their transparent cut-outs), for the open Shape row on the engagement rings page.
+const SHAPE_STONES = (categories.find(c => c.slug === "engagement-rings")?.styles ?? []).map(st => ({ label: st.label, cut: cutFor(st.img), img: st.img }));
 
 const usd = (n: number | string, cur = "USD") => new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(+n);
 const csv = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
@@ -85,16 +91,52 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
   return (
     <section className="grid-wrap" id={fancy ? "settings" : "results"} aria-label="The collection">
       <div className="wrap" ref={wrap}>
-        <div className="rf-bar">
+        {/* Engagement rings, 2026-12-20: three open rows (Shape, Metal, Setting) in place of the Metal / Shape / Style drop-down chips,
+            chosen on /lab/rings-filters.html as "1 · Three open rows", stones "Clean white", nothing behind the stone.
+            The chips are still below for the Fancy colors page, and Price stays a chip here. */}
+        {!fancy && (
+          <div className="rfx">
+            <div className="rfx-blk">
+              <p className="rfx-lbl"><span>Shape</span><u>{shapes.length ? `${shapes.length} chosen` : "Any"}</u></p>
+              <div className={`rfx-stones${shapes.length ? " any-on" : ""}`}>
+                {SHAPE_STONES.map(st => (
+                  <button key={st.label} type="button" className={`rfx-st${shapes.includes(st.label) ? " on" : ""}`} aria-pressed={shapes.includes(st.label)} onClick={() => toggle("style", shapes, st.label)}>
+                    <span className="rfx-im">{st.cut
+                      ? <Image src={st.cut.src} alt="" fill sizes={`${Math.ceil(86 * st.cut.s)}px`} quality={78} style={{ "--s": st.cut.s, "--tx": `${st.cut.x}%`, "--ty": `${st.cut.y}%` } as React.CSSProperties} />
+                      : <Image src={st.img} alt="" fill sizes="86px" quality={78} />}</span>
+                    <b>{st.label}</b>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="rfx-blk">
+              <p className="rfx-lbl"><span>Metal</span><u>{metals.length ? `${metals.length} chosen` : "Any"}</u></p>
+              <div className="rfx-row">
+                {[...RING_METALS].sort((a, b) => ["Yellow gold", "White gold", "Rose gold", "Platinum", "Silver"].indexOf(a.label) - ["Yellow gold", "White gold", "Rose gold", "Platinum", "Silver"].indexOf(b.label)).map(m => (
+                  <button key={m.label} type="button" className={`rfx-mt${metals.includes(m.label) ? " on" : ""}`} aria-pressed={metals.includes(m.label)} onClick={() => toggle("metal", metals, m.label)}><i style={{ "--m": m.color } as React.CSSProperties} />{m.label}</button>
+                ))}
+              </div>
+            </div>
+            <div className="rfx-blk">
+              <p className="rfx-lbl"><span>Setting</span><u>{styles.length ? `${styles.length} chosen` : "Any"}</u></p>
+              <div className="rfx-row">
+                {RING_STYLES.map(st => (
+                  <button key={st.label} type="button" className={`rfx-pl${styles.includes(st.label) ? " on" : ""}`} aria-pressed={styles.includes(st.label)} onClick={() => toggle("look", styles, st.label)}>{st.label}</button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+        <div className={`rf-bar${fancy ? "" : " rfx-on"}`}>
           {fancy && chip("color", "Stone", sp.get("color") || "Any", <div className="rf-sws">{STONE_COLORS.map(c => (
             <button key={c} type="button" className="rf-swl" aria-pressed={sp.get("color") === c} onClick={() => set({ color: sp.get("color") === c ? null : c })}>
               <span className={`rf-sw${sp.get("color") === c ? " on" : ""}`}>{swatches[c] ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={swatches[c]} alt="" referrerPolicy="no-referrer" className="rp-sw-img" /> : <i />}</span>{c}</button>))}</div>)}
           {fancy && types.length > 0 && chip("type", "Jewelry", type || "All", <div className="rf-pills">{types.map(t => <button key={t} type="button" className={`rf-pill${type === t ? " on" : ""}`} aria-pressed={type === t} onClick={() => set({ type: type === t ? null : t })}>{t}</button>)}</div>)}
-          {chip("metal", "Metal", lab(metals), <div className="rf-sws">{RING_METALS.map(m => (
+          {fancy && chip("metal", "Metal", lab(metals), <div className="rf-sws">{RING_METALS.map(m => (
             <button key={m.label} type="button" className="rf-swl" aria-pressed={metals.includes(m.label)} onClick={() => toggle("metal", metals, m.label)}>
               <span className={`rf-sw${metals.includes(m.label) ? " on" : ""}`}><i style={{ background: m.color }} /></span>{m.label.replace(" gold", "")}</button>))}</div>)}
-          {chip("shape", "Shape", lab(shapes), <div className="rf-pills">{RING_SHAPES.map(s => <button key={s} type="button" className={`rf-pill${shapes.includes(s) ? " on" : ""}`} aria-pressed={shapes.includes(s)} onClick={() => toggle("style", shapes, s)}>{s}</button>)}</div>)}
-          {chip("style", "Style", lab(styles), <div>{RING_STYLES.map(s => (
+          {fancy && chip("shape", "Shape", lab(shapes), <div className="rf-pills">{RING_SHAPES.map(s => <button key={s} type="button" className={`rf-pill${shapes.includes(s) ? " on" : ""}`} aria-pressed={shapes.includes(s)} onClick={() => toggle("style", shapes, s)}>{s}</button>)}</div>)}
+          {fancy && chip("style", "Style", lab(styles), <div>{RING_STYLES.map(s => (
             <label key={s.label} className="rf-chk"><input type="checkbox" checked={styles.includes(s.label)} onChange={() => toggle("look", styles, s.label)} />{s.label}</label>))}</div>)}
           {chip("price", "Price", priceOn ? `${usd(pmin)}–${pmax >= RING_PRICE.max ? usd(RING_PRICE.max) + "+" : usd(pmax)}` : "Any", (
             <div className="rf-rgw"><div className="rf-rg">
