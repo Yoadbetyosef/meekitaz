@@ -75,7 +75,7 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
         <b>{title}</b>
         {metals.length > 1 && (
           <span className="pc-metals" aria-label="Metal" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
-            {metals.map(v => <i key={v.metal} className={v.metal === metal ? "on" : ""} style={{ "--lc": METAL_LINE[v.metal] || "#B3B8C0" } as React.CSSProperties} title={v.metal} onClick={e => { e.preventDefault(); e.stopPropagation(); setMetal(v.metal); setBase(v.metal); setSeg(-1); setHeld(true); setOnModel(false); }} />)}
+            {metals.map(v => <i key={v.metal} className={v.metal === metal ? "on" : ""} style={{ "--lc": METAL_LINE[v.metal] || "#B3B8C0" } as React.CSSProperties} title={v.metal} onClick={e => { e.preventDefault(); e.stopPropagation(); setMetal(v.metal); setSeg(-1); setHeld(true); setOnModel(false); }} />)}
           </span>
         )}
         {sub && <span className="pc3-sub">{sub}</span>}
