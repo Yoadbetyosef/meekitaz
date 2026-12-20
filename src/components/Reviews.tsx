@@ -19,7 +19,7 @@ export default function Reviews() {
           ))}
         </div>
       </div>
-      <div className="rvf-head"><div className="rvf-sum"><Stars /><span>Reviews</span></div><h2>Worn lightly, loved loudly</h2></div>
+      <div className="rvf-head"><div className="rvf-sum"><Stars /><span className="rvf-tag">Reviews</span></div><h2>Worn lightly, loved loudly</h2></div>
       {/* 2026-12-19 night: "6 · Two moving rows" from /lab/reviews-ways.html: text cards with a small round face, in two rows that drift
           in opposite directions. The row of photo cards before this is kept whole in Reviews.cards.old.tsx.txt. */}
       <div className="rvm">

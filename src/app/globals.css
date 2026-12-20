@@ -3880,3 +3880,18 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 /* 2026-12-19 night: the end of the site sits on his main colour, the pale butter of the campaign lettering (#F6F2CD). Delete to go back to white. */
 .mkfoot.f3{--hush-bg:#F6F2CD;background:#F6F2CD}
 .mkfoot.f3 .f3-field{background:rgba(255,255,255,.55)}
+
+/* ===== Touches of the main colour, the pale butter #F6F2CD (approved 2026-12-19 night on /lab/butter.html:
+   Menu "Marks the active link", Opening "Both", Buttons as now, Ovals "Filled", Grounds as now; the end of the site already sits on it).
+   Delete this block to take the touches off. ===== */
+:root{--butter:#F6F2CD}
+/* opening: the words in the colour, the oval filled with it */
+.hc-open.film-camp{color:var(--butter)}
+.hc-open.film-camp .hc-open-eb span{background:var(--butter);border-color:var(--butter);color:#1E1C1B;text-shadow:none}
+/* ovals filled */
+.abl-end{background:var(--butter);border-color:var(--butter)}
+.flc-eb{background:var(--butter);border-color:var(--butter)}
+.rvf-tag{background:var(--butter);border-radius:999px;padding:.35em .9em}
+/* top bar: the colour marks the page you are on and the link under the pointer */
+.crb-link.on,.crb-link:hover{background:var(--butter);color:#1E1C1B}
+.crb.clear .crb-link.on,.crb.clear .crb-link:hover{background:none;color:inherit;box-shadow:inset 0 -1px 0 var(--butter);border-radius:0}

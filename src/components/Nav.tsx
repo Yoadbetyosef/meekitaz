@@ -43,7 +43,7 @@ export default function Nav() {
       <nav className={`crb${clear ? " clear" : ""}${open ? " open" : ""}`} aria-label="Main">
         <Link href="/" className="crb-logo" aria-label="Carat Reign, home"><Logo className="crb-logo-svg" /></Link>
         <div className="crb-mid">
-          {BAR_LINKS.map(l => <Link key={l.href} href={l.href} className="crb-link">{l.label}</Link>)}
+          {BAR_LINKS.map(l => { const on = pathname === l.href || pathname.startsWith(l.href + "/"); return <Link key={l.href} href={l.href} className={`crb-link${on ? " on" : ""}`} aria-current={on ? "page" : undefined}>{l.label}</Link>; })}
           <button className="crb-all" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}>
             <span className="crb-all-d">{open ? "Close" : "All categories"}</span><span className="crb-all-m">{open ? "Close" : "Shop"}</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
