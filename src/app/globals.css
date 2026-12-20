@@ -3819,3 +3819,6 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .fc3-cap b{font-size:clamp(15px,1.3vw,20px);line-height:1.3;letter-spacing:-.01em}
 .fc3-cap i{background:none;color:#fff;padding:0 0 3px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.7);font-size:11px;letter-spacing:.095em;box-shadow:none}
 @media(max-width:767px){.fc3-cap b{font-size:16px}.fc3-cap i{font-size:11px}}
+
+/* Home opening: the campaign film (2026-12-19 night) keeps the laughing film's layout; the picture is centred, not pinned to the bottom */
+.hc-open.film-camp video{object-position:50% 50%}

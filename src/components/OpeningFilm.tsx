@@ -15,7 +15,9 @@ const STILLS = {
 // 2026-12-19 (later): the laughing film opens the page now, "As filmed, Centred, Soft shade": she fills the screen in the middle and the words sit
 // on her in white, small and low. To go back to the hand portrait set STILL to "hand"; FILM is only used while STILL is null.
 const STILL = null as keyof typeof STILLS | null;
-const FILM = { cls: "film-laugh", d: "/media/hercarats/opening-laugh.mp4", m: "/media/hercarats/opening-laugh.mp4", poster: "/media/hercarats/opening-laugh-poster.webp" };
+// 2026-12-19 night: his campaign film (black top, jeans, the chair, the ring close-up) opens the home page. The laughing film before it is the line below:
+// const FILM = { cls: "film-laugh", d: "/media/hercarats/opening-laugh.mp4", m: "/media/hercarats/opening-laugh.mp4", poster: "/media/hercarats/opening-laugh-poster.webp" };
+const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaign.mp4", m: "/media/hercarats/opening-campaign.mp4", poster: "/media/hercarats/opening-campaign-poster.webp" };
 // the brand film that was here before: { cls: "", d: "/media/hercarats/opening.mp4", m: "/media/hercarats/opening-720.mp4", poster: "/media/hercarats/opening-poster.jpg" }
 
 export default function OpeningFilm() {
