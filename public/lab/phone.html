@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · The home page on a phone, and phone design options</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#fff;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;gap:48px}
+.phone{width:390px;height:min(844px,calc(100vh - 100px));border-radius:46px;overflow:hidden;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6);background:#fff;flex:none}
+.phone iframe{width:100%;height:100%;border:0;display:block}
+.note{max-width:300px;font-size:15px;line-height:1.45;opacity:.7}
+.note b{font-weight:400;opacity:1;color:#F6F2CD}
+@media(max-width:900px){.note{display:none}}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;font-size:13px;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.08)}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back"><div class="phone"><iframe id="f" src="/" title="Carat Reign on a phone"></iframe></div>
+<p class="note">This is the real home page at phone width, you can scroll and tap inside it.<br><br><b>"As now"</b> on every switch below shows the site exactly as it is today. The other choices are ideas for the phone only; nothing on the site changes until you pick.</p></div>
+<div class="bar0">
+  <div class="grp" data-g="n"><b>Categories</b><button data-v="1">As now</button><button data-v="2">Row under the bar</button><button data-v="3">Ice bar at the bottom</button></div>
+  <div class="grp" data-g="p"><b>Photos</b><button data-v="1">As now</button><button data-v="2">Edge to edge</button></div>
+  <div class="grp" data-g="c"><b>Fancy colors</b><button data-v="1">As now</button><button data-v="2">Swipe sideways</button></div>
+  <div class="grp" data-g="o"><b>One of One</b><button data-v="1">As now</button><button data-v="2">Swipe sideways</button></div>
+  <div class="grp" data-g="t"><b>Type</b><button data-v="1">As now</button><button data-v="2">A little bigger</button></div>
+  <div class="grp" data-g="b"><b>Button</b><button data-v="1">As now</button><button data-v="2">Shop button stays at the bottom</button></div>
+  <div class="grp" data-g="j"><b>Go to</b><button data-v="top">Top</button><button data-v="sh3">Photo</button><button data-v="fc3">Fancy</button><button data-v="oo1">One of One</button><button data-v="rvf">Reviews</button><button data-v="pc1">Showroom</button><button data-v="end">End</button></div>
+</div>
+<script>
+var f=document.getElementById('f'),st={n:'1',p:'1',c:'1',o:'1',t:'1',b:'1',j:'top'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+var CSS=`
+.fs-dim,.fs-pos{display:none!important}
+/* categories row under the bar */
+.lab-chips{display:none;position:fixed;z-index:59;left:0;right:0;top:60px;gap:6px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid rgba(30,28,27,.06)}
+.lab-chips::-webkit-scrollbar{display:none}
+.lab-chips a{flex:none;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#1E1C1B;text-decoration:none;padding:.7em 1.1em;border-radius:999px;border:1px solid rgba(30,28,27,.16);background:rgba(255,255,255,.6);white-space:nowrap}
+.lab-chips a:first-child{background:#F6F2CD;border-color:#F6F2CD}
+html.n2 .lab-chips{display:flex}
+/* ice bar at the bottom */
+.lab-dock{display:none;position:fixed;z-index:61;left:10px;right:10px;bottom:10px;height:58px;border-radius:999px;align-items:center;justify-content:space-around;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 34px rgba(40,50,70,.18)}
+.lab-dock a{font-family:var(--f-body);font-size:10.5px;letter-spacing:.095em;text-transform:uppercase;color:#1E1C1B;text-decoration:none;padding:12px 10px}
+.lab-dock a.m{background:#1E1C1B;color:#fff;border-radius:999px;padding:12px 18px}
+html.n3 .lab-dock{display:flex}
+html.n3 .fs-stk,html.n3 .mia-launch{bottom:80px!important}
+html.n3 .crb .crb-all{display:none!important}
+/* photos edge to edge */
+html.p2 .sh3{padding-left:0!important;padding-right:0!important}html.p2 .sh3-ph{border-radius:0!important}
+html.p2 .fc3{padding-left:0!important;padding-right:0!important}html.p2 .fc3-ph{border-radius:0!important}html.p2 .fc3-row{gap:4px!important}
+html.p2 .pc1 .wrap{padding:0!important}html.p2 .pc1 .pc-img{border-radius:0!important}html.p2 .pc1 .pc-body{padding:0 16px!important}
+html.p2 .rvf-fm{border-radius:0!important}
+/* fancy colors: swipe */
+html.c2 .fc3-row{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;margin-left:-16px;margin-right:-16px;padding:0 16px;scrollbar-width:none}
+html.c2 .fc3-row::-webkit-scrollbar{display:none}
+html.c2 .fc3-card{flex:0 0 78%;scroll-snap-align:center}
+/* one of one: swipe */
+html.o2 .oo1-zone{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin:0 -16px!important;padding:0 16px;scrollbar-width:none}
+html.o2 .oo1-zone::-webkit-scrollbar{display:none}
+html.o2 .oo1-p{flex:0 0 62%;scroll-snap-align:center}
+/* type a little bigger */
+html.t2 .hc-open.film-laugh .hc-open-copy h1{font-size:26px!important}
+html.t2 .hc-open.film-laugh .hc-open-body{font-size:15px!important}
+html.t2 .abl-line{font-size:32px!important}html.t2 .abl-para{font-size:15px!important}
+html.t2 .fc3-cap b{font-size:20px!important}
+html.t2 .oo1-copy h2,html.t2 .rvf-head h2,html.t2 .fc3-head h2,html.t2 .pc1 .pc-body h2{font-size:28px!important}
+html.t2 .rvm-c p{font-size:16px!important}
+/* shop button stays at the bottom */
+.lab-cta{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:14px;font-family:var(--f-body);font-size:12.5px;text-transform:uppercase;letter-spacing:-.01em;color:#1E1C1B;text-decoration:none;white-space:nowrap;border-radius:999px;padding:1.05em 1.6em;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(22px) saturate(1.35);backdrop-filter:blur(22px) saturate(1.35);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 34px rgba(40,50,70,.18)}
+html.b2 .lab-cta{display:inline-flex}
+html.b2 .fs-stk{display:none!important}
+html.b2.n3 .lab-cta{bottom:78px}
+`;
+function ready(){try{return f.contentDocument&&f.contentDocument.body&&f.contentDocument.querySelector('.crb')}catch(e){return null}}
+function inject(){var d=f.contentDocument;if(d.getElementById('lab-css'))return;
+  var s=d.createElement('style');s.id='lab-css';s.textContent=CSS;d.head.appendChild(s);
+  var cats=[["Engagement rings","/engagement-rings"],["Earrings","/earrings"],["Necklaces","/necklaces"],["Bracelets","/bracelets"],["Bands","/bands"],["Fancy colors","/fancy-colors"],["One of One","/one-of-one"]];
+  var c=d.createElement('nav');c.className='lab-chips';c.innerHTML=cats.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join('');d.body.appendChild(c);
+  var k=d.createElement('nav');k.className='lab-dock';k.innerHTML='<a class="m" href="/engagement-rings">Shop</a><a href="/one-of-one">One of One</a><a href="/#reviews">Reviews</a><a href="/#contact">Showroom</a>';d.body.appendChild(k);
+  var a=d.createElement('a');a.className='lab-cta';a.href='/engagement-rings';a.textContent='Shop engagement rings →';d.body.appendChild(a)}
+function apply(k){document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  if(!ready())return;inject();var d=f.contentDocument,h=d.documentElement;
+  ['n','p','c','o','t','b'].forEach(function(x){['1','2','3'].forEach(function(v){h.classList.toggle(x+v,st[x]===v)})});
+  var go=k==='j'?st.j:k==='c'?'fc3':k==='o'?'oo1':k==='p'?'sh3':null;
+  if(go){var w=f.contentWindow;if(go==='top')w.scrollTo(0,0);else if(go==='end')w.scrollTo(0,h.scrollHeight);else{var e=d.querySelector('.'+go);if(e){var t=0;while(e){t+=e.offsetTop;e=e.offsetParent}w.scrollTo(0,t-70)}}}}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.g;st[k]=b.dataset.v;apply(k)})});
+f.addEventListener('load',function(){var n=0,t=setInterval(function(){if(ready()||n++>40){clearInterval(t);apply('init')}},250)});
+apply('init');
+</script></body></html>
