@@ -17,7 +17,7 @@ const STILLS = {
 const STILL = null as keyof typeof STILLS | null;
 // 2026-12-19 night: his campaign film (black top, jeans, the chair, the ring close-up) opens the home page. The laughing film before it is the line below:
 // const FILM = { cls: "film-laugh", d: "/media/hercarats/opening-laugh.mp4", m: "/media/hercarats/opening-laugh.mp4", poster: "/media/hercarats/opening-laugh-poster.webp" };
-const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaign.mp4", m: "/media/hercarats/opening-campaign.mp4", poster: "/media/hercarats/opening-campaign-poster.webp" };
+const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaign.mp4", m: "/media/hercarats/opening-campaign-m.mp4", poster: "/media/hercarats/opening-campaign-poster.webp", posterM: "/media/hercarats/opening-campaign-m-poster.webp" }; // phones get his vertical cut of the same film
 // the brand film that was here before: { cls: "", d: "/media/hercarats/opening.mp4", m: "/media/hercarats/opening-720.mp4", poster: "/media/hercarats/opening-poster.jpg" }
 
 export default function OpeningFilm() {
@@ -25,7 +25,9 @@ export default function OpeningFilm() {
   useEffect(() => {
     const el = v.current; if (!el) return;
     el.muted = true; // React drops the attribute; without it phones refuse to autoplay
-    el.src = window.matchMedia("(max-width:767px)").matches ? FILM.m : FILM.d;
+    const phone = window.matchMedia("(max-width:767px)").matches;
+    if (phone && "posterM" in FILM) el.poster = FILM.posterM;
+    el.src = phone ? FILM.m : FILM.d;
     el.play().catch(() => {});
   }, []);
   return (
