@@ -1,32 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categories, hushCard } from "@/lib/data";
+import { categories } from "@/lib/data";
 import { legalLinks } from "@/lib/legal";
 import FooterFx from "./FooterFx";
+import FooterSignup from "./FooterSignup";
 import Logo from "./Logo";
 
-/** The closing: an all-pink footer revealed under the page. She rises from behind the giant wordmark. */
+/** The closing of the site, "3 · White, giant name" (approved 2026-12-19 night on /lab/footer-new.html) with an email sign-up for offers and updates:
+    a clean white footer, the close-up with the ring as a small card beside the line and the button, the sign-up under them, three columns of links,
+    and the Carat Reign name across the full width at the bottom. It is still revealed under the page as the page lifts (FooterFx).
+    The pink footer before it ("Shhh.", the woman with the scarf behind the giant white name) is kept whole in Footer.pink.old.tsx.txt; its styles are still in globals.css. */
 export default function Footer() {
   return (
-    <footer className="mkfoot" id="mkfoot">
+    <footer className="mkfoot f3" id="mkfoot">
       <div className="mkfoot-in" id="mkfoot-in">
-        <div className="foot-mark" aria-hidden="true" />
-        <div className="hush-ph"><Image src={hushCard.img} alt="A woman with a finger to her lips, wearing yellow cushion diamond studs, a tennis necklace and an oval diamond ring" fill sizes="(max-width:767px) 130vw, 40vw" quality={80} /></div>
-        <section className="hush" aria-label="Quiet flex">
-          <h2>Shhh.</h2>
-          <p>Serious diamonds, worn lightly.</p>
-          <Link href={hushCard.href} className="hush-cta">{hushCard.cta}</Link>
-        </section>
-        <div className="foot-giant" aria-hidden="true"><Logo className="foot-logo" /></div>
-        <div className="mkf-under">
-          <nav className="mkf-l" aria-label="Shop">{categories.filter(c => c.slug !== "diamonds" /* 2026-12-19: Diamonds is no longer shown as a category */).map(c => <Link key={c.slug} href={`/${c.slug}`}>{c.nav}</Link>)}</nav>
-          <p className="mkf-base">&copy; {new Date().getFullYear()} Carat Reign &middot; New York</p>
-          <div className="mkf-r">
-            <nav aria-label="House">{/* 2026-12-19: House codes is off the home page: <Link href="/#codes">House codes</Link> */}<Link href="/#reviews">Reviews</Link><Link href="/#contact">Private clients</Link></nav>
-            <nav aria-label="Contact"><a href="mailto:sales@meekitaz.com">sales@meekitaz.com</a><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></nav>
-            <nav aria-label="Legal">{legalLinks.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>
+        <div className="f3-up">
+          <div className="f3-l">
+            <div className="f3-rw">
+              <div className="f3-ph"><Image src="/media/hercarats/footer-ring.webp" alt="An emerald-cut diamond ring and a diamond stud" fill sizes="220px" quality={78} /></div>
+              <div className="f3-say"><p>Serious diamonds,<br />worn lightly.</p><Link href="/engagement-rings" className="f3-btn">Shop the collection <span aria-hidden="true">&rarr;</span></Link></div>
+            </div>
+            <FooterSignup />
+          </div>
+          <div className="f3-cols">
+            <nav aria-label="Shop"><b>Shop</b>{categories.filter(c => c.slug !== "diamonds").map(c => <Link key={c.slug} href={`/${c.slug}`}>{c.nav}</Link>)}</nav>
+            <nav aria-label="House"><b>House</b><Link href="/#reviews">Reviews</Link><Link href="/#contact">Private clients</Link><a href="mailto:sales@meekitaz.com">sales@meekitaz.com</a><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></nav>
+            <nav aria-label="Help"><b>Help</b>{legalLinks.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>
           </div>
         </div>
+        <div className="f3-giant" aria-hidden="true"><Logo className="f3-logo" /></div>
+        <div className="f3-base"><span>&copy; {new Date().getFullYear()} Carat Reign &middot; New York</span><span>Lab-grown diamonds, graded by IGI or GIA</span></div>
       </div>
       <FooterFx />
     </footer>
