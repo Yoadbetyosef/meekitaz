@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Films of the rings with the reviews</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#F3F1F3;container-type:size;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.prev{height:14cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#fff;background:#000;border-radius:0 0 34px 34px}
+.next{height:22cqh;display:grid;place-items:center;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.45}
+.sec{display:flex;flex-direction:column;gap:clamp(36px,7cqh,72px);padding:clamp(40px,8cqh,90px) 0;background:var(--g)}
+.stage[data-g="p"] .sec{--g:#F3F1F3}.stage[data-g="w"] .sec{--g:#fff}
+.stage[data-g="f"] .sec{--g:linear-gradient(180deg,#F3F1F3 0%,#fff 38%,#fff 62%,#F3F1F3 100%)}
+.stage[data-g="s"] .sec{--g:linear-gradient(180deg,#F3F1F3 0%,#DCE7F6 50%,#F3F1F3 100%)}
+.stage[data-g="n"] .sec{--g:linear-gradient(180deg,#F3F1F3 0%,#E3F1E8 50%,#F3F1F3 100%)}
+.stage[data-o="b"] .sec{flex-direction:column-reverse}
+/* the films: one row of tall cards, edge to edge */
+.films{display:flex;gap:clamp(8px,1cqw,14px);padding:0;overflow:hidden}
+.fm{flex:1 0 0;min-width:0;aspect-ratio:9/14;border-radius:10px;overflow:hidden;background:#222}
+.fm video{width:100%;height:100%;object-fit:cover;display:block}
+.stage[data-f="6"] .fm:nth-child(7){display:none}
+.stage[data-f="5"] .fm:nth-child(n+6){display:none}
+.stage[data-f="5"] .films,.stage[data-f="6"] .films,.stage[data-f="7"] .films{margin:0 calc(-1*clamp(20px,4cqw,60px))}
+.stage[data-f="m"] .films{width:max-content;animation:mv 46s linear infinite}
+.stage[data-f="m"] .fm{flex:0 0 clamp(170px,17cqw,260px)}
+@keyframes mv{to{transform:translateX(-50%)}}
+.fwrap{overflow:hidden}
+/* the reviews */
+.revs{display:flex;flex-direction:column;align-items:center;gap:clamp(22px,4cqh,40px)}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
+.lab{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.6;margin:0}
+.head h2{margin:0;font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em}
+.sum{display:none;align-items:center;gap:10px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.sum i{font-style:normal;font-size:17px;letter-spacing:2px;color:var(--star)}
+.stage[data-h="s"] .sum{display:flex}.stage[data-h="s"] .lab{display:none}
+.stage{--star:#1E1C1B}.stage[data-c="g"]{--star:#1FA36B}.stage[data-c="y"]{--star:#E0B43A}
+.track{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;width:100%;padding:0 clamp(20px,6cqw,110px);scroll-snap-type:x mandatory}
+.track::-webkit-scrollbar{display:none}
+.rv{flex:0 0 min(300px,78cqw);background:#fff;border-radius:10px;overflow:hidden;scroll-snap-align:center}
+.rv-img{position:relative;aspect-ratio:4/3;background:#e7e3e2}.rv-img img{width:100%;height:100%;object-fit:cover;display:block}
+.rv-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.st{color:var(--star);letter-spacing:2px;font-size:14px}
+.rv p{margin:0;font-size:15px;line-height:1.4;letter-spacing:-.01em}
+.who{display:flex;flex-wrap:wrap;gap:4px 8px;font-family:"DMMono",monospace;font-size:10.5px;letter-spacing:.095em;text-transform:uppercase}
+.who span,.who em{font-style:normal;opacity:.55}
+.stage[data-r="t"] .rv-img{display:none}
+.stage[data-r="t"] .rv{flex-basis:min(340px,80cqw);background:rgba(255,255,255,.7);border:1px solid rgba(30,28,27,.08)}
+.phone .fm{flex:0 0 46cqw!important}.phone .films{margin:0!important;overflow-x:auto;scrollbar-width:none;padding:0 16px}
+.phone .stage[data-f="m"] .films{padding:0}
+.phone .fm:nth-child(n){display:block!important}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F7E9A8;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back" id="back"><div class="stage" id="stage">
+  <div class="prev">The black screen with Ready to ship ends here</div>
+  <section class="sec">
+    <div class="fwrap"><div class="films" id="films"><div class="fm"><video src="/media/hercarats/hand-1.mp4" poster="/media/hercarats/hand-1.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="fm"><video src="/media/hercarats/hand-2.mp4" poster="/media/hercarats/hand-2.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="fm"><video src="/media/hercarats/hand-3.mp4" poster="/media/hercarats/hand-3.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="fm"><video src="/media/hercarats/hand-4.mp4" poster="/media/hercarats/hand-4.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="fm"><video src="/media/hercarats/hand-5.mp4" poster="/media/hercarats/hand-5.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="fm"><video src="/media/hercarats/hand-6.mp4" poster="/media/hercarats/hand-6.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="fm"><video src="/media/hercarats/hand-7.mp4" poster="/media/hercarats/hand-7.jpg" muted loop playsinline autoplay preload="metadata"></video></div></div></div>
+    <div class="revs">
+      <div class="head"><p class="lab">Reviews</p><div class="sum"><i>★★★★★</i><span>Reviews</span></div><h2>Worn lightly, loved loudly</h2></div>
+      <div class="track"><article class="rv"><div class="rv-img"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001053_3a3ed097-1610-49b4-94d0-5dc1cb932b9d.png&w=640&q=70" alt=""></div><div class="rv-body"><div class="st">★★★★★</div><p>“Wore them to brunch the day they arrived and haven't taken them off since. They look like they cost triple.”</p><div class="who"><b>Maya R.</b><span>Brooklyn, NY</span><em>The Two Carat studs</em></div></div></article><article class="rv"><div class="rv-img"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_002216_6f6c38c2-f33f-4e6a-8855-f453f15f8355.png&w=640&q=70" alt=""></div><div class="rv-body"><div class="st">★★★★★</div><p>“She said yes before I finished the sentence. The stone is unreal in person, way bigger than I expected for the price.”</p><div class="who"><b>Daniel K.</b><span>Hoboken, NJ</span><em>The Oval, 2 ct</em></div></div></article><article class="rv"><div class="rv-img"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001201_cc7c6085-9c60-4523-a56a-045684fb400b.png&w=640&q=70" alt=""></div><div class="rv-body"><div class="st">★★★★★</div><p>“Old-money look without the old-money receipt. Three people asked where it's from at one dinner.”</p><div class="who"><b>Sophie L.</b><span>Upper East Side, NY</span><em>The Classic Tennis necklace</em></div></div></article><article class="rv"><div class="rv-img"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001110_a4a90202-8031-4f61-90c2-747ce8110875.png&w=640&q=70" alt=""></div><div class="rv-body"><div class="st">★★★★★</div><p>“I stack two every day with a t-shirt. They catch light like crazy and nobody believes they're lab-grown.”</p><div class="who"><b>Amara O.</b><span>Miami, FL</span><em>The Stack set</em></div></div></article><article class="rv"><div class="rv-img"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001116_00807b91-668b-4b38-a4f6-8860ddabfba5.png&w=640&q=70" alt=""></div><div class="rv-body"><div class="st">★★★★★</div><p>“Did the Zoom consult from my couch, picked the stone with the IGI cert on screen. Zero pressure, zero regrets.”</p><div class="who"><b>Kevin T.</b><span>Jersey City, NJ</span><em>The Antique Cushion</em></div></div></article><article class="rv"><div class="rv-img"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001121_c63ff674-bec5-48e9-9a0a-d9b1bee9ec30.png&w=640&q=70" alt=""></div><div class="rv-body"><div class="st">★★★★★</div><p>“I wanted something quiet next to my engagement ring. This is exactly that. Perfectly even, perfectly sharp.”</p><div class="who"><b>Valentina M.</b><span>Greenwich, CT</span><em>The Emerald Eternity</em></div></div></article><article class="rv"><div class="rv-img"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001128_94c1e877-fc89-4526-9e2c-e1ef942ed1fc.png&w=640&q=70" alt=""></div><div class="rv-body"><div class="st">★★★★★</div><p>“Bought it for myself. Best decision of the summer. Thin, serious, and I forget it's on.”</p><div class="who"><b>Jonah B.</b><span>Los Angeles, CA</span><em>The Classic Tennis bracelet</em></div></div></article><article class="rv"><div class="rv-img"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001134_cd1dc866-dc32-4f4b-869a-f61beae6ba7d.png&w=640&q=70" alt=""></div><div class="rv-body"><div class="st">★★★★★</div><p>“Sunday-morning earrings. That's the whole review.”</p><div class="who"><b>Claire H.</b><span>Boston, MA</span><em>The Pear Drops</em></div></div></article></div>
+    </div>
+  </section>
+  <div class="next">Private clients comes here</div>
+</div></div>
+<div class="bar0">
+  <div class="grp" data-g="o"><b>Order</b><button data-v="a">Films above</button><button data-v="b">Films below</button></div>
+  <div class="grp" data-g="f"><b>Films</b><button data-v="6">Six in a row</button><button data-v="5">Five, bigger</button><button data-v="7">Seven</button><button data-v="m">Moving row</button></div>
+  <div class="grp" data-g="g"><b>Ground</b><button data-v="p">Page grey</button><button data-v="w">White</button><button data-v="f">Fade to white</button><button data-v="s">Sky fade</button><button data-v="n">Green fade</button></div>
+  <div class="grp" data-g="h"><b>Heading</b><button data-v="l">Label</button><button data-v="s">Stars</button></div>
+  <div class="grp" data-g="c"><b>Stars</b><button data-v="k">Ink</button><button data-v="g">Green</button><button data-v="y">Gold</button></div>
+  <div class="grp" data-g="r"><b>Cards</b><button data-v="p">With photo</button><button data-v="t">Text only</button></div>
+  <div class="grp" data-g="v"><b>View</b><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var stage=document.getElementById('stage'),back=document.getElementById('back'),films=document.getElementById('films'),orig=films.innerHTML,st={o:'a',f:'6',g:'f',h:'s',c:'g',r:'p',v:'d'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){['o','f','g','h','c','r'].forEach(function(k){stage.dataset[k]=st[k]});back.classList.toggle('phone',st.v==='p');
+  var want=st.f==='m'?orig+orig:orig;if(films.dataset.m!==st.f){films.innerHTML=want;films.dataset.m=st.f;films.querySelectorAll('video').forEach(function(v){v.play().catch(function(){})})}
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  stage.scrollTop=stage.querySelector('.sec').offsetTop-20}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+setTimeout(apply,60);
+</script></body></html>
