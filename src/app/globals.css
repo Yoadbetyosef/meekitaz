@@ -4007,3 +4007,4 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .pc2-bars i{flex:1;height:2px;border-radius:2px;background:rgba(30,28,27,.18)}.pc2-bars i.on{background:#1E1C1B}
 @media(hover:hover) and (min-width:768px){.pc2-bars{display:flex}.pcard.pc2:hover .pc2-bars{opacity:1}}
 @media(max-width:767px){.pcard.pc2 .pc-wish,.pcard.pc2 .pcard-img:has(.pc2-tag) .pc-wish{top:8px;right:8px}}
+.pcard.pc2 .pcard-img.has-model.on-model .pcard-model{opacity:1!important}
