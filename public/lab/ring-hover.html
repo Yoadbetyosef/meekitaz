@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Ring cards: what happens when the pointer is on a ring</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;background:#fff;container-type:size;scrollbar-width:none;--b:#F6F2CD;--ink:#1E1C1B}
+.mono{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.pad{padding:clamp(22px,4cqh,40px) clamp(18px,3.75cqw,48px) 80px}
+.hd{display:flex;justify-content:space-between;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid rgba(30,28,27,.1);opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px clamp(12px,1.6cqw,22px)}
+.card{min-width:0;cursor:pointer}
+.ph{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgba(30,28,27,.08)}
+.ph .im{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .3s}
+.ph .im.on{opacity:1}.ph .im.r{object-fit:contain}.ph .im.w{object-fit:cover}
+.sale{position:absolute;left:12px;top:12px;z-index:3;border-radius:999px;padding:.5em .95em;background:var(--b)}
+.best{position:absolute;right:12px;top:12px;z-index:3;padding:.5em .8em;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(30,28,27,.1)}
+.heart{position:absolute;z-index:6;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.8);border:1px solid rgba(30,28,27,.1);display:grid;place-items:center;transition:.25s}
+.heart svg{width:16px;height:16px;fill:none;stroke:#1E1C1B;stroke-width:1.6}
+.heart.on svg{fill:#1E1C1B}
+.stage[data-w="t"] .heart{bottom:auto;top:48px}
+.stage[data-w="n"] .heart{position:static;width:auto;height:auto;background:none;border:0}
+.stage[data-w="h"] .heart{opacity:0}.stage[data-w="h"] .card:hover .heart{opacity:1}
+.info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding-top:12px}
+.info b{font-weight:400;font-size:17px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .r2{display:flex;gap:8px;align-items:center}
+.price{grid-column:1/-1;display:flex;gap:8px}.price s{opacity:.45}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--m) 50%,color-mix(in srgb,var(--m) 80%,#000) 100%);outline:1px solid transparent;outline-offset:2px}
+.dots i.on{outline-color:var(--ink)}
+/* 1 strip */
+.strip{position:absolute;z-index:5;left:10px;right:10px;bottom:10px;display:flex;gap:5px;padding:6px;border-radius:10px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(30,28,27,.08);opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.strip button{flex:1 1 0;max-width:56px;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#fff;outline:1px solid transparent}
+.strip button.on{outline-color:var(--ink)}.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.stage[data-h="1"] .card:hover .strip{opacity:1;transform:none;pointer-events:auto}
+.stage[data-h="1"][data-w="b"] .card:hover .heart{opacity:0}
+/* 2/3 bars */
+.bars{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;display:flex;gap:4px;opacity:0;transition:.25s}
+.bars i{flex:1;height:2px;border-radius:2px;background:rgba(30,28,27,.18)}.bars i.on{background:var(--ink)}
+.stage[data-h="2"] .card:hover .bars,.stage[data-h="3"] .card:hover .bars{opacity:1}
+.stage[data-h="2"][data-w="b"] .heart,.stage[data-h="3"][data-w="b"] .heart{bottom:24px}
+/* 4 inset */
+.inset{position:absolute;z-index:5;left:10px;bottom:10px;width:38%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;box-shadow:0 10px 30px rgba(30,28,27,.22);opacity:0;transform:translateY(10px) scale(.94);transition:.35s cubic-bezier(.2,.7,.2,1)}
+.inset img{width:100%;height:100%;object-fit:cover;display:block}
+.stage[data-h="4"] .card:hover .inset{opacity:1;transform:none}
+/* 5 worn + ice button */
+.view{position:absolute;z-index:5;left:10px;right:10px;bottom:10px;text-align:center;padding:1em;border-radius:999px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.75);opacity:0;transform:translateY(8px);transition:.3s}
+.stage[data-h="5"] .card:hover .view{opacity:1;transform:none}
+.stage[data-h="5"][data-w="b"] .card:hover .heart{opacity:0}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back"><div class="stage" id="stage"><div class="pad">
+  <div class="hd mono"><span>The collection · move the pointer over a ring</span><span>Best selling ▾</span></div>
+  <div class="grid" id="grid"></div>
+</div></div></div>
+<div class="bar0">
+  <div class="grp" data-g="h"><b>On hover</b><button data-v="1">1 · Small pictures (now)</button><button data-v="2">2 · Slide across to flip</button><button data-v="3">3 · Plays by itself</button><button data-v="4">4 · Worn photo in the corner</button><button data-v="5">5 · Worn photo + ice button</button></div>
+  <div class="grp" data-g="s"><b>Pictures</b><button data-v="a">Ring, worn, other metals</button><button data-v="b">Ring, worn</button><button data-v="c">Three metals, worn last</button></div>
+  <div class="grp" data-g="w"><b>Heart</b><button data-v="b">Bottom corner</button><button data-v="t">Under the tag</button><button data-v="n">Beside the price</button><button data-v="h">Only on hover</button></div>
+</div>
+<script>
+var P=[{"t": "Round Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_142010_b30a59bc-bee4-4d44-91a7-05ce212464c1.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-1-0.jpg%3Fv%3D1792334011%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-1-0.jpg%3Fv%3D1792334013%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-1-0.jpg%3Fv%3D1792334014%26width%3D1400&w=768&q=78"]}, {"t": "Pear Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221416_0767a063-d8e6-4f97-86c9-34798f2eda02.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-2-0.jpg%3Fv%3D1792334003%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-2-0.jpg%3Fv%3D1792334005%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-2-0.jpg%3Fv%3D1792334007%26width%3D1400&w=768&q=78"]}, {"t": "Marquise Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221415_55b90446-9c29-4ad6-9326-acf19256e96b.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-3-0.jpg%3Fv%3D1792333995%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-3-0.jpg%3Fv%3D1792333997%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-3-0.jpg%3Fv%3D1792333999%26width%3D1400&w=768&q=78"]}, {"t": "Oval Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_141732_c984632b-6a7b-4b35-aedd-311c44d127a3.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-4-0.jpg%3Fv%3D1792333987%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-4-0.jpg%3Fv%3D1792333989%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-4-0.jpg%3Fv%3D1792333990%26width%3D1400&w=768&q=78"]}, {"t": "Emerald Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_120601_03512fc5-cccc-4e9b-9a61-3a8bb0406d84.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-5-0.jpg%3Fv%3D1792333978%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-5-0.jpg%3Fv%3D1792333980%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-5-0.jpg%3Fv%3D1792333982%26width%3D1400&w=768&q=78"]}, {"t": "Cushion Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221414_0817fd86-0f2b-4717-a7f0-49533b485cd6.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-6-0.jpg%3Fv%3D1792333971%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-6-0.jpg%3Fv%3D1792333972%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-6-0.jpg%3Fv%3D1792333973%26width%3D1400&w=768&q=78"]}, {"t": "Princess Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_141732_1c3f049f-773d-4597-930e-29b6020c2fa6.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-7-0.jpg%3Fv%3D1792333958%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-7-0.jpg%3Fv%3D1792333960%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-7-0.jpg%3Fv%3D1792333962%26width%3D1400&w=768&q=78"]}, {"t": "Radiant Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_141731_37cbf6e3-c862-46e6-bdb7-d28c91149bbf.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-10-0.jpg%3Fv%3D1792333944%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-10-0-clean.jpg%3Fv%3D1793641874%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-10-0-clean.jpg%3Fv%3D1793458862%26width%3D1400&w=768&q=78"]}],MC=["#E8E8EA","#E3AE98","#E6C56B"],HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.6 7 4.6c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.7-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
+var st={h:'1',s:'a',w:'b'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function list(p){return st.s==='b'?[[p.m[0],'r'],[p.worn,'w']]:st.s==='c'?[[p.m[0],'r'],[p.m[1],'r'],[p.m[2],'r'],[p.worn,'w']]:[[p.m[0],'r'],[p.worn,'w'],[p.m[1],'r'],[p.m[2],'r']]}
+function build(){document.getElementById('grid').innerHTML=P.map(function(p,i){var L=list(p);
+  return '<div class="card" data-i="'+i+'"><div class="ph">'+L.map(function(x,k){return '<img class="im '+x[1]+(k?'':' on')+'" src="'+x[0]+'" alt="" loading="lazy">'}).join('')+'<span class="sale mono">50% off</span>'+(i<5?'<span class="best mono">Bestseller</span>':'')+(st.w==='n'?'':'<button class="heart" aria-label="Save">'+HEART+'</button>')+'<div class="strip">'+L.map(function(x,k){return '<button data-k="'+k+'" class="'+(k?'':'on')+'"><img src="'+x[0]+'" alt=""></button>'}).join('')+'</div><div class="bars">'+L.map(function(x,k){return '<i class="'+(k?'':'on')+'"></i>'}).join('')+'</div><div class="inset"><img src="'+p.worn+'" alt=""></div><span class="view mono">View ring →</span></div><div class="info"><b>'+p.t+'</b><div class="r2"><div class="dots">'+MC.map(function(c,k){return '<i class="'+(k?'':'on')+'" style="--m:'+c+'"></i>'}).join('')+'</div></div><div class="price mono"><span>From $1,089</span><s>$2,178</s>'+(st.w==='n'?'<button class="heart" style="margin-left:auto" aria-label="Save">'+HEART+'</button>':'')+'</div></div></div>'}).join('')}
+function show(c,k){c.querySelectorAll('.im').forEach(function(e,j){e.classList.toggle('on',j===k)});c.querySelectorAll('.strip button').forEach(function(e,j){e.classList.toggle('on',j===k)});c.querySelectorAll('.bars i').forEach(function(e,j){e.classList.toggle('on',j===k)})}
+var timers=new Map();
+document.addEventListener('click',function(e){var h=e.target.closest('.heart');if(h){h.classList.toggle('on');return}var t=e.target.closest('.strip button');if(t)show(t.closest('.card'),+t.dataset.k)});
+document.addEventListener('mousemove',function(e){if(st.h!=='2')return;var ph=e.target.closest('.ph');if(!ph)return;var r=ph.getBoundingClientRect(),n=ph.querySelectorAll('.im').length;show(ph.closest('.card'),Math.min(n-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*n))))});
+document.addEventListener('mouseover',function(e){var c=e.target.closest('.card');if(!c||timers.has(c))return;
+  if(st.h==='3'){var k=0,n=c.querySelectorAll('.im').length;timers.set(c,setInterval(function(){k=(k+1)%n;show(c,k)},950))}
+  if(st.h==='5'){var w=[].indexOf.call(c.querySelectorAll('.im'),c.querySelector('.im.w'));show(c,w);timers.set(c,1)}});
+document.addEventListener('mouseout',function(e){var c=e.target.closest('.card');if(!c||c.contains(e.relatedTarget))return;if(timers.has(c)){clearInterval(timers.get(c));timers.delete(c)}if(st.h!=='1')show(c,0)});
+function apply(){var s=document.getElementById('stage');s.dataset.h=st.h;s.dataset.w=st.w;build();
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})})}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+apply();
+</script></body></html>
