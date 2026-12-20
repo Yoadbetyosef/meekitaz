@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · How the rings are shown in the list</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none;--b:#F6F2CD;--ink:#1E1C1B}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.mono{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.pad{padding:clamp(22px,4cqh,40px) clamp(18px,3.75cqw,48px) 80px}
+.hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:clamp(14px,2.4cqh,22px);border-bottom:1px solid rgba(30,28,27,.1)}
+.hd span{opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:clamp(22px,3.4cqh,36px) clamp(12px,1.6cqw,22px)}
+.card{min-width:0;cursor:pointer}
+.ph{position:relative;aspect-ratio:var(--ar,4/5);border-radius:10px;overflow:hidden;background:var(--tile,#F3F1F3)}
+.ph img.main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:var(--blend,multiply);transition:opacity .35s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph img.worn{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.card:hover .ph img.main{transform:scale(1.04)}
+.stage[data-h="w"] .card:hover .ph img.worn{opacity:1}
+.sale{position:absolute;left:12px;top:12px;z-index:3;border-radius:999px;padding:.5em .95em;display:none}
+.stage[data-s="b"] .sale{display:block;background:var(--b)}
+.stage[data-s="i"] .sale{display:block;background:var(--ink);color:#fff}
+.stage[data-s="o"] .sale{display:block;border:1px solid currentColor}
+.best{position:absolute;right:12px;top:12px;z-index:3;display:none;padding:.5em .8em;border-radius:999px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8)}
+.stage[data-t="1"] .best{display:block}
+.heart{position:absolute;right:12px;top:12px;z-index:3;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;font-size:15px}
+.stage[data-t="1"] .heart{top:auto;bottom:12px}
+.thumbs{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;display:flex;gap:5px;padding:6px;border-radius:10px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.8);opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none}
+.stage[data-h="t"] .card:hover .thumbs{opacity:1;transform:none;pointer-events:auto}
+.stage[data-h="t"] .card:hover .heart{opacity:0}
+.thumbs button{flex:1;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#fff;outline:1px solid transparent}
+.thumbs button.on{outline-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.view{position:absolute;z-index:4;left:10px;right:10px;bottom:10px;text-align:center;padding:1em;border-radius:999px;background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.75);opacity:0;transform:translateY(8px);transition:.3s}
+.stage[data-h="w"] .card:hover .view{opacity:1;transform:none}
+.stage[data-h="w"] .card:hover .heart{opacity:0}
+.info{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;padding-top:12px}
+.info b{font-weight:400;font-size:clamp(14px,1.15cqw,17px);line-height:1.3;letter-spacing:-.01em}
+.stage[data-n="1"] .info b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{grid-column:1;display:flex;gap:8px;align-items:baseline}
+.price s{opacity:.45}
+.stage[data-p="0"] .price s{display:none}
+.dots{display:flex;gap:6px;align-items:center;padding-top:2px}
+.dots button{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--m) 50%,color-mix(in srgb,var(--m) 80%,#000) 100%);outline:1px solid transparent;outline-offset:2px}
+.dots button.on{outline-color:var(--ink)}
+.stage[data-c="u"] .info{grid-template-columns:1fr}.stage[data-c="u"] .dots{grid-row:3;padding-top:6px}
+.stage[data-c="n"] .dots{display:none}
+.stage[data-c="o"] .dots{position:absolute}
+.stage[data-g="w"]{--tile:#fff;--blend:normal}.stage[data-g="w"] .ph{box-shadow:inset 0 0 0 1px rgba(30,28,27,.08)}
+.stage[data-g="p"]{--tile:#F3F1F3}.stage[data-g="m"]{--tile:#F1EBE6}.stage[data-g="b"]{--tile:#FAF8E6}
+.stage[data-a="s"]{--ar:1/1}.stage[data-a="t"]{--ar:4/5}
+.phone .grid{--cols:2!important;gap:22px 10px}.phone .info{grid-template-columns:1fr}.phone .info b{font-size:14px}
+.phone .best{display:none!important}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back" id="back"><div class="stage" id="stage"><div class="pad">
+  <div class="hd mono"><span>The collection</span><span>Best selling ▾</span></div>
+  <div class="grid" id="grid"></div>
+</div></div></div>
+<div class="bar0">
+  <div class="grp" data-g="k"><b>Columns</b><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+  <div class="grp" data-g="a"><b>Tile</b><button data-v="t">Tall</button><button data-v="s">Square</button></div>
+  <div class="grp" data-g="g"><b>Tile ground</b><button data-v="p">Page grey</button><button data-v="m">Warm</button><button data-v="b">Light butter</button><button data-v="w">White, thin line</button></div>
+  <div class="grp" data-g="s"><b>Sale tag</b><button data-v="b">Butter</button><button data-v="i">Ink</button><button data-v="o">Outline</button><button data-v="n">None</button></div>
+  <div class="grp" data-g="t"><b>Bestseller tag</b><button data-v="1">On</button><button data-v="0">Off</button></div>
+  <div class="grp" data-g="h"><b>On hover</b><button data-v="t">Small pictures</button><button data-v="w">Worn photo</button><button data-v="n">Nothing</button></div>
+  <div class="grp" data-g="c"><b>Metal dots</b><button data-v="b">Beside the name</button><button data-v="u">Under the price</button><button data-v="n">None</button></div>
+  <div class="grp" data-g="p"><b>Old price</b><button data-v="1">Crossed out</button><button data-v="0">Hidden</button></div>
+  <div class="grp" data-g="n"><b>Name</b><button data-v="1">One line</button><button data-v="2">Two lines</button></div>
+  <div class="grp" data-g="v"><b>View</b><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var P=[{"t": "Round Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_142010_b30a59bc-bee4-4d44-91a7-05ce212464c1.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-1-0.jpg%3Fv%3D1792334011%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-1-0.jpg%3Fv%3D1792334013%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-1-0.jpg%3Fv%3D1792334014%26width%3D1400&w=768&q=78"]}, {"t": "Pear Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221416_0767a063-d8e6-4f97-86c9-34798f2eda02.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-2-0.jpg%3Fv%3D1792334003%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-2-0.jpg%3Fv%3D1792334005%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-2-0.jpg%3Fv%3D1792334007%26width%3D1400&w=768&q=78"]}, {"t": "Marquise Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221415_55b90446-9c29-4ad6-9326-acf19256e96b.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-3-0.jpg%3Fv%3D1792333995%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-3-0.jpg%3Fv%3D1792333997%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-3-0.jpg%3Fv%3D1792333999%26width%3D1400&w=768&q=78"]}, {"t": "Oval Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_141732_c984632b-6a7b-4b35-aedd-311c44d127a3.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-4-0.jpg%3Fv%3D1792333987%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-4-0.jpg%3Fv%3D1792333989%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-4-0.jpg%3Fv%3D1792333990%26width%3D1400&w=768&q=78"]}, {"t": "Emerald Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_120601_03512fc5-cccc-4e9b-9a61-3a8bb0406d84.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-5-0.jpg%3Fv%3D1792333978%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-5-0.jpg%3Fv%3D1792333980%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-5-0.jpg%3Fv%3D1792333982%26width%3D1400&w=768&q=78"]}, {"t": "Cushion Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221414_0817fd86-0f2b-4717-a7f0-49533b485cd6.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-6-0.jpg%3Fv%3D1792333971%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-6-0.jpg%3Fv%3D1792333972%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-6-0.jpg%3Fv%3D1792333973%26width%3D1400&w=768&q=78"]}, {"t": "Princess Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_141732_1c3f049f-773d-4597-930e-29b6020c2fa6.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-7-0.jpg%3Fv%3D1792333958%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-7-0.jpg%3Fv%3D1792333960%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-7-0.jpg%3Fv%3D1792333962%26width%3D1400&w=768&q=78"]}, {"t": "Radiant Diamond Hidden Halo Solitaire", "worn": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_141731_37cbf6e3-c862-46e6-bdb7-d28c91149bbf.png&w=768&q=78", "m": ["/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-3-10-0.jpg%3Fv%3D1792333944%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-2-10-0-clean.jpg%3Fv%3D1793641874%26width%3D1400&w=768&q=78", "/_next/image?url=https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F0841%2F2905%2F4957%2Ffiles%2FNS-2116-1-10-0-clean.jpg%3Fv%3D1793458862%26width%3D1400&w=768&q=78"]}],MC=["#E6C56B","#E3AE98","#E8E8EA"];
+document.getElementById('grid').innerHTML=P.map(function(p,i){return '<div class="card" data-i="'+i+'"><div class="ph"><img class="main" src="'+p.m[0]+'" alt="" loading="lazy"><img class="worn" src="'+p.worn+'" alt="" loading="lazy"><span class="sale mono">50% off</span><span class="best mono">'+(i%3===2?'New':'Bestseller')+'</span><span class="heart">♡</span><div class="thumbs">'+[p.m[0],p.worn,p.m[1],p.m[2]].map(function(u,k){return '<button data-u="'+u+'" class="'+(k?'':'on')+'"><img src="'+u+'" alt=""></button>'}).join('')+'</div><span class="view mono">View ring →</span></div><div class="info"><b>'+p.t+'</b><div class="dots">'+MC.map(function(c,k){return '<button data-m="'+k+'" class="'+(k?'':'on')+'" style="--m:'+c+'"></button>'}).join('')+'</div><div class="price mono"><span>From $1,089</span><s>$2,178</s></div></div></div>'}).join('');
+document.addEventListener('click',function(e){var t=e.target.closest('.thumbs button'),d=e.target.closest('.dots button');
+  if(t){var c=t.closest('.card');c.querySelector('img.main').src=t.dataset.u;c.querySelector('img.main').style.mixBlendMode=t.dataset.u.indexOf('cloudfront')>-1?'normal':'';c.querySelectorAll('.thumbs button').forEach(function(x){x.classList.toggle('on',x===t)})}
+  if(d){var c2=d.closest('.card'),p=P[+c2.dataset.i];c2.querySelector('img.main').src=p.m[+d.dataset.m];c2.querySelector('img.main').style.mixBlendMode='';c2.querySelectorAll('.dots button').forEach(function(x){x.classList.toggle('on',x===d)})}});
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={k:'4',a:'t',g:'m',s:'b',t:'1',h:'t',c:'b',p:'1',n:'1',v:'d'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){['a','g','s','t','h','c','p','n'].forEach(function(x){stage.dataset[x]=st[x]});document.getElementById('grid').style.setProperty('--cols',st.k);back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})})}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+apply();
+</script></body></html>
