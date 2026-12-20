@@ -1,73 +1,95 @@
 "use client";
 /* Home · Ready to ship on the black screen (approved 2026-12-19, "One at a time"): the films float with no card and no frame, one large in the
-   middle, the next and the last waiting small at the sides; they change every few seconds exactly as the fan did (same timing, same loading rules).
-   A small title sits at the side; the name and price of the piece in front sit under it. The fan version is still whole in ReelHand.tsx. */
+   middle, the next and the last waiting small at the sides; they change every few seconds. A small title sits at the side; the name and price of
+   the piece in front sit under it. The fan version is still whole in ReelHand.tsx.
+
+   2026-12-20, repaired (the version before is in ReelFloat.before-fix.old.tsx.txt). What was wrong:
+   1. Every film opens on a black frame. A waiting film rested on that frame, so the right side looked empty, and each film that came to the
+      front began black and then popped in. Now a film rests on, and starts from, a frame a little way in (START), and its still picture
+      lies under it, so there is always something to see while a film is still arriving.
+   2. A film that had not arrived in time was brought to the front anyway. Now the front moves only to a film that is ready (it may skip one);
+      if none is ready the film in front simply keeps playing.
+   3. Ten players lived in the page at once and three began downloading with the home page. Now there are five at most (front, the next three,
+      the last one) and none before the section is near the screen. */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 type Item = { handle: string; title: string; price: number; video?: string; image?: string; detail: string };
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
-const EVERY = 3500; // ms between deals
+const EVERY = 3500; // ms between films
+const START = 0.6;  // seconds: past the black opening frame of the films
+const still = (u?: string) => !u ? "" : /cdn\.shopify\.com/.test(u) && !/[?&]width=/.test(u) ? `${u}${u.includes("?") ? "&" : "?"}width=900` : u;
 
 export default function ReelFloat({ items }: { items: Item[] }) {
   const [front, setFront] = useState(0);
-  const [leaving, setLeaving] = useState<number | null>(null);
+  const [near, setNear] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const vids = useRef<(HTMLVideoElement | null)[]>([]);
   const frontRef = useRef(0);
   const n = items.length;
+  const rel = (k: number) => (k - front + n) % n;
+  const mounted = (k: number) => { if (!near) return false; const r = rel(k); return r <= 3 || r === n - 1; };
 
-  // a card's film is ready when it can play straight through without stalling
-  const ready = (k: number) => { const v = vids.current[k]; return !v || v.readyState >= 3; };
-  // start buffering a card before it comes up (phones ignore preload, so a muted play-then-pause makes them fetch it)
+  // a film is ready when it can play straight through and is not in the middle of a jump
+  const ready = (k: number) => { const v = vids.current[k]; return !items[k].video || (!!v && v.readyState >= 3 && !v.seeking); };
+  // make a waiting film fetch itself (phones ignore preload, so a muted play-then-pause makes them do it)
   const warm = (k: number) => {
     const v = vids.current[k]; if (!v || v.readyState >= 3) return;
-    v.preload = "auto"; if (v.networkState === 0 || v.readyState === 0) v.load();
-    v.play().then(() => { if (k !== frontRef.current) { v.pause(); v.currentTime = 0; } }).catch(() => {});
+    if (v.networkState === 0 || v.readyState === 0) v.load();
+    v.play().then(() => { if (k !== frontRef.current) v.pause(); }).catch(() => {});
   };
+  const rest = (v: HTMLVideoElement) => { if (v.currentTime < START && (!v.duration || v.duration > START + 1)) v.currentTime = START; };
 
-  // deal the front card away every few seconds — only while the block is on screen, never under reduced motion
+  // players exist only once the section is close to the screen
   useEffect(() => {
-    if (n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let timer: ReturnType<typeof setInterval> | null = null, waited = 0;
+    const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "150% 0px" });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+
+  // move to the next film every few seconds — only while the block is on screen, never under reduced motion
+  useEffect(() => {
+    if (n < 2 || !near || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: ReturnType<typeof setInterval> | null = null;
     const deal = () => {
-      // don't bring up a card whose film hasn't loaded yet — wait up to two more beats for it
-      const next = (frontRef.current + 1) % n;
-      if (!ready(next) && waited < 2) { waited++; warm(next); return; }
-      waited = 0;
-      setFront(f => { setLeaving(f); setTimeout(() => setLeaving(null), 900); return (f + 1) % n; });
+      const f = frontRef.current;
+      for (let s = 1; s <= 3; s++) if (ready((f + s) % n)) { setFront((f + s) % n); return; }
+      warm((f + 1) % n); // nothing has arrived yet: the film in front keeps playing
     };
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { warm(frontRef.current); warm((frontRef.current + 1) % n); if (!timer) timer = setInterval(deal, EVERY); }
+      if (e.isIntersecting) { warm(frontRef.current); if (!timer) timer = setInterval(deal, EVERY); }
       else if (timer) { clearInterval(timer); timer = null; }
     }, { threshold: 0.35 });
     if (ref.current) io.observe(ref.current);
     return () => { io.disconnect(); if (timer) clearInterval(timer); };
-  }, [n]);
+  }, [n, near]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // only the card on top plays — it starts from the beginning as it comes up; every card behind it is a still (its poster)
+  // only the film in front plays, from where it rests; the others are stills
   useEffect(() => {
     frontRef.current = front;
     vids.current.forEach((v, k) => {
       if (!v) return;
-      if (k === front) { v.currentTime = 0; v.play().catch(() => {}); }
+      if (k === front) { rest(v); v.play().catch(() => {}); }
       else v.pause();
     });
-    warm((front + 1) % n); warm((front + 2) % n); // the next two are loading while this one plays
-  }, [front, n]);
+    warm((front + 1) % n); warm((front + 2) % n);
+  }, [front, n, near]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cur = items[front];
-  const posOf = (k: number) => { const rel = (k - front + n) % n; return rel <= 2 ? String(rel) : rel === n - 1 ? "m1" : rel === n - 2 ? "m2" : "h"; };
-  void leaving;
+  const posOf = (k: number) => { const r = rel(k); return r <= 2 ? String(r) : r === n - 1 ? "m1" : r === n - 2 ? "m2" : "h"; };
 
   return (
     <section className="rf" aria-label="Ready to Ship" ref={ref}>
       <div className="rf-deck" aria-hidden="true">
         {items.map((it, k) => (
           <Link key={it.handle} href={`/ready-to-ship#${it.handle}`} className="rf-film" data-pos={posOf(k)} tabIndex={-1}>
-            {it.video
-              ? <video ref={el => { vids.current[k] = el; }} src={it.video} muted loop playsInline preload={k === front || k === (front + 1) % n || k === (front + 2) % n ? "auto" : "none"} poster={it.image} />
-              : <img src={it.image} alt="" loading="lazy" />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {it.image && <img src={still(it.image)} alt="" loading="lazy" decoding="async" />}
+            {it.video && mounted(k) && (
+              <video ref={el => { vids.current[k] = el; }} src={it.video} muted playsInline preload="auto"
+                onLoadedMetadata={e => rest(e.currentTarget)}
+                onEnded={e => { const v = e.currentTarget; v.currentTime = START; if (k === frontRef.current) v.play().catch(() => {}); }} />
+            )}
           </Link>
         ))}
       </div>
