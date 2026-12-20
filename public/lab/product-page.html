@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Product page, new layouts</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;background:#F3F1F3;scrollbar-width:none;--b:#F6F2CD;--ink:#1E1C1B;--line:rgba(30,28,27,.12)}
+.stage[data-g="w"]{background:#fff}
+.mono{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.wrap{padding:22px clamp(18px,3.75vw,48px) 120px}
+.crumb{color:#8C8A8A;margin-bottom:18px}.crumb b{font-weight:400;color:var(--ink)}
+.pp{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(360px,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+/* gallery */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#F5F8FB 0%,#fff 52%,#F9FAFC 100%);box-shadow:inset 0 0 0 1px #fff}
+.stage[data-g="w"] .g{background:#F3F1F3;box-shadow:none}
+.g img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.g .r{object-fit:contain;mix-blend-mode:multiply;transform:scale(.82)}
+.g .w{object-fit:cover}
+.g.trio{display:grid;grid-template-rows:1fr 1fr 1fr;padding:6% 0}
+.g.trio img{position:relative;inset:auto;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.g small{position:absolute;left:12px;bottom:10px;z-index:2;color:#8C8A8A}
+.g.wide{grid-column:1/-1;aspect-ratio:16/10}
+.stage[data-l="2"] .gal{grid-template-columns:repeat(4,1fr)}
+.stage[data-l="2"] .g:first-child{grid-column:1/-1;aspect-ratio:5/4}
+.stage[data-l="3"] .gal{grid-template-columns:1fr}
+.stage[data-l="3"] .g{aspect-ratio:5/4}
+.stage[data-l="3"] .pp{grid-template-columns:minmax(0,1.2fr) minmax(380px,1fr)}
+/* panel */
+.pan{position:sticky;top:18px;border-radius:10px}
+.stage[data-p="a"] .pan{background:linear-gradient(160deg,#F5F8FB 0%,#fff 40%,#fff 100%);box-shadow:inset 0 0 0 1px #fff,0 14px 30px rgba(30,28,27,.06);padding:26px}
+.stage[data-p="c"] .pan{background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:26px}
+.stage[data-p="b"] .pan{padding:4px 0 0}
+h1{margin:0;font-weight:400;font-size:clamp(26px,2.3vw,34px);letter-spacing:-.02em;line-height:1.12}
+.sub{color:#8C8A8A;margin-top:10px;display:flex;gap:8px;align-items:center}.sub i{width:6px;height:6px;border-radius:50%;background:#5FBF7A}
+.pbox{position:relative;margin-top:26px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);padding:22px 18px 16px}
+.pbox .tag{position:absolute;left:14px;top:-11px;border-radius:999px;padding:.5em .95em;background:var(--b)}
+.pbox .now{font-size:34px;letter-spacing:-.02em}.pbox s{color:#A9A7A6;margin-left:10px;font-size:17px}
+.pbox p{margin:6px 0 0;color:#6F6D6C;font-size:14px}
+.lbl{display:flex;justify-content:space-between;margin:22px 0 10px;color:#8C8A8A}.lbl u{text-decoration:none;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:46px;padding:.75em .9em;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.6);font-size:15px;text-align:center;transition:.2s}
+.chip small{display:block;color:#8C8A8A;margin-top:3px;font-size:10px}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.on{background:var(--b);box-shadow:inset 0 0 0 1px var(--ink)}
+.rows{margin-top:22px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.row+.row{border-top:1px solid var(--line)}
+.rh{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left}
+.rh .ico{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font-family:"DMMono",monospace;font-size:10px}
+.rh .ico.m{background:radial-gradient(circle at 32% 28%,#fff 0%,var(--m) 50%,color-mix(in srgb,var(--m) 80%,#000) 100%);box-shadow:none}
+.rh div{flex:1;min-width:0}.rh small{display:block;color:#8C8A8A;margin-bottom:3px}.rh b{font-weight:400;font-size:16px}
+.rh::after{content:"";width:7px;height:7px;border-right:1.3px solid var(--ink);border-bottom:1.3px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:.25s;opacity:.6}
+.row.open .rh::after{transform:rotate(-135deg) translateY(-1px)}
+.rb{display:none;padding:0 16px 16px}
+.row.open .rb{display:block}
+.stage[data-c="o"] .rb{display:block}.stage[data-c="o"] .rh::after{display:none}
+.dots{display:flex;gap:8px;margin-bottom:10px}
+.dot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--m) 50%,color-mix(in srgb,var(--m) 80%,#000) 100%);outline:1px solid transparent;outline-offset:3px}.dot.on{outline-color:var(--ink)}
+.care{display:grid;gap:6px}
+.care button{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line);text-align:left;font-size:15px;background:rgba(255,255,255,.6)}
+.care button small{display:block;color:#8C8A8A;margin-top:3px}.care button.on{background:var(--b);box-shadow:inset 0 0 0 1px var(--ink)}
+.tot{margin-top:26px;text-align:center}.tot small{display:block;color:#8C8A8A}.tot b{display:block;font-weight:400;font-size:38px;letter-spacing:-.02em;margin-top:4px}
+.buy{display:block;width:100%;margin-top:16px;padding:1.25em;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;letter-spacing:-.01em}
+.buy:hover{background:#000}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.two button{padding:1.05em;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);font-size:12px}
+.two button:hover{background:var(--b)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{padding:18px 8px;text-align:center;color:#6F6D6C;font-size:10px}.trust div+div{border-left:1px solid var(--line)}
+.trust svg{display:block;width:22px;height:22px;margin:0 auto 9px;fill:none;stroke:#1E1C1B;stroke-width:1.3}
+.acc{border-bottom:1px solid var(--line)}
+.acc button{display:flex;justify-content:space-between;width:100%;padding:18px 0;font-size:20px;letter-spacing:-.01em;text-align:left}
+.acc button::after{content:"+";font-weight:300;font-size:22px;line-height:1}.acc.open button::after{content:"–"}
+.acc p{display:none;margin:0 0 18px;color:#6F6D6C;font-size:15px;line-height:1.5}.acc.open p{display:block}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back"><div class="stage" id="stage"><div class="wrap">
+  <div class="crumb mono">Home &nbsp;›&nbsp; Earrings &nbsp;›&nbsp; <b>Baguette Diamond Bar Stud Earrings</b></div>
+  <div class="pp">
+    <div class="gal" id="gal"></div>
+    <aside class="pan">
+      <h1>Baguette Diamond Bar Stud Earrings</h1>
+      <div class="sub mono"><i></i>Lab-grown · IGI certified · <span id="subm">Yellow gold</span></div>
+      <div class="pbox"><span class="tag mono">50% off</span><span class="now" id="now"></span><s id="was"></s><p>By Carat Reign. Graded by IGI or GIA.</p></div>
+      <div class="lbl mono"><span>Diamond weight</span><u id="wl"></u></div>
+      <div class="chips" id="wchips"></div>
+      <div class="rows" id="rows"></div>
+      <div class="tot"><small class="mono">Total price</small><b id="tot"></b></div>
+      <button class="buy mono" id="buy"></button>
+      <div class="two"><button class="mono">♡ &nbsp;Save to Dream list</button><button class="mono">↗ &nbsp;Share</button></div>
+      <div class="trust mono">
+        <div><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l3 3v3h-7zM6.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM16.5 18.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>Free insured shipping</div>
+        <div><svg viewBox="0 0 24 24"><path d="M5 3h14v13H5zM8 7h8M8 10h8M9 16v5l3-2 3 2v-5"/></svg>Graded by IGI or GIA</div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6zM9 12l2 2 4-4"/></svg>Lifetime warranty</div>
+      </div>
+      <div class="acc open"><button>Details</button><p id="det"></p></div>
+      <div class="acc"><button>Shipping</button><p>Free insured shipping with signature.</p></div>
+      <div class="acc"><button>Care packages</button><p>Manufacturer warranty is included. 3-Year Care and Lifetime Care can be added above.</p></div>
+    </aside>
+  </div>
+</div></div></div>
+<div class="bar0">
+  <div class="grp" data-g="l"><b>Photos</b><button data-v="1">1 · Two columns</button><button data-v="2">2 · One large, small under</button><button data-v="3">3 · One tall column</button></div>
+  <div class="grp" data-g="p"><b>Panel</b><button data-v="a">Ice card</button><button data-v="b">Open, hairlines</button><button data-v="c">White card</button></div>
+  <div class="grp" data-g="c"><b>Choices</b><button data-v="r">Rows that open</button><button data-v="o">Everything open</button></div>
+  <div class="grp" data-g="g"><b>Page</b><button data-v="g">Light grey</button><button data-v="w">White</button></div>
+</div>
+<script>
+var CDN='https://cdn.shopify.com/s/files/1/0841/2905/4957/files/',MODEL='https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261020_063805_77c7cdf5-c31f-4dc2-a5b3-fbd7e151f011.png';
+var ni=function(u,w){return '/_next/image?url='+encodeURIComponent(u)+'&w='+(w||1280)+'&q=78'};
+var METALS=[{n:'Yellow gold',k:2,c:'#E6C56B'},{n:'White gold',k:3,c:'#E8E8EA'},{n:'Rose gold',k:1,c:'#E3AE98'}];
+var KARAT=[{n:'10K',x:1},{n:'14K',x:1.34},{n:'Platinum',x:1.86},{n:'Silver',x:.29}];
+var W=[[0.5,667],[1,901],[2,1565],[3,2183],[4,2851],[5,3569],[6,4337],[7,5153],[8,6019],[9,6935],[10,7901]];
+var COL=[{n:'E-F',d:0},{n:'F-G',d:-38}],CLA=[{n:'VS-SI',d:0},{n:'VVS-VS',d:16}],BACK=['Screw back','Push back'];
+var CARE=[{n:'Manufacturer warranty',s:'Included · lifetime, defects',d:0},{n:'3-Year Care',s:'Cleanings, re-plating, stone re-setting',d:250},{n:'Lifetime Care',s:'Everything, for life',d:390}];
+var s={w:1,col:0,cla:0,back:0,m:0,k:0,care:0,open:'metal'};
+var st={l:'1',p:'a',c:'r',g:'g'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+var usd=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+function img(k,v){return ni(CDN+'NS-2495-'+k+'-11-'+v+'.jpg?width=1400')}
+function gal(){var k=METALS[s.m].k;document.getElementById('gal').innerHTML=
+  '<div class="g"><img class="r" src="'+img(k,0)+'" alt=""><small class="mono">The piece</small></div>'+
+  '<div class="g"><img class="w" src="'+ni(MODEL)+'" alt=""><small class="mono" style="color:#fff">Worn</small></div>'+
+  '<div class="g"><img class="r" src="'+img(k,2)+'" alt=""></div>'+
+  '<div class="g"><img class="r" src="'+img(k,3)+'" alt=""></div>'+
+  '<div class="g trio"><img src="'+img(1,0)+'" alt=""><img src="'+img(3,0)+'" alt=""><img src="'+img(2,0)+'" alt=""><small class="mono">Three golds</small></div>'}
+function price(){var p=(W[s.w][1]+COL[s.col].d+CLA[s.cla].d)*KARAT[s.k].x;return Math.round(p)}
+function row(id,ico,label,val,body){return '<div class="row'+(s.open===id?' open':'')+'" data-id="'+id+'"><button class="rh">'+ico+'<div><small class="mono">'+label+'</small><b>'+val+'</b></div></button><div class="rb">'+body+'</div></div>'}
+function chips(arr,cur,key){return '<div class="chips">'+arr.map(function(a,i){var n=a.n||a;var d=a.d?('<small class="mono">'+(a.d>0?'+':'−')+usd(Math.abs(a.d))+'</small>'):'';return '<button class="chip'+(i===cur?' on':'')+'" data-set="'+key+'" data-i="'+i+'">'+n+d+'</button>'}).join('')+'</div>'}
+function draw(){var p=price(),care=CARE[s.care].d;
+  document.getElementById('now').textContent=usd(p);document.getElementById('was').textContent=usd(p*2);
+  document.getElementById('tot').textContent=usd(p+care);document.getElementById('buy').textContent='Add to bag · '+usd(p+care);
+  document.getElementById('wl').textContent=W[s.w][0]+' ct total';document.getElementById('subm').textContent=METALS[s.m].n;
+  document.getElementById('wchips').innerHTML=W.map(function(w,i){return '<button class="chip'+(i===s.w?' on':'')+'" data-set="w" data-i="'+i+'">'+w[0]+'</button>'}).join('');
+  document.getElementById('rows').innerHTML=
+    row('metal','<span class="ico m" style="--m:'+METALS[s.m].c+'"></span>','Metal',METALS[s.m].n+' · '+KARAT[s.k].n,'<div class="dots">'+METALS.map(function(m,i){return '<button class="dot'+(i===s.m?' on':'')+'" style="--m:'+m.c+'" data-set="m" data-i="'+i+'" title="'+m.n+'"></button>'}).join('')+'</div>'+chips(KARAT,s.k,'k'))+
+    row('col','<span class="ico">'+COL[s.col].n.charAt(0)+'</span>','Diamond colour',COL[s.col].n,chips(COL,s.col,'col'))+
+    row('cla','<span class="ico">VS</span>','Diamond clarity',CLA[s.cla].n,chips(CLA,s.cla,'cla'))+
+    row('back','<span class="ico">◦</span>','Backing',BACK[s.back],chips(BACK,s.back,'back'))+
+    row('care','<span class="ico">✓</span>','Care package',CARE[s.care].n+(care?' · +'+usd(care):' · included'),'<div class="care">'+CARE.map(function(c,i){return '<button class="'+(i===s.care?'on':'')+'" data-set="care" data-i="'+i+'"><span>'+c.n+'<small class="mono">'+c.s+'</small></span><span>'+(c.d?'+'+usd(c.d):'Free')+'</span></button>'}).join('')+'</div>');
+  document.getElementById('det').textContent=W[s.w][0]+' ct total · '+COL[s.col].n+' colour · '+CLA[s.cla].n+' clarity · '+METALS[s.m].n+' '+KARAT[s.k].n+' · '+BACK[s.back]+'.'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-set]');if(b){var k=b.dataset.set,ch=s[k]!==+b.dataset.i;s[k]=+b.dataset.i;if(k==='m'&&ch)gal();draw();return}
+  var h=e.target.closest('.rh');if(h){var id=h.parentNode.dataset.id;s.open=s.open===id?'':id;draw();return}
+  var a=e.target.closest('.acc button');if(a)a.parentNode.classList.toggle('open')});
+function apply(){var el=document.getElementById('stage');Object.keys(st).forEach(function(k){el.dataset[k]=st[k]});
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})})}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+gal();draw();apply();
+</script></body></html>
