@@ -3928,3 +3928,10 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
   .pc1 .pc-way span{background:none;border-color:rgba(30,28,27,.2)}
   .pc1 .pc-way input:checked+span{background:#1E1C1B;color:#fff;border-color:#1E1C1B}
 }
+
+/* One of One on phones: the four pieces in a row you swipe sideways (approved 2026-12-19 night on /lab/phone.html). Before: a 2 by 2 grid. */
+@media(max-width:767px){
+  .oo1-col .oo1-zone{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+  .oo1-col .oo1-zone::-webkit-scrollbar{display:none}
+  .oo1-col .oo1-p{flex:0 0 62%;scroll-snap-align:center}
+}
