@@ -24,7 +24,10 @@ export default function PrivateClients() {
     setBusy(false);
   }
   return (
-    <section className="sec" id="contact" aria-label="Private clients">
+    <>
+    {/* 2026-12-19 night: "1 · Photo beside a plain form" from /lab/private-clients.html. It is the class pc1 and the .pc1 rules at the end of globals.css;
+        take the class off to get the white card on the photo back. */}
+    <section className="sec pc1" id="contact" aria-label="Private clients">
       <div className="wrap"><div className="pc-grid">
         <div className="pc-img"><Image src={showroomImage} alt="Carat Reign showroom, Fifth Avenue" fill sizes="(max-width:767px) 100vw, 1200px" quality={78} /></div>
         <div className={`pc-body${done ? " pc-gotit" : ""}`}>
@@ -63,5 +66,6 @@ export default function PrivateClients() {
         </div>
       </div></div>
     </section>
+    </>
   );
 }
