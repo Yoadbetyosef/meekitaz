@@ -5,6 +5,10 @@ import LoopFilm from "@/components/LoopFilm";
 import StoneImg from "./StoneImg";
 import RingSteps from "./RingSteps";
 import ImmersiveHero from "./ImmersiveHero";
+import ProductStage, { type StageRow } from "./ProductStage";
+
+/** 2026-12-20: the product page in the new layout (photos in two columns, every choice in one ice card). false brings back the full-screen photo with the glass panel. */
+const NEW_LAYOUT = true;
 import { PRODUCT_VIDEOS } from "@/lib/productVideos";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -251,14 +255,69 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   );
   const apptNode = <Link href="/#contact" className="pp-appt">Book a private appointment</Link>;
 
+  // ---- the new layout: the same choices, one row each ----
+  const off = compareAt > price ? Math.round((1 - price / compareAt) * 100) : 0;
+  const wrow = hasOpts ? rows.find(r => /weight/i.test(r.name)) : undefined;
+  const careOpts = daily ? [["life425", "Lifetime Warranty", "Everything, for life: resizing, cleanings, re-plating, lost side stones, accidental damage", "+$425"]] as const : [["", "Manufacturer Warranty", "Included · lifetime, defects + 1 free resize", "Free"], ["3y", "3-Year Care", "Resizing, cleanings, re-plating, stone re-setting", "+$250"], ["life", "Lifetime Care", "Everything, for life + lost side stones", "+$390"]] as const;
+  const stageRows: StageRow[] = !NEW_LAYOUT ? [] : [
+    ...(hasMetal ? [{ id: "metal", label: "Metal", value: [nm(metalNow || ""), purity].filter(Boolean).join(" · ") || "Choose", body: metalNode, sw: SW[nm(metalNow || "")] || "#ddd" }] : []),
+    ...(ring && cv ? [{ id: "shape", label: "Diamond shape", value: cv.shape, ico: "◇", body: (
+      <div className="rp-shapes">{shapesHere.map(sh => (
+        <button key={sh.label} type="button" className={`rp-sh${cv.shape === sh.label ? " on" : ""}`} aria-pressed={cv.shape === sh.label} onClick={() => pickRing(sh.label, cv.metal)}>
+          <i><StoneImg img={sh.img} alt="" base={64} quality={70} /></i><b>{sh.label}</b></button>))}</div>) }] : []),
+    ...(hasOpts ? rows.filter(r => r.name !== "Gold Purity" && r !== wrow).map(r => ({ id: `o-${r.name}`, label: r.name, value: String(osel[r.name] || ""), ico: r.name.replace(/^Diamond\s+/i, "").charAt(0), body: (
+      <div className="po-vals">{r.values.map(v => { const on = osel[r.name] === v.label; const diff = v.price - (r.values.find(x => x.label === osel[r.name])?.price || 0);
+        return <button key={v.label} type="button" className={`po-v${on ? " on" : ""}`} aria-pressed={on} onClick={() => setRawSel(x => ({ ...x, [r.name]: v.label }))}>{v.label}{!on && diff !== 0 && <small>{diff > 0 ? "+" : "−"}{usd(Math.abs(diff))}</small>}</button>; })}</div>) })) : []),
+    ...real.map(o => ({ id: `v-${o.name}`, label: o.name, value: sel[o.name] || "", ico: o.name.charAt(0), body: (
+      <div className="pp-pills">{o.values.map(val => <button key={val} type="button" className={sel[o.name] === val ? "on" : ""} onClick={() => setSel({ ...sel, [o.name]: val })}>{val}</button>)}</div>) })),
+    ...(!(ring && cv) && p.productType !== "Care Package" ? [{ id: "care", label: "Care package", value: (careOpts.find(c => c[0] === care) || (daily ? ["", "Not added"] : careOpts[0]))[1] as string, ico: "✓", body: (
+      <div className="pp-care"><a className="pv2-what" href="/warranty" target="_blank" rel="noopener">What’s covered?</a>
+        {careOpts.map(([k, t, d, pr]) => (
+          <button key={k} type="button" className={`pp-copt${care === k ? " on" : ""}`} onClick={() => setCare(daily && care === k ? "" : k)} aria-pressed={care === k}>
+            <i /><span><b>{t}{(k === "life" || k === "life425") && <em>Best value</em>}</b><small>{d}</small></span><strong>{pr}</strong>
+          </button>))}</div>) }] : []),
+  ];
+  const weightNode = wrow ? (
+    <div className="pv2-w">
+      <div className="pv2-lbl"><span>{wrow.name}</span><u>{String(osel[wrow.name] || "").replace(/ Carat$/i, " ct")}</u></div>
+      <div className="pv2-chips">{wrow.values.map(v => { const on = osel[wrow.name] === v.label;
+        return <button key={v.label} type="button" className={on ? "on" : ""} aria-pressed={on} onClick={() => setRawSel(x => ({ ...x, [wrow.name]: v.label }))}>{v.label.replace(/ Carat$/i, "")}</button>; })}</div>
+    </div>) : undefined;
+  const picksNode = ring && cv ? (() => { const pk = karatOn && isGoldMetal(cv.metal) ? karat : ""; const fc = fancyColorOf(cv.title) || ring.color || undefined;
+    return <TopPicks color={fc} setting={{ ns: ring.ns, handle: cv.handle, variantId: cv.variantId, title: cv.title, shape: cv.shape, metal: cv.metal, price: cv.price + (pk ? karatStep(ring.ns, pk) : 0), image: cv.images[0] || "", karat: pk || undefined, color: fc }} />; })() : undefined;
+  const special = p.tags.includes("One of One") || p.tags.includes("Ready to Ship");
+
+
   return (
-    <main className="pp ih-on">
+    <main className={NEW_LAYOUT ? "pp pp-v2" : "pp ih-on"}>
       {hint && <div className="hint-note" role="note"><button aria-label="Close" onClick={() => setHint(null)}>×</button><small>A note for you</small><p>“{hint.text}”</p>{hint.size && <span>Her ring size: {hint.size}</span>}</div>}
+      {NEW_LAYOUT ? (
+        <ProductStage
+          crumb={[{ label: "Home", href: "/" }, ...(p.productType ? [{ label: p.productType }] : []), { label: heroTitle(title) }]}
+          title={heroTitle(title)} sub={special ? [] : summary}
+          pics={imgs.map(i => ({ url: i.url, alt: i.alt }))} worn={worn || undefined} dark={p.tags.includes("Ready to Ship")}
+          video={p.videoUrl || PRODUCT_VIDEOS[p.handle]?.src || undefined}
+          boxPic={special ? undefined : { src: BOX_IMG, alt: "Carat Reign presentation box with velvet ring box and certificate drawer" }}
+          steps={ring ? <RingSteps step={1} onDiamond={cv ? chooseSetting : undefined} /> : null}
+          price={priceNode} off={off} note={ring ? "The setting only. Your diamond is chosen in the next step." : "By Carat Reign. Graded by IGI or GIA."}
+          weight={weightNode} rows={stageRows} extra={picksNode} cta={ctaNode} appt={apptNode}
+          actions={<><WishHeart item={wishItem} className="big" /><ShareArrow item={wishItem} className="big" /></>}
+          trust={TRUST.map(([d, t]) => <div key={t}><Ic d={d} />{t}</div>)}
+          acc={[
+            { title: "Description", body: <div className="pp-desc" dangerouslySetInnerHTML={{ __html: p.descriptionHtml }} /> },
+            { title: "Details", body: <ul><li>Lab-grown diamonds, independently certified</li>{metal && <li>Metal: {metal}</li>}{details.map(t => <li key={t}>{t}</li>)}</ul> },
+            { title: "Shipping & returns", body: <p>Free insured shipping. Returns within 30 days. Every piece arrives in a Carat Reign box with its certificate.</p> },
+            { title: "Care", body: <p>Store separately, avoid harsh chemicals, and clean with warm water and a soft brush. Complimentary cleaning for life at our showroom.</p> },
+          ]}
+          onCta={setHeroOn} />
+      ) : (<>
       <ImmersiveHero stoneSlide={!p.tags.includes("One of One")} filmSlide={!p.tags.includes("One of One") && !p.tags.includes("Ready to Ship")} actions={<><WishHeart item={wishItem} className="big" /><ShareArrow item={wishItem} className="big" /></>} boxPic={p.tags.includes("One of One") || p.tags.includes("Ready to Ship") ? undefined : { src: BOX_IMG, alt: "Carat Reign presentation box with velvet ring box and certificate drawer" }} title={title} bigTitle={heroTitle(title)} images={imgs} model={worn || undefined} stone={ring?.color || ""} stoneShape={ring && cv ? cv.shape : pieceShape} film={/\bfancy\b/i.test(p.title) ? { src: "/media/fancy-film.mp4", poster: "/media/fancy-film-poster.jpg", srcD: "/media/fancy-film-desktop.mp4", posterD: "/media/fancy-film-desktop-poster.jpg" } : p.tags.includes("Gemstone") ? { src: "/media/gems-film.mp4", poster: "/media/gems-film-poster.jpg", srcD: "/media/gems-film-desktop.mp4", posterD: "/media/gems-film-desktop-poster.jpg" } : ring ? { src: "/media/rings-film.mp4", poster: "/media/rings-film-poster.jpg", srcD: "/media/rings-film-desktop.mp4", posterD: "/media/rings-film-desktop-poster.jpg" } : p.productType === "Earrings" ? { src: "/media/earrings-film.mp4", poster: "/media/earrings-film-poster.jpg", srcD: "/media/earrings-film-desktop.mp4", posterD: "/media/earrings-film-desktop-poster.jpg" } : /\bbands?\b/i.test(p.productType || "") ? { src: "/media/bands-film.mp4", poster: "/media/bands-film-poster.jpg", srcD: "/media/bands-film-desktop.mp4", posterD: "/media/bands-film-desktop-poster.jpg" } : /^necklaces?$/i.test(p.productType || "") ? { src: "/media/necklaces-film.mp4", poster: "/media/necklaces-film-poster.jpg", srcD: "/media/necklaces-film-desktop.mp4", posterD: "/media/necklaces-film-desktop-poster.jpg" } : /^bracelets?$/i.test(p.productType || "") ? { src: "/media/bracelets-film.mp4", poster: "/media/bracelets-film-poster.jpg", srcD: "/media/bracelets-film-desktop.mp4", posterD: "/media/bracelets-film-desktop-poster.jpg" } : undefined} clip={PRODUCT_VIDEOS[ns] ?? (p.videoUrl ? { src: p.videoUrl, poster: worn || base[0]?.url || "" } : undefined)}
         steps={ring ? <RingSteps step={1} onDiamond={cv ? chooseSetting : undefined} /> : null}
         summary={p.tags.includes("One of One") || p.tags.includes("Ready to Ship") ? [] : summary}
         price={priceNode} metal={hasMetal ? metalNode : null} rows={rowsNode} cta={ctaNode} appt={apptNode} onVisible={setHeroOn} />
+      </>)}
       <div className="wrap">
+        {!NEW_LAYOUT && (
         <section className="pp-below">
           <div>
             {!ring && <p className="pp-crumb"><Link href="/">Home</Link> / {p.productType || "Shop"}{metal ? ` / ${metal}` : ""}</p>}
@@ -272,6 +331,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
           </div>
           <div className="pp-trust">{TRUST.map(([d, t]) => <div key={t}><Ic d={d} />{t}</div>)}</div>
         </section>
+        )}
 
         <section className="pp-film" aria-label="How your piece arrives">
           <div className="pf-in">
