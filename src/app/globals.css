@@ -4049,3 +4049,7 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .mia-launch.plain{background:#1E1C1B;color:#fff;display:grid;place-items:center;width:54px;height:54px;box-shadow:0 10px 24px rgba(30,28,27,.22)}
 .mia-launch.plain .mia-sign{width:26px;height:26px}
 @media(max-width:767px){.mia-launch.plain{width:46px;height:46px}.mia-launch.plain .mia-sign{width:22px;height:22px}}
+/* Ready to ship cards: the play sign turns while a film is on its way (2026-12-20) */
+.rts-play.busy svg{display:none}
+.rts-play.busy::after{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:rtsSpin .8s linear infinite}
+@keyframes rtsSpin{to{transform:rotate(360deg)}}

@@ -17,40 +17,61 @@ const MOODS: Mood[] = [
 /* Shopify's CDN resizes on the fly: the supplier's photos are multi-megabyte PNGs, a card needs ~600px */
 const sized = (u: string | null | undefined, w: number) => !u ? "" : u.includes("cdn.shopify.com") ? `${u}${u.includes("?") ? "&" : "?"}width=${w}` : u;
 
-/* Only ONE film plays (and downloads) at a time. The supplier's films are big and come from a slow server; letting every card in view
-   play at once froze the page. A film starts only after its card has settled in view (or been hovered) for a moment, and a film that
-   stops is unloaded so its download is cancelled too. */
+/* Only ONE film plays at a time. The supplier's films are big and come from a slow server; letting every card in view play at once froze
+   the page.
+   2026-12-20, repaired (the version before is in RtsGrid.before-fix.old.tsx.txt). What was wrong:
+   1. Every film opens on a black frame, and the film was shown the moment it began: photo, a black flash, then the film. Now a film starts a
+      little way in (START) and is shown only once it is really moving past that point.
+   2. A film that stopped was thrown away, so coming back to a card downloaded it again from the slow server, and the card snapped back to its
+      photo. Now a stopped film just pauses where it is; the three most recent stay in the page and only older ones are let go.
+   3. Nothing showed that a film was on its way. Now the play sign turns while it arrives. */
+const START = 0.6;
 let current: HTMLVideoElement | null = null;
-function stopFilm(v: HTMLVideoElement | null) { if (!v) return; v.pause(); if (v.getAttribute("src")) { v.removeAttribute("src"); v.load(); } if (current === v) current = null; }
-function startFilm(v: HTMLVideoElement) { if (current && current !== v) stopFilm(current); current = v; if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src; v.muted = true; v.play().catch(() => {}); }
+const kept: HTMLVideoElement[] = [];
+function unload(v: HTMLVideoElement | null) { if (!v) return; v.pause(); if (v.getAttribute("src")) { v.removeAttribute("src"); v.load(); } const i = kept.indexOf(v); if (i >= 0) kept.splice(i, 1); if (current === v) current = null; }
+function stopFilm(v: HTMLVideoElement | null) { if (!v) return; v.pause(); if (current === v) current = null; }
+function startFilm(v: HTMLVideoElement) {
+  if (current && current !== v) stopFilm(current);
+  current = v; const i = kept.indexOf(v); if (i >= 0) kept.splice(i, 1); kept.push(v);
+  while (kept.length > 3) unload(kept[0]);
+  if (!v.getAttribute("src") && v.dataset.src) { v.preload = "auto"; v.src = v.dataset.src; }
+  v.muted = true; v.play().catch(() => {});
+}
 
 const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 function Card({ it, k }: { it: ReelItem; k: number }) {
   const v = useRef<HTMLVideoElement>(null), box = useRef<HTMLAnchorElement>(null), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [playing, setPlaying] = useState(false); // the photo stays until the film is really playing — never a black square
+  const [shown, setShown] = useState(false); // the photo stays until the film is really moving — never a black square
+  const [playing, setPlaying] = useState(false), [asked, setAsked] = useState(false);
+  const go = (vid: HTMLVideoElement) => { setAsked(true); startFilm(vid); };
+  const halt = (vid: HTMLVideoElement | null) => { setAsked(false); stopFilm(vid); };
   const later = (fn: () => void, ms: number) => { if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(fn, ms); };
   const cancel = () => { if (timer.current) clearTimeout(timer.current); timer.current = null; };
   useEffect(() => {
     const el = box.current, vid = v.current; if (!el || !vid) return;
-    if (finePointer()) return () => { cancel(); stopFilm(vid); };
+    if (finePointer()) return () => { cancel(); unload(vid); };
     // phones: the card most in view plays, once scrolling has paused on it for 700 ms
     const io = new IntersectionObserver(([e]) => {
-      if (e.intersectionRatio >= 0.75) later(() => startFilm(vid), 700);
-      else { cancel(); stopFilm(vid); }
+      if (e.intersectionRatio >= 0.75) later(() => go(vid), 700);
+      else { cancel(); halt(vid); }
     }, { threshold: [0, 0.75] });
-    io.observe(el); return () => { io.disconnect(); cancel(); stopFilm(vid); };
+    io.observe(el); return () => { io.disconnect(); cancel(); unload(vid); };
   }, []);
   const [ct, rest] = [it.title.split(" · ")[1] || "", it.title.split(" · ")[0]];
   return (
     <Link ref={box} href={`/products/${it.handle}`} className="rts-card" style={{ ["--mat" as string]: MATS[k % MATS.length] }}
-      onMouseEnter={() => { if (!finePointer()) return; const vid = v.current; if (vid) later(() => startFilm(vid), 220); }} onMouseLeave={() => { if (!finePointer()) return; cancel(); stopFilm(v.current); }}>
+      onMouseEnter={() => { if (!finePointer()) return; const vid = v.current; if (vid) later(() => go(vid), 220); }} onMouseLeave={() => { if (!finePointer()) return; cancel(); halt(v.current); }}>
       <div className="rts-media">
         <span className="rts-tag">Ready to ship</span>
         <span className="rts-heart" onClick={e => e.preventDefault()}><WishHeart item={{ handle: it.handle, title: it.title, image: it.image || "", price: it.price, compareAt: it.compare || null }} /></span>
         {it.image && <img src={sized(it.image, 640)} alt={it.title} loading={k < 6 ? "eager" : "lazy"} decoding="async" />}
-        {it.video && <video ref={v} className={playing ? "on" : ""} data-src={it.video} poster={sized(it.image, 640) || undefined} muted loop playsInline preload="none" onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onEmptied={() => setPlaying(false)} />}
-        {it.video && !playing && <span className="rts-play" aria-hidden="true" onClick={e => { e.preventDefault(); if (v.current) startFilm(v.current); }}><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>}
+        {it.video && <video ref={v} className={shown ? "on" : ""} data-src={it.video} muted playsInline preload="none"
+          onLoadedMetadata={e => { const x = e.currentTarget; if (x.currentTime < START && (!x.duration || x.duration > START + 1)) x.currentTime = START; }}
+          onTimeUpdate={e => { const x = e.currentTarget; if (!shown && !x.paused && x.currentTime >= START + 0.05) setShown(true); }}
+          onEnded={e => { const x = e.currentTarget; x.currentTime = START; if (current === x) x.play().catch(() => {}); }}
+          onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onEmptied={() => { setShown(false); setPlaying(false); }} />}
+        {it.video && !(shown && playing) && <span className={`rts-play${asked && !shown ? " busy" : ""}`} aria-hidden="true" onClick={e => { e.preventDefault(); if (v.current) go(v.current); }}><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>}
       </div>
       <div className="rts-meta"><div><b>{rest}</b><span>{ct ? `${ct} · ` : ""}lab-grown</span></div><em>{usd(it.price)}</em></div>
     </Link>
