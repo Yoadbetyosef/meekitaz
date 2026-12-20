@@ -3998,3 +3998,6 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 /* four in a row: the film tile comes after two full rows (eight rings), not after six */
 @media(min-width:1024px){.cb-engagement-rings .pgrid>:nth-child(8):not(.gmood),.cb-engagement-rings .pgrid>:nth-child(9):not(.gmood){order:0}}
 @media(hover:hover) and (min-width:768px){.pcard.pc2 .pcard-flip{display:none!important}}
+/* the heart stays in reach while the small pictures are up: it lifts above them instead of hiding */
+.pcard.pc2 .pc-wish{z-index:6;transition:transform .3s}
+@media(hover:hover) and (min-width:768px){.pcard.pc2:hover .pc-wish{opacity:1;pointer-events:auto;transform:translateY(-72px)}.pcard.pc2 .pc-wish .wsh{display:none}}
