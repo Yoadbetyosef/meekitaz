@@ -3985,7 +3985,7 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .pc2-strip button{flex:1 1 0;max-width:56px;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#fff;border:0;padding:0;cursor:pointer;outline:1px solid transparent}
 .pc2-strip button.on{outline-color:#1E1C1B}
 .pc2-strip img{width:100%!important;height:100%!important;object-fit:cover!important;display:block;position:static!important;opacity:1!important}
-@media(hover:hover) and (min-width:768px){.pc2-strip{display:flex;pointer-events:none}.pcard.pc2:hover .pc2-strip{opacity:1;transform:none;pointer-events:auto}.pcard.pc2:hover .pc-wish{opacity:0;pointer-events:none}}
+@media(hover:hover) and (min-width:768px){.pc2-strip{display:flex;pointer-events:none}.pcard.pc2:hover .pc2-strip{opacity:1;transform:none;pointer-events:auto}}
 .pcard.pc2 .pcard-txt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0 0}
 .pcard.pc2 .pcard-txt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:17px;zoom:1}
 .pcard.pc2 .pc-metals{margin:0;gap:6px;flex-wrap:nowrap}
@@ -3998,6 +3998,12 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 /* four in a row: the film tile comes after two full rows (eight rings), not after six */
 @media(min-width:1024px){.cb-engagement-rings .pgrid>:nth-child(8):not(.gmood),.cb-engagement-rings .pgrid>:nth-child(9):not(.gmood){order:0}}
 @media(hover:hover) and (min-width:768px){.pcard.pc2 .pcard-flip{display:none!important}}
-/* the heart stays in reach while the small pictures are up: it lifts above them instead of hiding */
-.pcard.pc2 .pc-wish{z-index:6;transition:transform .3s}
-@media(hover:hover) and (min-width:768px){.pcard.pc2:hover .pc-wish{opacity:1;pointer-events:auto;transform:translateY(-72px)}.pcard.pc2 .pc-wish .wsh{display:none}}
+/* 2026-12-20, second choice on /lab/ring-hover.html: slide across to flip (thin bars show which picture), heart under the tag, share back under it */
+.pcard.pc2 .pc-wish{top:12px;bottom:auto;right:12px;z-index:6}
+.pcard.pc2 .pcard-img:has(.pc2-tag) .pc-wish{top:46px}
+.pcard.pc2 .pc-wish .wh,.pcard.pc2 .pc-wish .wsh{width:34px;height:34px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(30,28,27,.1)}
+.pcard.pc2 .pc-wish svg{width:16px;height:16px}
+.pc2-bars{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;display:none;gap:4px;opacity:0;transition:opacity .25s;pointer-events:none}
+.pc2-bars i{flex:1;height:2px;border-radius:2px;background:rgba(30,28,27,.18)}.pc2-bars i.on{background:#1E1C1B}
+@media(hover:hover) and (min-width:768px){.pc2-bars{display:flex}.pcard.pc2:hover .pc2-bars{opacity:1}}
+@media(max-width:767px){.pcard.pc2 .pc-wish,.pcard.pc2 .pcard-img:has(.pc2-tag) .pc-wish{top:8px;right:8px}}

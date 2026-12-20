@@ -30,19 +30,23 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
     if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - s.t < 600) { e.preventDefault(); setOnModel(dx < 0 ? true : false); }
   };
   const off = cur.compareAt && Number(cur.compareAt) > Number(cur.price) ? Math.round((1 - Number(cur.price) / Number(cur.compareAt)) * 100) : 0;
-  const thumbs = !strip ? [] : [
-    ...(cur.image ? [{ k: "piece", label: "The ring", src: photoSrc(cur.image.url, 200, cur.title), on: !onModel, go: () => setOnModel(false) }] : []),
-    ...(model ? [{ k: "worn", label: "Worn", src: model, on: onModel, go: () => setOnModel(true) }] : []),
-    ...metals.filter(v => v.image && v.metal !== cur.metal).map(v => ({ k: v.metal, label: v.metal, src: photoSrc(v.image!.url, 200, v.title), on: false, go: () => { setMetal(v.metal); setOnModel(false); } })),
-  ];
+  // slide across to flip (approved 2026-12-20 on /lab/ring-hover.html, "2 · Slide across to flip", "Three metals, worn last"): the photo is cut
+  // into as many upright slices as there are pictures; the pointer's slice decides the picture. Order: the metal the card rests on, the other
+  // metals, the worn photo last. Leaving the card puts it back. The earlier strip of small pictures is in commit 1d298b3.
+  const [base, setBase] = useState(metal); const [seg, setSeg] = useState(-1);
+  const slides = !strip ? [] : [...metals.filter(v => v.image && v.metal === base), ...metals.filter(v => v.image && v.metal !== base)].map(v => v.metal);
+  const nSeg = slides.length + (model ? 1 : 0);
+  const slide = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!strip || nSeg < 2 || (e.target as Element).closest?.(".pc-wish")) return;
+    const r = e.currentTarget.getBoundingClientRect(); const k = Math.min(nSeg - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * nSeg)));
+    if (k === seg) return; setSeg(k);
+    if (k < slides.length) { setMetal(slides[k]); setOnModel(false); } else setOnModel(true);
+  };
+  const rest = () => { setHeld(false); if (strip && seg >= 0) { setSeg(-1); setMetal(base); setOnModel(false); } };
   const title = (p.variants && p.variants.length > 1) ? cur.title.replace(/^(Rose gold|Yellow gold|White gold|Platinum|Silver) /i, "") : cur.title;
   return (
-    <Link href={`/products/${cur.handle}`} className={`pcard${strip ? " pc2" : ""}`} onMouseLeave={() => setHeld(false)}>
-      <div className={`pcard-img${model ? " has-model" : ""}${onModel || (!cur.image && model) ? " on-model" : ""}${held ? " hold" : ""}`} onTouchStart={model ? swipeStart : undefined} onTouchEnd={model ? swipeEnd : undefined}>{strip && off > 0 && <span className="pc2-sale">{off}% off</span>}{strip && tag && <span className="pc2-tag">{tag}</span>}{strip && thumbs.length > 1 && (
-          <span className="pc2-strip" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
-            {thumbs.map(t => <button key={t.k} type="button" className={t.on ? "on" : ""} aria-label={t.label} onClick={e => { e.preventDefault(); e.stopPropagation(); t.go(); }}><Image src={t.src} alt="" width={96} height={96} sizes="48px" quality={70} unoptimized={isCleaned(t.src)} /></button>)}
-          </span>
-        )}{model && <Image className="pcard-model" src={model} alt={`${cur.title} worn`} width={800} height={1000} sizes="(max-width:767px) 50vw, 380px" quality={78} />}{model && <button type="button" className="pcard-flip" aria-label={onModel ? "Show the piece" : "Show it worn"} onClick={e => { e.preventDefault(); e.stopPropagation(); setOnModel(v => !v); }}><i /><i /></button>}<span className="pc-wish">{(() => { const w = { handle: cur.handle, title: cur.title, image: cur.image?.url || "", price: Number(cur.price), compareAt: cur.compareAt ? Number(cur.compareAt) : null }; return <><WishHeart item={w} /><ShareArrow item={w} /></>; })()}</span>{cur.image ? (metals.length > 1
+    <Link href={`/products/${cur.handle}`} className={`pcard${strip ? " pc2" : ""}`} onMouseLeave={rest}>
+      <div className={`pcard-img${model ? " has-model" : ""}${onModel || (!cur.image && model) ? " on-model" : ""}${held ? " hold" : ""}`} onTouchStart={model ? swipeStart : undefined} onTouchEnd={model ? swipeEnd : undefined} onMouseMove={strip ? slide : undefined}>{strip && off > 0 && <span className="pc2-sale">{off}% off</span>}{strip && tag && <span className="pc2-tag">{tag}</span>}{strip && nSeg > 1 && <span className="pc2-bars" aria-hidden="true">{Array.from({ length: nSeg }, (_, k) => <i key={k} className={k === (seg < 0 ? 0 : seg) ? "on" : ""} />)}</span>}{model && <Image className="pcard-model" src={model} alt={`${cur.title} worn`} width={800} height={1000} sizes="(max-width:767px) 50vw, 380px" quality={78} />}{model && <button type="button" className="pcard-flip" aria-label={onModel ? "Show the piece" : "Show it worn"} onClick={e => { e.preventDefault(); e.stopPropagation(); setOnModel(v => !v); }}><i /><i /></button>}<span className="pc-wish">{(() => { const w = { handle: cur.handle, title: cur.title, image: cur.image?.url || "", price: Number(cur.price), compareAt: cur.compareAt ? Number(cur.compareAt) : null }; return <><WishHeart item={w} /><ShareArrow item={w} /></>; })()}</span>{cur.image ? (metals.length > 1
           // every metal's photo is in the card (loaded lazily with it), stacked: a dot only changes which one shows, so the swap is instant
           ? metals.filter(v => v.image).map(v => { const src = photoSrc(v.image!.url, 700, v.title); return <Image key={v.metal} className={`pc-mimg${v.metal === cur.metal ? " on" : ""}`} src={src} alt={v.metal === cur.metal ? v.image!.alt : ""} aria-hidden={v.metal !== cur.metal} width={800} height={800} sizes="(max-width:767px) 50vw, 380px" quality={75} unoptimized={isCleaned(src)} />; })
           : <Image src={photoSrc(cur.image.url, 700, cur.title)} alt={cur.image.alt} width={800} height={800} sizes="(max-width:767px) 50vw, 380px" quality={75} unoptimized={isCleaned(photoSrc(cur.image.url, 700, cur.title))} />) : <Gem />}</div>
@@ -50,7 +54,7 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
         <b>{title}</b>
         {metals.length > 1 && (
           <span className="pc-metals" aria-label="Metal" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
-            {metals.map(v => <i key={v.metal} className={v.metal === metal ? "on" : ""} style={{ "--lc": METAL_LINE[v.metal] || "#B3B8C0" } as React.CSSProperties} title={v.metal} onClick={e => { e.preventDefault(); e.stopPropagation(); setMetal(v.metal); setHeld(true); setOnModel(false); }} />)}
+            {metals.map(v => <i key={v.metal} className={v.metal === metal ? "on" : ""} style={{ "--lc": METAL_LINE[v.metal] || "#B3B8C0" } as React.CSSProperties} title={v.metal} onClick={e => { e.preventDefault(); e.stopPropagation(); setMetal(v.metal); setBase(v.metal); setSeg(-1); setHeld(true); setOnModel(false); }} />)}
           </span>
         )}
         <DailyCardPrice price={Number(cur.price)} />
