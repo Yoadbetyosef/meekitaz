@@ -66,7 +66,7 @@ function Card({ it, k }: { it: ReelItem; k: number }) {
         <span className="rts-tag">Ready to ship</span>
         <span className="rts-heart" onClick={e => e.preventDefault()}><WishHeart item={{ handle: it.handle, title: it.title, image: it.image || "", price: it.price, compareAt: it.compare || null }} /></span>
         {/* the still is asked for at once (it is ~40 KB) and fades in when it has arrived: waiting for the browser's lazy loading left black tiles that popped in while scrolling */}
-        {it.image && <img src={sized(it.image, 640)} alt={it.title} loading="eager" fetchPriority={k < 6 ? "high" : "low"} decoding="async" className={got ? "in" : ""} ref={el => { if (el && el.complete && el.naturalWidth && !got) setGot(true); }} onLoad={() => setGot(true)} />}
+        {it.image && <img src={sized(it.image, 640)} alt={it.title} loading="eager" fetchPriority={k < 6 ? "high" : "low"} decoding="sync" className={got ? "in" : ""} ref={el => { if (el && el.complete && el.naturalWidth && !got) setGot(true); }} onLoad={() => setGot(true)} />}
         {it.video && <video ref={v} className={shown ? "on" : ""} data-src={it.video} muted playsInline preload="none"
           onLoadedMetadata={e => { const x = e.currentTarget; if (x.currentTime < START && (!x.duration || x.duration > START + 1)) x.currentTime = START; }}
           onTimeUpdate={e => { const x = e.currentTarget; if (!shown && !x.paused && x.currentTime >= START + 0.05) setShown(true); }}
