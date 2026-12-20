@@ -40,12 +40,15 @@ export default function ReelFloat({ items }: { items: Item[] }) {
   };
   const rest = (v: HTMLVideoElement) => { if (v.currentTime < START && (!v.duration || v.duration > START + 1)) v.currentTime = START; };
 
-  // players exist only once the section is close to the screen
+  // players exist only once the section is within a few screens of the view (a plain measure on scroll: the section sits in a pinned,
+  // clipped screen, where an observer with a margin proved unreliable)
   useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "300% 0px" });
-    io.observe(el); return () => io.disconnect();
-  }, []);
+    const el = ref.current; if (!el || near) return;
+    const check = () => { const r = el.getBoundingClientRect(), vh = window.innerHeight; if (r.top < vh * 4 && r.bottom > -vh * 4) setNear(true); };
+    check();
+    window.addEventListener("scroll", check, { passive: true }); const t = setInterval(check, 1500);
+    return () => { window.removeEventListener("scroll", check); clearInterval(t); };
+  }, [near]);
 
   // move to the next film every few seconds — only while the block is on screen, never under reduced motion
   useEffect(() => {
