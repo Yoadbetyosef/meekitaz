@@ -3822,3 +3822,5 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 
 /* Home opening: the campaign film (2026-12-19 night) keeps the laughing film's layout; the picture is centred, not pinned to the bottom */
 .hc-open.film-camp video{object-position:50% 50%}
+/* 2026-12-19 night: the campaign film shows with no shade under the words (trial). Delete this line to bring the soft shade back. */
+.hc-open.film-camp .hc-open-shade{display:none}
