@@ -3796,3 +3796,19 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
    Before: Fancy colors photos 22px, One of One tiles 18px, review cards 20px, Private clients 36/32px (26px on phones), product photos 14 to 22px.
    Delete this block to get those back. */
 .fc3-ph,.oo1-im,.rv,.pc-grid,.pc-body,.pc-rcpt,.pcard-img{border-radius:10px!important}
+
+/* Home · films of the rings + reviews (Reviews.tsx, 2026-12-19) */
+.rvf{display:flex;flex-direction:column;gap:clamp(36px,7vh,72px);padding:clamp(40px,8vh,90px) 0;background:linear-gradient(180deg,#F3F1F3 0%,#fff 38%,#fff 62%,#F3F1F3 100%);color:#1E1C1B;overflow:hidden}
+.rvf-films{overflow:hidden}
+.rvf-row{display:flex;gap:clamp(8px,1vw,14px);width:max-content;animation:rvf-mv 46s linear infinite}
+.rvf-fm{flex:0 0 clamp(170px,17vw,260px);aspect-ratio:9/14;border-radius:10px;overflow:hidden;background:#222;margin:0}
+.rvf-fm video{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes rvf-mv{to{transform:translateX(calc(-50% - clamp(4px,.5vw,7px)))}}
+.rvf-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
+.rvf-sum{display:flex;align-items:center;gap:10px;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.rvf-head h2{margin:0;font-family:var(--f-title);font-weight:400;font-size:clamp(24px,2.6vw,40px);line-height:1.1;letter-spacing:-.02em}
+.rvf .stars svg{fill:#1FA36B}
+.rvf .stars{color:#1FA36B}
+.rvf .rv-track{padding-left:clamp(20px,6vw,110px);padding-right:clamp(20px,6vw,110px)}
+@media(max-width:767px){.rvf-fm{flex-basis:46vw}}
+@media(prefers-reduced-motion:reduce){.rvf-row{animation:none}}
