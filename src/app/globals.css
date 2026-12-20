@@ -4075,3 +4075,13 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .rts-mood{border-radius:10px}
 @media(hover:hover){.rts-card.rc2:hover{background:#fff;box-shadow:inset 0 0 0 1px #fff,0 14px 22px rgba(30,28,27,.09)}.rts-card.rc2:hover .rts-txt{opacity:1}}
 @media(max-width:900px){.rts-txt{opacity:1;padding:10px 10px 12px}.rts-txt b{font-size:15px}.rts-card.rc2 .rts-media{border-radius:10px 10px 0 0}}
+/* ===== 2026-12-20: the list that went blank while scrolling (Ready to ship, seen in a screen recording: whole bands of the page unpainted,
+   only tags left). A blur-of-what-is-behind (backdrop-filter) sat on every card's play sign, always on; each one makes the browser keep the
+   page under it as a separate picture, and with dozens of them on a long page a large screen ran out of room and stopped painting parts of
+   the page. No card carries such a blur at rest any more: the play sign and the Bestseller tag are plain, the shape dock blurs only on the
+   one card under the pointer. ===== */
+.rts-play{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.2)}
+.pc2-tag{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.86)!important}
+.pc2-strip{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.pc3-dock{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(255,255,255,.82)}
+@media(hover:hover) and (min-width:768px){.pcard.pc3:hover .pc3-dock{-webkit-backdrop-filter:blur(16px) saturate(1.3)!important;backdrop-filter:blur(16px) saturate(1.3)!important;background:rgba(255,255,255,.55)}}
