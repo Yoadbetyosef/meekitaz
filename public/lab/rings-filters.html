@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Engagement rings: no main picture, clean stones, three filters</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none;--b:#F6F2CD;--ink:#1E1C1B}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.mono{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.nav{position:sticky;top:0;z-index:9;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.75cqw,48px);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(30,28,27,.06)}
+.nav img{height:15px}.nav div{display:flex;gap:6px;font-family:"DMMono",monospace;font-size:12px;letter-spacing:.095em;text-transform:uppercase}
+.nav div span{padding:8px 10px;border-radius:999px}.nav div span:first-child{background:var(--b)}
+.pad{padding:0 clamp(18px,3.75cqw,48px)}
+.top{padding-top:clamp(28px,6cqh,60px);display:flex;flex-direction:column;gap:8px}
+.top .lab{opacity:.6;margin:0}.top h1{margin:0;font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em}
+.ds{display:none}
+.lbl{opacity:.55;margin:0 0 12px;display:flex;justify-content:space-between}
+.lbl u{text-decoration:none;opacity:.8}
+/* stones */
+.st{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none;transition:opacity .25s,transform .25s}
+.st .im{position:relative;width:var(--sz,86px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;transition:background .25s,box-shadow .25s}
+.st .im img{position:absolute;left:50%;top:50%;width:calc(100%*var(--s));max-width:none;transform:translate(calc(-50% + var(--tx)*.01*var(--sz,86px)),calc(-50% + var(--ty)*.01*var(--sz,86px)));transform:translate(-50%,-50%);filter:var(--tone)}
+.st b{font-weight:400;font-size:14px;letter-spacing:-.01em}
+.st:hover{transform:translateY(-3px)}
+.st.on .im{background:var(--b);box-shadow:0 0 0 1px var(--ink)}
+.any-on .st:not(.on){opacity:.42}
+.stage[data-t="p"]{--tone:none}.stage[data-t="c"]{--tone:grayscale(1) brightness(1.08) contrast(1.12)}.stage[data-t="i"]{--tone:grayscale(1) brightness(1.16) contrast(1.2) drop-shadow(0 6px 10px rgba(60,80,110,.18))}
+.stage[data-k="p"] .st .im{background:#EFE7D8}.stage[data-k="g"] .st .im{background:#F3F1F3}.stage[data-k="n"] .st .im{background:none}
+.stage[data-k] .st.on .im{background:var(--b)}
+/* metals */
+.mt{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(30,28,27,.16);border-radius:999px;padding:7px 16px 7px 7px;font-size:15px;letter-spacing:-.01em;transition:.2s;white-space:nowrap}
+.mt i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0%,var(--m) 46%,color-mix(in srgb,var(--m) 78%,#000) 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.mt.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* settings */
+.pl{border:1px solid rgba(30,28,27,.16);border-radius:999px;padding:.62em 1.1em;font-size:15px;letter-spacing:-.01em;transition:.2s;white-space:nowrap}
+.pl.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rowx{display:flex;gap:8px;flex-wrap:wrap}
+.rows{display:flex;gap:clamp(8px,1.6cqw,22px);overflow-x:auto;scrollbar-width:none;padding:6px 2px 4px}
+.rows::-webkit-scrollbar{display:none}
+/* result head + grid */
+.res{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:clamp(22px,4cqh,40px) 0 14px;padding-top:16px;border-top:1px solid rgba(30,28,27,.1)}
+.res .chips{display:flex;gap:6px;flex-wrap:wrap}
+.res .chips button{background:var(--b);border-radius:999px;padding:.5em .9em}
+.res .chips button.clr{background:none;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:clamp(12px,1.6cqw,22px);padding-bottom:60px}
+.card .ph{aspect-ratio:1/1;border-radius:10px;background:#F6F5F5;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card b{display:block;font-weight:400;font-size:16px;letter-spacing:-.01em;margin:10px 0 2px}
+.card span{opacity:.6}
+
+/* 1 · Three open rows */
+.stage[data-d="1"] .d1{display:block}
+.d1 .blk{padding-top:clamp(18px,3.4cqh,32px)}
+/* 2 · The stones big, two quiet rows under */
+.stage[data-d="2"] .d2{display:block}
+.d2{--sz:clamp(84px,10.4cqw,150px)}
+.d2 .rows{justify-content:space-between;padding-top:clamp(14px,3cqh,30px)}
+.d2 .st b{font-size:15px}
+.d2 .two{display:grid;grid-template-columns:auto 1fr;gap:10px clamp(20px,4cqw,60px);align-items:center;margin-top:clamp(18px,3.4cqh,32px);padding-top:18px;border-top:1px solid rgba(30,28,27,.1)}
+.d2 .two .lbl{margin:0}
+/* 3 · One ice bar that opens */
+.stage[data-d="3"] .d3{display:block}
+.d3 .bar{position:sticky;top:76px;z-index:6;margin-top:clamp(18px,3.4cqh,30px);display:grid;grid-template-columns:repeat(3,1fr);border-radius:22px;background:rgba(246,242,205,.62);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 34px rgba(40,50,70,.12)}
+.d3 .seg{display:flex;flex-direction:column;gap:3px;text-align:left;padding:14px 20px}
+.d3 .seg+.seg{border-left:1px solid rgba(30,28,27,.1)}
+.d3 .seg small{opacity:.55}.d3 .seg span{font-size:17px;letter-spacing:-.01em;display:flex;justify-content:space-between}
+.d3 .seg.open{background:rgba(255,255,255,.55)}
+.d3 .seg:first-child{border-radius:22px 0 0 22px}.d3 .seg:last-child{border-radius:0 22px 22px 0}
+.d3 .pan{display:none;margin-top:10px;border-radius:22px;border:1px solid rgba(30,28,27,.1);padding:18px 20px;background:#fff}
+.d3 .pan.open{display:block}
+/* 4 · A rail at the side */
+.stage[data-d="4"] .d4{display:grid}
+.d4{grid-template-columns:270px 1fr;gap:clamp(24px,4cqw,56px);padding-top:clamp(18px,3.4cqh,30px);--sz:58px}
+.d4 .rail{position:sticky;top:86px;align-self:start;display:flex;flex-direction:column;gap:24px}
+.d4 .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}.d4 .st b{font-size:11.5px}
+.d4 .rowx{flex-direction:column;align-items:stretch}.d4 .mt{justify-content:flex-start}
+.d4 .pl{border:0;padding:.2em 0;text-align:left;display:flex;gap:10px;align-items:center}
+.d4 .pl::before{content:"";width:14px;height:14px;border-radius:4px;border:1px solid rgba(30,28,27,.35);flex:none}
+.d4 .pl.on{background:none;color:inherit}.d4 .pl.on::before{background:var(--ink);border-color:var(--ink)}
+.d4 .res{margin-top:0;border-top:0;padding-top:0}
+/* 5 · A sentence you fill in */
+.stage[data-d="5"] .d5{display:block}
+.d5 .sen{margin:clamp(22px,5cqh,56px) auto 0;max-width:20em;text-align:center;font-size:clamp(24px,3.2cqw,52px);line-height:1.28;letter-spacing:-.03em;text-wrap:balance}
+.d5 .slot{display:inline-flex;align-items:center;gap:.25em;border:1px solid currentColor;border-radius:999px;padding:0 .45em .06em;line-height:1.12;white-space:nowrap;vertical-align:baseline}
+.d5 .slot.set{background:var(--b);border-color:var(--b)}
+.d5 .slot.open{background:var(--ink);color:#fff;border-color:var(--ink)}
+.d5 .slot em{font-style:normal;font-size:.5em;opacity:.6}
+.d5 .slot .im{width:.9em;height:.9em;position:relative;display:inline-block}
+.d5 .pan{display:none;margin:clamp(16px,3cqh,28px) auto 0;max-width:980px;border-radius:22px;border:1px solid rgba(30,28,27,.1);padding:18px 20px}
+.d5 .pan.open{display:block}
+.d5 .pan .rows,.d5 .pan .rowx{justify-content:center}
+.phone .nav div{display:none}.phone .grid{--cols:2}
+.phone .d2{--sz:74px}.phone .d2 .rows{justify-content:flex-start}.phone .d2 .two{grid-template-columns:1fr}
+.phone .d3 .seg{padding:10px 10px}.phone .d3 .seg span{font-size:13px}
+.phone .d4{grid-template-columns:1fr}.phone .d4 .rail{position:static}.phone .d4 .sg{grid-template-columns:repeat(5,1fr)}
+.phone .rowx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.phone .d4 .rowx{flex-direction:row}
+.phone .d5 .sen{font-size:27px}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back" id="back"><div class="stage" id="stage">
+  <div class="nav"><img src="/brand/carat-reign-logo.svg" alt="Carat Reign"><div><span>Engagement rings</span><span>Earrings</span><span>Necklaces</span><span>Bracelets</span><span>Bands</span></div><span class="mono">Bag · 0</span></div>
+  <div class="pad">
+    <div class="top"><p class="mono lab">One stone. The whole conversation.</p><h1>Engagement rings</h1></div>
+
+    <div class="ds d1">
+      <div class="blk"><p class="mono lbl"><span>Shape</span><u data-c="shape"></u></p><div class="rows" data-f="shape"></div></div>
+      <div class="blk"><p class="mono lbl"><span>Metal</span><u data-c="metal"></u></p><div class="rowx" data-f="metal"></div></div>
+      <div class="blk"><p class="mono lbl"><span>Setting</span><u data-c="set"></u></p><div class="rowx" data-f="set"></div></div>
+    </div>
+
+    <div class="ds d2">
+      <div class="rows" data-f="shape"></div>
+      <div class="two"><p class="mono lbl">Metal</p><div class="rowx" data-f="metal"></div><p class="mono lbl">Setting</p><div class="rowx" data-f="set"></div></div>
+    </div>
+
+    <div class="ds d3">
+      <div class="bar"><button class="seg" data-o="shape"><small class="mono">Shape</small><span><i data-v="shape" style="font-style:normal">Any</i><b style="font-weight:400">+</b></span></button><button class="seg" data-o="metal"><small class="mono">Metal</small><span><i data-v="metal" style="font-style:normal">Any</i><b style="font-weight:400">+</b></span></button><button class="seg" data-o="set"><small class="mono">Setting</small><span><i data-v="set" style="font-style:normal">Any</i><b style="font-weight:400">+</b></span></button></div>
+      <div class="pan" data-p="shape"><div class="rows" data-f="shape"></div></div>
+      <div class="pan" data-p="metal"><div class="rowx" data-f="metal"></div></div>
+      <div class="pan" data-p="set"><div class="rowx" data-f="set"></div></div>
+    </div>
+
+    <div class="ds d5">
+      <p class="sen">Show me <button class="slot" data-o="shape"><span data-v="shape">any shape</span><em>▾</em></button> rings in <button class="slot" data-o="metal"><span data-v="metal">any metal</span><em>▾</em></button> with a <button class="slot" data-o="set"><span data-v="set">any</span><em>▾</em></button> setting</p>
+      <div class="pan" data-p="shape"><div class="rows" data-f="shape"></div></div>
+      <div class="pan" data-p="metal"><div class="rowx" data-f="metal"></div></div>
+      <div class="pan" data-p="set"><div class="rowx" data-f="set"></div></div>
+    </div>
+
+    <div class="ds d4" id="d4">
+      <div class="rail">
+        <div><p class="mono lbl"><span>Shape</span><u data-c="shape"></u></p><div class="sg" data-f="shape"></div></div>
+        <div><p class="mono lbl"><span>Metal</span><u data-c="metal"></u></p><div class="rowx" data-f="metal"></div></div>
+        <div><p class="mono lbl"><span>Setting</span><u data-c="set"></u></p><div class="rowx" data-f="set"></div></div>
+      </div>
+      <div id="gridhost4"></div>
+    </div>
+
+    <div id="gridhost">
+      <div class="res"><div class="chips mono" id="chips"></div><span class="mono" style="opacity:.6" id="count"></span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+</div></div>
+<div class="bar0">
+  <div class="grp" data-g="d"><b>Design</b><button data-v="1">1 · Three open rows</button><button data-v="2">2 · Big stones</button><button data-v="3">3 · One ice bar</button><button data-v="4">4 · Rail at the side</button><button data-v="5">5 · A sentence</button></div>
+  <div class="grp" data-g="t"><b>Stones</b><button data-v="p">As photographed</button><button data-v="c">Clean white</button><button data-v="i">Icy, with a shadow</button></div>
+  <div class="grp" data-g="k"><b>Behind the stone</b><button data-v="n">Nothing</button><button data-v="g">Page grey circle</button><button data-v="p">Cream paper</button></div>
+  <div class="grp" data-g="v"><b>View</b><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var SH=[{"l": "Round", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115757_a63dae4a-7114-46a4-a3b2-8466d303f281.png&w=384&q=78", "s": 1.809, "x": 0.18, "y": 4.14}, {"l": "Oval", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115814_93f0ede7-3697-4e63-a4c7-9d58a3cf4aaf.png&w=384&q=78", "s": 1.511, "x": 0.15, "y": 1.77}, {"l": "Cushion", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115816_c491b47c-3403-4bc4-ac1c-c94c782601aa.png&w=384&q=78", "s": 1.571, "x": 0.69, "y": 3.91}, {"l": "Emerald", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115819_d1477beb-611b-42f6-97bf-5a959859a4bd.png&w=384&q=78", "s": 1.541, "x": 0.08, "y": 3.61}, {"l": "Pear", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115822_f0b314ac-bdf8-4e48-a9b8-7b9afaada090.png&w=384&q=78", "s": 1.252, "x": 0.19, "y": 4.89}, {"l": "Princess", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115825_fd9f8c04-e5db-4102-a231-7cab7822d74d.png&w=384&q=78", "s": 1.429, "x": 0.41, "y": 2.59}, {"l": "Radiant", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115828_5fb9d35b-12d4-4fc6-8dd8-a1ce76574fea.png&w=384&q=78", "s": 1.315, "x": 0.26, "y": 2.31}, {"l": "Marquise", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115831_a172c330-af14-4685-b252-16f899ec0985.png&w=384&q=78", "s": 1.174, "x": 0.12, "y": 2.13}, {"l": "Asscher", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115834_fb0e4050-868d-49ed-ae93-b098e505e1c0.png&w=384&q=78", "s": 1.436, "x": 0.29, "y": 4.28}, {"l": "Heart", "u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261022_115837_f617336c-af8f-4c52-acb6-ef68c30d6682.png&w=384&q=78", "s": 1.466, "x": 0.92, "y": 0.72}],PR=[{"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_142010_b30a59bc-bee4-4d44-91a7-05ce212464c1.png&w=768&q=78", "t": "Round Diamond Hidden Halo Solitaire"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221416_0767a063-d8e6-4f97-86c9-34798f2eda02.png&w=768&q=78", "t": "Pear Diamond Hidden Halo Solitaire"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221415_55b90446-9c29-4ad6-9326-acf19256e96b.png&w=768&q=78", "t": "Marquise Diamond Hidden Halo Solitaire"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_141732_c984632b-6a7b-4b35-aedd-311c44d127a3.png&w=768&q=78", "t": "Oval Diamond Hidden Halo Solitaire"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_120601_03512fc5-cccc-4e9b-9a61-3a8bb0406d84.png&w=768&q=78", "t": "Emerald Diamond Hidden Halo Solitaire"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261021_221414_0817fd86-0f2b-4717-a7f0-49533b485cd6.png&w=768&q=78", "t": "Cushion Diamond Hidden Halo Solitaire"}];
+var MT=[["Yellow gold","#E6C56B"],["White gold","#E8E8EA"],["Rose gold","#E3AE98"],["Platinum","#DADCE2"],["Silver","#D3D5DB"]],ST=["Solitaire","Halo","Pavé","Side stones","Three-stone","Cluster","Multi-row","Minimalist","Floral"];
+var sel={shape:[],metal:[],set:[]};
+function stone(s){return '<button class="st" data-k="shape" data-v="'+s.l+'"><span class="im" style="--s:'+s.s+'"><img src="'+s.u+'" alt="" style="margin-left:'+s.x+'%;margin-top:'+s.y+'%"></span><b>'+s.l+'</b></button>'}
+document.querySelectorAll('[data-f="shape"]').forEach(function(e){e.innerHTML=SH.map(stone).join('')});
+document.querySelectorAll('[data-f="metal"]').forEach(function(e){e.innerHTML=MT.map(function(m){return '<button class="mt" data-k="metal" data-v="'+m[0]+'"><i style="--m:'+m[1]+'"></i>'+m[0]+'</button>'}).join('')});
+document.querySelectorAll('[data-f="set"]').forEach(function(e){e.innerHTML=ST.map(function(s){return '<button class="pl" data-k="set" data-v="'+s+'">'+s+'</button>'}).join('')});
+document.getElementById('grid').innerHTML=PR.concat(PR).map(function(p){return '<div class="card"><div class="ph"><img src="'+p.u+'" alt="" loading="lazy"></div><b>'+p.t+'</b><span class="mono">From $1,089</span></div>'}).join('');
+function paint(){
+  document.querySelectorAll('[data-k]').forEach(function(b){b.classList.toggle('on',sel[b.dataset.k].indexOf(b.dataset.v)>-1)});
+  document.querySelectorAll('[data-f="shape"]').forEach(function(e){e.classList.toggle('any-on',sel.shape.length>0)});
+  ['shape','metal','set'].forEach(function(k){var t=sel[k].join(', ');
+    document.querySelectorAll('[data-c="'+k+'"]').forEach(function(e){e.textContent=sel[k].length?sel[k].length+' chosen':'Any'});
+    document.querySelectorAll('[data-v="'+k+'"]').forEach(function(e){if(e.closest('.sen')){e.textContent=t?t.toLowerCase():(k==='set'?'any':'any '+k);e.parentNode.classList.toggle('set',!!t)}else if(e.closest('.bar'))e.textContent=t||'Any'})});
+  var all=[].concat(sel.shape,sel.metal,sel.set);
+  document.getElementById('chips').innerHTML=all.length?all.map(function(v){return '<button data-x="'+v+'">'+v+' ×</button>'}).join('')+'<button class="clr" data-x="*">Clear all</button>':'<span style="opacity:.6">The collection</span>';
+  document.getElementById('count').textContent=(all.length?Math.max(12,214-all.length*37):214)+' rings'}
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-k]');if(b&&b.dataset.v){var a=sel[b.dataset.k],i=a.indexOf(b.dataset.v);i>-1?a.splice(i,1):a.push(b.dataset.v);paint();return}
+  var x=ev.target.closest('[data-x]');if(x){var v=x.dataset.x;['shape','metal','set'].forEach(function(k){sel[k]=v==='*'?[]:sel[k].filter(function(y){return y!==v})});paint();return}
+  var o=ev.target.closest('[data-o]');if(o){var host=o.closest('.ds'),k=o.dataset.o,was=o.classList.contains('open');host.querySelectorAll('[data-o]').forEach(function(e){e.classList.remove('open')});host.querySelectorAll('.pan').forEach(function(e){e.classList.remove('open')});if(!was){o.classList.add('open');host.querySelector('.pan[data-p="'+k+'"]').classList.add('open')}}});
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={d:'1',t:'c',k:'n',v:'d'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)});if(q.get('pick')){sel.shape=['Oval'];sel.metal=['Yellow gold'];sel.set=['Halo']}if(q.get('open')){setTimeout(function(){var e=document.querySelector('.d'+st.d+' [data-o="shape"]');if(e)e.click()},300)}}catch(e){}
+function apply(){stage.dataset.d=st.d;stage.dataset.t=st.t;stage.dataset.k=st.k;back.classList.toggle('phone',st.v==='p');
+  var g=document.getElementById('gridhost');(st.d==='4'?document.getElementById('gridhost4'):document.querySelector('.pad')).appendChild(g);
+  document.getElementById('grid').style.setProperty('--cols',st.v==='p'?2:st.d==='4'?3:4);
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});stage.scrollTop=0}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+paint();apply();
+</script></body></html>
