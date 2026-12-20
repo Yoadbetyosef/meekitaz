@@ -4037,3 +4037,5 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .pc3-dock{width:max-content;overflow-x:auto;scrollbar-width:none}.pc3-dock::-webkit-scrollbar{display:none}
 .pc3-dock button{flex:0 0 auto;width:26px}
 .pc3-dock:has(button:nth-child(9)) button{width:22px}
+/* the title band of the engagement rings page sits on the same light grey as the list under it */
+.cat-plain{background:#F3F1F3!important}
