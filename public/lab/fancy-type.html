@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Fancy colors: smaller lettering on the photos</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#F3F1F3;container-type:size;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.sec{padding:clamp(48px,9cqh,96px) clamp(20px,3.75cqw,48px) clamp(56px,10cqh,110px)}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.head small{font-family:"DMMono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.095em;opacity:.6}
+.head h2{margin:0;font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6cqw,22px);margin-top:clamp(28px,5cqh,52px)}
+.card{position:relative;display:block}
+.ph{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#e7e3e2}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:48%;background:linear-gradient(to top,rgba(20,14,12,.6),transparent)}
+.cap{position:absolute;z-index:2;left:clamp(16px,1.8cqw,28px);right:16px;bottom:clamp(18px,2cqw,30px);display:flex;flex-direction:column;align-items:flex-start;gap:var(--gap,14px);color:#fff}
+.cap b{font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em}
+.cap i{font-style:normal;display:inline-flex;gap:.8em;font-family:"DMMono",monospace;text-transform:uppercase;font-size:13px;letter-spacing:-.01em;background:#fff;color:#1E1C1B;border-radius:999px;padding:1.05em 1.7em;white-space:nowrap}
+/* name sizes */
+.stage[data-n="2"] .cap b{font-size:clamp(20px,2cqw,30px)}
+.stage[data-n="3"] .cap b{font-size:clamp(17px,1.55cqw,24px);letter-spacing:-.015em}
+.stage[data-n="4"] .cap b{font-size:clamp(15px,1.3cqw,20px);letter-spacing:-.01em;line-height:1.3}
+.stage[data-n="5"] .cap b{font-family:"DMMono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:.06em;line-height:1.3}
+.stage[data-n="3"] .cap,.stage[data-n="4"] .cap,.stage[data-n="5"] .cap{--gap:10px}
+/* button sizes */
+.stage[data-b="2"] .cap i{font-size:12px;padding:.9em 1.35em}
+.stage[data-b="3"] .cap i{font-size:11px;padding:.8em 1.15em;letter-spacing:.02em}
+.stage[data-b="4"] .cap i{background:none;color:#fff;padding:0 0 3px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.7);font-size:11px;letter-spacing:.095em}
+.stage[data-b="5"] .cap i{background:rgba(255,255,255,.3);color:#fff;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.6);font-size:12px;padding:.9em 1.35em}
+/* one line */
+.stage[data-l="r"] .cap{flex-direction:row;align-items:center;justify-content:space-between;right:clamp(16px,1.8cqw,28px)}
+.phone .row{grid-template-columns:1fr;gap:22px}.phone .sec{padding:44px 16px 56px}
+.phone .cap b{font-size:24px}.phone .stage[data-n="2"] .cap b{font-size:21px}.phone .stage[data-n="3"] .cap b{font-size:18px}.phone .stage[data-n="4"] .cap b{font-size:16px}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F7E9A8;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back" id="back"><div class="stage" id="stage">
+  <section class="sec"><div class="head"><small>New · Fancy colors</small><h2>Yellow, green, pink.</h2></div><div class="row"><a class="card" href="#"><span class="ph"><img src="/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261219_193515_9f7c2e62-71a3-45ba-b86c-c6f7960c5fe9.png&w=1280&q=78" style="object-position:50% 50%" alt=""></span><span class="cap"><b>Fancy colors.</b><i>Shop fancy colors <span>→</span></i></span></a><a class="card" href="#"><span class="ph"><img src="/media/hercarats/fancy-green.webp" style="object-position:50% 42%" alt=""></span><span class="cap"><b>Green with envy.</b><i>Shop gemstones <span>→</span></i></span></a><a class="card" href="#"><span class="ph"><img src="/media/hercarats/fancy-pink.webp" style="object-position:50% 55%" alt=""></span><span class="cap"><b>Pink, obviously.</b><i>Shop pink <span>→</span></i></span></a></div></section>
+</div></div>
+<div class="bar0">
+  <div class="grp" data-g="n"><b>Name</b><button data-v="1">Now</button><button data-v="2">Smaller</button><button data-v="3">Small</button><button data-v="4">Smallest</button><button data-v="5">Mono caps</button></div>
+  <div class="grp" data-g="b"><b>Button</b><button data-v="1">Now</button><button data-v="2">Smaller</button><button data-v="3">Smallest</button><button data-v="4">Text link</button><button data-v="5">Ice</button></div>
+  <div class="grp" data-g="l"><b>Layout</b><button data-v="c">Name above button</button><button data-v="r">One line</button></div>
+  <div class="grp" data-g="v"><b>View</b><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={n:'3',b:'2',l:'c',v:'d'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){['n','b','l'].forEach(function(k){stage.dataset[k]=st[k]});back.classList.toggle('phone',st.v==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  stage.scrollTop=st.v==='p'?0:stage.querySelector('.row').offsetTop-120}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+setTimeout(apply,60);
+</script></body></html>
