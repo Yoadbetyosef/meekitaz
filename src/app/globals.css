@@ -4033,3 +4033,7 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
   .pcard.pc3 .pcard-img:has(.pc3-dock) .pc2-bars{left:32%;right:32%;bottom:58px}
 }
 @media(max-width:767px){.pcard.pc3 .pcard-txt{opacity:1;padding:10px 10px 12px}.pcard.pc3 .pc2-bars{display:flex;opacity:1;left:38%;right:38%;bottom:8px}}
+.cb-engagement-rings .grid-wrap{background:transparent}
+.pc3-dock{width:max-content;overflow-x:auto;scrollbar-width:none}.pc3-dock::-webkit-scrollbar{display:none}
+.pc3-dock button{flex:0 0 auto;width:26px}
+.pc3-dock:has(button:nth-child(9)) button{width:22px}
