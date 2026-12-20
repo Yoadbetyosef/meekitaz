@@ -3824,3 +3824,18 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .hc-open.film-camp video{object-position:50% 50%}
 /* 2026-12-19 night: the campaign film shows with no shade under the words (trial). Delete this line to bring the soft shade back. */
 .hc-open.film-camp .hc-open-shade{display:none}
+
+/* Reviews, two moving rows of text cards (2026-12-19 night) */
+.rvm{display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.rvm-row{display:flex;gap:14px;width:max-content;animation:rvm-mv 70s linear infinite}
+.rvm-row.b{animation-direction:reverse}
+.rvm:hover .rvm-row{animation-play-state:paused}
+@keyframes rvm-mv{to{transform:translateX(calc(-50% - 7px))}}
+.rvm-c{flex:0 0 min(330px,80vw);background:#fff;border:1px solid rgba(30,28,27,.08);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.rvm-c p{margin:0;font-family:var(--f-title);font-size:15px;line-height:1.38;letter-spacing:-.01em;flex:1}
+.rvm-by{display:flex;align-items:center;gap:10px}
+.rvm-face{position:relative;flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#e7e3e2}
+.rvm-face img{object-fit:cover}
+.rvm-who{display:flex;flex-wrap:wrap;gap:3px 8px;font-family:var(--f-body);font-size:10.5px;letter-spacing:.095em;text-transform:uppercase}
+.rvm-who b{font-weight:400}.rvm-who span,.rvm-who em{font-style:normal;opacity:.55}
+@media(prefers-reduced-motion:reduce){.rvm-row{animation:none}}

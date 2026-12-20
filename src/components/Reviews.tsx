@@ -20,12 +20,19 @@ export default function Reviews() {
         </div>
       </div>
       <div className="rvf-head"><div className="rvf-sum"><Stars /><span>Reviews</span></div><h2>Worn lightly, loved loudly</h2></div>
-      <div className="rv-track">
-        {reviews.map(r => (
-          <article className="rv" key={r.name}>
-            <div className="rv-img"><Image src={r.img} alt="" fill sizes="(max-width:767px) 80vw, 320px" quality={70} /></div>
-            <div className="rv-body"><Stars /><p>“{r.text}”</p><div className="rv-who"><b>{r.name}</b><span>{r.city}</span><em>{r.product}</em></div></div>
-          </article>
+      {/* 2026-12-19 night: "6 · Two moving rows" from /lab/reviews-ways.html: text cards with a small round face, in two rows that drift
+          in opposite directions. The row of photo cards before this is kept whole in Reviews.cards.old.tsx.txt. */}
+      <div className="rvm">
+        {[reviews.slice(0, Math.ceil(reviews.length / 2)), reviews.slice(Math.ceil(reviews.length / 2))].map((half, k) => (
+          <div className={`rvm-row${k ? " b" : ""}`} key={k}>
+            {[...half, ...half].map((r, i) => (
+              <article className="rvm-c" key={i} aria-hidden={i >= half.length}>
+                <Stars />
+                <p>“{r.text}”</p>
+                <div className="rvm-by"><span className="rvm-face"><Image src={r.img} alt="" fill sizes="40px" quality={70} /></span><div className="rvm-who"><b>{r.name}</b><span>{r.city}</span><em>{r.product}</em></div></div>
+              </article>
+            ))}
+          </div>
         ))}
       </div>
     </section>
