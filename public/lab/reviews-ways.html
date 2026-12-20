@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · More ways to show the reviews</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#fff;container-type:size;scrollbar-width:none;--star:#1FA36B}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.sec{min-height:100cqh;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,4cqh,44px);padding:clamp(40px,7cqh,80px) 0;background:linear-gradient(180deg,#fff 0%,#fff 62%,#F3F1F3 100%)}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
+.sum{display:flex;align-items:center;gap:10px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.st{color:var(--star);letter-spacing:2px;font-size:14px}
+.head h2{margin:0;font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em}
+.mono{font-family:"DMMono",monospace;font-size:10.5px;letter-spacing:.095em;text-transform:uppercase}
+.who{display:flex;flex-wrap:wrap;gap:3px 8px}.who span,.who em{font-style:normal;opacity:.55}
+.d{display:none}
+.stage[data-d="1"] .d1,.stage[data-d="3"] .d3,.stage[data-d="4"] .d4,.stage[data-d="6"] .d6{display:flex}
+.stage[data-d="2"] .d2,.stage[data-d="5"] .d5{display:grid}
+img{display:block}
+/* 1 · now: photo cards in a row */
+.d1{gap:16px;overflow-x:auto;scrollbar-width:none;padding:0 clamp(20px,6cqw,110px)}
+.d1 article{flex:0 0 min(300px,78cqw);background:#fff;border:1px solid rgba(30,28,27,.08);border-radius:10px;overflow:hidden}
+.d1 .im{aspect-ratio:1/1;background:#e7e3e2}.d1 img{width:100%;height:100%;object-fit:cover}
+.d1 .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px}.d1 p{margin:0;font-size:17px;line-height:1.36;letter-spacing:-.01em}
+/* 2 · one big quote at a time */
+.d2{justify-items:center;text-align:center;gap:clamp(16px,3cqh,28px);padding:0 clamp(20px,10cqw,180px)}
+.d2 .q{margin:0;font-size:clamp(22px,2.9cqw,46px);line-height:1.18;letter-spacing:-.025em;max-width:22em;text-wrap:balance;min-height:3.6em;display:flex;align-items:center}
+.d2 .by{display:flex;align-items:center;gap:12px;text-align:left}
+.d2 .by img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.d2 .faces{display:flex;gap:8px}
+.d2 .faces button{width:34px;height:34px;border-radius:50%;overflow:hidden;opacity:.4;transition:.3s;outline:1px solid transparent;outline-offset:2px}
+.d2 .faces button.on{opacity:1;outline-color:#1E1C1B}
+.d2 .faces img{width:100%;height:100%;object-fit:cover}
+/* 3 · small cards, round face beside the name */
+.d3{flex-wrap:wrap;justify-content:center;gap:14px;padding:0 clamp(20px,5cqw,90px)}
+.d3 article{flex:1 1 260px;max-width:320px;background:#fff;border:1px solid rgba(30,28,27,.08);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.d3 p{margin:0;font-size:16px;line-height:1.38;letter-spacing:-.01em;flex:1}
+.d3 .by{display:flex;align-items:center;gap:10px}.d3 .by img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+/* 4 · the quote on the photo */
+.d4{gap:14px;overflow-x:auto;scrollbar-width:none;padding:0 clamp(20px,6cqw,110px)}
+.d4 article{position:relative;flex:0 0 min(290px,74cqw);aspect-ratio:4/5;border-radius:10px;overflow:hidden;color:#fff;background:#222}
+.d4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.d4 article::after{content:"";position:absolute;inset:auto 0 0 0;height:66%;background:linear-gradient(to top,rgba(20,14,12,.78),transparent)}
+.d4 .bd{position:absolute;z-index:2;left:18px;right:18px;bottom:18px;display:flex;flex-direction:column;gap:9px}
+.d4 p{margin:0;font-size:16px;line-height:1.35;letter-spacing:-.01em}
+.d4 .who span,.d4 .who em{opacity:.75}
+/* 5 · one large photo, the quote beside it */
+.d5{grid-template-columns:minmax(0,38cqw) minmax(0,1fr);gap:clamp(24px,5cqw,80px);align-items:center;padding:0 clamp(20px,7cqw,120px)}
+.d5 .big{aspect-ratio:4/5;max-height:62cqh;border-radius:10px;overflow:hidden;background:#e7e3e2;justify-self:end}
+.d5 .big img{width:100%;height:100%;object-fit:cover}
+.d5 .side{display:flex;flex-direction:column;gap:clamp(14px,2.6cqh,24px);align-items:flex-start}
+.d5 .q{margin:0;font-size:clamp(20px,2.3cqw,36px);line-height:1.2;letter-spacing:-.02em;max-width:17em;min-height:4.8em}
+.d5 .names{display:flex;flex-wrap:wrap;gap:6px}
+.d5 .names button{border:1px solid rgba(30,28,27,.18);border-radius:999px;padding:.6em 1em}
+.d5 .names button.on{background:#1E1C1B;color:#fff;border-color:#1E1C1B}
+/* 6 · two rows drifting sideways, text only */
+.d6{flex-direction:column;gap:14px;overflow:hidden}
+.d6 .rw{display:flex;gap:14px;width:max-content;animation:mv 70s linear infinite}
+.d6 .rw.b{animation-direction:reverse}
+@keyframes mv{to{transform:translateX(-50%)}}
+.d6 article{flex:0 0 330px;background:#fff;border:1px solid rgba(30,28,27,.08);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.d6 p{margin:0;font-size:15px;line-height:1.38}
+.d6 .by{display:flex;align-items:center;gap:10px}.d6 .by img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.phone .d5{grid-template-columns:1fr;padding:0 16px}.phone .d5 .big{justify-self:stretch;max-height:none}
+.phone .d3{padding:0 16px}.phone .d2{padding:0 20px}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F7E9A8;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back" id="back"><div class="stage" id="stage" data-d="2">
+  <section class="sec">
+    <div class="head"><div class="sum"><span class="st">★★★★★</span><span>Reviews</span></div><h2>Worn lightly, loved loudly</h2></div>
+    <div class="d d1" id="d1"></div>
+    <div class="d d2" id="d2"><p class="q" id="q2"></p><div class="by"><img id="i2" alt=""><div class="mono who" id="w2"></div></div><div class="faces" id="f2"></div></div>
+    <div class="d d3" id="d3"></div>
+    <div class="d d4" id="d4"></div>
+    <div class="d d5" id="d5"><div class="big"><img id="i5" alt=""></div><div class="side"><span class="st">★★★★★</span><p class="q" id="q5"></p><div class="mono who" id="w5"></div><div class="names mono" id="n5"></div></div></div>
+    <div class="d d6" id="d6"></div>
+  </section>
+</div></div>
+<div class="bar0">
+  <div class="grp" data-g="d"><b>Design</b><button data-v="1">1 · Now</button><button data-v="2">2 · One big quote</button><button data-v="3">3 · Small cards, round faces</button><button data-v="4">4 · Quote on the photo</button><button data-v="5">5 · Large photo + quote</button><button data-v="6">6 · Two moving rows</button></div>
+  <div class="grp" data-g="v"><b>View</b><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+</div>
+<script>
+var R=[{"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001053_3a3ed097-1610-49b4-94d0-5dc1cb932b9d.png&w=640&q=70", "text": "Wore them to brunch the day they arrived and haven't taken them off since. They look like they cost triple.", "name": "Maya R.", "city": "Brooklyn, NY", "product": "The Two Carat studs"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_002216_6f6c38c2-f33f-4e6a-8855-f453f15f8355.png&w=640&q=70", "text": "She said yes before I finished the sentence. The stone is unreal in person, way bigger than I expected for the price.", "name": "Daniel K.", "city": "Hoboken, NJ", "product": "The Oval, 2 ct"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001201_cc7c6085-9c60-4523-a56a-045684fb400b.png&w=640&q=70", "text": "Old-money look without the old-money receipt. Three people asked where it's from at one dinner.", "name": "Sophie L.", "city": "Upper East Side, NY", "product": "The Classic Tennis necklace"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001110_a4a90202-8031-4f61-90c2-747ce8110875.png&w=640&q=70", "text": "I stack two every day with a t-shirt. They catch light like crazy and nobody believes they're lab-grown.", "name": "Amara O.", "city": "Miami, FL", "product": "The Stack set"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001116_00807b91-668b-4b38-a4f6-8860ddabfba5.png&w=640&q=70", "text": "Did the Zoom consult from my couch, picked the stone with the IGI cert on screen. Zero pressure, zero regrets.", "name": "Kevin T.", "city": "Jersey City, NJ", "product": "The Antique Cushion"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001121_c63ff674-bec5-48e9-9a0a-d9b1bee9ec30.png&w=640&q=70", "text": "I wanted something quiet next to my engagement ring. This is exactly that. Perfectly even, perfectly sharp.", "name": "Valentina M.", "city": "Greenwich, CT", "product": "The Emerald Eternity"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001128_94c1e877-fc89-4526-9e2c-e1ef942ed1fc.png&w=640&q=70", "text": "Bought it for myself. Best decision of the summer. Thin, serious, and I forget it's on.", "name": "Jonah B.", "city": "Los Angeles, CA", "product": "The Classic Tennis bracelet"}, {"u": "/_next/image?url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_3DSL63TGngiexHNYyHPnuPUiRZB%2Fhf_20261018_001134_cd1dc866-dc32-4f4b-869a-f61beae6ba7d.png&w=640&q=70", "text": "Sunday-morning earrings. That's the whole review.", "name": "Claire H.", "city": "Boston, MA", "product": "The Pear Drops"}],$=function(i){return document.getElementById(i)};
+function who(r){return '<b>'+r.name+'</b><span>'+r.city+'</span><em>'+r.product+'</em>'}
+$('d1').innerHTML=R.map(function(r){return '<article><div class="im"><img src="'+r.u+'" alt=""></div><div class="bd"><span class="st">★★★★★</span><p>“'+r.text+'”</p><div class="mono who">'+who(r)+'</div></div></article>'}).join('');
+$('d3').innerHTML=R.map(function(r){return '<article><span class="st">★★★★★</span><p>“'+r.text+'”</p><div class="by"><img src="'+r.u+'" alt=""><div class="mono who">'+who(r)+'</div></div></article>'}).join('');
+$('d4').innerHTML=R.map(function(r){return '<article><img src="'+r.u+'" alt=""><div class="bd"><span class="st" style="color:#fff">★★★★★</span><p>“'+r.text+'”</p><div class="mono who">'+who(r)+'</div></div></article>'}).join('');
+var row=function(a){var h=a.map(function(r){return '<article><span class="st">★★★★★</span><p>“'+r.text+'”</p><div class="by"><img src="'+r.u+'" alt=""><div class="mono who">'+who(r)+'</div></div></article>'}).join('');return h+h};
+$('d6').innerHTML='<div class="rw">'+row(R.slice(0,4))+'</div><div class="rw b">'+row(R.slice(4))+'</div>';
+$('f2').innerHTML=R.map(function(r,i){return '<button data-i="'+i+'"><img src="'+r.u+'" alt=""></button>'}).join('');
+$('n5').innerHTML=R.map(function(r,i){return '<button data-i="'+i+'">'+r.name+'</button>'}).join('');
+var cur=0;function show(i){cur=i;var r=R[i];$('q2').textContent='“'+r.text+'”';$('i2').src=r.u;$('w2').innerHTML=who(r);$('q5').textContent='“'+r.text+'”';$('i5').src=r.u;$('w5').innerHTML=who(r);
+  document.querySelectorAll('#f2 button,#n5 button').forEach(function(b){b.classList.toggle('on',+b.dataset.i===i)})}
+document.querySelectorAll('#f2 button,#n5 button').forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i);clearInterval(tm)})});
+show(0);var tm=setInterval(function(){show((cur+1)%R.length)},4200);
+var stage=$('stage'),back=$('back'),st={d:'2',v:'d'};
+try{var q=new URLSearchParams(location.search);['d','v'].forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function apply(){stage.dataset.d=st.d;back.classList.toggle('phone',st.v==='p');stage.scrollTop=0;
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})})}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+apply();
+</script></body></html>
