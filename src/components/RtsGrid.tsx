@@ -43,7 +43,7 @@ const finePointer = () => typeof window !== "undefined" && window.matchMedia("(h
 function Card({ it, k }: { it: ReelItem; k: number }) {
   const v = useRef<HTMLVideoElement>(null), box = useRef<HTMLAnchorElement>(null), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [shown, setShown] = useState(false); // the photo stays until the film is really moving — never a black square
-  const [playing, setPlaying] = useState(false), [asked, setAsked] = useState(false);
+  const [playing, setPlaying] = useState(false), [asked, setAsked] = useState(false), [got, setGot] = useState(false);
   const go = (vid: HTMLVideoElement) => { setAsked(true); startFilm(vid); };
   const halt = (vid: HTMLVideoElement | null) => { setAsked(false); stopFilm(vid); };
   const later = (fn: () => void, ms: number) => { if (timer.current) clearTimeout(timer.current); timer.current = setTimeout(fn, ms); };
@@ -65,12 +65,13 @@ function Card({ it, k }: { it: ReelItem; k: number }) {
       <div className="rts-media">
         <span className="rts-tag">Ready to ship</span>
         <span className="rts-heart" onClick={e => e.preventDefault()}><WishHeart item={{ handle: it.handle, title: it.title, image: it.image || "", price: it.price, compareAt: it.compare || null }} /></span>
-        {it.image && <img src={sized(it.image, 640)} alt={it.title} loading={k < 6 ? "eager" : "lazy"} decoding="async" />}
+        {/* the still is asked for at once (it is ~40 KB) and fades in when it has arrived: waiting for the browser's lazy loading left black tiles that popped in while scrolling */}
+        {it.image && <img src={sized(it.image, 640)} alt={it.title} loading="eager" fetchPriority={k < 6 ? "high" : "low"} decoding="async" className={got ? "in" : ""} ref={el => { if (el && el.complete && el.naturalWidth && !got) setGot(true); }} onLoad={() => setGot(true)} />}
         {it.video && <video ref={v} className={shown ? "on" : ""} data-src={it.video} muted playsInline preload="none"
           onLoadedMetadata={e => { const x = e.currentTarget; if (x.currentTime < START && (!x.duration || x.duration > START + 1)) x.currentTime = START; }}
           onTimeUpdate={e => { const x = e.currentTarget; if (!shown && !x.paused && x.currentTime >= START + 0.05) setShown(true); }}
           onEnded={e => { const x = e.currentTarget; x.currentTime = START; if (current === x) x.play().catch(() => {}); }}
-          onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onEmptied={() => { setShown(false); setPlaying(false); }} />}
+          onPlaying={() => setPlaying(true)} onPause={() => { setPlaying(false); setShown(false); }} onEmptied={() => { setShown(false); setPlaying(false); }} />}
         {it.video && !(shown && playing) && <span className={`rts-play${asked && !shown ? " busy" : ""}`} aria-hidden="true" onClick={e => { e.preventDefault(); if (v.current) go(v.current); }}><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>}
       </div>
       <div className="rts-meta"><div><b>{rest}</b><span>{ct ? `${ct} · ` : ""}lab-grown</span></div><em>{usd(it.price)}</em></div>

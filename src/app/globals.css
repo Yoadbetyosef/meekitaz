@@ -4053,3 +4053,6 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .rts-play.busy svg{display:none}
 .rts-play.busy::after{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:rtsSpin .8s linear infinite}
 @keyframes rtsSpin{to{transform:rotate(360deg)}}
+/* Ready to ship cards: the still fades in when it has arrived; a film that stops fades back to its still */
+.rts-media img{opacity:0;transition:opacity .4s}
+.rts-media img.in{opacity:1}
