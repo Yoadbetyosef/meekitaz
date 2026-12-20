@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Touches of the main colour on the home page</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-decoration:none}
+.back{position:fixed;inset:0 0 58px 0;display:flex;align-items:center;justify-content:center;background:#141110}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;overflow-x:hidden;background:#F3F1F3;container-type:size;scrollbar-width:none;--b:#F6F2CD;--ink:#1E1C1B}
+.stage::-webkit-scrollbar{display:none}
+.back.phone .stage{width:390px;height:min(800px,calc(100vh - 110px));border-radius:44px;box-shadow:0 0 0 10px #000,0 0 0 11px #3a3533,0 30px 80px rgba(0,0,0,.6)}
+.mono{font-family:"DMMono",monospace;text-transform:uppercase}
+.h{font-weight:400;font-size:clamp(24px,2.6cqw,40px);line-height:1.1;letter-spacing:-.02em;margin:0}
+.lab{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.6;margin:0}
+.btn{display:inline-flex;gap:.8em;font-family:"DMMono",monospace;font-size:13px;text-transform:uppercase;letter-spacing:-.01em;border-radius:999px;padding:1.05em 1.7em;white-space:nowrap}
+
+/* top bar */
+.strip{display:none;position:sticky;top:0;z-index:9;height:30px;align-items:center;justify-content:center;background:var(--b);font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.nav{position:sticky;top:0;z-index:8;height:66px;margin-bottom:-66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3.75cqw,48px);color:#fff;transition:background .3s,color .3s}
+.nav .logo{height:15px;filter:invert(1);transition:filter .3s}
+.nav .links{display:flex;gap:22px;font-family:"DMMono",monospace;font-size:12px;letter-spacing:.095em;text-transform:uppercase}
+.nav .links a{padding:6px 0;border-bottom:1px solid transparent}
+.nav .bag{font-family:"DMMono",monospace;font-size:12px;letter-spacing:.095em;text-transform:uppercase;border-radius:999px;padding:.7em 1.1em;border:1px solid currentColor}
+.stage.sc .nav{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--ink)}
+.stage.sc .nav .logo{filter:none}
+.stage[data-m="2"].sc .nav{background:var(--b)}
+.stage[data-m="3"] .nav .links a:first-child,.stage[data-m="3"] .nav .links a:hover{border-bottom-color:var(--b)}
+.stage[data-m="3"].sc .nav .links a:first-child,.stage[data-m="3"].sc .nav .links a:hover{border-bottom:0;background:var(--b);border-radius:999px;padding:6px 12px;margin:0 -12px}
+.stage[data-m="4"] .strip{display:flex}.stage[data-m="4"] .nav{top:30px}
+.stage[data-m="5"] .nav .bag{background:var(--b);color:var(--ink);border-color:var(--b)}
+
+/* opening */
+.open{position:relative;height:100cqh;min-height:560px;overflow:hidden;color:#fff;background:#ddd}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open .copy{position:absolute;left:0;right:0;bottom:clamp(22px,5cqh,48px);display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4cqh,14px);text-align:center;text-shadow:0 1px 14px rgba(20,10,6,.35)}
+.open .eb{border:1px solid currentColor;border-radius:999px;padding:.28em 1em .38em;font-size:clamp(14px,1.3cqw,19px);line-height:1.2}
+.open h1{margin:0;font-weight:400;font-size:clamp(20px,2.1cqw,32px);line-height:1.12}
+.open p{margin:0;font-size:clamp(13px,1.05cqw,16px)}
+.open .btn{background:#fff;color:var(--ink);text-shadow:none}
+.stage[data-o="2"] .open .copy{color:var(--b)}
+.stage[data-o="3"] .open .eb{background:var(--b);border-color:var(--b);color:var(--ink);text-shadow:none}
+.stage[data-o="4"] .open .copy{color:var(--b)}.stage[data-o="4"] .open .eb{background:var(--b);border-color:var(--b);color:var(--ink);text-shadow:none}
+.stage[data-c="2"] .open .btn,.stage[data-c="2"] .foot .btn{background:var(--b);color:var(--ink)}
+.stage[data-c="3"] .btn:hover{background:var(--b)!important;color:var(--ink)!important}
+
+/* sentence + photo */
+.abl{background:#fff;text-align:center;padding:clamp(56px,11cqh,120px) 6cqw clamp(28px,5cqh,56px)}
+.abl .ln{margin:0 auto;max-width:17em;font-size:clamp(26px,3.5cqw,58px);line-height:1.18;letter-spacing:-.03em;text-wrap:balance}
+.abl .end{display:inline-block;white-space:nowrap;border:1px solid currentColor;border-radius:999px;padding:0 .42em .06em;line-height:1.12}
+.stage[data-v="2"] .abl .end{background:var(--b);border-color:var(--b)}
+.stage[data-s="2"] .abl,.stage[data-s="2"] .sh{background:var(--b)}
+.abl p{margin:clamp(18px,3cqh,32px) auto 0;max-width:34em;font-size:clamp(13px,1.05cqw,16px);line-height:1.5;opacity:.8}
+.sh{background:linear-gradient(180deg,#fff 0%,#fff 45%,#F3F1F3 100%);display:flex;justify-content:center;padding:0 4cqw 10cqh}
+.stage[data-s="2"] .sh{background:linear-gradient(180deg,var(--b) 0%,var(--b) 45%,#F3F1F3 100%)}
+.sh .ph{position:relative;height:70cqh;min-height:380px;aspect-ratio:4/5;border-radius:10px;overflow:hidden}
+.sh img{width:100%;height:100%;object-fit:cover;display:block}
+.sh .row{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:8px}
+.sh .row a{font-family:"DMMono",monospace;font-size:12px;text-transform:uppercase;border-radius:999px;padding:1em 1.1em;white-space:nowrap;background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35);border:1px solid rgba(255,255,255,.66)}
+.stage[data-c="3"] .sh .row a:hover{background:var(--b)}
+
+/* reviews */
+.rv{padding:clamp(40px,8cqh,90px) 0;display:flex;flex-direction:column;gap:clamp(22px,4cqh,40px);background:linear-gradient(180deg,#F3F1F3 0%,#fff 38%,#fff 62%,#F3F1F3 100%)}
+.stage[data-s="3"] .rv{background:var(--b)}
+.rv .head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rv .st{color:#1FA36B;letter-spacing:2px;font-size:14px}
+.stage[data-v="2"] .rv .tag{background:var(--b);border-radius:999px;padding:.35em .9em}
+.rv .cards{display:flex;gap:14px;justify-content:center;padding:0 20px;flex-wrap:wrap}
+.rv article{flex:0 1 300px;background:#fff;border:1px solid rgba(30,28,27,.08);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.rv article p{margin:0;font-size:15px;line-height:1.38}
+.rv article span{font-family:"DMMono",monospace;font-size:10.5px;letter-spacing:.095em;text-transform:uppercase;opacity:.6}
+
+/* footer */
+.foot{background:#fff;border-radius:34px 34px 0 0;padding:clamp(40px,8cqh,90px) clamp(20px,3.75cqw,48px) 0;overflow:hidden}
+.stage[data-f="2"] .foot{background:var(--b)}
+.stage[data-f="3"] .foot{background:var(--ink);color:var(--b)}.stage[data-f="3"] .foot .giant img{filter:invert(1) sepia(.35) saturate(1.6) hue-rotate(10deg) brightness(1.02)}
+.stage[data-f="3"] .foot .btn{background:var(--b);color:var(--ink)}
+.stage[data-f="3"] .foot .field{border-color:rgba(246,242,205,.4)}
+.foot .up{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
+.foot .l{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.foot .l p{margin:0;font-size:clamp(15px,1.3cqw,20px);line-height:1.38}
+.foot .btn{background:var(--ink);color:#fff}
+.foot .field{display:flex;align-items:center;justify-content:space-between;gap:30px;border:1px solid rgba(30,28,27,.22);border-radius:999px;padding:4px 4px 4px 18px;width:min(420px,100%);font-size:16px}
+.foot .field span{opacity:.5}
+.foot .field .btn{padding:.95em 1.3em;font-size:12px}
+.foot .cols{display:grid;grid-template-columns:repeat(3,auto);gap:clamp(24px,5cqw,80px);font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.foot .cols div{display:flex;flex-direction:column;gap:10px}.foot .cols b{font-weight:400;opacity:.5}
+.foot .giant{margin-top:clamp(28px,6cqh,70px)}.foot .giant img{display:block;width:100%}
+.foot .base{display:flex;justify-content:space-between;padding:10px 0 16px;font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.55}
+.phone .nav .links{display:none}.phone .foot .up{grid-template-columns:1fr}.phone .foot .cols{grid-template-columns:1fr 1fr}
+.phone .sh .ph{width:100%;height:auto}.phone .sh .row{flex-direction:column;align-items:center}
+
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back" id="back"><div class="stage" id="stage">
+  <div class="strip">Holiday sale · 50% off lab-grown diamond jewelry</div>
+  <div class="nav"><img class="logo" src="/brand/carat-reign-logo.svg" alt="Carat Reign"><div class="links"><a href="#">Engagement rings</a><a href="#">Earrings</a><a href="#">Necklaces</a><a href="#">Bracelets</a><a href="#">Bands</a><a href="#">Fancy colors</a><a href="#">One of One</a></div><a class="bag" href="#">Bag · 0</a></div>
+  <section class="open"><img src="/media/hercarats/footer-ring.webp" alt=""><div class="copy"><span class="eb">holiday sale</span><h1>50% off lab-grown diamond jewelry</h1><p>Every piece at half price. Rings, bands, earrings and more.</p><a class="btn" href="#">Shop engagement rings →</a></div></section>
+  <section class="abl"><p class="ln">Lab-grown diamonds made for your <span class="end">biggest yes</span></p><p>Every Carat Reign piece carries a lab-grown diamond graded by IGI or GIA, set in gold or platinum. Insured shipping is free, and so is your first resize.</p></section>
+  <section class="sh"><div class="ph"><img src="/media/hercarats/shop-three-sq.webp" alt=""><div class="row"><a href="#">Shop earrings →</a><a href="#">Shop necklaces →</a><a href="#">Shop bracelets →</a></div></div></section>
+  <section class="rv"><div class="head"><div class="mono" style="font-size:11px;letter-spacing:.095em;display:flex;gap:10px;align-items:center"><span class="st">★★★★★</span><span class="tag">Reviews</span></div><h2 class="h">Worn lightly, loved loudly</h2></div>
+    <div class="cards"><article><p>“Wore them to brunch the day they arrived and haven't taken them off since.”</p><span>Sample review</span></article><article><p>“The stone is unreal in person, way bigger than I expected for the price.”</p><span>Sample review</span></article><article><p>“Old-money look without the old-money receipt.”</p><span>Sample review</span></article></div></section>
+  <footer class="foot"><div class="up"><div class="l"><p>Serious diamonds,<br>worn lightly.</p><a class="btn" href="#">Shop the collection →</a><div class="field"><span>Your email</span><a class="btn" href="#">Sign up →</a></div></div>
+    <div class="cols"><div><b>Shop</b><a>Engagement rings</a><a>Earrings</a><a>Necklaces</a><a>Bracelets</a><a>Bands</a></div><div><b>House</b><a>Reviews</a><a>Private clients</a><a>Instagram</a></div><div><b>Help</b><a>FAQ</a><a>Warranty</a><a>Shipping</a><a>Returns</a></div></div></div>
+    <div class="giant"><img src="/brand/carat-reign-logo.svg" alt=""></div><div class="base"><span>© 2026 Carat Reign · New York</span><span>Lab-grown diamonds, graded by IGI or GIA</span></div></footer>
+</div></div>
+<div class="bar0">
+  <div class="grp" data-g="m"><b>Menu</b><button data-v="1">As now</button><button data-v="2">Bar in the colour</button><button data-v="3">Marks the active link</button><button data-v="4">Sale strip on top</button><button data-v="5">Bag button</button></div>
+  <div class="grp" data-g="o"><b>Opening</b><button data-v="1">White words</button><button data-v="2">Words in the colour</button><button data-v="3">Oval filled</button><button data-v="4">Both</button></div>
+  <div class="grp" data-g="c"><b>Buttons</b><button data-v="1">As now</button><button data-v="2">Main button in the colour</button><button data-v="3">Colour on hover</button></div>
+  <div class="grp" data-g="v"><b>Ovals</b><button data-v="1">Outline</button><button data-v="2">Filled</button></div>
+  <div class="grp" data-g="s"><b>Grounds</b><button data-v="1">As now</button><button data-v="2">Sentence section</button><button data-v="3">Reviews</button></div>
+  <div class="grp" data-g="f"><b>End of site</b><button data-v="1">White</button><button data-v="2">The colour</button><button data-v="3">Ink, name in the colour</button></div>
+  <div class="grp" data-g="w"><b>View</b><button data-v="d">Desktop</button><button data-v="p">Phone</button></div>
+  <div class="grp" data-g="j"><b>Go to</b><button data-v="t">Top</button><button data-v="e">End</button></div>
+</div>
+<script>
+var stage=document.getElementById('stage'),back=document.getElementById('back'),st={m:'3',o:'2',c:'3',v:'2',s:'1',f:'2',w:'d',j:'t'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+stage.addEventListener('scroll',function(){stage.classList.toggle('sc',stage.scrollTop>stage.clientHeight*.7)});
+function apply(k){['m','o','c','v','s','f'].forEach(function(x){stage.dataset[x]=st[x]});back.classList.toggle('phone',st.w==='p');
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});
+  if(k==='j'||k==='init')stage.scrollTop=st.j==='e'?stage.scrollHeight:0;
+  if(k==='f')stage.scrollTop=stage.scrollHeight;if(k==='s'&&st.s==='3')stage.querySelector('.rv').scrollIntoView();if((k==='s'&&st.s==='2')||k==='v')stage.querySelector('.abl').scrollIntoView();if(k==='o'||k==='m')stage.scrollTop=st.m==='2'&&k==='m'?stage.clientHeight*.9:0}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){var k=b.parentNode.dataset.g;st[k]=b.dataset.v;apply(k)})});
+setTimeout(function(){apply('init')},60);
+</script></body></html>
