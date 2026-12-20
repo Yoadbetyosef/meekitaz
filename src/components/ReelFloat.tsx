@@ -43,7 +43,7 @@ export default function ReelFloat({ items }: { items: Item[] }) {
   // players exist only once the section is close to the screen
   useEffect(() => {
     const el = ref.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "150% 0px" });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "300% 0px" });
     io.observe(el); return () => io.disconnect();
   }, []);
 
@@ -84,7 +84,7 @@ export default function ReelFloat({ items }: { items: Item[] }) {
         {items.map((it, k) => (
           <Link key={it.handle} href={`/ready-to-ship#${it.handle}`} className="rf-film" data-pos={posOf(k)} tabIndex={-1}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {it.image && <img src={still(it.image)} alt="" loading="lazy" decoding="async" />}
+            {it.image && <img src={still(it.image)} alt="" loading={near ? "eager" : "lazy"} decoding="async" />}
             {it.video && mounted(k) && (
               <video ref={el => { vids.current[k] = el; }} src={it.video} muted playsInline preload="auto"
                 onLoadedMetadata={e => rest(e.currentTarget)}
