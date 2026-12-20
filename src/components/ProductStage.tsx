@@ -54,7 +54,7 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
             const src = photo ? im.url : photoSrc(im.url, 1000, im.alt);
             return (
               <div key={im.url} className={`pv2-g${photo ? " w" : dark ? " k" : ""}`}>
-                <Image src={src} alt={im.alt} fill priority={i === 0} sizes="(max-width:900px) 86vw, 34vw" quality={78} unoptimized={!photo && isCleaned(src)} />
+                <Image src={src} alt={im.alt} fill priority={i < 4} sizes="(max-width:900px) 86vw, 34vw" quality={78} unoptimized={!photo && isCleaned(src)} />
                 {im.url === worn && <small>Worn</small>}
               </div>
             );
