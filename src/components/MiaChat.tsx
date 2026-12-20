@@ -130,8 +130,9 @@ export default function MiaChat() {
         </div>
       )}
       {!bagOpen && (
-        <button className={`mia-launch${open ? " on" : ""}${tucked && !open ? " tuck" : ""}`} onClick={() => setOpen(o => !o)} aria-label={open ? "Close chat" : "Chat with Mia"}>
-          <img src={MIA} alt="" /><span className="mia-mb"><Mark /></span>
+        <button className={`mia-launch plain${open ? " on" : ""}${tucked && !open ? " tuck" : ""}`} onClick={() => setOpen(o => !o)} aria-label={open ? "Close chat" : "Chat with Mia"}>
+          {/* 2026-12-20: a plain chat sign in place of the robot portrait and the M badge. To get them back: <img src={MIA} alt="" /><span className="mia-mb"><Mark /></span> and remove the .mia-launch.plain rules. */}
+          <svg className="mia-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.4c-.5.4-1.3 0-1.300-.6V17A2.500 2.500 0 0 1 3 14.500v-8A2.500 2.500 0 0 1 5.500 4z" fill="currentColor" /><path d="M8.3 10.800c1 1.300 2.300 1.900 3.700 1.900s2.700-.6 3.700-1.900" fill="none" stroke="var(--mia-smile,#1E1C1B)" strokeWidth="1.600" strokeLinecap="round" /></svg>
         </button>
       )}
     </>
