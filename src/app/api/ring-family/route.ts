@@ -1,13 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getRingFamily } from "@/lib/shopify";
+import { getProductByHandle, getRingFamily, ringMetalOf } from "@/lib/shopify";
 
-// One ring design in every shape and metal, for the cards of the engagement rings list (the shape stones that come up on the photo).
+// For the product cards (2026-12-20). An engagement ring: its design in every shape and metal (the shape stones that come up on the photo).
+// Any other piece: the pictures of the card's own products (one per metal), for the angles shown when sliding across the photo.
+const HAND = /NS-\d+-\d+-\d+-1\.(jpe?g|png|webp)/i; // file -1 of a ring is the supplier's own hand photo: ours comes last instead
 export async function GET(req: NextRequest) {
-  const code = req.nextUrl.searchParams.get("code") || "";
-  if (!/^NS-\d+$/.test(code)) return NextResponse.json({ items: [] });
+  const sp = req.nextUrl.searchParams;
+  const code = sp.get("code") || "";
+  const color = ["Yellow", "Pink", "Blue", "Green"].includes(sp.get("color") || "") ? (sp.get("color") as string) : "";
+  const handles = (sp.get("handles") || "").split(",").filter(h => /^[a-z0-9-]{1,255}$/.test(h)).slice(0, 6);
+  const cache = { headers: { "Cache-Control": "s-maxage=600, stale-while-revalidate=3600" } };
   try {
-    const fam = await getRingFamily(code);
-    const items = fam.map(v => ({ handle: v.handle, title: v.title, shape: v.shape, metal: v.metal, price: v.price, compareAt: v.compareAt, images: v.images.filter(u => !/NS-\d+-\d+-\d+-1\.(jpe?g|png|webp)/i.test(u)).slice(0, 3) /* file -1 is the supplier's own hand photo: ours comes last instead */, modelImage: v.modelImage }));
-    return NextResponse.json({ items }, { headers: { "Cache-Control": "s-maxage=600, stale-while-revalidate=3600" } });
+    const fam = /^NS-\d+$/.test(code) ? await getRingFamily(code, color) : [];
+    if (fam.length) return NextResponse.json({ items: fam.map(v => ({ handle: v.handle, title: v.title, shape: v.shape, metal: v.metal, price: v.price, compareAt: v.compareAt, images: v.images.filter(u => !HAND.test(u)).slice(0, 3), modelImage: v.modelImage })) }, cache);
+    const ps = await Promise.all(handles.map(h => getProductByHandle(h).catch(() => null)));
+    const items = ps.flatMap((p, i) => p ? [{ handle: handles[i], title: p.title, shape: "", metal: ringMetalOf(p.title), price: p.variants[0]?.price ?? 0, compareAt: p.variants[0]?.compareAt ?? 0, images: p.images.map(x => x.url).filter(u => u !== p.modelImage && !HAND.test(u)).slice(0, 4), modelImage: p.modelImage }] : []);
+    return NextResponse.json({ items }, cache);
   } catch { return NextResponse.json({ items: [] }); }
 }

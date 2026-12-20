@@ -60,7 +60,7 @@ export default function ProductBrowser({ handle, style = "", type = "", initial,
               {handle === "one-of-one" && i === 18 && items.length > 18 && (
                 <div className="pgrid-slot"><div className="op-tile"><img src="/media/floating-bracelet-tile.webp" alt="Smiling in a burgundy silk headscarf, a floating marquise diamond bracelet on her wrist" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "55% 55%" }} /><span className="op-cap"><small>One of One</small><b>Made once.<br />Worn every day.</b></span></div></div>
               )}
-              <DesignCard p={p} />
+              <DesignCard p={p} strip={handle !== "ready-to-ship"} />{/* 2026-12-20: the card design and hover of the rings list, on every list but Ready to ship */}
             </Fragment>
           ))}
         </div>

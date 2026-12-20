@@ -13,7 +13,7 @@ import { cutFor } from "@/lib/cutouts";
 // The engagement rings list (2026-12-20, /lab/ring-wake2.html): one design in every shape and metal, asked for once per design when its card first wakes.
 type Fam = { handle: string; title: string; shape: string; metal: string; price: number; compareAt: number; images: string[]; modelImage?: string };
 const famCache = new Map<string, Promise<Fam[]>>();
-const loadFam = (code: string) => { let q = famCache.get(code); if (!q) { q = fetch(`/api/ring-family?code=${encodeURIComponent(code)}`).then(r => r.json()).then(j => (j.items || []) as Fam[]).catch(() => [] as Fam[]); famCache.set(code, q); } return q; };
+const loadFam = (qs: string) => { let q = famCache.get(qs); if (!q) { q = fetch(`/api/ring-family?${qs}`).then(r => r.json()).then(j => (j.items || []) as Fam[]).catch(() => [] as Fam[]); famCache.set(qs, q); } return q; };
 const STONES: Record<string, { src: string; s: number }> = Object.fromEntries((categories.find(c => c.slug === "engagement-rings")?.styles ?? []).map(st => { const c = cutFor(st.img); return [st.label, { src: c?.src || st.img, s: c?.s || 1 }]; }));
 
 const usd = (n: number | string, cur = "USD") => new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(+n);
@@ -27,11 +27,13 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   const [metal, setMetal] = useState(p.metal || metals[0]?.metal || "");
   const baseCur = metals.find(v => v.metal === metal) || { metal: p.metal || "", handle: p.handle, title: p.title, image: p.image, modelImage: p.modelImage, price: p.price, compareAt: p.compareAt };
   const [fam, setFam] = useState<Fam[] | null>(null); const [shape, setShape] = useState(p.shape || ""); const [awake, setAwake] = useState(false);
-  const wake = () => { if (!strip || awake) return; setAwake(true); if (p.code) loadFam(p.code).then(setFam); };
-  const fv = strip && fam ? (fam.find(v => v.shape === shape && v.metal === metal) || (shape !== (p.shape || "") ? fam.find(v => v.shape === shape) : fam.find(v => v.handle === baseCur.handle))) : undefined;
-  const cur = fv ? { metal: fv.metal, handle: fv.handle, title: fv.title, image: fv.images[0] ? { url: fv.images[0], alt: fv.title } : baseCur.image, modelImage: fv.modelImage, price: String(fv.price), compareAt: fv.compareAt || undefined } : baseCur;
+  const wake = () => { if (!strip || awake) return; setAwake(true); const col = p.title.match(/Fancy (Yellow|Pink|Blue|Green)/i)?.[1] || ""; loadFam(new URLSearchParams({ code: p.code || "", color: col ? col.charAt(0).toUpperCase() + col.slice(1).toLowerCase() : "", handles: (metals.length ? metals.map(v => v.handle) : [p.handle]).join(",") }).toString()).then(setFam); };
+  const orig = shape === (p.shape || "");
+  const fv = strip && fam ? ((orig ? fam.find(v => v.handle === baseCur.handle) : undefined) || fam.find(v => !!v.shape && v.shape === shape && v.metal === metal) || (!orig ? fam.find(v => v.shape === shape) : undefined)) : undefined;
+  // the card's own product keeps its own first picture and price; another shape of the design brings its own
+  const cur = fv && fv.handle !== baseCur.handle ? { metal: fv.metal, handle: fv.handle, title: fv.title, image: fv.images[0] ? { url: fv.images[0], alt: fv.title } : baseCur.image, modelImage: fv.modelImage, price: String(fv.price), compareAt: fv.compareAt || undefined } : baseCur;
   // the on-model photo: this metal's, or the design's (the model shot is made once per design, in yellow gold)
-  const model = fv ? fv.modelImage : cur.modelImage || p.modelImage || metals.find(v => v.modelImage)?.modelImage;
+  const model = fv && fv.handle !== baseCur.handle ? fv.modelImage : cur.modelImage || fv?.modelImage || p.modelImage || metals.find(v => v.modelImage)?.modelImage;
   const [onModel, setOnModel] = useState(false); const [held, setHeld] = useState(false); // after choosing a metal, the piece photo stays up while the pointer is on the card, so the change is seen // phones: a tap on the dots or a horizontal swipe flips the photo
   const touch = useRef<{ x: number; y: number; t: number } | null>(null);
   const swipeStart = (e: React.TouchEvent) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, t: Date.now() }; };
@@ -46,7 +48,9 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   // on the hand. The metal does not change by sliding (the dots do that). Leaving the card puts the first picture back.
   // The version before this one (slices were the three metals + worn) is kept in DesignCard.slide-metals.old.tsx.txt.
   const [seg, setSeg] = useState(-1);
-  const ringPics = fv ? fv.images.slice(0, 3) : cur.image ? [cur.image.url] : [];
+  const norm = (u: string) => u.split("?")[0].replace(/-clean(?=\.)/, "");
+  const first = cur.image ? [cur.image.url] : [];
+  const ringPics = fv ? [...first, ...fv.images.filter(u => (!first[0] || norm(u) !== norm(first[0])) && (!model || norm(u) !== norm(model)))].slice(0, 3) : first;
   const pics = !strip ? [] : [...ringPics.map(u => ({ src: photoSrc(u, 700, cur.title), worn: false })), ...(model ? [{ src: model, worn: true }] : [])];
   const nSeg = pics.length; const at = Math.max(0, Math.min(seg, nSeg - 1));
   const slide = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -60,7 +64,7 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   const pick = (n: string) => { if (n === shp || !fam) return; setShape(n); setSeg(-1); if (!fam.some(v => v.shape === n && v.metal === metal)) { const f = fam.find(v => v.shape === n); if (f) setMetal(f.metal); } };
   const title = (strip || (p.variants && p.variants.length > 1)) ? cur.title.replace(/^(Rose gold|Yellow gold|White gold|Platinum|Silver) /i, "") : cur.title;
   const restT = !strip ? "" : title.replace(/ engagement ring$/i, "").replace(shp ? new RegExp(`\\b${shp}\\b`, "i") : /^$/, "").replace(/\bdiamond\b/i, "").replace(/\s+/g, " ").trim();
-  const sub = !strip ? "" : shp ? `${shp} cut${restT ? ` + ${restT}` : ""}` : restT;
+  const sub = !strip ? "" : shp && /engagement ring/i.test(cur.title) ? `${shp} cut${restT ? ` + ${restT}` : ""}` : cur.metal || "";
   return (
     <Link href={`/products/${cur.handle}`} className={`pcard${strip ? " pc2 pc3" : ""}`} onMouseEnter={wake} onMouseLeave={rest}>
       <div className={strip ? "pcard-img" : `pcard-img${model ? " has-model" : ""}${onModel || (!cur.image && model) ? " on-model" : ""}${held ? " hold" : ""}`} onTouchStart={model ? e => { wake(); swipeStart(e); } : undefined} onTouchEnd={model ? swipeEnd : undefined} onMouseMove={strip ? slide : undefined}>{strip && off > 0 && <span className="pc2-sale">{off}% off</span>}{strip && tag && <span className="pc2-tag">{tag}</span>}{strip && nSeg > 1 && <span className="pc2-bars" aria-hidden="true">{Array.from({ length: nSeg }, (_, k) => <i key={k} className={k === at ? "on" : ""} />)}</span>}{strip && shapes.length > 1 && (

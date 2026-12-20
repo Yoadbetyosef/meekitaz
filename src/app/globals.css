@@ -4039,3 +4039,9 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .pc3-dock:has(button:nth-child(9)) button{width:22px}
 /* the title band of the engagement rings page sits on the same light grey as the list under it */
 .cat-plain{background:#F3F1F3!important}
+/* ===== 2026-12-20: the same cards on every list (all but Ready to ship): light grey page, four in a row, wide to the edges ===== */
+.catbody:not(.dm-page):has(.pcard.pc3){background:#F3F1F3}
+.catbody:not(.dm-page):has(.pcard.pc3) .grid-wrap{background:transparent}
+.catbody:not(.dm-page):has(.pcard.pc3) .grid-wrap>.wrap{max-width:none;padding-left:clamp(20px,3.75vw,48px);padding-right:clamp(20px,3.75vw,48px)}
+@media(min-width:1024px){.catbody:not(.dm-page) .pgrid:has(.pcard.pc3){grid-template-columns:repeat(4,1fr);gap:clamp(22px,3.4vh,36px) clamp(12px,1.6vw,22px)}
+  .catbody:not(.dm-page) .pgrid:has(.pcard.pc3)>:nth-child(8):not(.gmood),.catbody:not(.dm-page) .pgrid:has(.pcard.pc3)>:nth-child(9):not(.gmood){order:0}}
