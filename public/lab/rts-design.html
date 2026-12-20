@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Ready to ship page, in our language</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0}
+.stage{position:relative;width:100%;height:100%;overflow-y:auto;background:#F3F1F3;scrollbar-width:none;--b:#F6F2CD;--ink:#1E1C1B;transition:background .4s,color .4s}
+.mono{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+/* top */
+.hero{position:relative;height:52vh;overflow:hidden;display:none}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent 60%)}
+.hero h1{position:absolute;z-index:2;left:clamp(18px,3.75vw,48px);bottom:26px;margin:0;color:#fff;font-weight:400;font-size:clamp(40px,6vw,84px);letter-spacing:-.02em;text-transform:uppercase}
+.plain{padding:clamp(40px,8vh,84px) clamp(18px,3.75vw,48px) 6px}
+.plain small{display:block;opacity:.6;margin-bottom:10px}
+.plain h1{margin:0;font-weight:400;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.02em}
+.stage[data-t="p"] .hero{display:block}.stage[data-t="p"] .plain{display:none}
+.pad{position:relative;padding:22px clamp(18px,3.75vw,48px) 120px}
+.hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.hd span{opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px clamp(12px,1.6vw,22px)}
+.stage[data-n="3"] .grid{grid-template-columns:repeat(3,1fr)}
+/* card base */
+.card{position:relative;min-width:0;cursor:pointer;border-radius:10px;transition:box-shadow .45s,background .45s}
+.ph{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#000}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph img{opacity:0;transition:opacity .4s}.ph img.in{opacity:1}
+.ph video{opacity:0;transition:opacity .35s}.ph video.on{opacity:1}
+.sale{position:absolute;left:12px;top:12px;z-index:3;border-radius:999px;padding:.5em .95em;background:var(--b);color:#1E1C1B}
+.heart{position:absolute;z-index:4;right:12px;top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.heart svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.6}.heart.on svg{fill:#fff}
+.sign{position:absolute;z-index:4;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .3s}
+.sign svg{width:13px;height:13px;margin-left:2px}
+.card.busy .sign svg{display:none}
+.card.busy .sign::after{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .8s linear infinite}
+.card.play .sign{opacity:0}
+@keyframes sp{to{transform:rotate(360deg)}}
+.track{position:absolute;z-index:4;left:14px;right:14px;bottom:12px;height:2px;border-radius:2px;background:rgba(255,255,255,.2);opacity:0;transition:opacity .25s;display:none}
+.track i{position:absolute;left:0;top:0;bottom:0;width:0;background:#fff;border-radius:2px}
+.stage[data-h="s"] .track{display:block}.stage[data-h="s"] .card:hover .track{opacity:1}.stage[data-h="s"] .sign{display:none}
+.txt{padding:12px 2px 0;display:grid;gap:5px}
+.nm{font-size:18px;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:#8C8A8A;display:flex;align-items:center;gap:7px}
+.sub i{width:6px;height:6px;border-radius:50%;background:#5FBF7A;flex:none}
+.price{display:flex;gap:8px;margin-top:3px}.price s{color:#A9A7A6}
+/* 1 · ice card, black window */
+.stage[data-c="1"] .card{background:linear-gradient(160deg,#F5F8FB 0%,#fff 52%,#F9FAFC 100%);box-shadow:inset 0 0 0 1px #fff,inset 0 2px 0 #fff}
+.stage[data-c="1"] .ph{border-radius:10px 10px 0 0}
+.stage[data-c="1"] .txt{padding:14px 16px 16px;opacity:.7;transition:opacity .45s}
+.stage[data-c="1"] .card:hover{background:#fff;box-shadow:inset 0 0 0 1px #fff,0 14px 22px rgba(30,28,27,.09)}
+.stage[data-c="1"] .card:hover .txt{opacity:1}
+/* 2 · black card */
+.stage[data-c="2"] .card{background:#000;color:#fff}
+.stage[data-c="2"] .ph{border-radius:10px 10px 0 0}
+.stage[data-c="2"] .txt{padding:6px 16px 18px}
+.stage[data-c="2"] .price span{color:var(--b)}.stage[data-c="2"] .price s{color:rgba(255,255,255,.4)}
+.stage[data-c="2"] .card:hover{box-shadow:0 16px 28px rgba(0,0,0,.28)}
+/* 3 · night page */
+.stage[data-c="3"]{background:#000;color:#fff}
+.stage[data-c="3"] .ph{border-radius:0;background:transparent}
+.stage[data-c="3"] .txt{text-align:center;justify-items:center;padding-top:4px}
+.stage[data-c="3"] .price span{color:var(--b)}.stage[data-c="3"] .price s{color:rgba(255,255,255,.4)}
+.stage[data-c="3"] .plain{color:#fff}
+.stage[data-c="3"] .grid{gap:34px 8px}
+.stage[data-c="3"] .sale{background:transparent;box-shadow:inset 0 0 0 1px rgba(246,242,205,.6);color:var(--b)}
+/* 4 · black window, words under */
+.stage[data-c="4"] .txt{opacity:.8;transition:opacity .3s}.stage[data-c="4"] .card:hover .txt{opacity:1}
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.08)}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
+</style></head><body>
+<div class="back"><div class="stage" id="stage">
+  <div class="hero"><img src="/media/rts/hero-wide.jpg" alt=""><h1>Ready to ship.</h1></div>
+  <div class="plain"><small class="mono">In stock. Leaves today.</small><h1>Ready to ship</h1></div>
+  <div class="pad">
+    <div class="hd mono"><span id="hint"></span><span>Newest ▾</span></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</div></div>
+<div class="bar0">
+  <div class="grp" data-g="c"><b>Card</b><button data-v="1">1 · Ice card, black window</button><button data-v="2">2 · Black card</button><button data-v="3">3 · Night page</button><button data-v="4">4 · Black window, words under</button></div>
+  <div class="grp" data-g="h"><b>Film</b><button data-v="p">Plays on hover</button><button data-v="s">Slide across to turn it</button></div>
+  <div class="grp" data-g="n"><b>In a row</b><button data-v="4">4</button><button data-v="3">3</button></div>
+  <div class="grp" data-g="t"><b>Top</b><button data-v="n">Plain title, like the rings page</button><button data-v="p">Photo (now)</button></div>
+</div>
+<script>
+var D=[{"h": "lab-grown-diamond-three-stone-ring-in-14k-yellow-gold-0-81-ct", "t": "Lab Grown Diamond Three-Stone Ring in 14K Yellow Gold, 0.81 ct", "p": 2880, "c": 4610, "v": "https://im.lgdus.co/Jwl/RG6883/RG6883.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/RG6883_20_1.png?v=1793250197"}, {"h": "reel-er1938", "t": "Yellow gold Diamond C Hoops Earrings \u00b7 4.28 ct", "p": 3600, "c": 5760, "v": "https://im.lgdus.co/Jwl/ER1938/ER1938.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/ER1938_20_1.png?v=1793251676"}, {"h": "reel-nk1178", "t": "White gold Diamond Lariat Necklace \u00b7 13.21 ct", "p": 11600, "c": 18560, "v": "https://im.lgdus.co/Jwl/NK1178/NK1178.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NK1178_20_1.png?v=1793250355"}, {"h": "reel-bc6120", "t": "White gold Diamond Bangle \u00b7 2.11 ct", "p": 5110, "c": 8180, "v": "https://im.lgdus.co/Jwl/BC6120/BC6120%20(1).mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/BC6120_20_1.png?v=1793252006"}, {"h": "reel-rg6880", "t": "Yellow gold Diamond Three-Stone Ring \u00b7 0.55 ct", "p": 2640, "c": 4220, "v": "https://im.lgdus.co/Jwl/RG6880/RG6880.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/RG6880_20_1.png?v=1793250196"}, {"h": "reel-er26754", "t": "Yellow gold Diamond Crawler Earrings \u00b7 2.04 ct", "p": 1520, "c": 2430, "v": "https://im.lgdus.co/Jwl/ER26754/ER26754.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/ER26754_20_1.png?v=1793251674"}, {"h": "reel-nk1109", "t": "Yellow gold Diamond Riviera Necklace \u00b7 5.16 ct", "p": 6400, "c": 10240, "v": "https://im.lgdus.co/Jwl/NK1109/NK1109.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NK1109_20_1.png?v=1793250354"}, {"h": "reel-bc8014", "t": "White gold Diamond Bangle \u00b7 2.72 ct", "p": 6080, "c": 9730, "v": "https://im.lgdus.co/Jwl/BC8014/BC8014%20(1).mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/BC8014_20_1.png?v=1793252004"}, {"h": "lab-grown-diamond-three-stone-ring-in-14k-white-gold-1-05-ct", "t": "Lab Grown Diamond Three-Stone Ring in 14K White Gold, 1.05 ct", "p": 3040, "c": 4860, "v": "https://im.lgdus.co/Jwl/RG6885/RG6885.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/RG6885_20_1.png?v=1793250196"}, {"h": "reel-er20487", "t": "White gold Diamond Crawler Earrings \u00b7 4.12 ct", "p": 9440, "c": 15100, "v": "https://im.lgdus.co/Jwl/ER20487/ER20487.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/ER20487_20_1.png?v=1793251674"}, {"h": "reel-nk1243", "t": "White gold Diamond Lariat Necklace \u00b7 13.45 ct", "p": 12020, "c": 19230, "v": "https://im.lgdus.co/Jwl/NK1243/NK1243.mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NK1243_20_1.png?v=1793250356"}, {"h": "reel-bc7778", "t": "White gold Diamond Bangle \u00b7 2.12 ct", "p": 5130, "c": 8210, "v": "https://im.lgdus.co/Jwl/BC7778/BC7778%20(1).mp4", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/BC7778_20_1.png?v=1793252004"}],START=0.6;
+var HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.6 7 4.6c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.7-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
+var usd=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+var st={c:'1',h:'p',n:'4',t:'n'};
+try{var q=new URLSearchParams(location.search);Object.keys(st).forEach(function(x){if(q.get(x))st[x]=q.get(x)})}catch(e){}
+function parts(t){var m=t.match(/^(.*?)(?:\s·\s|,\s)([\d.]+\s?ct)$/i);var nm=(m?m[1]:t).replace(/^Lab Grown /i,'').replace(/ in 14K (\w+ Gold)$/i,function(_,g){return ''});var metal=(t.match(/(Yellow|White|Rose) gold/i)||[''])[0];return {nm:nm.replace(/^(Yellow|White|Rose) gold /i,''),ct:m?m[2]:'',metal:metal}}
+document.getElementById('grid').innerHTML=D.map(function(d,i){var p=parts(d.t),off=d.c>d.p?Math.round((1-d.p/d.c)*100):0;
+  return '<div class="card" data-i="'+i+'"><div class="ph"><img src="'+d.i+'&width=640" alt="" onload="this.classList.add(\'in\')"><video muted playsinline preload="none" data-src="'+d.v+'"></video>'+(off?'<span class="sale mono">'+off+'% off</span>':'')+'<button class="heart" aria-label="Save">'+HEART+'</button><span class="sign"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="track"><i></i></span></div><div class="txt"><div class="nm">'+p.nm+'</div><div class="sub mono"><i></i>In stock'+(p.ct?' · '+p.ct:'')+(p.metal?' · '+p.metal:'')+'</div><div class="price mono"><span>'+usd(d.p)+'</span>'+(d.c>d.p?'<s>'+usd(d.c)+'</s>':'')+'</div></div></div>'}).join('');
+var cur=null,kept=[];
+function unload(v){v.pause();v.classList.remove('on');if(v.getAttribute('src')){v.removeAttribute('src');v.load()}var k=kept.indexOf(v);if(k>=0)kept.splice(k,1)}
+function need(v){var k=kept.indexOf(v);if(k>=0)kept.splice(k,1);kept.push(v);while(kept.length>3)unload(kept[0]);if(!v.getAttribute('src')){v.preload='auto';v.src=v.dataset.src}}
+function stop(c){var v=c.querySelector('video');v.pause();v.classList.remove('on');c.classList.remove('busy','play');if(cur===v)cur=null}
+document.querySelectorAll('.card').forEach(function(c){var v=c.querySelector('video'),t=null,tr=c.querySelector('.track i');
+  v.addEventListener('loadedmetadata',function(){if(v.currentTime<START)v.currentTime=START});
+  v.addEventListener('timeupdate',function(){if(st.h==='p'&&!v.paused&&v.currentTime>=START+0.05){v.classList.add('on');c.classList.remove('busy');c.classList.add('play')}});
+  v.addEventListener('ended',function(){v.currentTime=START;if(cur===v)v.play().catch(function(){})});
+  v.addEventListener('seeked',function(){if(st.h==='s'&&c.matches(':hover')){v.classList.add('on');c.classList.remove('busy')}});
+  c.addEventListener('mouseenter',function(){clearTimeout(t);t=setTimeout(function(){if(cur&&cur!==v)stop(cur.closest('.card'));cur=v;c.classList.add('busy');need(v);if(st.h==='p'){v.muted=true;v.play().catch(function(){})}},200)});
+  c.addEventListener('mouseleave',function(){clearTimeout(t);stop(c)});
+  var want=null,busy=false;
+  c.querySelector('.ph').addEventListener('mousemove',function(e){if(st.h!=='s'||!v.duration)return;var r=this.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));tr.style.width=(f*100)+'%';want=START+f*(v.duration-START-0.3);if(busy)return;busy=true;requestAnimationFrame(function go(){if(v.seeking){requestAnimationFrame(go);return}if(want!==null&&Math.abs(v.currentTime-want)>0.03){v.currentTime=want;want=null;requestAnimationFrame(go)}else busy=false})});
+});
+document.addEventListener('click',function(e){var h=e.target.closest('.heart');if(h)h.classList.toggle('on')});
+function apply(){var s=document.getElementById('stage');Object.keys(st).forEach(function(k){s.dataset[k]=st[k]});
+  document.getElementById('hint').textContent=st.h==='s'?'Put the pointer on a piece and slide across: it turns with your hand':'Put the pointer on a piece: its film plays';
+  document.querySelectorAll('.card').forEach(stop);
+  document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})})}
+document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+apply();
+</script></body></html>
