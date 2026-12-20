@@ -333,6 +333,8 @@ export default function ProductView({ product: p, siblings, related, ring, optio
         </section>
         )}
 
+        {/* 2026-12-20: the "Small box. Big feelings." film section is off (the box in it still carries the old Meekitaz name). To bring it back, change false to true. */}
+        {false && (
         <section className="pp-film" aria-label="How your piece arrives">
           <div className="pf-in">
             <div className="pf-st" aria-hidden="true">
@@ -346,6 +348,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
             </div>
           </div>
         </section>
+        )}
 
         {related.length > 0 && (
           <section className="pp-look">
