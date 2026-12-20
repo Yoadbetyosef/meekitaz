@@ -297,7 +297,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
           title={heroTitle(title)} sub={special ? [] : summary}
           pics={imgs.map(i => ({ url: i.url, alt: i.alt }))} worn={worn || undefined} dark={p.tags.includes("Ready to Ship")}
           video={p.videoUrl || PRODUCT_VIDEOS[p.handle]?.src || undefined}
-          boxPic={special ? undefined : { src: BOX_IMG, alt: "Carat Reign presentation box with velvet ring box and certificate drawer" }}
+          /* the box photo still shows the old Meekitaz name on the lid, so it is left out of the new layout until there is a Carat Reign box picture: boxPic={{ src: BOX_IMG, alt: "…" }} */
           steps={ring ? <RingSteps step={1} onDiamond={cv ? chooseSetting : undefined} /> : null}
           price={priceNode} off={off} note={ring ? "The setting only. Your diamond is chosen in the next step." : "By Carat Reign. Graded by IGI or GIA."}
           weight={weightNode} rows={stageRows} extra={picksNode} cta={ctaNode} appt={apptNode}
