@@ -3877,3 +3877,6 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
   .f3-cols{grid-template-columns:1fr 1fr;gap:28px 24px}
   .f3-base{flex-direction:column;gap:6px}
 }
+/* 2026-12-19 night: the end of the site sits on his main colour, the pale butter of the campaign lettering (#F6F2CD). Delete to go back to white. */
+.mkfoot.f3{--hush-bg:#F6F2CD;background:#F6F2CD}
+.mkfoot.f3 .f3-field{background:rgba(255,255,255,.55)}
