@@ -4055,3 +4055,23 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 @keyframes rtsSpin{to{transform:rotate(360deg)}}
 /* Ready to ship cards: the still fades in when it has arrived; a film that stops fades back to its still */
 /* (no fade on the stills: they show the moment they arrive, so nothing depends on an animation running) */
+/* ===== 2026-12-20: Ready to ship in our language ("1 · Ice card, black window", four in a row, plain title) ===== */
+.catbody:has(.rts-grid){background:#F3F1F3}
+.rts-grid-wrap>.wrap{max-width:none;padding-left:clamp(20px,3.75vw,48px);padding-right:clamp(20px,3.75vw,48px)}
+.rts-head h2{font-family:var(--f-title);font-weight:400;font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em}
+@media(min-width:1024px){.rts-grid{grid-template-columns:repeat(4,1fr);gap:clamp(22px,3.4vh,36px) clamp(12px,1.6vw,22px)}}
+.rts-card.rc2{border-radius:10px;background:linear-gradient(160deg,#F5F8FB 0%,#fff 52%,#F9FAFC 100%);box-shadow:inset 0 0 0 1px #fff,inset 0 2px 0 #fff;transition:box-shadow .45s,background .45s}
+.rts-card.rc2 .rts-media{border-radius:10px 10px 0 0;transform:none!important}
+.rts-card.rc2 .rts-media::before{display:none}
+.rts-card.rc2 .rts-tag{left:12px;top:12px;background:var(--butter);color:#1E1C1B;font-family:var(--f-body);font-weight:400;font-size:11px;letter-spacing:.095em;text-transform:uppercase;padding:.5em .95em}
+.rts-card.rc2 .rts-heart .wh{width:34px;height:34px}.rts-card.rc2 .rts-heart svg{width:16px;height:16px}
+.rts-card.rc2 .rts-play{right:12px;bottom:12px;width:34px;height:34px}.rts-card.rc2 .rts-play svg{width:13px;height:13px}
+.rts-txt{display:grid;gap:5px;padding:14px 16px 16px;opacity:.7;transition:opacity .45s}
+.rts-txt b{font-family:var(--f-title);font-weight:400;font-size:18px;letter-spacing:-.012em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rts-sub{display:flex;align-items:center;gap:7px;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#8C8A8A;white-space:nowrap;overflow:hidden}
+.rts-sub i{flex:none;width:6px;height:6px;border-radius:50%;background:#5FBF7A}
+.rts-price{display:flex;gap:8px;margin-top:3px;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.rts-price s{color:#A9A7A6}
+.rts-mood{border-radius:10px}
+@media(hover:hover){.rts-card.rc2:hover{background:#fff;box-shadow:inset 0 0 0 1px #fff,0 14px 22px rgba(30,28,27,.09)}.rts-card.rc2:hover .rts-txt{opacity:1}}
+@media(max-width:900px){.rts-txt{opacity:1;padding:10px 10px 12px}.rts-txt b{font-size:15px}.rts-card.rc2 .rts-media{border-radius:10px 10px 0 0}}

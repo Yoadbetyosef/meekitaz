@@ -58,12 +58,18 @@ function Card({ it, k }: { it: ReelItem; k: number }) {
     }, { threshold: [0, 0.75] });
     io.observe(el); return () => { io.disconnect(); cancel(); unload(vid); };
   }, []);
-  const [ct, rest] = [it.title.split(" · ")[1] || "", it.title.split(" · ")[0]];
+  // 2026-12-20, the card in our language (chosen on /lab/rts-design.html: "1 · Ice card, black window", film plays on hover, four in a row).
+  // The card before this one is whole in RtsGrid.before-redesign.old.tsx.txt.
+  const m = it.title.match(/^(.*?)(?:\s·\s|,\s)([\d.]+\s?ct)$/i);
+  const ct = m ? m[2] : "";
+  const metal = (it.title.match(/(Yellow|White|Rose) gold/i) || [""])[0];
+  const rest = (m ? m[1] : it.title).replace(/^Lab Grown /i, "").replace(/ in 14K \w+ Gold$/i, "").replace(/^(Yellow|White|Rose) gold /i, "");
+  const off = it.compare && it.compare > it.price ? Math.round((1 - it.price / it.compare) * 100) : 0;
   return (
-    <Link ref={box} href={`/products/${it.handle}`} className="rts-card" style={{ ["--mat" as string]: MATS[k % MATS.length] }}
+    <Link ref={box} href={`/products/${it.handle}`} className="rts-card rc2" style={{ ["--mat" as string]: MATS[k % MATS.length] }}
       onMouseEnter={() => { if (!finePointer()) return; const vid = v.current; if (vid) later(() => go(vid), 220); }} onMouseLeave={() => { if (!finePointer()) return; cancel(); halt(v.current); }}>
       <div className="rts-media">
-        <span className="rts-tag">Ready to ship</span>
+        {off > 0 && <span className="rts-tag">{off}% off</span>}
         <span className="rts-heart" onClick={e => e.preventDefault()}><WishHeart item={{ handle: it.handle, title: it.title, image: it.image || "", price: it.price, compareAt: it.compare || null }} /></span>
         {/* the still is asked for at once (it is ~40 KB) and fades in when it has arrived: waiting for the browser's lazy loading left black tiles that popped in while scrolling */}
         {it.image && <img src={sized(it.image, 640)} alt={it.title} loading="eager" fetchPriority={k < 6 ? "high" : "low"} decoding="sync" className={got ? "in" : ""} ref={el => { if (el && el.complete && el.naturalWidth && !got) setGot(true); }} onLoad={() => setGot(true)} />}
@@ -74,7 +80,7 @@ function Card({ it, k }: { it: ReelItem; k: number }) {
           onPlaying={() => setPlaying(true)} onPause={() => { setPlaying(false); setShown(false); }} onEmptied={() => { setShown(false); setPlaying(false); }} />}
         {it.video && !(shown && playing) && <span className={`rts-play${asked && !shown ? " busy" : ""}`} aria-hidden="true" onClick={e => { e.preventDefault(); if (v.current) go(v.current); }}><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>}
       </div>
-      <div className="rts-meta"><div><b>{rest}</b><span>{ct ? `${ct} · ` : ""}lab-grown</span></div><em>{usd(it.price)}</em></div>
+      <div className="rts-txt"><b>{rest}</b><span className="rts-sub"><i />In stock{ct ? ` · ${ct}` : ""}{metal ? ` · ${metal}` : ""}</span><span className="rts-price"><span>{usd(it.price)}</span>{off > 0 && <s>{usd(it.compare as number)}</s>}</span></div>
     </Link>
   );
 }
@@ -106,7 +112,7 @@ export default function RtsGrid({ initial, hasNext: h0, cursor: c0, type, sort: 
   return (
     <section className="rts-grid-wrap" id="results">
       <div className="wrap">
-        <div className="rts-head"><h2>Ready to ship.</h2>
+        <div className="rts-head"><h2>The collection</h2>
           <label className="dsort">Sort<select value={sort} onChange={e => { setSort(e.target.value); load(null, e.target.value, false); }}>
             <option value="new">Newest</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option>
           </select></label>

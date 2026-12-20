@@ -16,10 +16,13 @@ export default async function ReadyToShipPage({ searchParams }: { searchParams: 
   ]);
   return (
     <main>
+      {/* 2026-12-20: a plain title in place of the full-screen photo, like the engagement rings page. The photo section, to bring back:
       <section className="cat-hero" aria-label="Ready to Ship">
         <picture><source media="(max-width:767px)" srcSet="/media/rts/hero-portrait.jpg" /><img src="/media/rts/hero-wide.jpg" alt="" fetchPriority="high" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "70% 30%" }} /></picture>
         <div className="wrap"><h1>Ready to Ship.</h1></div>
       </section>
+      */}
+      <section className="cat-plain" aria-label="Ready to Ship"><div className="wrap"><small>One of each. Every piece filmed.</small><h1>Ready to Ship</h1></div></section>
       <div className="catbody">
         <section className="shapes" aria-label="Jewelry type"><div className="wrap"><div className="ooo-circles rts-circles"><div className="sp-row">
           {KINDS.map(([t, label], i) => pics[i] && (
