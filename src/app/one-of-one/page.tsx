@@ -24,6 +24,9 @@ export default async function OneOfOnePage({ searchParams }: { searchParams: Pro
   const heroM = getImageProps({ src: "/media/ooo/hero-m.webp", alt: "", fill: true, sizes: "100vw", quality: 80 }).props;
   return (
     <main>
+      {/* 2026-12-20: no main picture, the small heading only (as on every category page). The portrait hero is kept below, switched off. */}
+      <section className="cat-plain" aria-label="One of One"><div className="wrap"><small>One stone. One setting. Never remade.</small><h1>One of One</h1></div></section>
+      {false && (
       <section className="cat-hero cat-ooo" aria-label="One of One">
         <picture>{/* the red-sunglasses lipstick portrait (2026-11-01): wide on computers, tall on phones */}
           <source media="(max-width:767px)" srcSet={heroM.srcSet} sizes="100vw" />
@@ -31,6 +34,7 @@ export default async function OneOfOnePage({ searchParams }: { searchParams: Pro
         </picture>
         <div className="wrap"><h1>One of One.</h1></div>
       </section>
+      )}
       <div className="catbody" id="results">
         <section className="shapes" aria-label="Jewelry type"><div className="wrap"><OneCircles current={style} /></div></section>
         {r ? <Suspense fallback={null}><ProductBrowser key={style} handle="one-of-one" style={style} sort0="new" initial={r.products} hasNext={r.hasNext} cursor={r.cursor} slot={<OooPhoto />} slotAt={6} /></Suspense>

@@ -32,7 +32,10 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 export default async function CategoryPage({ params, searchParams }: { params: Promise<{ category: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { category } = await params;
   const sp = await searchParams;
-  const NO_HERO = ["engagement-rings"]; // pages that open with a small heading and no main picture
+  // 2026-12-20: every category page opens with the small heading and no main picture (his request). To bring a page's picture back, set ALL_PLAIN to false:
+  // then only the pages listed in NO_HERO stay plain.
+  const ALL_PLAIN = true;
+  const NO_HERO = ["engagement-rings"]; // pages whose style circles are replaced by a row inside the list
   const NO_FILTERS = ["earrings"]; // pages shown as one plain collection for now: no style circles, no style filter
   const plain = NO_FILTERS.includes(category);
   const one = (k: string) => { if (plain && k === "style") return ""; const v = sp[k]; return typeof v === "string" ? v : ""; };
@@ -49,7 +52,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
     <main>
       {/* 2026-12-20: the engagement rings page opens with no main picture, just a small heading; its "Start with the stone" circles
           are replaced by the open Shape row inside the list (RingsBrowser). Take "engagement-rings" out of NO_HERO to get both back. */}
-      {NO_HERO.includes(p.slug) ? (
+      {ALL_PLAIN || NO_HERO.includes(p.slug) ? (
         <section className="cat-plain" aria-label={p.nav}><div className="wrap"><small>{p.small}</small><h1>{p.nav}</h1></div></section>
       ) : (
       <section className={`cat-hero cat-${p.slug}`} aria-label={p.nav}>

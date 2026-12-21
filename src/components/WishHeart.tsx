@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { isWished, toggleWish, type WishItem } from "@/lib/wish";
 import { toast } from "./Toast";
 
-const C = ["#F7D3DA", "#DCEBF4", "#F7E9A8", "#E9DDF3", "#E8738A"];
+const C = ["#F6F2CD", "#E3E1E3", "#F6F2CD", "#FFFFFF", "#1E1C1B"]; // brand colours since 2026-12-20 (were pink, sky, yellow, lilac, rose)
 /** The heart: blooms pink with a burst of little diamonds and flies into the header heart. */
 export default function WishHeart({ item, className = "" }: { item: WishItem; className?: string }) {
   const [on, setOn] = useState(false); const b = useRef<HTMLButtonElement>(null);
