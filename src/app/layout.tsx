@@ -55,7 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mk-page" id="mk-page">{children}</div>
           <Footer />
           <Toast />
-          <FreeStuds />
+          {/* 2026-12-20: the "Free diamond studs" sticker and its pop-up are off (he will make something new). To bring them back: put <FreeStuds /> here again. */}
+          {false && <FreeStuds />}
           <MiaChat />
           <ShareSheet />
           <DreamList />
