@@ -55,8 +55,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .scr[data-d="5"] .bg{order:1}.scr[data-d="5"] .lg{position:absolute;left:50%;transform:translateX(-50%);height:17px}.scr[data-d="5"] .sp{order:2}.scr[data-d="5"] .ic{order:3}
 .scr[data-d="5"] .ic .t,.scr[data-d="5"] .ic .h,.scr[data-d="5"] .ic .s{display:none}
 /* choice bar */
-.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
-.grp{display:flex;gap:6px;align-items:center;flex:none}
+.bar0{position:fixed;left:0;right:0;bottom:0;min-height:58px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;padding:9px 14px;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
 .grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
 .grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
@@ -74,9 +74,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </div></div></div>
 <div class="bar0">
   <div class="grp" data-g="d"><b>Layout</b>
-    <button data-v="1">1 · Logo left, hamburger last</button><button data-v="2">2 · Hamburger left, logo centre</button><button data-v="3">3 · Hamburger + logo left</button><button data-v="4">4 · Logo, bag, hamburger</button><button data-v="5">5 · Centre logo, two signs</button></div>
-  <div class="grp" data-g="h"><b>Hamburger</b><button data-v="3">Three lines</button><button data-v="2">Two lines</button><button data-v="s">Stepped</button><button data-v="c">In a white circle</button></div>
-  <div class="grp" data-g="p"><b>Page</b><button data-v="f">Home, over the film</button><button data-v="l">A light page</button></div>
+    <button data-v="1">1 · Hamburger right</button><button data-v="2">2 · Hamburger left, logo centre</button><button data-v="3">3 · Hamburger + logo left</button><button data-v="4">4 · Bag + hamburger</button><button data-v="5">5 · Centre logo</button></div>
+  <div class="grp" data-g="h"><b>Hamburger</b><button data-v="3">Three lines</button><button data-v="2">Two lines</button><button data-v="s">Stepped</button><button data-v="c">White circle</button></div>
+  <div class="grp" data-g="p"><b>Page</b><button data-v="f">Home</button><button data-v="l">Light page</button></div>
 </div>
 <script>
 (function(){
@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     history.replaceState(null,"","?d="+st.d+"&h="+st.h+"&p="+st.p);}
   document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
   roll.addEventListener('scroll',function(){bar.classList.toggle('frost',roll.scrollTop>4)},{passive:true});
-  function fit(){var ph=document.getElementById('ph');if(innerWidth<=520){ph.style.transform='';return}ph.style.transform='scale('+Math.min(1,(innerHeight-58-36)/800)+')';}
+  function fit(){var ph=document.getElementById('ph'),bh=document.querySelector('.bar0').offsetHeight;document.querySelector('.back').style.bottom=bh+'px';if(innerWidth<=520){ph.style.transform='';return}ph.style.transform='scale('+Math.min(1,(innerHeight-bh-36)/800)+')';}
   addEventListener('resize',fit);fit();apply();
 })();
 </script>
