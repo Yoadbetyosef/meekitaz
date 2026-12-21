@@ -106,13 +106,14 @@ export default function MiaChat() {
       {open && (
         <div className="mia-w" role="dialog" aria-label="Chat with Mia">
           <div className="mia-hd">
-            <div className="mia-av"><img src={MIA} alt="" /><span className="mia-mb"><Mark /></span></div>
+            {/* 2026-12-20: the brand chat sign in place of the pink robot portrait and the M badge (as on the button). Before: <div className="mia-av"><img src={MIA} alt="" /><span className="mia-mb"><Mark /></span></div> */}
+            <div className="mia-av plain"><svg className="mia-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.4c-.5.4-1.3 0-1.3-.6V17A2.5 2.5 0 0 1 3 14.5v-8A2.5 2.5 0 0 1 5.5 4z" fill="currentColor" /></svg></div>
             <div><h4>Mia · Carat Reign</h4><small><i />{human ? "A person from our team is joining" : "Your diamond assistant · replies instantly"}</small></div>
             <button className="mia-x" onClick={() => setOpen(false)} aria-label="Close">×</button>
           </div>
           <div className="mia-body" ref={body}>
-            <div className="mia-intro"><img src={MIA} alt="" /><div><b>Hi, I&rsquo;m Mia</b><span>I know every ring we make. Ask me anything — a real person can join anytime.</span></div></div>
-            {msgs.length === 0 && <div className="mia-chips">{["Engagement rings", "Free studs offer", "Shipping & returns"].map(c => <button key={c} onClick={() => send(c)}>{c}</button>)}</div>}
+            <div className="mia-intro plain"><div><b>Hi, I&rsquo;m Mia</b><span>I know every ring we make. Ask me anything — a real person can join anytime.</span></div></div>
+            {msgs.length === 0 && <div className="mia-chips">{["Engagement rings", "Earrings", "Shipping & returns"].map(c => <button key={c} onClick={() => send(c)}>{c}</button>)}</div>}
             {msgs.map((m, i) => (
               <div key={i} className="mia-g">
                 <div className={`mia-m ${m.role === "user" ? "u" : "a"}`}>{m.role === "agent" && <em>Carat Reign team · </em>}{m.content}</div>
