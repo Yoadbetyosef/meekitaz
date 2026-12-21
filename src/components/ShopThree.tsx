@@ -21,14 +21,16 @@ export default function ShopThree() {
   useEffect(() => {
     const el = ph.current;
     if (!el) return;
-    const mq = window.matchMedia("(min-width:768px) and (prefers-reduced-motion:no-preference)");
+    const mq = window.matchMedia("(prefers-reduced-motion:no-preference)"); // 2026-12-20: phones too (was computers only: "(min-width:768px) and …")
+    const small = window.matchMedia("(max-width:767px)");
     let raf = 0;
     const run = () => {
       raf = 0;
       if (!mq.matches) { el.style.removeProperty("--k"); el.style.setProperty("--o", "1"); return; }
       const h = window.innerHeight;
       const t = Math.max(0, Math.min(1, 1 - (el.getBoundingClientRect().top - h * 0.2) / (h * 0.42)));
-      el.style.setProperty("--k", (0.42 + 0.58 * t).toFixed(3));
+      const k0 = small.matches ? 0.6 : 0.42; // on a phone the photo starts at 60% so it is never tiny
+      el.style.setProperty("--k", (k0 + (1 - k0) * t).toFixed(3));
       el.style.setProperty("--o", t > 0.9 ? "1" : "0");
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(run); };

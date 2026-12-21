@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Product page on phones, the button on the first screen</title>
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:"Jost",system-ui,sans-serif;background:#141110;color:#1E1C1B;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.back{position:fixed;inset:0 0 58px 0;display:grid;place-items:center;overflow:hidden}
+.note{position:fixed;left:18px;top:16px;color:#fff;opacity:.55;font:400 10px "DMMono",monospace;letter-spacing:.095em;text-transform:uppercase;max-width:230px;line-height:1.6}
+/* the phone */
+.ph{position:relative;width:390px;height:800px;border-radius:46px;background:#000;padding:10px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px #2b2725;transform-origin:50% 50%}
+.scr{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#F3F1F3;--b:#F6F2CD;--ink:#1E1C1B;--line:rgba(30,28,27,.12);--t:22px;--tx:16px;--lb:11px;--pr:23px}
+.scr[data-s="l"]{--t:25px;--tx:17.5px;--lb:12px;--pr:26px}
+.roll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;scroll-behavior:smooth}
+.roll::-webkit-scrollbar{display:none}
+.mono{font-family:"DMMono",monospace;font-size:var(--lb);letter-spacing:.095em;text-transform:uppercase}
+/* top bar */
+.nav{position:sticky;top:0;z-index:20;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px)}
+.nav svg.lg{height:13px;width:auto}
+.nav .ic{display:flex;gap:14px;align-items:center}.nav .ic svg{width:21px;height:21px;fill:none;stroke:#1E1C1B;stroke-width:1.5}
+.nav .shop{font:400 11px "DMMono",monospace;letter-spacing:.06em;text-transform:uppercase;background:#fff;border-radius:999px;padding:6px 10px;box-shadow:0 0 0 1px var(--line)}
+/* gallery */
+.gal{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:var(--gh,440px);background:linear-gradient(160deg,#F5F8FB 0%,#fff 52%,#F9FAFC 100%)}
+.gal::-webkit-scrollbar{display:none}
+.gal .g{position:relative;flex:0 0 100%;scroll-snap-align:start;height:100%}
+.gal img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gal .r{object-fit:contain;mix-blend-mode:multiply;transform:scale(.8)}
+.gal .w{object-fit:cover}
+.dots{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:5;pointer-events:none;top:calc(54px + var(--gh,440px) - 18px)}
+.dots i{width:16px;height:2px;border-radius:2px;background:rgba(30,28,27,.22)}.dots i.on{background:#1E1C1B}
+.tag{position:absolute;left:14px;top:66px;z-index:6;background:var(--b);border-radius:999px;padding:5px 10px}
+.acts{position:absolute;right:14px;top:66px;z-index:6;display:flex;gap:8px}
+.acts span{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.acts svg{width:17px;height:17px;fill:none;stroke:#1E1C1B;stroke-width:1.6}
+/* body */
+.body{position:relative;z-index:8;padding:16px 16px 120px;background:#F3F1F3}
+.card{background:linear-gradient(160deg,#F5F8FB 0%,#fff 40%,#fff 100%);box-shadow:inset 0 0 0 1px #fff,0 10px 26px rgba(30,28,27,.05);border-radius:14px;padding:16px}
+h1{margin:0;font-weight:400;font-size:var(--t);line-height:1.14;letter-spacing:-.02em}
+.sub{color:#6F6D6C;margin-top:8px;display:flex;gap:7px;align-items:center}.sub i{width:6px;height:6px;border-radius:50%;background:#5FBF7A;flex:none}
+.price{display:flex;align-items:baseline;gap:9px;margin-top:12px}
+.price b{font-family:"DMMono",monospace;font-weight:500;font-size:var(--pr);letter-spacing:-.02em}
+.price s{font-family:"DMMono",monospace;font-size:13px;color:#8C8A8A}
+.price em{font-style:normal;margin-left:auto;background:var(--b);border-radius:999px;padding:4px 9px}
+.lbl{display:flex;justify-content:space-between;color:#6F6D6C;margin:16px 0 8px}.lbl u{text-decoration:none;color:#1E1C1B}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-width:44px;height:44px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-family:"DMMono",monospace;font-size:14px}
+.chips button.on{background:var(--b);box-shadow:inset 0 0 0 1.5px #1E1C1B}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:999px;background:#1E1C1B;color:#fff;font-family:"DMMono",monospace;font-size:13.5px;letter-spacing:.03em;text-transform:uppercase}
+.scr[data-c="b"] .cta{background:var(--b);color:#1E1C1B;box-shadow:inset 0 0 0 1.5px #1E1C1B}
+.cta-in{margin-top:16px}
+.cta2{height:54px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #1E1C1B;font-family:"DMMono",monospace;font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding:0 18px;white-space:nowrap}
+.rows{margin-top:14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:15px 14px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.row .sw{width:26px;height:26px;border-radius:50%;flex:none;background:#E6C56B;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.row .ic{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);font:400 11px "DMMono",monospace}
+.row div{flex:1}.row div small{display:block;color:#6F6D6C}.row div b{font-weight:400;font-size:var(--tx);letter-spacing:-.01em}
+.row svg{width:14px;height:14px;fill:none;stroke:#1E1C1B;stroke-width:1.5}
+.txt{font-size:var(--tx);line-height:1.5;letter-spacing:-.01em;color:#3a3837;margin:18px 2px 0}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.trust span{background:#fff;border-radius:10px;padding:11px 10px;text-align:center;box-shadow:inset 0 0 0 1px var(--line)}
+/* the bar that stays */
+.bar{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 14px 16px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bar.show{transform:none}
+.bar .p{display:flex;flex-direction:column;gap:1px;flex:none}.bar .p b{font-family:"DMMono",monospace;font-weight:500;font-size:18px;letter-spacing:-.02em}.bar .p small{color:#6F6D6C;font-size:9.5px}
+.bar .cta{flex:1;height:50px}
+/* the floating button */
+.pill{position:absolute;left:14px;right:14px;bottom:16px;z-index:30;display:none}
+.pill .cta{height:58px;box-shadow:0 14px 30px rgba(0,0,0,.28);justify-content:space-between;padding:0 22px}
+.pill .cta b{font-weight:500}
+
+/* ===== 1 · The bar that stays ===== */
+.scr[data-d="1"]{--gh:430px}
+.scr[data-d="1"] .cta-in,.scr[data-d="1"] .two{display:none}
+.scr[data-d="1"] .bar{transform:none}
+/* ===== 2 · All on the first screen ===== */
+.scr[data-d="2"]{--gh:292px}
+.scr[data-d="2"] .two{display:none}
+.scr[data-d="2"] .body{padding-top:12px}
+.scr[data-d="2"] .card{padding:14px}
+.scr[data-d="2"] .w-in{display:block}
+/* ===== 3 · Sheet on the photo ===== */
+.scr[data-d="3"]{--gh:690px}
+.scr[data-d="3"] .gal{position:sticky;top:54px;z-index:1}
+.scr[data-d="3"] .dots{top:calc(54px + 428px)}
+.scr[data-d="3"] .body{margin-top:-246px;background:transparent;padding:0 0 120px}
+.scr[data-d="3"] .card{border-radius:26px 26px 14px 14px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);box-shadow:0 -10px 40px rgba(30,28,27,.12),inset 0 0 0 1px rgba(255,255,255,.9);padding:10px 16px 18px}
+.scr[data-d="3"] .card::before{content:"";display:block;width:38px;height:4px;border-radius:4px;background:rgba(30,28,27,.2);margin:0 auto 12px}
+.scr[data-d="3"] .rest{background:#F3F1F3;padding:14px 16px 0;margin-top:-1px}
+.scr[data-d="3"] .two{display:none}
+/* ===== 4 · Floating button ===== */
+.scr[data-d="4"]{--gh:560px}
+.scr[data-d="4"] .cta-in,.scr[data-d="4"] .two{display:none}
+.scr[data-d="4"] .pill{display:block}
+.scr[data-d="4"] .bar{display:none}
+.scr[data-d="4"] .body{padding-bottom:140px}
+/* ===== 5 · Half and half ===== */
+.scr[data-d="5"]{--gh:350px}
+.scr[data-d="5"] .cta-in{display:none}
+.scr[data-d="5"] .two{display:flex;gap:8px;margin-top:14px}.scr[data-d="5"] .two .cta{flex:1}
+.w-in{display:none}
+.scr[data-d="1"] .w-out,.scr[data-d="3"] .w-out,.scr[data-d="4"] .w-out,.scr[data-d="5"] .w-out{display:block}
+.scr[data-d="2"] .w-out{display:none}
+
+/* the choice bar */
+.bar0{position:fixed;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;gap:18px;padding:0 14px;overflow-x:auto;background:#141110;color:#fff;font-size:13px;scrollbar-width:none}
+.grp{display:flex;gap:6px;align-items:center;flex:none}
+.grp>b{font-family:"DMMono",monospace;font-weight:400;font-size:10px;letter-spacing:.095em;text-transform:uppercase;opacity:.5;margin-right:4px}
+.grp button{border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.grp button.on{background:#F6F2CD;color:#141110;border-color:transparent}
+@media(max-width:520px){.back{inset:0 0 58px 0;display:block}.ph{width:100%;height:100%;border-radius:0;padding:0;transform:none!important;box-shadow:none}.scr{border-radius:0}.note{display:none}}
+</style></head>
+<body>
+<p class="note">Product page on a phone. The button to buy is on the first screen in every design. Scroll inside the phone, tap a weight.</p>
+<div class="back"><div class="ph" id="ph"><div class="scr" id="scr" data-d="1" data-s="r" data-c="i">
+  <div class="roll" id="roll">
+    <div class="nav">
+      <svg class="lg" viewBox="0 0 160 20"><text x="0" y="16" font-family="Jost,sans-serif" font-size="18" letter-spacing="2.6" fill="#1E1C1B">CARAT REIGN</text></svg>
+      <div class="ic"><span class="shop">Shop</span>
+        <svg viewBox="0 0 24 24"><path d="M6.6 3.800h3l1.500 3.900-2 1.300a11.500 11.500 0 0 0 5.900 5.900l1.300-2 3.900 1.500v3a1.800 1.800 0 0 1-1.900 1.800A15.700 15.700 0 0 1 4.800 5.700 1.800 1.800 0 0 1 6.600 3.800z"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.200 12H6.200L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+    </div>
+    <span class="tag mono">50% off</span>
+    <div class="acts"><span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.300-8.700-8.600C2.100 8.300 4.200 5 7.400 5c1.900 0 3.200 1 4.600 2.800C13.400 6 14.700 5 16.600 5c3.200 0 5.300 3.300 4.100 6.400C19 15.700 12 20 12 20z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+    <div class="gal" id="gal">
+      <div class="g"><img class="r" src="https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2116-2-1-0.jpg?v=1792334013&width=900" alt=""></div>
+      <div class="g"><img class="w" src="https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261021_142010_b30a59bc-bee4-4d44-91a7-05ce212464c1.png" alt="" loading="lazy"></div>
+      <div class="g"><img class="r" src="https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2116-2-1-2.jpg?v=1792334013&width=900" alt="" loading="lazy"></div>
+      <div class="g"><img class="r" src="https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2116-2-1-3.jpg?v=1792334012&width=900" alt="" loading="lazy"></div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="body">
+      <div class="card">
+        <h1>Round Diamond Hidden Halo Solitaire Engagement Ring</h1>
+        <div class="sub mono"><i></i><span id="sub">10K yellow · round · 0.5 ct · E-F · VS-SI</span></div>
+        <div class="price"><b id="pr">$1,586</b><s id="cp">$3,172</s><em class="mono">50% off</em></div>
+        <div class="w-in"><div class="lbl mono"><span>Diamond weight</span><u class="wv">0.5 ct</u></div><div class="chips"></div></div>
+        <button class="cta cta-in">Add to bag</button>
+        <div class="two"><button class="cta">Add to bag</button><button class="cta2" id="opt">Options ↓</button></div>
+      </div>
+      <div class="rest" id="rest">
+        <div class="w-out"><div class="lbl mono"><span>Diamond weight</span><u class="wv">0.5 ct</u></div><div class="chips"></div></div>
+        <div class="rows">
+          <div class="row"><span class="sw"></span><div><small class="mono">Metal</small><b>Yellow gold · 10K</b></div><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></div>
+          <div class="row"><span class="ic">◇</span><div><small class="mono">Diamond shape</small><b>Round</b></div><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></div>
+          <div class="row"><span class="ic">C</span><div><small class="mono">Diamond color</small><b>E-F</b></div><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></div>
+          <div class="row"><span class="ic">C</span><div><small class="mono">Diamond clarity</small><b>VS-SI</b></div><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></div>
+          <div class="row"><span class="ic">○</span><div><small class="mono">Ring size</small><b>Choose</b></div><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></div>
+        </div>
+        <p class="txt">A round brilliant held by four slim prongs, with a hidden halo of small diamonds under the stone. Made to order in New York, graded by IGI or GIA.</p>
+        <div class="trust mono"><span>Free insured shipping</span><span>30-day returns</span><span>Lifetime warranty</span><span>Free first resize</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="bar" id="bar"><div class="p"><b class="bp">$1,586</b><small class="mono wv2">0.5 ct · size —</small></div><button class="cta">Add to bag</button></div>
+  <div class="pill"><button class="cta"><span>Add to bag</span><b class="bp">$1,586</b></button></div>
+</div></div></div>
+
+<div class="bar0">
+  <div class="grp" data-g="d"><b>Design</b>
+    <button data-v="1">1 · The bar that stays</button><button data-v="2">2 · All on the first screen</button><button data-v="3">3 · Sheet on the photo</button><button data-v="4">4 · Floating button</button><button data-v="5">5 · Half and half</button></div>
+  <div class="grp" data-g="s"><b>Text</b><button data-v="r">Regular</button><button data-v="l">Larger</button></div>
+  <div class="grp" data-g="c"><b>Button</b><button data-v="i">Ink</button><button data-v="b">Butter</button></div>
+</div>
+<script>
+(function(){
+  var W=[["0.5",78,"E-F","VS-SI"],["1",264,"E-F","VS-SI"],["2",532,"D","VS2"],["3",848,"D","VS2"],["4",1282,"D","VS2"],["5",1778,"D","VS2"],["6",2332,"D","VS2"],["7",4580,"D","VS2"],["8",3142,"D","VS2"],["9",6362,"D","VS2"],["10",4852,"D","VS2"]];
+  var BASE=1089+419, cur=0;
+  var usd=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+  var scr=document.getElementById('scr'), roll=document.getElementById('roll'), bar=document.getElementById('bar');
+  document.querySelectorAll('.chips').forEach(function(c){W.forEach(function(w,i){var b=document.createElement('button');b.textContent=w[0];b.addEventListener('click',function(){cur=i;price()});c.appendChild(b)})});
+  function price(){var w=W[cur],p=BASE+w[1];
+    document.getElementById('pr').textContent=usd(p);document.getElementById('cp').textContent=usd(p*2);
+    document.querySelectorAll('.bp').forEach(function(e){e.textContent=usd(p)});
+    document.querySelectorAll('.wv').forEach(function(e){e.textContent=w[0]+" ct"});
+    document.querySelector('.wv2').textContent=w[0]+" ct · size —";
+    document.getElementById('sub').textContent="10K yellow · round · "+w[0]+" ct · "+w[2]+" · "+w[3];
+    document.querySelectorAll('.chips').forEach(function(c){[].forEach.call(c.children,function(b,i){b.classList.toggle('on',i===cur)})});
+    var r=document.querySelectorAll('.row b');r[2].textContent=w[2];r[3].textContent=w[3];}
+  var st={d:"1",s:"r",c:"i"};
+  location.search.replace(/[?&]([dsc])=([^&]+)/g,function(_,k,v){st[k]=v});
+  function apply(){scr.dataset.d=st.d;scr.dataset.s=st.s;scr.dataset.c=st.c;roll.scrollTop=0;
+    document.querySelectorAll('.grp').forEach(function(g){g.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.v===st[g.dataset.g])})});onScroll();
+    history.replaceState(null,"","?d="+st.d+"&s="+st.s+"&c="+st.c);}
+  document.querySelectorAll('.grp button').forEach(function(b){b.addEventListener('click',function(){st[b.parentNode.dataset.g]=b.dataset.v;apply()})});
+  function onScroll(){ if(st.d==="1"||st.d==="4") return; var inl=document.querySelector(st.d==="5"?'.two':'.cta-in'); var r=inl.getBoundingClientRect(), s=scr.getBoundingClientRect(); bar.classList.toggle('show', r.bottom < s.top+60); }
+  roll.addEventListener('scroll',onScroll,{passive:true});
+  var gal=document.getElementById('gal'),dots=document.getElementById('dots').children;
+  gal.addEventListener('scroll',function(){var i=Math.round(gal.scrollLeft/gal.clientWidth);[].forEach.call(dots,function(d,k){d.classList.toggle('on',k===i)})},{passive:true});
+  document.getElementById('opt').addEventListener('click',function(){roll.scrollTo({top:document.getElementById('rest').offsetTop+300,behavior:'smooth'})});
+  function fit(){var ph=document.getElementById('ph');if(innerWidth<=520){ph.style.transform='';return}var k=Math.min(1,(innerHeight-58-36)/800);ph.style.transform='scale('+k+')';}
+  addEventListener('resize',fit);fit();price();apply();
+})();
+</script>
+</body></html>

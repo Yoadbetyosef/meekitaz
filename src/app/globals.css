@@ -4222,3 +4222,10 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
 .fq-qa summary{font-size:18px}
 .mk-hint,.be-show span{font-size:14px;line-height:1.45}
 .crb-tel{text-decoration:none;color:inherit}
+
+/* ===== 2026-12-20: phones get the growing photo too (the photo under the sentence starts at 60% and grows to full size as the page scrolls) ===== */
+@media(max-width:767px){
+  .sh3.grow .sh3-ph{transform:scale(var(--k,.6));transform-origin:50% 0;border-radius:calc(10px/var(--k,.6));will-change:transform}
+  .sh3.grow .sh3-row{opacity:var(--o,0);transition:opacity .3s}
+}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.sh3.grow .sh3-ph{transform:none;border-radius:10px}.sh3.grow .sh3-row{opacity:1}}
