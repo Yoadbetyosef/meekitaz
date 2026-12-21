@@ -9,7 +9,8 @@ import Stars from "./Stars";
    The section before this (heading on the left with arrows, cards only, no films) is kept whole in Reviews.old.tsx.txt. */
 const FILMS = [1, 2, 3, 4, 5, 6, 7];
 
-export default function Reviews() {
+/* cards={false}: only the row of hand films (used on product pages since 2026-12-20, in place of "You may also like"). */
+export default function Reviews({ cards = true }: { cards?: boolean }) {
   return (
     <section className="rvf" id="reviews" aria-label="Reviews">
       <div className="rvf-films" aria-hidden="true">
@@ -19,6 +20,7 @@ export default function Reviews() {
           ))}
         </div>
       </div>
+      {cards && (<>
       <div className="rvf-head"><div className="rvf-sum"><Stars /><span className="rvf-tag">Reviews</span></div><h2>Worn lightly, loved loudly</h2></div>
       {/* 2026-12-19 night: "6 · Two moving rows" from /lab/reviews-ways.html: text cards with a small round face, in two rows that drift
           in opposite directions. The row of photo cards before this is kept whole in Reviews.cards.old.tsx.txt. */}
@@ -35,6 +37,7 @@ export default function Reviews() {
           </div>
         ))}
       </div>
+      </>)}
     </section>
   );
 }

@@ -27,6 +27,7 @@ import { addonFor, completeSel, optionRows, type ProductOptions, type Sel } from
 import TopPicks from "./TopPicks";
 import { GOLD_COLORS, hasKarat, isGoldMetal, karatsFor, karatStep } from "@/lib/karat";
 import { toast } from "./Toast";
+import Reviews from "./Reviews";
 import { photoSrc, isCleaned } from "@/lib/img";
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
@@ -363,7 +364,8 @@ export default function ProductView({ product: p, siblings, related, ring, optio
         </section>
         )}
 
-        {related.length > 0 && (
+        {/* 2026-12-20: "You may also like" is off on product pages; the hand films row stands in its place (below, after this wrap). To bring it back, change false to true. */}
+        {false && related.length > 0 && (
           <section className="pp-look">
             <small className="eyebrow">Complete the look</small><h2>You may also like</h2>
             <div className="pp-lk">
@@ -378,6 +380,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
           </section>
         )}
       </div>
+      <Reviews cards={false} />
 
       {!heroOn && (
         <div className="pp-sbar">
