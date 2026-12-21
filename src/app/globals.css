@@ -4164,3 +4164,10 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
   .pv2-pan{margin:0 10px;padding:20px 16px}
   .pv2-trust{grid-template-columns:repeat(2,1fr)}.pv2-trust>div:nth-child(3){border-left:0}.pv2-trust>div:nth-child(n+3){border-top:1px solid var(--line)}
 }
+
+/* ===== 2026-12-20: the "who we are" card at the end of product pages in the Carat Reign colours (was pink #EFC5CA with a yellow #F7E9A8 seal).
+   Card: brand butter. Showroom box: white. Seal: ink with butter lettering. To go back, delete this block. ===== */
+.be-l{background:#F6F2CD}
+.be-show{background:#fff}
+.be-spin circle{fill:#1E1C1B}.be-spin text{fill:#F6F2CD}
+@media (max-width:900px){.be-grid{background:#F6F2CD}}
