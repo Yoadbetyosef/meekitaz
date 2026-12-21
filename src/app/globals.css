@@ -4296,11 +4296,12 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
 .hc-open.film-camp video{opacity:0;transition:opacity .35s}
 .hc-open.film-camp video.on{opacity:1}
 
-/* ===== 2026-12-20 night, phones: bigger product pictures. (1) On the lists the piece fills its card (it was drawn at 80%). (2) On the product
+/* ===== 2026-12-20 night, phones: bigger product pictures. (1) On the lists the piece is drawn at 120% of its card (it was 80%). (2) On the product
    page the photos run from edge to edge of the screen, tall, with no rounded card around them (they were rounded cards at 86% of the width
    with the piece at 82%). Delete this block to get the smaller pictures back. ===== */
 @media(max-width:767px){
-  .pcard.pc3 .pcard-img .pc3-im{transform:none}
+  .pcard.pc3 .pcard-img .pc3-im{transform:scale(1.2)}
+  .pcard.pc3 .pcard-img .pc3-im.w{transform:none}
   .pv2-gal{gap:0;padding:0}
   .pv2-g{flex:0 0 100%;aspect-ratio:4/5;border-radius:0!important;box-shadow:none}
   .pv2-g img{transform:none}
