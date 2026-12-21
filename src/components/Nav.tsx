@@ -50,7 +50,8 @@ export default function Nav() {
         <Link href="/" className="crb-logo" aria-label="Carat Reign, home"><Logo className="crb-logo-svg" /></Link>
         <div className="crb-mid">
           {BAR_LINKS.map(l => { const on = pathname === l.href || pathname.startsWith(l.href + "/"); return <Link key={l.href} href={l.href} className={`crb-link${on ? " on" : ""}`} aria-current={on ? "page" : undefined}>{l.label}</Link>; })}
-          <button className="crb-all" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(o => !o)}>
+          <button className="crb-all" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Menu"} onClick={() => setOpen(o => !o)}>
+            {/* 2026-12-20 night, phones: three lines in place of the white Shop button ("1 · Hamburger right", /lab/mobile-menu.html) */}<span className="crb-burg" aria-hidden="true"><i /><i /><i /></span>
             <span className="crb-all-d">{open ? "Close" : "All categories"}</span><span className="crb-all-m">{open ? "Close" : "Shop"}</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
           </button>
