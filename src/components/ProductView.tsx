@@ -30,6 +30,7 @@ import { toast } from "./Toast";
 import { photoSrc, isCleaned } from "@/lib/img";
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
+const RING_SIZES = Array.from({ length: 21 }, (_, i) => String(3 + i * 0.5));
 const SW: Record<string, string> = { "Rose Gold": "#E3AE98", "Yellow Gold": "#E6C56B", "White Gold": "#E8E8EA", Platinum: "#DADCE2", Silver: "#D3D5DB", "Rose gold": "#E3AE98", "Yellow gold": "#E6C56B", "White gold": "#E8E8EA" };
 const RING_METALS = ["Silver", "Platinum", "White gold", "Yellow gold", "Rose gold"];
 const nm = (m: string) => { const l = m.toLowerCase(); return l.startsWith("rose") ? "Rose gold" : l.startsWith("yellow") ? "Yellow gold" : l.startsWith("white") ? "White gold" : l.startsWith("plat") ? "Platinum" : l.startsWith("silver") ? "Silver" : m; };
@@ -75,8 +76,11 @@ const TRUST = [
 /** The Carat Reign box on a transparent background, so it sits on any page colour with no rectangle around it. */
 const BOX_IMG = "/media/meekitaz-box.webp";
 
-export default function ProductView({ product: p, siblings, related, ring, options }: { product: ProductFull; siblings: Sibling[]; related: Related[]; ring?: RingProp; options?: ProductOptions | null }) {
-  const { add, busy, addRing, addConfigured, addCare } = useCart();
+export default function ProductView({ product: p, siblings, related, ring, options: pieceOptions, gem }: { product: ProductFull; siblings: Sibling[]; related: Related[]; ring?: RingProp; options?: ProductOptions | null; gem?: { options: ProductOptions; base: number } | null }) {
+  const { add, busy, addRing, addConfigured, addStoneRing, addCare } = useCart();
+  // 2026-12-20: a white-diamond engagement ring carries the classic studs' carat / colour / clarity list (gem); every other piece its own list
+  const options = gem ? gem.options : pieceOptions;
+  const [ringSize, setRingSize] = useState("");
   const [care, setCare] = useState<"" | "3y" | "life" | "life425">("");
   const daily = useDaily();
   // pieces with an option tree (weight / colour / clarity / purity / extras): the picks, with defaults filled in
@@ -84,7 +88,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const [rawSel, setRawSel] = useState<Sel>(() => { const k = qp.get("k"); const init: Sel = {}; if (k) init["Gold Purity"] = k; return init; });
   const osel = useMemo(() => (options ? completeSel(options, rawSel) : {}), [options, rawSel]);
   const rows = useMemo(() => (options ? optionRows(options, osel) : []), [options, osel]);
-  const addon = options ? addonFor(options, osel) : 0;
+  const addon = (options ? addonFor(options, osel) : 0) + (gem ? gem.base : 0);
   const hasOpts = rows.length > 0;
   const router = useRouter();
   const [rh, setRh] = useState(p.handle);
@@ -93,7 +97,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   useEffect(() => { const t = qp.get("hint"); if (!t) return; const z = Number(qp.get("size")); const w = Math.floor(z), f = Math.round((z - w) * 100);
     setHint({ text: t.slice(0, 160), size: z ? `${w}${f === 25 ? "¼" : f === 50 ? "½" : f === 75 ? "¾" : ""}` : "" }); }, [qp]);
   const ns = ring?.ns || p.tags.find(t => /^NS-\d+$/.test(t)) || "";
-  const karatOn = hasKarat(ns) && !hasOpts; // the option tree carries its own Gold Purity prices
+  const karatOn = hasKarat(ns) && (!hasOpts || !!gem); // the option tree carries its own Gold Purity prices
   const [karatPick, setKarat] = useState("10K");
   useEffect(() => { try { const k = sessionStorage.getItem("mk_karat"); if (k === "14K" || k === "18K") setKarat(k); } catch { /* ignore */ } }, []);
   const pickKarat = (k: string) => { setKarat(k); try { sessionStorage.setItem("mk_karat", k); } catch { /* ignore */ } };
@@ -150,9 +154,9 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const heroTitle = (t: string) => t.replace(/^(yellow gold|white gold|rose gold|silver|platinum)\s+/i, "").replace(/^\d+K\s+/i, "");
   const hasMetal = Boolean((ring && cv) || (!ring && ((karatOn && siblings.length > 0) || (hasOpts && siblings.length > 0) || (!karatOn && !hasOpts && siblings.length > 1))));
   const metalWord = nm(metalNow || "").replace(/\s*gold$/i, "");
-  const purity = hasOpts ? (osel["Gold Purity"] || "") : kLabel;
+  const purity = hasOpts && !gem ? (osel["Gold Purity"] || "") : kLabel;
   const summary = [[purity, metalWord].filter(Boolean).join(" "), ...(ring && cv ? [cv.shape, ...(ring.color ? [`${ring.color} diamond`] : [])] : []) /* an engagement ring is the setting only: the diamond is chosen in step 2, so a colour is named only on the fancy-colour designs */, ...(hasOpts ? rows.filter(r => r.name !== "Gold Purity").map(r => String(osel[r.name] || "").replace(/ Carat$/i, " ct")) : []), ...real.map(o => sel[o.name] || "")].filter(Boolean);
-  const priceNode = <><DailyBlock price={price} /><div className="pp-price"><b>{usd(price)}</b>{compareAt > 0 && <><s>{usd(compareAt)}</s><i>{ring ? "Setting only" : `Save ${usd(compareAt - price)}`}</i></>}</div></>;
+  const priceNode = <><DailyBlock price={price} /><div className="pp-price"><b>{usd(price)}</b>{compareAt > 0 && <><s>{usd(compareAt)}</s><i>{ring && !gem ? "Setting only" : `Save ${usd(compareAt - price)}`}</i></>}</div></>;
   // the metal (and its colour) sit apart from the other choices: on a phone they are the slim bar at the top
   const metalNode = (
     <>
@@ -248,7 +252,14 @@ export default function ProductView({ product: p, siblings, related, ring, optio
             )}
     </>
   );
-  const ctaNode = ring && cv ? (
+  const gemLabel = gem ? [String(osel["Diamond Weight"] || "").replace(/ Carat$/i, " ct"), osel["Diamond Color"], osel["Diamond Clarity"]].filter(Boolean).join(" · ") : "";
+  const ctaNode = ring && cv && gem ? (
+    <button type="button" className="pp-add" disabled={busy} onClick={async () => {
+      if (!ringSize) { toast("Choose your ring size first."); return; }
+      const r = await addStoneRing(cv.variantId, karatOn && isGoldMetal(cv.metal) ? karat : "", osel, ringSize);
+      if (!r.ok) toast(r.error === "not_configured" ? "This option is being connected for checkout. Please book an appointment and we will complete it with you." : "That did not go through. Please try again."); }}>
+      {busy ? "Adding…" : `Add to bag · ${usd(price)}`}<small>{`${cv.shape} · ${gemLabel}${ringSize ? ` · size ${ringSize}` : ""}`}</small></button>
+  ) : ring && cv ? (
     <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting<small>{daily ? `From $${dailyPlan(price).perDay} a day · next: your ${cv.shape.toLowerCase()} diamond` : `Next: pick your ${cv.shape.toLowerCase()} diamond`}</small></button>
   ) : (
     <button type="button" className="pp-add" disabled={busy || !variant.available} onClick={async () => { const r = hasOpts ? await addConfigured(variant.id, p.handle, osel) : await add(variant.id, 1, step ? karat : ""); if (r.ok && care) await addCare(care, [title, variant.title !== "Default Title" ? variant.title : "", step ? karat : ""].filter(Boolean).join(" · ")); if (!r.ok) toast(r.error === "not_configured" ? "This option is being connected for checkout. Please book an appointment and we will complete it with you." : "We could not add this to your bag. Please try again."); }}>{!variant.available ? "Sold out" : busy ? "Adding…" : (daily ? `Add to bag · $${dailyPlan(price + (care === "life425" ? 425 : 0)).perDay} a day` : `Add to bag · ${usd(price + (care === "3y" ? 250 : care === "life" ? 390 : care === "life425" ? 425 : 0))}`)}</button>
@@ -268,6 +279,8 @@ export default function ProductView({ product: p, siblings, related, ring, optio
     ...(hasOpts ? rows.filter(r => r.name !== "Gold Purity" && r !== wrow).map(r => ({ id: `o-${r.name}`, label: r.name, value: String(osel[r.name] || ""), ico: r.name.replace(/^Diamond\s+/i, "").charAt(0), body: (
       <div className="po-vals">{r.values.map(v => { const on = osel[r.name] === v.label; const diff = v.price - (r.values.find(x => x.label === osel[r.name])?.price || 0);
         return <button key={v.label} type="button" className={`po-v${on ? " on" : ""}`} aria-pressed={on} onClick={() => setRawSel(x => ({ ...x, [r.name]: v.label }))}>{v.label}{!on && diff !== 0 && <small>{diff > 0 ? "+" : "−"}{usd(Math.abs(diff))}</small>}</button>; })}</div>) })) : []),
+    ...(gem && ring && cv ? [{ id: "size", label: "Ring size", value: ringSize || "Choose", ico: "○", body: (
+      <div className="pp-pills">{RING_SIZES.map(z => <button key={z} type="button" className={ringSize === z ? "on" : ""} aria-pressed={ringSize === z} onClick={() => setRingSize(z)}>{z}</button>)}</div>) }] : []),
     ...real.map(o => ({ id: `v-${o.name}`, label: o.name, value: sel[o.name] || "", ico: o.name.charAt(0), body: (
       <div className="pp-pills">{o.values.map(val => <button key={val} type="button" className={sel[o.name] === val ? "on" : ""} onClick={() => setSel({ ...sel, [o.name]: val })}>{val}</button>)}</div>) })),
     ...(!(ring && cv) && p.productType !== "Care Package" ? [{ id: "care", label: "Care package", value: (careOpts.find(c => c[0] === care) || (daily ? ["", "Not added"] : careOpts[0]))[1] as string, ico: "✓", body: (
@@ -283,7 +296,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
       <div className="pv2-chips">{wrow.values.map(v => { const on = osel[wrow.name] === v.label;
         return <button key={v.label} type="button" className={on ? "on" : ""} aria-pressed={on} onClick={() => setRawSel(x => ({ ...x, [wrow.name]: v.label }))}>{v.label.replace(/ Carat$/i, "")}</button>; })}</div>
     </div>) : undefined;
-  const picksNode = ring && cv ? (() => { const pk = karatOn && isGoldMetal(cv.metal) ? karat : ""; const fc = fancyColorOf(cv.title) || ring.color || undefined;
+  const picksNode = ring && cv && !gem ? (() => { const pk = karatOn && isGoldMetal(cv.metal) ? karat : ""; const fc = fancyColorOf(cv.title) || ring.color || undefined;
     return <TopPicks color={fc} setting={{ ns: ring.ns, handle: cv.handle, variantId: cv.variantId, title: cv.title, shape: cv.shape, metal: cv.metal, price: cv.price + (pk ? karatStep(ring.ns, pk) : 0), image: cv.images[0] || "", karat: pk || undefined, color: fc }} />; })() : undefined;
   const special = p.tags.includes("One of One") || p.tags.includes("Ready to Ship");
 
@@ -298,8 +311,8 @@ export default function ProductView({ product: p, siblings, related, ring, optio
           pics={imgs.map(i => ({ url: i.url, alt: i.alt }))} worn={worn || undefined} dark={p.tags.includes("Ready to Ship")}
           video={p.videoUrl || PRODUCT_VIDEOS[p.handle]?.src || undefined}
           /* the box photo still shows the old Meekitaz name on the lid, so it is left out of the new layout until there is a Carat Reign box picture: boxPic={{ src: BOX_IMG, alt: "…" }} */
-          steps={ring ? <RingSteps step={1} onDiamond={cv ? chooseSetting : undefined} /> : null}
-          price={priceNode} off={off} note={ring ? "The setting only. Your diamond is chosen in the next step." : "By Carat Reign. Graded by IGI or GIA."}
+          steps={ring && !gem ? <RingSteps step={1} onDiamond={cv ? chooseSetting : undefined} /> : null}
+          price={priceNode} off={off} note={ring && !gem ? "The setting only. Your diamond is chosen in the next step." : gem ? "The ring with its diamond. Graded by IGI or GIA." : "By Carat Reign. Graded by IGI or GIA."}
           weight={weightNode} rows={stageRows} extra={picksNode} cta={ctaNode} appt={apptNode}
           actions={<><WishHeart item={wishItem} className="big" /><ShareArrow item={wishItem} className="big" /></>}
           trust={TRUST.map(([d, t]) => <div key={t}><Ic d={d} />{t}</div>)}

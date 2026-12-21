@@ -5,6 +5,7 @@ import { addCartLines, addToCart, createCart, createCartWithLines, getCart, remo
 import { getDiamond, vdbConfigured } from "@/lib/vdb";
 import { adminConfigured, ensureConfiguredVariant, ensureKaratVariant, ensureStoneVariant, getProductOptions } from "@/lib/shopifyAdmin";
 import { addonFor, completeSel, selLabel } from "@/lib/options";
+import { getRingStone } from "@/lib/ringStone";
 
 const SIZES = new Set(Array.from({ length: 21 }, (_, i) => String(3 + i * 0.5)));
 
@@ -52,6 +53,20 @@ export async function POST(req: Request) {
       cart = id ? await addCartLines(id, [{ merchandiseId: variantId, quantity: 1, attributes }]) : null;
       if (!cart) cart = await createCartWithLines([{ merchandiseId: variantId, quantity: 1, attributes }]);
     } catch (e) { const m = e instanceof Error ? e.message : String(e); console.error("[configure]", m); return NextResponse.json({ error: "failed", detail: m.slice(0, 200) }, { status: 502 }); }
+  } else if (body.action === "ringStone" && typeof body.variantId === "string" && body.variantId.startsWith("gid://shopify/ProductVariant/") && body.sel && typeof body.sel === "object") {
+    // an engagement ring bought whole: the setting + the classic studs' price for the chosen carat / colour / clarity. Priced here, never by the browser.
+    if (!adminConfigured) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+    const size = String(body.size || ""), karat = ["", "10K", "14K", "18K"].includes(String(body.karat || "")) ? String(body.karat || "") : "";
+    if (!SIZES.has(size)) return NextResponse.json({ error: "bad_request" }, { status: 400 });
+    try {
+      const gem = await getRingStone();
+      const sel = completeSel(gem.options, body.sel as Record<string, string>), addon = gem.base + addonFor(gem.options, sel), label = selLabel(sel);
+      const settingVariant = await ensureKaratVariant(body.variantId, karat);
+      const variantId = await ensureConfiguredVariant(settingVariant, addon, label);
+      const attributes = [...Object.entries(sel).map(([key, value]) => ({ key, value })), { key: "Ring size", value: size }, ...(karat ? [{ key: "Gold", value: karat }] : []), { key: "Arrives by", value: arrivalLabel() }];
+      cart = id ? await addCartLines(id, [{ merchandiseId: variantId, quantity: 1, attributes }]) : null;
+      if (!cart) cart = await createCartWithLines([{ merchandiseId: variantId, quantity: 1, attributes }]);
+    } catch (e) { const m = e instanceof Error ? e.message : String(e); console.error("[ringStone]", m); return NextResponse.json({ error: "failed", detail: m.slice(0, 200) }, { status: 502 }); }
   } else if (body.action === "ringsCheckout" && Array.isArray(body.rings) && body.rings.length > 0 && body.rings.length <= 5) {
     // rings waiting in the bag become real cart lines now: the setting, and a Shopify product for the chosen diamond
     if (!adminConfigured || !vdbConfigured) return NextResponse.json({ error: "not_configured" }, { status: 503 });
