@@ -255,14 +255,18 @@ export default function ProductView({ product: p, siblings, related, ring, optio
     </>
   );
   const gemLabel = gem ? [String(osel["Diamond Weight"] || "").replace(/ Carat$/i, " ct"), osel["Diamond Color"], osel["Diamond Clarity"]].filter(Boolean).join(" · ") : "";
-  const addGemRing = async () => {
+  // 2026-12-20 night: with no ring size chosen, Add to bag opens the ring sizes; choosing one puts the ring in the bag and opens the bag.
+  // Before: toast("Choose your ring size first.") and a scroll to the top of the page.
+  const [askSize, setAskSize] = useState(false);
+  const addGemRing = async (picked?: string) => {
     if (!cv) return;
-    if (!ringSize) { toast("Choose your ring size first."); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    const r = await addStoneRing(cv.variantId, karatOn && isGoldMetal(cv.metal) ? karat : "", osel, ringSize);
+    const size = typeof picked === "string" ? picked : ringSize;
+    if (!size) { setAskSize(true); return; }
+    const r = await addStoneRing(cv.variantId, karatOn && isGoldMetal(cv.metal) ? karat : "", osel, size);
     if (!r.ok) toast(r.error === "not_configured" ? "This option is being connected for checkout. Please book an appointment and we will complete it with you." : "That did not go through. Please try again.");
   };
   const ctaNode = ring && cv && gem ? (
-    <button type="button" className="pp-add" disabled={busy} onClick={addGemRing}>
+    <button type="button" className="pp-add" disabled={busy} onClick={() => addGemRing()}>
       {busy ? "Adding…" : `Add to bag · ${usd(price)}`}<small>{`${cv.shape} · ${gemLabel}${ringSize ? ` · size ${ringSize}` : ""}`}</small></button>
   ) : ring && cv ? (
     <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting<small>{daily ? `From $${dailyPlan(price).perDay} a day · next: your ${cv.shape.toLowerCase()} diamond` : `Next: pick your ${cv.shape.toLowerCase()} diamond`}</small></button>
@@ -388,10 +392,21 @@ export default function ProductView({ product: p, siblings, related, ring, optio
 
       {/* 2026-12-20, phones: "4 · Floating button" (chosen on /lab/mobile-product.html after trying "1 · The bar that stays"): one ink button floats at the
           bottom from the first screen on, "Add to bag" on its left and the price on its right. Before, the bar appeared only after the button in the page had scrolled away: {!heroOn && (…)}. */}
+      {askSize && (
+        <div className="rsz" role="dialog" aria-modal="true" aria-label="Ring size" onClick={() => setAskSize(false)}>
+          <div className="rsz-in" onClick={e => e.stopPropagation()}>
+            <button type="button" className="rsz-x" aria-label="Close" onClick={() => setAskSize(false)}>×</button>
+            <small className="rsz-eb">Ring size</small>
+            <h3>Choose your ring size</h3>
+            <div className="pp-pills">{RING_SIZES.map(z => <button key={z} type="button" disabled={busy} onClick={() => { setRingSize(z); setAskSize(false); addGemRing(z); }}>{z}</button>)}</div>
+            <p className="rsz-n">Your first resize is free.</p>
+          </div>
+        </div>
+      )}
       {(!heroOn || NEW_LAYOUT) && (
         <div className={`pp-sbar${NEW_LAYOUT ? " stay" : ""}`}>
         <div><b className="pp-sb-full">{usd(price)}</b>{compareAt > 0 && <s className="pp-sb-full">{usd(compareAt)}</s>}{gem && <small className="pp-sb-sel">{`${gemLabel} · size ${ringSize || "—"}`}</small>}<DailyLine price={price} className="sb" /></div>
-        {ring && cv && gem ? <button type="button" className="pp-add" disabled={busy} onClick={addGemRing}>Add to bag</button> : ring && cv ? <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting</button> : <button type="button" className="pp-add" disabled={busy || !variant.available} onClick={async () => { const r = await (hasOpts ? addConfigured(variant.id, p.handle, osel) : add(variant.id)); if (r.ok && care) await addCare(care, [title, variant.title !== "Default Title" ? variant.title : ""].filter(Boolean).join(" · ")); }}>{variant.available ? `Add to bag` : "Sold out"}</button>}
+        {ring && cv && gem ? <button type="button" className="pp-add" disabled={busy} onClick={() => addGemRing()}>Add to bag</button> : ring && cv ? <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting</button> : <button type="button" className="pp-add" disabled={busy || !variant.available} onClick={async () => { const r = await (hasOpts ? addConfigured(variant.id, p.handle, osel) : add(variant.id)); if (r.ok && care) await addCare(care, [title, variant.title !== "Default Title" ? variant.title : ""].filter(Boolean).join(" · ")); }}>{variant.available ? `Add to bag` : "Sold out"}</button>}
       </div>
       )}
     </main>
