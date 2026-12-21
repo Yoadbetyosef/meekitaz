@@ -4229,3 +4229,19 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
   .sh3.grow .sh3-row{opacity:var(--o,0);transition:opacity .3s}
 }
 @media(max-width:767px) and (prefers-reduced-motion:reduce){.sh3.grow .sh3-ph{transform:none;border-radius:10px}.sh3.grow .sh3-row{opacity:1}}
+
+/* ===== 2026-12-20, phones: product page "1 · The bar that stays" (text Regular, button Ink). The price and the buy button stay in a bar
+   at the bottom of the screen from the first moment; the button inside the page is hidden on phones so there is only one. ===== */
+.pp-sbar.stay{display:none}
+@media(max-width:900px){
+  .pp-sbar.stay{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;border:0;border-radius:0;gap:12px;align-items:center;justify-content:space-between;
+    padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -1px 0 rgba(30,28,27,.12)}
+  .pp-sbar.stay>div{display:flex;flex-direction:column;gap:1px;flex:none;min-width:0}
+  .pp-sbar.stay b{font:500 18px var(--f-body);letter-spacing:-.02em}
+  .pp-sbar.stay s{display:none}
+  .pp-sbar.stay .pp-sb-sel{font:400 9.5px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:#6F6D6C;max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pp-sbar.stay .pp-add{flex:1;height:50px;padding:0 18px;border-radius:999px;font:400 13.500px var(--f-body);letter-spacing:.03em;text-transform:uppercase;display:flex;align-items:center;justify-content:center}
+  .pp.pp-v2 .pv2-cta>.pp-add{display:none}
+  .pp.pp-v2{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body:has(.pp-sbar.stay) .mia-launch{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
