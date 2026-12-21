@@ -4206,3 +4206,6 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
 .mia-av.plain{display:grid;place-items:center;background:#1E1C1B;color:#fff;border-radius:50%;overflow:hidden}
 .mia-av.plain .mia-sign{width:52%;height:52%}
 .mia-intro.plain{display:block}
+/* bag: the "Email me my bag" box in page grey (was beige), and no old M mark in the empty bag */
+.sb-row{background:#F3F1F3!important}
+.cd-empty .mkm{display:none}
