@@ -17,18 +17,37 @@ const STILLS = {
 const STILL = null as keyof typeof STILLS | null;
 // 2026-12-19 night: his campaign film (black top, jeans, the chair, the ring close-up) opens the home page. The laughing film before it is the line below:
 // const FILM = { cls: "film-laugh", d: "/media/hercarats/opening-laugh.mp4", m: "/media/hercarats/opening-laugh.mp4", poster: "/media/hercarats/opening-laugh-poster.webp" };
-const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaign.mp4", m: "/media/hercarats/opening-campaign-m.mp4", poster: "/media/hercarats/opening-campaign-poster.webp", posterM: "/media/hercarats/opening-campaign-m-poster.webp" }; // phones get his vertical cut of the same film
+const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaign.mp4", m: "/media/hercarats/opening-campaign-m-720.mp4" /* lighter cut for phones; the 1080 one is opening-campaign-m.mp4 */, poster: "/media/hercarats/opening-campaign-poster.webp", posterM: "/media/hercarats/opening-campaign-m-poster.webp" }; // phones get his vertical cut of the same film
 // the brand film that was here before: { cls: "", d: "/media/hercarats/opening.mp4", m: "/media/hercarats/opening-720.mp4", poster: "/media/hercarats/opening-poster.jpg" }
 
 export default function OpeningFilm() {
   const v = useRef<HTMLVideoElement>(null);
+  // 2026-12-20 night: on phones the film often sat frozen on a stretched picture. Why: the page first showed the wide computer still, and the
+  // film file was only asked for after the page's scripts had loaded. Now the right file is named in the page itself (the <source> lines), the
+  // still behind it is the film's own first frame in the right shape (CSS, .film-camp), phones get a lighter 720p cut, and the film is started
+  // again whenever it is able to play. The effect before this: el.muted = true; pick phone or computer file; el.src = ...; el.play().
   useEffect(() => {
     const el = v.current; if (!el) return;
     el.muted = true; // React drops the attribute; without it phones refuse to autoplay
     const phone = window.matchMedia("(max-width:767px)").matches;
-    if (phone && "posterM" in FILM) el.poster = FILM.posterM;
-    el.src = phone ? FILM.m : FILM.d;
-    el.play().catch(() => {});
+    const want = phone ? FILM.m : FILM.d;
+    if (el.currentSrc && !el.currentSrc.endsWith(want)) { el.src = want; el.load(); } // a browser that ignores media= on <source>
+    const go = () => { if (el.paused) el.play().catch(() => {}); };
+    const shown = () => el.classList.add("on");
+    go();
+    if (!el.paused && el.readyState >= 3) shown();
+    el.addEventListener("canplay", go); el.addEventListener("loadeddata", go); el.addEventListener("playing", shown);
+    el.addEventListener("stalled", go); el.addEventListener("suspend", go);
+    const vis = () => { if (!document.hidden) go(); };
+    document.addEventListener("visibilitychange", vis); window.addEventListener("pageshow", go);
+    // a phone that refuses to start films by itself (Low Power Mode): the first touch starts it
+    window.addEventListener("touchstart", go, { passive: true }); window.addEventListener("click", go);
+    return () => {
+      el.removeEventListener("canplay", go); el.removeEventListener("loadeddata", go); el.removeEventListener("playing", shown);
+      el.removeEventListener("stalled", go); el.removeEventListener("suspend", go);
+      document.removeEventListener("visibilitychange", vis); window.removeEventListener("pageshow", go);
+      window.removeEventListener("touchstart", go); window.removeEventListener("click", go);
+    };
   }, []);
   return (
     <section className={`hc-open${STILL ? ` still-${STILL}` : FILM.cls ? ` ${FILM.cls}` : ""}${STILL && STILLS[STILL].light ? " light" : ""}`} aria-label="Carat Reign">
@@ -38,7 +57,10 @@ export default function OpeningFilm() {
           <img className="hc-open-still" src={STILLS[STILL].d} alt={STILLS[STILL].alt} fetchPriority="high" />
         </picture>
       ) : (
-        <video ref={v} muted loop playsInline autoPlay preload="auto" poster={FILM.poster} />
+        <video ref={v} muted loop playsInline autoPlay preload="auto">
+          <source src={FILM.m} media="(max-width:767px)" type="video/mp4" />
+          <source src={FILM.d} type="video/mp4" />
+        </video>
       )}
       <div className="hc-open-shade" aria-hidden="true" />
       <div className="hc-open-copy">

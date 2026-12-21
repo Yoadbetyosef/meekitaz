@@ -4288,3 +4288,10 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
   .crb-all[aria-expanded="true"] .crb-burg i:nth-child(2){opacity:0}
   .crb-all[aria-expanded="true"] .crb-burg i:nth-child(3){transform:translateY(-6.500px) rotate(-45deg)}
 }
+
+/* ===== 2026-12-20 night: the opening film no longer sits on a stretched picture. Behind the film lies its own first frame, in the tall cut on
+   phones and the wide cut on computers; the film fades in over it once it is really playing. ===== */
+.hc-open.film-camp{background:#F3F1F3 url(/media/hercarats/opening-campaign-first.webp) 50% 50%/cover no-repeat}
+@media(max-width:767px){.hc-open.film-camp{background-image:url(/media/hercarats/opening-campaign-m-first.webp)}}
+.hc-open.film-camp video{opacity:0;transition:opacity .35s}
+.hc-open.film-camp video.on{opacity:1}
