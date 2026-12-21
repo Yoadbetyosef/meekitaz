@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  async redirects() { return [{ source: "/collections/one-of-one", destination: "/one-of-one", permanent: true }, { source: "/reel", destination: "/ready-to-ship", permanent: true }]; },
+  async redirects() { return [
+    // 2026-12-20: Meekitaz is now Carat Reign. Every old meekitaz.com address goes to the same page on caratreign.com.
+    { source: "/:path*", has: [{ type: "host", value: "www.meekitaz.com" }], destination: "https://www.caratreign.com/:path*", permanent: true },
+    { source: "/:path*", has: [{ type: "host", value: "meekitaz.com" }], destination: "https://www.caratreign.com/:path*", permanent: true },
+    { source: "/collections/one-of-one", destination: "/one-of-one", permanent: true }, { source: "/reel", destination: "/ready-to-ship", permanent: true }]; },
   async headers() {
     // our own files (video, poster, logo shapes): the browser may keep them for a day and refresh in the background
     const c = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
