@@ -254,11 +254,14 @@ export default function ProductView({ product: p, siblings, related, ring, optio
     </>
   );
   const gemLabel = gem ? [String(osel["Diamond Weight"] || "").replace(/ Carat$/i, " ct"), osel["Diamond Color"], osel["Diamond Clarity"]].filter(Boolean).join(" · ") : "";
+  const addGemRing = async () => {
+    if (!cv) return;
+    if (!ringSize) { toast("Choose your ring size first."); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const r = await addStoneRing(cv.variantId, karatOn && isGoldMetal(cv.metal) ? karat : "", osel, ringSize);
+    if (!r.ok) toast(r.error === "not_configured" ? "This option is being connected for checkout. Please book an appointment and we will complete it with you." : "That did not go through. Please try again.");
+  };
   const ctaNode = ring && cv && gem ? (
-    <button type="button" className="pp-add" disabled={busy} onClick={async () => {
-      if (!ringSize) { toast("Choose your ring size first."); return; }
-      const r = await addStoneRing(cv.variantId, karatOn && isGoldMetal(cv.metal) ? karat : "", osel, ringSize);
-      if (!r.ok) toast(r.error === "not_configured" ? "This option is being connected for checkout. Please book an appointment and we will complete it with you." : "That did not go through. Please try again."); }}>
+    <button type="button" className="pp-add" disabled={busy} onClick={addGemRing}>
       {busy ? "Adding…" : `Add to bag · ${usd(price)}`}<small>{`${cv.shape} · ${gemLabel}${ringSize ? ` · size ${ringSize}` : ""}`}</small></button>
   ) : ring && cv ? (
     <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting<small>{daily ? `From $${dailyPlan(price).perDay} a day · next: your ${cv.shape.toLowerCase()} diamond` : `Next: pick your ${cv.shape.toLowerCase()} diamond`}</small></button>
@@ -385,7 +388,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
       {!heroOn && (
         <div className="pp-sbar">
         <div><b className="pp-sb-full">{usd(price)}</b>{compareAt > 0 && <s className="pp-sb-full">{usd(compareAt)}</s>}<DailyLine price={price} className="sb" /></div>
-        {ring && cv ? <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting</button> : <button type="button" className="pp-add" disabled={busy || !variant.available} onClick={async () => { const r = await (hasOpts ? addConfigured(variant.id, p.handle, osel) : add(variant.id)); if (r.ok && care) await addCare(care, [title, variant.title !== "Default Title" ? variant.title : ""].filter(Boolean).join(" · ")); }}>{variant.available ? `Add to bag · ${usd(price)}` : "Sold out"}</button>}
+        {ring && cv && gem ? <button type="button" className="pp-add" disabled={busy} onClick={addGemRing}>Add to bag</button> : ring && cv ? <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting</button> : <button type="button" className="pp-add" disabled={busy || !variant.available} onClick={async () => { const r = await (hasOpts ? addConfigured(variant.id, p.handle, osel) : add(variant.id)); if (r.ok && care) await addCare(care, [title, variant.title !== "Default Title" ? variant.title : ""].filter(Boolean).join(" · ")); }}>{variant.available ? `Add to bag · ${usd(price)}` : "Sold out"}</button>}
       </div>
       )}
     </main>
