@@ -4265,3 +4265,11 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
   .crb{transition:background .3s,backdrop-filter .3s,-webkit-backdrop-filter .3s,border-color .3s}
   .crb.attop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
 }
+
+/* ===== 2026-12-20 night: (1) the row of hand films is moved by the page itself (Reviews.tsx, FilmRow): it repeats for ever and can be dragged
+   sideways. Take the class "drag" off the row to get the plain drifting row back. (2) phones: no empty band above the showroom photo
+   (an older design kept 200px free there for a photo that lay behind a card). ===== */
+.rvf-row.drag{animation:none;will-change:transform;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.rvf-row.drag:active{cursor:grabbing}
+.rvf-row.drag video{pointer-events:none}
+.pc1 .pc-grid::before{display:none}
