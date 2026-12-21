@@ -29,13 +29,55 @@ const START = 0.6;
 let current: HTMLVideoElement | null = null;
 const kept: HTMLVideoElement[] = [];
 function unload(v: HTMLVideoElement | null) { if (!v) return; v.pause(); if (v.getAttribute("src")) { v.removeAttribute("src"); v.load(); } const i = kept.indexOf(v); if (i >= 0) kept.splice(i, 1); if (current === v) current = null; }
-function stopFilm(v: HTMLVideoElement | null) { if (!v) return; v.pause(); if (current === v) current = null; }
+function stopFilm(v: HTMLVideoElement | null) { if (!v) return; v.pause(); if (current === v) current = null; v.dispatchEvent(new Event("rts-stop")); }
 function startFilm(v: HTMLVideoElement) {
   if (current && current !== v) stopFilm(current);
   current = v; const i = kept.indexOf(v); if (i >= 0) kept.splice(i, 1); kept.push(v);
   while (kept.length > 3) unload(kept[0]);
   if (!v.getAttribute("src") && v.dataset.src) { v.preload = "auto"; v.src = v.dataset.src; }
   v.muted = true; v.play().catch(() => {});
+}
+
+/* Phones, 2026-12-20 night: when a film plays. Before, every card decided for itself ("I am 75% in view, so I start in 700 ms"); with two
+   cards in a row and four on screen they all asked at once, each stopped the other, and four loading signs turned while nothing played.
+   Now the page decides, by one rule:
+   - nothing starts while the page is moving;
+   - 350 ms after the scrolling stops, the one card that is whole on screen and nearest the middle plays (the left one of a pair);
+   - it keeps playing until it is more than half off the screen, or until another card is chosen after the next stop.
+   The rule before this is in git (commit 283ece6): an IntersectionObserver in each card. */
+type Entry = { el: HTMLElement; vid: HTMLVideoElement; go: () => void; halt: () => void };
+const cards = new Set<Entry>();
+let chosen: Entry | null = null, settle: ReturnType<typeof setTimeout> | null = null, wired = false;
+function choose() {
+  const vh = window.innerHeight, mid = vh * 0.46;
+  let best: Entry | null = null, bestD = Infinity;
+  cards.forEach(c => {
+    const r = c.el.querySelector(".rts-media")?.getBoundingClientRect(); if (!r || !r.height) return;
+    if (r.top < 56 || r.bottom > vh) return; // the picture must be whole on screen, clear of the top bar
+    const d = Math.abs((r.top + r.bottom) / 2 - mid) + r.left / 1000; // the left card wins a tie
+    if (d < bestD) { bestD = d; best = c; }
+  });
+  if (best === chosen) return;
+  if (chosen) chosen.halt();
+  chosen = best;
+  if (best) (best as Entry).go();
+}
+function onMove() {
+  if (settle) clearTimeout(settle);
+  if (chosen) { // let go of a film that has mostly left the screen, even while the page is still moving
+    const r = chosen.el.querySelector(".rts-media")?.getBoundingClientRect(), vh = window.innerHeight;
+    if (!r || Math.min(r.bottom, vh) - Math.max(r.top, 0) < r.height / 2) { chosen.halt(); chosen = null; }
+  }
+  settle = setTimeout(choose, 350);
+}
+function join(c: Entry) {
+  cards.add(c);
+  if (!wired) { wired = true; window.addEventListener("scroll", onMove, { passive: true }); window.addEventListener("resize", onMove); }
+  if (settle) clearTimeout(settle); settle = setTimeout(choose, 700);
+}
+function leave(c: Entry) {
+  cards.delete(c); if (chosen === c) chosen = null;
+  if (!cards.size && wired) { wired = false; window.removeEventListener("scroll", onMove); window.removeEventListener("resize", onMove); if (settle) clearTimeout(settle); }
 }
 
 const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -51,12 +93,12 @@ function Card({ it, k }: { it: ReelItem; k: number }) {
   useEffect(() => {
     const el = box.current, vid = v.current; if (!el || !vid) return;
     if (finePointer()) return () => { cancel(); unload(vid); };
-    // phones: the card most in view plays, once scrolling has paused on it for 700 ms
-    const io = new IntersectionObserver(([e]) => {
-      if (e.intersectionRatio >= 0.75) later(() => go(vid), 700);
-      else { cancel(); halt(vid); }
-    }, { threshold: [0, 0.75] });
-    io.observe(el); return () => { io.disconnect(); cancel(); unload(vid); };
+    // phones: one chooser for the whole page decides which film plays (see "phones" above)
+    const me: Entry = { el, vid, go: () => go(vid), halt: () => halt(vid) };
+    const stopped = () => setAsked(false);
+    vid.addEventListener("rts-stop", stopped);
+    join(me);
+    return () => { leave(me); vid.removeEventListener("rts-stop", stopped); cancel(); unload(vid); };
   }, []);
   // 2026-12-20, the card in our language (chosen on /lab/rts-design.html: "1 · Ice card, black window", film plays on hover, four in a row).
   // The card before this one is whole in RtsGrid.before-redesign.old.tsx.txt.
