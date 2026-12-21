@@ -12,7 +12,10 @@ import SearchPalette from "./SearchPalette";
 
 // 2026-12-19 (evening): every category sits in the bar, in mono capitals (the way the Rolu bar is set). Before that the bar had three in Jost
 // (Engagement rings, Earrings, Necklaces) and the rest behind the "All categories" button; that button now shows only where the seven do not fit.
-const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }, { href: "/bracelets", label: "Bracelets" }, { href: "/bands", label: "Bands" }, { href: "/fancy-colors", label: "Fancy colors" }, { href: "/one-of-one", label: "One of One" }];
+// 2026-12-20: the phone sign in the top bar. Put the number here (digits with country code, e.g. "+12125550100") and the sign calls it;
+// while it is empty the sign leads to the Private clients form.
+const PHONE = "";
+const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }, { href: "/bracelets", label: "Bracelets" }, { href: "/bands", label: "Bands" }, { href: "/fancy-colors", label: "Fancy colors" }, { href: "/one-of-one", label: "One of One" }, { href: "/ready-to-ship", label: "Ready to ship" }];
 const SUBS: Record<string, string> = { "/engagement-rings": "One stone. The whole conversation.", "/diamonds": "Loose stones, serious sizes.", "/earrings": "A ball cap. Two carats.", "/necklaces": "Layered. Then layered again.", "/bracelets": "Stacked for breakfast.", "/bands": "The one you never take off.", "/gemstones": "Emerald, sapphire, ruby." };
 const t_sub = (t: { href: string; sub?: string }) => t.sub || SUBS[t.href] || "";
 
@@ -50,6 +53,9 @@ export default function Nav() {
           </button>
         </div>
         <div className="crb-r">
+          <a className="crb-ic crb-tel" href={PHONE ? `tel:${PHONE}` : "/#contact"} aria-label="Call us">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M6.6 3.8h3l1.5 3.9-2 1.3a11.500 11.500 0 0 0 5.900 5.900l1.300-2 3.900 1.500v3a1.800 1.800 0 0 1-1.900 1.800A15.700 15.700 0 0 1 4.800 5.700 1.800 1.800 0 0 1 6.600 3.800z" /></svg>
+          </a>
           <button className="nav-wish crb-ic" aria-label={`My Dream list${wishN ? `, ${wishN} saved` : ""}`} onClick={() => { setOpen(false); openCart(false); window.dispatchEvent(new Event("mk-dream-open")); }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.6 7 4.6c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.7-1.8 4.6-9.3 9.2-9.3 9.2z" /></svg>
             {wishN > 0 && <b>{wishN}</b>}

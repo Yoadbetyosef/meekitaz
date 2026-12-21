@@ -4209,3 +4209,16 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
 /* bag: the "Email me my bag" box in page grey (was beige), and no old M mark in the empty bag */
 .sb-row{background:#F3F1F3!important}
 .cd-empty .mkm{display:none}
+
+/* ===== 2026-12-20: mono is capitals only, everywhere (his rule). Short mono labels that were still in lower case are set in capitals;
+   running text that was in mono moves to Jost (the site's text face). ===== */
+.rp-mt,.mk-col,.pp-add small,.rf-chip span,.sq-chip,.sq-shape,.cd-empty small,.cd-top h3 span,.mia-chips button,.mia-hd small,.mia-legal,
+.mk-seg button,.pv2-price p,.fq-chips a,.wr-plan small,.cdrawer small,.cdrawer .cd-meta,.cdrawer .cd-inst,.cdrawer .cd-rm,.sq small,.mia-w small,
+.cd-sum>div>*:last-child,.sb-row small,.sb-in button{text-transform:uppercase;letter-spacing:.06em}
+.pp-add small,.mia-hd small,.mia-legal,.cd-empty small,.pv2-price p{font-size:10.5px}
+.fq-qa p,.fq-qa p a,.fq-qa summary,.be-show span,.be-p,.pp-desc p,.wr-note,.wr-note a,.wr-note b,.wr-plan li,li.no,.mk-hint,.pv2-acc p,.pv2-acc li,
+.lg-body p,.lg-body li,.legal p,.legal li{font-family:var(--f-title);letter-spacing:-.01em;text-transform:none}
+.fq-qa p,.pp-desc p,.wr-note,.wr-plan li,li.no,.be-p{font-size:16px;line-height:1.5}
+.fq-qa summary{font-size:18px}
+.mk-hint,.be-show span{font-size:14px;line-height:1.45}
+.crb-tel{text-decoration:none;color:inherit}
