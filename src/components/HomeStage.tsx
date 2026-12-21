@@ -13,7 +13,10 @@ export function Hold({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current; if (!el) return;
-    const set = () => { el.style.top = Math.min(0, window.innerHeight - el.offsetHeight) + "px"; };
+    // 2026-12-20: the freeze works on phones too. The offset is written against the tall phone screen (100lvh), so it does not jump when
+    // the browser's address bar slides in and out. Before: el.style.top = Math.min(0, window.innerHeight - el.offsetHeight) + "px".
+    const lvh = typeof CSS !== "undefined" && CSS.supports("height", "100lvh") ? "100lvh" : "100vh";
+    const set = () => { el.style.top = `min(0px, calc(${lvh} - ${el.offsetHeight}px))`; };
     set();
     const ro = new ResizeObserver(set); ro.observe(el);
     window.addEventListener("resize", set);

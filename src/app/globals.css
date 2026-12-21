@@ -4229,3 +4229,13 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
   .sh3.grow .sh3-row{opacity:var(--o,0);transition:opacity .3s}
 }
 @media(max-width:767px) and (prefers-reduced-motion:reduce){.sh3.grow .sh3-ph{transform:none;border-radius:10px}.sh3.grow .sh3-row{opacity:1}}
+
+/* ===== 2026-12-20, phones, home page (his request: "why doesn't this section rise over the page on mobile, and why doesn't the last section
+   work like on the computer"):
+   1. the page freezes and the black Ready to ship screen rises over it on phones too (before: .stage-hold was position:static under 768px);
+   2. the footer is revealed from behind the page on phones too (before: it simply followed the page under 900px). ===== */
+@media(max-width:767px){.stage-hold{position:sticky}}
+@media(max-width:900px){
+  .mkfoot.f3{position:sticky;bottom:var(--foot-b,0px);height:auto;min-height:100vh;min-height:100svh;z-index:1}
+}
+@media(max-width:900px) and (prefers-reduced-motion:reduce){.mkfoot.f3{position:relative;bottom:auto}}
