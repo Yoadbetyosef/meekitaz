@@ -39,11 +39,14 @@ export default function Nav() {
   useEffect(() => { const f = () => setTop(window.scrollY < 40); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   const [on, setOn] = useState(0); // which category's photo shows in the frame of the open menu
   const clear = pathname === "/" && top && !open;
+  // 2026-12-20, phones: on every page the bar is see-through (no frost) until the first scroll, then it turns frosted.
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => { const f = () => setAtTop(window.scrollY < 6); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, [pathname]);
   return (
     <>
       {/* Carat Reign top bar (approved 2026-12-19): logo on the left, categories in the middle, "All categories" opens the menu.
           The pink glass pill that stood here before is kept whole in NavPill.old.tsx.txt (and its styles are still in globals.css). */}
-      <nav className={`crb${clear ? " clear" : ""}${open ? " open" : ""}`} aria-label="Main">
+      <nav className={`crb${clear ? " clear" : ""}${open ? " open" : ""}${atTop && !open ? " attop" : ""}`} aria-label="Main">
         <Link href="/" className="crb-logo" aria-label="Carat Reign, home"><Logo className="crb-logo-svg" /></Link>
         <div className="crb-mid">
           {BAR_LINKS.map(l => { const on = pathname === l.href || pathname.startsWith(l.href + "/"); return <Link key={l.href} href={l.href} className={`crb-link${on ? " on" : ""}`} aria-current={on ? "page" : undefined}>{l.label}</Link>; })}

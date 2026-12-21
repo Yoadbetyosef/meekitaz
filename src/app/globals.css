@@ -4258,3 +4258,10 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
 
 /* 2026-12-20, phones: the One of One photo is shown whole and sharp, with no fade at its bottom edge and no brightening (his request) */
 @media(max-width:767px){.oo1-her img{-webkit-mask-image:none!important;mask-image:none!important;filter:none!important}}
+
+/* ===== 2026-12-20, phones: the top bar is see-through at the very top of every page (no frost, no line); it turns frosted as soon as the page
+   is scrolled. Computers are unchanged. ===== */
+@media(max-width:1180px){
+  .crb{transition:background .3s,backdrop-filter .3s,-webkit-backdrop-filter .3s,border-color .3s}
+  .crb.attop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+}
