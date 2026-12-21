@@ -4324,3 +4324,4 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
   .rsz-in{width:100%;border-radius:18px 18px 0 0;padding:26px 18px calc(24px + env(safe-area-inset-bottom,0px))}
   .rsz .pp-pills button{min-width:0;flex-basis:calc((100% - 32px)/5)}
 }
+body:has(.rsz) .mia-launch{display:none}
