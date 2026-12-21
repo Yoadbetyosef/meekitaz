@@ -4239,3 +4239,22 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
   .mkfoot.f3{position:sticky;bottom:var(--foot-b,0px);height:auto;min-height:100vh;min-height:100svh;z-index:1}
 }
 @media(max-width:900px) and (prefers-reduced-motion:reduce){.mkfoot.f3{position:relative;bottom:auto}}
+
+/* ===== 2026-12-20, phones: product page "4 · Floating button" (text Regular, button Ink), chosen on /lab/mobile-product.html.
+   One ink button floats at the bottom of the screen from the first moment: "Add to bag" on the left, the price on the right.
+   The button inside the page is hidden on phones so there is only one. (His first pick, "1 · The bar that stays", is in commit 6b80ff9.) ===== */
+.pp-sbar.stay{display:none}
+@media(max-width:900px){
+  .pp-sbar.stay{display:block;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;pointer-events:none}
+  .pp-sbar.stay>div{position:absolute;right:22px;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:1px;color:#fff;pointer-events:none}
+  .pp-sbar.stay b{font:500 14.5px var(--f-body);letter-spacing:0;color:#fff}
+  .pp-sbar.stay s,.pp-sbar.stay .pp-sb-sel,.pp-sbar.stay .dly-line{display:none}
+  .pp-sbar.stay .pp-add{pointer-events:auto;width:100%;height:58px;padding:0 22px;border-radius:999px;background:#1E1C1B;color:#fff;font:400 14px var(--f-body);letter-spacing:.03em;text-transform:uppercase;display:flex;align-items:center;justify-content:flex-start;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+  .pp-sbar.stay .pp-add:disabled{opacity:.6}
+  .pp.pp-v2 .pv2-cta>.pp-add{display:none}
+  .pp.pp-v2{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  body:has(.pp-sbar.stay) .mia-launch{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+}
+
+/* 2026-12-20, phones: the One of One photo is shown whole and sharp, with no fade at its bottom edge and no brightening (his request) */
+@media(max-width:767px){.oo1-her img{-webkit-mask-image:none!important;mask-image:none!important;filter:none!important}}

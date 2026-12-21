@@ -386,10 +386,12 @@ export default function ProductView({ product: p, siblings, related, ring, optio
       </div>
       <Reviews list={realReviews} />
 
-      {!heroOn && (
-        <div className="pp-sbar">
-        <div><b className="pp-sb-full">{usd(price)}</b>{compareAt > 0 && <s className="pp-sb-full">{usd(compareAt)}</s>}<DailyLine price={price} className="sb" /></div>
-        {ring && cv && gem ? <button type="button" className="pp-add" disabled={busy} onClick={addGemRing}>Add to bag</button> : ring && cv ? <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting</button> : <button type="button" className="pp-add" disabled={busy || !variant.available} onClick={async () => { const r = await (hasOpts ? addConfigured(variant.id, p.handle, osel) : add(variant.id)); if (r.ok && care) await addCare(care, [title, variant.title !== "Default Title" ? variant.title : ""].filter(Boolean).join(" · ")); }}>{variant.available ? `Add to bag · ${usd(price)}` : "Sold out"}</button>}
+      {/* 2026-12-20, phones: "4 · Floating button" (chosen on /lab/mobile-product.html after trying "1 · The bar that stays"): one ink button floats at the
+          bottom from the first screen on, "Add to bag" on its left and the price on its right. Before, the bar appeared only after the button in the page had scrolled away: {!heroOn && (…)}. */}
+      {(!heroOn || NEW_LAYOUT) && (
+        <div className={`pp-sbar${NEW_LAYOUT ? " stay" : ""}`}>
+        <div><b className="pp-sb-full">{usd(price)}</b>{compareAt > 0 && <s className="pp-sb-full">{usd(compareAt)}</s>}{gem && <small className="pp-sb-sel">{`${gemLabel} · size ${ringSize || "—"}`}</small>}<DailyLine price={price} className="sb" /></div>
+        {ring && cv && gem ? <button type="button" className="pp-add" disabled={busy} onClick={addGemRing}>Add to bag</button> : ring && cv ? <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting</button> : <button type="button" className="pp-add" disabled={busy || !variant.available} onClick={async () => { const r = await (hasOpts ? addConfigured(variant.id, p.handle, osel) : add(variant.id)); if (r.ok && care) await addCare(care, [title, variant.title !== "Default Title" ? variant.title : ""].filter(Boolean).join(" · ")); }}>{variant.available ? `Add to bag` : "Sold out"}</button>}
       </div>
       )}
     </main>
