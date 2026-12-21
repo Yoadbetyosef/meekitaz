@@ -80,7 +80,7 @@ function leave(c: Entry) {
   if (!cards.size && wired) { wired = false; window.removeEventListener("scroll", onMove); window.removeEventListener("resize", onMove); if (settle) clearTimeout(settle); }
 }
 
-const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !/[?&]phone=1/.test(window.location.search); // ?phone=1 lets a computer try the phone rule
 
 function Card({ it, k }: { it: ReelItem; k: number }) {
   const v = useRef<HTMLVideoElement>(null), box = useRef<HTMLAnchorElement>(null), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
