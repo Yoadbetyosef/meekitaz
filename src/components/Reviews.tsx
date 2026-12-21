@@ -10,7 +10,10 @@ import Stars from "./Stars";
 const FILMS = [1, 2, 3, 4, 5, 6, 7];
 
 /* cards={false}: only the row of hand films (used on product pages since 2026-12-20, in place of "You may also like"). */
-export default function Reviews({ cards = true }: { cards?: boolean }) {
+type Rv = { img: string; text: string; name: string; city: string; product: string };
+/* list: the reviews to show (product pages pass the real ones); without it, the home page's own list. */
+export default function Reviews({ cards = true, list }: { cards?: boolean; list?: Rv[] }) {
+  const all: Rv[] = list || reviews;
   return (
     <section className="rvf" id="reviews" aria-label="Reviews">
       <div className="rvf-films" aria-hidden="true">
@@ -25,13 +28,13 @@ export default function Reviews({ cards = true }: { cards?: boolean }) {
       {/* 2026-12-19 night: "6 · Two moving rows" from /lab/reviews-ways.html: text cards with a small round face, in two rows that drift
           in opposite directions. The row of photo cards before this is kept whole in Reviews.cards.old.tsx.txt. */}
       <div className="rvm">
-        {[reviews.slice(0, Math.ceil(reviews.length / 2)), reviews.slice(Math.ceil(reviews.length / 2))].map((half, k) => (
+        {[all.slice(0, Math.ceil(all.length / 2)), all.slice(Math.ceil(all.length / 2))].map((half, k) => (
           <div className={`rvm-row${k ? " b" : ""}`} key={k}>
             {[...half, ...half].map((r, i) => (
               <article className="rvm-c" key={i} aria-hidden={i >= half.length}>
                 <Stars />
                 <p>“{r.text}”</p>
-                <div className="rvm-by"><span className="rvm-face"><Image src={r.img} alt="" fill sizes="40px" quality={70} /></span><div className="rvm-who"><b>{r.name}</b><span>{r.city}</span><em>{r.product}</em></div></div>
+                <div className="rvm-by"><span className={`rvm-face${r.img ? "" : " ini"}`}>{r.img ? <Image src={r.img} alt="" fill sizes="40px" quality={70} /> : r.name.charAt(0)}</span><div className="rvm-who"><b>{r.name}</b><span>{r.city}</span><em>{r.product}</em></div></div>
               </article>
             ))}
           </div>

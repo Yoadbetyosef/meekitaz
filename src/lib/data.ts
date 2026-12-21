@@ -757,3 +757,80 @@ export const looksReel = [
   { title: "The slice", posM: "35% 50%", line: "An eternity band and a very cold watermelon.", href: "/products/white-gold-round-diamond-full-eternity-band-with-shared-prong-setting", video: "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261021_010122_488fa782-706a-46c5-9884-95593bf3210f.mp4", poster: "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261021_005300_520e34ad-6539-4260-82ac-59d4202aeb20.png" },
 ];
 
+
+/* 2026-12-20: real customer reviews, shown under the hand films on every product page. They are word-for-word excerpts (whole sentences)
+   from the reviews published on naturesparkle.com, the sister brand, with the customers' own names; by his instruction no sentence that names
+   Nature Sparkle is used. No face photos (the round badge shows the first letter). When the two brands announce they are joining, the full
+   reviews go in. The sample reviews above (`reviews`) are still what the home page shows. */
+export const realReviews: { img: string; text: string; name: string; city: string; product: string }[] = [
+  {
+    "img": "",
+    "text": "The overall turn around time was quick and the craftsmanship and quality was EXCELLENT. … My fiancée was shocked and loves her beautiful ring.",
+    "name": "Kyle P.",
+    "city": "",
+    "product": "Emerald Classic Solitaire Engagement Ring"
+  },
+  {
+    "img": "",
+    "text": "And when we saw the ring, we were just speechless.....yes, just speechless!!!!...it was such a shining, flawless little fellow! To be honest, I think my ring has become one of the most beautiful thing I have ever seen!",
+    "name": "Rosa H.",
+    "city": "Norway",
+    "product": "Oval Hidden Halo Engagement Ring"
+  },
+  {
+    "img": "",
+    "text": "I was blown away by Yoad's expertise. He made choosing my wedding band a delightful experience! He turned my vision into reality.",
+    "name": "T.G.",
+    "city": "",
+    "product": "Oval Solitaire Engagement Ring"
+  },
+  {
+    "img": "",
+    "text": "The ring came earlier than expected with beautiful packaging and the IGI grading report. The ring is perfect.",
+    "name": "S.G.",
+    "city": "",
+    "product": "Emerald Hidden Halo Solitaire"
+  },
+  {
+    "img": "",
+    "text": "I had an amazing experience finding the perfect ring for my now fiance. Brittany was a pleasure to work with and made the process super easy to find the right ring at a very fair price.",
+    "name": "Nicholas J. C.",
+    "city": "",
+    "product": "Radiant Hidden Halo Engagement Ring"
+  },
+  {
+    "img": "",
+    "text": "This ring checks off every single thing in the list of what I wanted as an engagement ring. It’s perfect in every way.",
+    "name": "Ashley & Laura",
+    "city": "",
+    "product": "Cushion Engagement Ring with Pavé Band"
+  },
+  {
+    "img": "",
+    "text": "Our ring was exactly as described, and we felt it looked better in person. The ring was incredibly high quality, and the diamond was as described -completely gorgeous.",
+    "name": "David M.",
+    "city": "",
+    "product": "Engagement Ring"
+  },
+  {
+    "img": "",
+    "text": "Great team, and my ring was designed beautifully! We met with Stephanie at the NYC location almost 2 years ago and she listened to our concerns and never pushed us for a decision.",
+    "name": "Safiya L.",
+    "city": "",
+    "product": "Oval Engagement Ring with Pavé Band"
+  },
+  {
+    "img": "",
+    "text": "Any questions we had were answered super quick with just a dm! I am in love with the ring and the quality!",
+    "name": "Kaylee S.",
+    "city": "",
+    "product": "Pear Engagement Ring with Hidden Halo"
+  },
+  {
+    "img": "",
+    "text": "Every detail was handled with care, making the experience seamless and stress-free. I can’t thank the team enough for their dedication and amazing support.",
+    "name": "B.S.",
+    "city": "",
+    "product": "Cushion Engagement Ring with Hidden Halo"
+  }
+];

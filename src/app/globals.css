@@ -4171,3 +4171,6 @@ body:has(.hc-open.film-laugh) .crb.clear .crb-all{background:transparent;color:i
 .be-show{background:#fff}
 .be-spin circle{fill:#1E1C1B}.be-spin text{fill:#F6F2CD}
 @media (max-width:900px){.be-grid{background:#F6F2CD}}
+
+/* review card with no face photo: the first letter of the name in the round badge */
+.rvm-face.ini{display:grid;place-items:center;background:#F6F2CD;color:#1E1C1B;font:500 15px var(--f-title,inherit);text-transform:uppercase}

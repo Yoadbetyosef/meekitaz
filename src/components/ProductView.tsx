@@ -28,6 +28,7 @@ import TopPicks from "./TopPicks";
 import { GOLD_COLORS, hasKarat, isGoldMetal, karatsFor, karatStep } from "@/lib/karat";
 import { toast } from "./Toast";
 import Reviews from "./Reviews";
+import { realReviews } from "@/lib/data";
 import { photoSrc, isCleaned } from "@/lib/img";
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
@@ -383,7 +384,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
           </section>
         )}
       </div>
-      <Reviews cards={false} />
+      <Reviews list={realReviews} />
 
       {!heroOn && (
         <div className="pp-sbar">
