@@ -28,6 +28,7 @@ import TopPicks from "./TopPicks";
 import { GOLD_COLORS, hasKarat, isGoldMetal, karatsFor, karatStep } from "@/lib/karat";
 import { toast } from "./Toast";
 import Reviews from "./Reviews";
+import { track, numId } from "@/lib/pixel";
 import { realReviews } from "@/lib/data";
 import { photoSrc, isCleaned } from "@/lib/img";
 
@@ -122,6 +123,8 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const kLabel = karatOn && isGoldMetal(metalNow) ? karat : "";
   const baseP = cv ? cv.price : variant.price, baseC = cv ? cv.compareAt : variant.compareAt;
   const title = cv ? cv.title : p.title, price = baseP + step + addon, compareAt = baseC > 0 ? baseC + 2 * step + 2 * addon : 0;
+  // Meta Pixel: one ViewContent per product page, with the price the visitor first sees
+  useEffect(() => { track("ViewContent", { content_type: "product", content_ids: [numId(cv ? cv.variantId : variant.id)], content_name: title, value: price, currency: "USD" }); }, [p.handle]); // eslint-disable-line react-hooks/exhaustive-deps
   // jewelry (earrings, bracelets, necklaces, bands…): the stone slide shows the piece's own diamond shape, from its tags or its name
   const pieceShape = (() => { const S = ["Elongated Cushion", "Cushion", "Oval", "Emerald", "Pear", "Princess", "Radiant", "Marquise", "Asscher", "Heart", "Baguette", "Round"];
     return S.find(x => p.tags.some(t => t.toLowerCase() === x.toLowerCase())) || S.find(x => new RegExp(`\\b${x}\\b`, "i").test(p.title)) || undefined; })();

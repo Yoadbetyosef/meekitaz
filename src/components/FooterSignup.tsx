@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { track } from "@/lib/pixel";
 
 /** Footer email sign-up for offers and updates (2026-12-19). Posts to /api/subscribe. */
 export default function FooterSignup() {
@@ -11,7 +12,7 @@ export default function FooterSignup() {
     setState("busy");
     try {
       const r = await fetch("/api/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
-      setState(r.ok ? "done" : "bad");
+      setState(r.ok ? "done" : "bad"); if (r.ok) track("CompleteRegistration", { content_name: "Email sign-up" });
     } catch { setState("bad"); }
   };
   return (

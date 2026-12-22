@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { showroomImage } from "@/lib/data";
+import { track } from "@/lib/pixel";
 
 export default function PrivateClients() {
   const [done, setDone] = useState<{ first: string; email: string; looking: string; way: string } | null>(null);
@@ -20,6 +21,7 @@ export default function PrivateClients() {
       const r = await fetch("/api/appointment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       if (!r.ok) { setErr(true); setBusy(false); return; }
     } catch { setErr(true); setBusy(false); return; }
+    track("Lead", { content_name: "Private appointment" });
     setDone({ first: String(data.name || "").trim().split(/\s+/)[0] || "", email: String(data.email || "").trim(), looking: String(data.looking || "").trim(), way: String(data.way || way) });
     setBusy(false);
   }

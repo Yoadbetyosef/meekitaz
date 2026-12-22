@@ -1,5 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { track, numId } from "@/lib/pixel";
+const atc = (variantId: string) => track("AddToCart", { content_type: "product", content_ids: [numId(variantId)], currency: "USD" });
 import type { Cart } from "@/lib/shopify";
 import type { Setting, Stone } from "@/lib/setting";
 import { addLocalRing, clearLocalRings, loadRings, removeLocalRing, setLocalRingSize, type LocalRing } from "@/lib/rings";
@@ -81,9 +83,9 @@ export default function CartProvider({ children }: { children: React.ReactNode }
       (cart?.lines ?? []).forEach(l => { const b = l.attributes?.find(a => a.key === "Build")?.value; if (b) builds.add(b); else plain += l.quantity; });
       return plain + builds.size + rings.length;
     })(),
-    add: async (variantId, quantity = 1, karat) => { const r = await run({ action: "add", variantId, quantity, karat: karat || "" }, true); return { ok: !!r.cart, error: r.error }; },
-    addConfigured: async (variantId, handle, sel) => { const r = await run({ action: "configure", variantId, handle, sel }, true); return { ok: !!r.cart, error: r.error }; },
-    addStoneRing: async (variantId, karat, sel, size) => { const r = await run({ action: "ringStone", variantId, karat, sel, size }, true); return { ok: !!r.cart, error: r.error }; },
+    add: async (variantId, quantity = 1, karat) => { const r = await run({ action: "add", variantId, quantity, karat: karat || "" }, true); if (r.cart) atc(variantId); return { ok: !!r.cart, error: r.error }; },
+    addConfigured: async (variantId, handle, sel) => { const r = await run({ action: "configure", variantId, handle, sel }, true); if (r.cart) atc(variantId); return { ok: !!r.cart, error: r.error }; },
+    addStoneRing: async (variantId, karat, sel, size) => { const r = await run({ action: "ringStone", variantId, karat, sel, size }, true); if (r.cart) atc(variantId); return { ok: !!r.cart, error: r.error }; },
     setExpress: async on => { await run({ action: "express", on }, false); },
     addCare: async (plan, covers) => { const r = await run({ action: "care", plan, covers }, true); return { ok: !!r.cart, error: r.error }; },
     freeStuds: async () => { const r = await run({ action: "freeStuds" }, true); return { ok: !!r.cart, error: r.error }; },

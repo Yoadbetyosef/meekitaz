@@ -19,6 +19,7 @@ import PressFx from "@/components/PressFx";
 import CartProvider from "@/components/CartProvider";
 import CartDrawer from "@/components/CartDrawer";
 import HeroWarm from "@/components/HeroWarm";
+import MetaPixel from "@/components/MetaPixel";
 import { categories } from "@/lib/data";
 
 const prata = Marcellus({ weight: "400", subsets: ["latin"], variable: "--f-display", display: "swap" }); // headings — Marcellus (2026-11-03, "White Lotus" set)
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* 2026-12-20: the "Free diamond studs" sticker and its pop-up are off (he will make something new). To bring them back: put <FreeStuds /> here again. */}
           {false && <FreeStuds />}
           <MiaChat />
+          <MetaPixel />{/* 2026-12-22: Meta Pixel; loads only when NEXT_PUBLIC_META_PIXEL_ID is set */}
           <ShareSheet />
           <DreamList />
           <PressFx />
