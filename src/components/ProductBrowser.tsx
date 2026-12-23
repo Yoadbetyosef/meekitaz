@@ -17,7 +17,7 @@ const MOOD: Record<string, { src: string; poster: string; reveal?: Reveal }> = {
 };
 
 
-export default function ProductBrowser({ handle, style = "", type = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4 }: { handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number }) {
+export default function ProductBrowser({ handle, style = "", type = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4, slotM, slotAtM = 4 }: { handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number; slotM?: React.ReactNode /* a different piece for phones, at its own place; `slot` is then for computers only */; slotAtM?: number }) {
   const [items, setItems] = useState<Product[]>(initial);
   const [hasNext, setHasNext] = useState(h0);
   const [cursor, setCursor] = useState<string | null>(c0);
@@ -49,7 +49,8 @@ export default function ProductBrowser({ handle, style = "", type = "", initial,
             <Fragment key={p.id}>
               {/* earrings: the silent mood clip sits after the first two rows (CSS order places it; 6 cards before it on desktop, 4 on phones) */}
               {MOOD[handle] && i === 4 && items.length > 4 && <GridMood src={MOOD[handle].src} poster={MOOD[handle].poster} reveal={MOOD[handle].reveal} />}
-              {slot && i === slotAt && <div className="pgrid-slot">{slot}</div>}
+              {slot && i === slotAt && <div className={`pgrid-slot${slotM ? " slot-d" : ""}`}>{slot}</div>}
+              {slotM && i === slotAtM && <div className="pgrid-slot slot-m">{slotM}</div>}
               {/* Bracelets: two rows after the film, the floating-bracelet portrait → the Floating collection */}
               {handle === "bracelets" && i === 12 && items.length > 12 && (
                 <div className="pgrid-slot"><Link href="/floating" className="op-tile op-link"><img src="/media/floating-bracelet-tile.webp" alt="Smiling in a burgundy silk headscarf, a floating marquise diamond bracelet on her wrist" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "55% 55%" }} /><span className="op-cap"><small>Only at Carat Reign</small><b>Explore floating &rarr;</b></span></Link></div>
