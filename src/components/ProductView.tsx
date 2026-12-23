@@ -92,6 +92,18 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const osel = useMemo(() => (options ? completeSel(options, rawSel) : {}), [options, rawSel]);
   const rows = useMemo(() => (options ? optionRows(options, osel) : []), [options, osel]);
   const addon = (options ? addonFor(options, osel) : 0) + (gem ? gem.base : 0);
+  // 2026-12-23, engagement rings: colour and clarity are chosen as one Quality (Good / Better / Best / Custom), after beyondcarat.com.
+  // The grades behind each name are the ones the price list has at that weight. Before: two separate rows, Diamond Color and Diamond Clarity.
+  const [tier, setTier] = useState<"good" | "better" | "best" | "custom">("good");
+  const qColors = rows.find(r => r.name === "Diamond Color")?.values.map(v => v.label) || [];
+  const qExact = qColors.includes("F");
+  const TIERS = (qExact ? [["good", "Good", "F", "VS2"], ["better", "Better", "E", "VS1"], ["best", "Best", "D", "VVS2"]] : [["good", "Good", "F-G", "VS-SI"], ["better", "Better", "E-F", "VS-SI"], ["best", "Best", "E-F", "VVS-VS"]]) as [typeof tier, string, string, string][];
+  const qWeight = osel["Diamond Weight"], qC = osel["Diamond Color"], qK = osel["Diamond Clarity"];
+  useEffect(() => {
+    if (!gem || tier === "custom" || !qColors.length) return;
+    const t = TIERS.find(x => x[0] === tier); if (!t) return;
+    if (qC !== t[2] || qK !== t[3]) setRawSel(x => ({ ...x, "Diamond Color": t[2], "Diamond Clarity": t[3] }));
+  }, [gem, tier, qWeight, qExact, qC, qK]); // eslint-disable-line react-hooks/exhaustive-deps
   const hasOpts = rows.length > 0;
   const router = useRouter();
   const [rh, setRh] = useState(p.handle);
@@ -288,7 +300,18 @@ export default function ProductView({ product: p, siblings, related, ring, optio
       <div className="rp-shapes">{shapesHere.map(sh => (
         <button key={sh.label} type="button" className={`rp-sh${cv.shape === sh.label ? " on" : ""}`} aria-pressed={cv.shape === sh.label} onClick={() => pickRing(sh.label, cv.metal)}>
           <i><StoneImg img={sh.img} alt="" base={64} quality={70} /></i><b>{sh.label}</b></button>))}</div>) }] : []),
-    ...(hasOpts ? rows.filter(r => r.name !== "Gold Purity" && r !== wrow).map(r => ({ id: `o-${r.name}`, label: r.name, value: String(osel[r.name] || ""), ico: r.name.replace(/^Diamond\s+/i, "").charAt(0), body: (
+    ...(gem && qColors.length ? [{ id: "quality", label: "Quality", value: `${tier === "custom" ? "Custom" : TIERS.find(x => x[0] === tier)?.[1]} · ${qC}, ${qK}`, ico: (tier === "custom" ? "C" : (TIERS.find(x => x[0] === tier)?.[1] || "G").charAt(0)), body: (
+      <div className="pq">
+        <div className="po-vals">
+          {TIERS.map(([k, name, c, cl]) => <button key={k} type="button" className={`po-v${tier === k ? " on" : ""}`} aria-pressed={tier === k} onClick={() => setTier(k)}>{name}<small>{c}, {cl}</small></button>)}
+          <button type="button" className={`po-v${tier === "custom" ? " on" : ""}`} aria-pressed={tier === "custom"} onClick={() => setTier("custom")}>Custom</button>
+        </div>
+        {tier === "custom" && rows.filter(r => r.name === "Diamond Color" || r.name === "Diamond Clarity").map(r => (
+          <div className="pq-c" key={r.name}><span className="pq-l">{r.name.replace(/^Diamond\s+/i, "")}</span>
+            <div className="po-vals">{r.values.map(v => { const on = osel[r.name] === v.label; return <button key={v.label} type="button" className={`po-v${on ? " on" : ""}`} aria-pressed={on} onClick={() => setRawSel(x => ({ ...x, [r.name]: v.label }))}>{v.label}</button>; })}</div>
+          </div>))}
+      </div>) }] : []),
+    ...(hasOpts ? rows.filter(r => r.name !== "Gold Purity" && r !== wrow && !(gem && (r.name === "Diamond Color" || r.name === "Diamond Clarity"))).map(r => ({ id: `o-${r.name}`, label: r.name, value: String(osel[r.name] || ""), ico: r.name.replace(/^Diamond\s+/i, "").charAt(0), body: (
       <div className="po-vals">{r.values.map(v => { const on = osel[r.name] === v.label; const diff = v.price - (r.values.find(x => x.label === osel[r.name])?.price || 0);
         return <button key={v.label} type="button" className={`po-v${on ? " on" : ""}`} aria-pressed={on} onClick={() => setRawSel(x => ({ ...x, [r.name]: v.label }))}>{v.label}{!on && diff !== 0 && <small>{diff > 0 ? "+" : "−"}{usd(Math.abs(diff))}</small>}</button>; })}</div>) })) : []),
     ...(gem && ring && cv ? [{ id: "size", label: "Ring size", value: ringSize || "Choose", ico: "○", body: (

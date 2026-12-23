@@ -4325,3 +4325,9 @@ html:root{--red:#1E1C1B;--pink:#F6F2CD;--blue:#E3E1E3;--sage:#F3F1F3;--ivory:#ff
   .rsz .pp-pills button{min-width:0;flex-basis:calc((100% - 32px)/5)}
 }
 body:has(.rsz) .mia-launch{display:none}
+
+/* ===== 2026-12-23, engagement rings: the Quality row (Good / Better / Best / Custom) ===== */
+.pq{display:grid;gap:14px}
+.pq .po-v small{margin-left:.6em;opacity:.6}
+.pq-c{display:grid;gap:8px}
+.pq-l{font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.6}
