@@ -1,5 +1,5 @@
 import { notFound, permanentRedirect } from "next/navigation";
-import { getProductByHandle, getSiblings, getRelated, getRingFamily, designCode, shopifyConfigured, findByOldHandle } from "@/lib/shopify";
+import { getProductByHandle, getSiblings, getRelated, getRingFamily, designCode, shopifyConfigured, findByOldHandle, getDesignShapes } from "@/lib/shopify";
 import { categories } from "@/lib/data";
 import { brandify, isBlocked } from "@/lib/text";
 import { fancyColorOf, FANCY_COLORS } from "@/lib/fancy";
@@ -41,6 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   const myColor = fancyColorOf(p.title);
   let options = !isRing && adminConfigured ? await getProductOptions(p.handle) : null; // weight / colour / clarity / purity tree for pieces that have one
   if (!options && !isRing && adminConfigured) options = await healOptions(p); // never copied from the supplier page yet: copy it now, once
+  const pieceShapesP = isRing ? null : getDesignShapes(code, p.handle, p.title).catch(() => ({ now: "", items: [] })); // the same piece in other stone shapes
   const [siblings, related, family, ...others] = await Promise.all([
     isRing ? Promise.resolve([]) : getSiblings(code, p.handle, p.title), getRelated(p.productType, p.handle), isRing ? getRingFamily(code, myColor) : Promise.resolve([]),
     ...(isRing ? ["", ...FANCY_COLORS].filter(c => c !== myColor).map(c => getRingFamily(code, c)) : []),
@@ -48,6 +49,8 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   // the same design with a different stone colour, for the colour picker (white and the fancy colours that exist for this design)
   const palette = isRing ? ["", ...FANCY_COLORS].filter(c => c !== myColor).map((c, i) => ({ color: c, items: (others[i] || []).map(v => ({ handle: v.handle, shape: v.shape, metal: v.metal })) })).filter(x => x.items.length) : [];
   const shapes = categories.find(c => c.slug === "engagement-rings")?.styles ?? [];
+  const ps = pieceShapesP ? await pieceShapesP : null;
+  const pieceShapes = ps && ps.items.length > 1 ? { now: ps.now, items: ps.items.map(x => ({ ...x, img: shapes.find(s => s.label === x.shape)?.img || "" })).filter(x => x.img) } : undefined;
   // Shopify's search index can lag behind a handle rename, so this page is matched into its family by product id and always listed under its current handle.
   const fam = family.map(v => (v.id === p.id ? { ...v, handle: p.handle } : v));
   const ring = isRing && fam.some(v => v.id === p.id) && fam.length > 1 ? { family: fam.map(v => ({ ...v, title: brandify(v.title) })), shapes, ns: code, color: myColor, palette, swatches: palette.length && vdbConfigured ? await fancySwatches() : {} } : undefined;
@@ -71,7 +74,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
         siblings={siblings.map(s => ({ ...s, title: brandify(s.title) }))}
         related={related.map(r => ({ ...r, title: brandify(r.title) }))}
         ring={ring}
-        options={options} gem={gem}
+        options={options} gem={gem} pieceShapes={pieceShapes}
       />
       <BrandEnd />
     </>

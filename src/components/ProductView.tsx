@@ -79,7 +79,7 @@ const TRUST = [
 /** The Carat Reign box on a transparent background, so it sits on any page colour with no rectangle around it. */
 const BOX_IMG = "/media/meekitaz-box.webp";
 
-export default function ProductView({ product: p, siblings, related, ring, options: pieceOptions, gem }: { product: ProductFull; siblings: Sibling[]; related: Related[]; ring?: RingProp; options?: ProductOptions | null; gem?: { options: ProductOptions; base: number } | null }) {
+export default function ProductView({ product: p, siblings, related, ring, options: pieceOptions, gem, pieceShapes }: { product: ProductFull; siblings: Sibling[]; related: Related[]; ring?: RingProp; options?: ProductOptions | null; gem?: { options: ProductOptions; base: number } | null; pieceShapes?: { now: string; items: { shape: string; handle: string; img: string }[] } }) {
   const { add, busy, addRing, addConfigured, addStoneRing, addCare } = useCart();
   // 2026-12-20: a white-diamond engagement ring carries the classic studs' carat / colour / clarity list (gem); every other piece its own list
   const options = gem ? gem.options : pieceOptions;
@@ -299,6 +299,11 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const careOpts = daily ? [["life425", "Lifetime Warranty", "Everything, for life: resizing, cleanings, re-plating, lost side stones, accidental damage", "+$425"]] as const : [["", "Manufacturer Warranty", "Included · lifetime, defects + 1 free resize", "Free"], ["3y", "3-Year Care", "Resizing, cleanings, re-plating, stone re-setting", "+$250"], ["life", "Lifetime Care", "Everything, for life + lost side stones", "+$390"]] as const;
   const stageRows: StageRow[] = !NEW_LAYOUT ? [] : [
     ...(hasMetal ? [{ id: "metal", label: "Metal", value: [nm(metalNow || ""), purity].filter(Boolean).join(" · ") || "Choose", body: metalNode, sw: SW[nm(metalNow || "")] || "#ddd" }] : []),
+    // 2026-12-23: earrings, necklaces, bracelets and bands made in several stone shapes get the same Shape row as the engagement rings
+    ...(!ring && pieceShapes && pieceShapes.items.length > 1 ? [{ id: "shape", label: "Diamond shape", value: pieceShapes.now, ico: "◇", body: (
+      <div className="rp-shapes">{pieceShapes.items.map(sh => (
+        <button key={sh.shape} type="button" className={`rp-sh${pieceShapes.now === sh.shape ? " on" : ""}`} aria-pressed={pieceShapes.now === sh.shape} onClick={() => { if (sh.shape !== pieceShapes.now) router.push(`/products/${sh.handle}`, { scroll: false }); }}>
+          <i><StoneImg img={sh.img} alt="" base={64} quality={70} /></i><b>{sh.shape}</b></button>))}</div>) }] : []),
     ...(ring && cv ? [{ id: "shape", label: "Diamond shape", value: cv.shape, ico: "◇", body: (
       <div className="rp-shapes">{shapesHere.map(sh => (
         <button key={sh.label} type="button" className={`rp-sh${cv.shape === sh.label ? " on" : ""}`} aria-pressed={cv.shape === sh.label} onClick={() => pickRing(sh.label, cv.metal)}>

@@ -171,6 +171,29 @@ export async function getSiblings(code: string, exceptHandle: string, exceptTitl
     .filter(x => { if (!x.metal && x.handle !== exceptHandle) return false; const k = x.metal || x.handle; if (seen.has(k) && x.handle !== exceptHandle) return false; seen.add(k); return true; });
 }
 
+/* 2026-12-23 (his request): earrings, necklaces, bracelets and bands whose design is made in several stone shapes (one design code covers them,
+   e.g. the bezel stud in eight shapes) offer the shape on the product page, like engagement rings. Two products are the same design in another
+   shape when their names are the same once the metal is taken off and the one shape word is set aside. Returns this piece's shapes, each
+   leading to the product in the same metal (or in any metal, when that shape is not made in this one). Empty when there is only one shape. */
+export async function getDesignShapes(code: string, handle: string, title: string): Promise<{ now: string; items: { shape: string; handle: string }[] }> {
+  const none = { now: "", items: [] };
+  if (!code) return none;
+  const keyOf = (t: string) => { const dt = designTitle(t); const hits = RING_SHAPES.filter(sh => new RegExp(`\\b${sh}\\b`, "i").test(dt)); if (hits.length !== 1) return null; return { shape: hits[0], key: dt.replace(new RegExp(`\\b${hits[0]}\\b`, "i"), "{shape}") }; };
+  const mine = keyOf(title); if (!mine) return none;
+  const d = await sf<{ products: { edges: { node: { handle: string; title: string; tags: string[] } }[] } }>(
+    `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags } } } }`, { q: `tag:${code}` });
+  const all = (d?.products.edges || []).map(e => e.node).filter(n => !n.tags.some(t => ["Configured", "Karat variant", "Diamond"].includes(t)));
+  const metal = (n: { title: string; tags: string[] }) => metalOf(n.tags) || ringMetalOf(n.title);
+  const me = all.find(n => n.handle === handle), myMetal = me ? metal(me) : ringMetalOf(title);
+  const items: { shape: string; handle: string }[] = [];
+  for (const sh of RING_SHAPES) {
+    const same = all.filter(n => { const k = keyOf(n.title); return !!k && k.key === mine.key && k.shape === sh; });
+    const pick = sh === mine.shape ? { handle } : same.find(n => metal(n) === myMetal) || same[0];
+    if (pick) items.push({ shape: sh, handle: pick.handle });
+  }
+  return items.length > 1 ? { now: mine.shape, items } : none;
+}
+
 export async function getRelated(productType: string, exceptHandle: string, first = 4): Promise<Related[]> {
   if (!productType) return [];
   const d = await sf<{ products: { edges: { node: { handle: string; title: string; tags: string[]; priceRange: { minVariantPrice: { amount: string } }; compareAtPriceRange: { minVariantPrice: { amount: string } }; featuredImage?: { url: string } | null } }[] } }>(
