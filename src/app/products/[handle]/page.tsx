@@ -6,6 +6,7 @@ import { fancyColorOf, FANCY_COLORS } from "@/lib/fancy";
 import { fancySwatches, vdbConfigured } from "@/lib/vdb";
 import { adminConfigured, getProductOptions } from "@/lib/shopifyAdmin";
 import { getRingStone } from "@/lib/ringStone";
+import { LOOSE_STONES_ON } from "@/lib/siteMode";
 import BrandEnd from "@/components/BrandEnd";
 import { healOptions } from "@/lib/nsHeal";
 import ProductView from "@/components/ProductView";
@@ -50,7 +51,9 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   // Shopify's search index can lag behind a handle rename, so this page is matched into its family by product id and always listed under its current handle.
   const fam = family.map(v => (v.id === p.id ? { ...v, handle: p.handle } : v));
   const ring = isRing && fam.some(v => v.id === p.id) && fam.length > 1 ? { family: fam.map(v => ({ ...v, title: brandify(v.title) })), shapes, ns: code, color: myColor, palette, swatches: palette.length && vdbConfigured ? await fancySwatches() : {} } : undefined;
-  const gem = ring && !myColor ? await getRingStone() : null; // white-diamond engagement rings: carat / colour / clarity on the page, priced from the classic studs' list
+  // engagement rings: carat and quality on the page, priced from the classic studs' list. 2026-12-23 (his request): the fancy-colour rings too, at the
+  // same prices (before: `ring && !myColor`, and a fancy ring went on to choose a stone from the stock list).
+  const gem = ring && (!myColor || !LOOSE_STONES_ON) ? await getRingStone() : null;
   // the on-model photo is made once per design (in yellow gold): every metal of the design shows it
   if (!p.modelImage) { const m = siblings.find(x => x.modelImage)?.modelImage; if (m) p = { ...p, modelImage: m }; }
   const v = p.variants[0];

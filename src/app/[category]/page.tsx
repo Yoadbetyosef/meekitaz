@@ -16,6 +16,7 @@ import RingsSection from "@/components/RingsSection";
 import SettingBar from "@/components/SettingBar";
 import JumpToResults from "@/components/JumpToResults";
 import StoneBar from "@/components/StoneBar";
+import { LOOSE_STONES_ON } from "@/lib/siteMode";
 import GemTypeBar from "@/components/GemTypeBar";
 import { GEM_TYPES, gemQuery } from "@/lib/ringfilters";
 import { getProductsByQuery, shopifyConfigured } from "@/lib/shopify";
@@ -67,7 +68,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
       <div className={`catbody cb-${p.slug}${p.slug === "diamonds" ? " dm-page" : ""}`}>
         {p.slug === "diamonds" && <RingSteps step={2} />}
         {p.slug === "diamonds" && <Suspense fallback={null}><SettingBar /></Suspense>}
-        {p.slug === "engagement-rings" && <Suspense fallback={null}><StoneBar /></Suspense>}
+        {LOOSE_STONES_ON && p.slug === "engagement-rings" && <Suspense fallback={null}><StoneBar /></Suspense>}
         <JumpToResults />
         {n > 0 && p.styleHead && !NO_HERO.includes(p.slug) && (
           <section className="shapes" aria-label={p.styleHead[0]}>

@@ -15,21 +15,21 @@ export const FAQ: FaqSection[] = [
     { q: "I love two different rings. Can you combine them?", a: "Yes. Send us both designs and tell us what you love about each; we'll design one ring that combines them and send you a 3D CAD model for approval. You can request changes until it's exactly right, then order and we make it for you." },
     { q: "Can the band be thicker or thinner?", a: "Yes. When you place your order, write the band width you'd like in the order notes and we'll make the change at no extra cost." },
     { q: "Can I request a completely custom design?", a: "Yes. Share a sketch, photo or idea and we'll create a 3D CAD model for your approval, with changes until you love it. Ask in chat or email us to start." },
-    { q: "Can I design my own engagement ring?", a: "Yes. Choose any setting, then add the diamond you want: shape, carat, color, clarity and metal. [Start with a setting](/engagement-rings) or [start with a diamond](/diamonds)." },
+    { q: "Can I design my own engagement ring?", a: "Yes. Choose any ring, then choose its diamond on the ring's page: shape, carat, quality and metal. [See the engagement rings](/engagement-rings). For a fully custom design, send us a sketch, photo or idea." },
     { q: "Do you offer engraving?", a: "Yes, we can engrave initials, a date or a short message on most pieces. Add it to your order notes or tell us in chat." },
     { q: "Which metals do you offer?", a: "Sterling silver, 10K, 14K and 18K yellow, white and rose gold, and platinum." },
     { q: "What's the difference between white gold and platinum?", a: "White gold is gold alloyed with white metals and coated with rhodium for a bright white finish. Platinum is naturally white, doesn't need plating, and is more durable, but heavier and more expensive." },
     { q: "What is rhodium plating, and does my jewelry need it?", a: "Rhodium plating gives white gold its bright white shine. Over time it can wear off; re-plating is included in our care packages." },
   ] },
   { id: "diamonds", title: "Diamonds & certificates", items: [
-    { q: "Do you have large diamonds, like a 4 ct radiant?", a: "Yes. Choose any setting you like and add the diamond you want: shape, carat, color and clarity. [Browse settings](/engagement-rings) or [browse diamonds](/diamonds), or ask in chat and we'll send you options." },
+    { q: "Do you have large diamonds, like a 4 ct radiant?", a: "Yes. Every engagement ring can be ordered with a center diamond from 1 to 9 carats: choose the carat and the quality on the ring's page. [Browse engagement rings](/engagement-rings), or ask in chat and we'll show you options." },
     { q: "Do you offer natural diamonds?", a: "Yes. Most of our pieces feature lab-grown diamonds, and natural diamonds are available too. Book an appointment with a diamond specialist and we'll show you a selection of natural stones side by side." },
     { q: "What's the difference between lab-grown and natural diamonds?", a: "Lab-grown diamonds are real diamonds, chemically and optically identical to natural ones; they're grown in a lab instead of mined, so you get a bigger, brighter stone for your budget. Natural diamonds formed in the earth over millions of years." },
     { q: "Are your diamonds certified?", a: "Yes. Every center diamond comes with a grading report from GIA or IGI, so its quality is independently verified. You can see the certificate on each diamond's page." },
     { q: "What's the difference between IGI and GIA?", a: "Both are highly trusted grading labs. For lab-grown diamonds, IGI is considered just as good as GIA." },
     { q: "Are your diamonds laser inscribed?", a: "Many of our diamonds carry a laser inscription on the girdle with their certificate number. If it matters to you, ask us about a specific stone." },
     { q: "Are your diamonds conflict-free?", a: "Yes. Lab-grown diamonds are conflict-free by nature, and our natural diamonds follow the Kimberley Process." },
-    { q: "Can I buy a loose diamond?", a: "Our diamonds are sold set in a ring: choose a diamond in our [diamond search](/diamonds) and pair it with any setting, and we make your finished ring." },
+    { q: "Can I buy a loose diamond?", a: "No. Our diamonds are sold set in finished jewelry. Choose an [engagement ring](/engagement-rings) and pick its carat and quality on the ring's page." },
     { q: "Do you offer other gemstones, like sapphires or emeralds?", a: "Our focus is diamonds, but we do offer select pieces with other gemstones. Contact us for availability and custom requests." },
     { q: "Can I upgrade my diamond later?", a: "Yes, we offer a diamond upgrade program: trade in your diamond toward a larger or higher-quality stone. Terms apply; contact us for details. We don't offer a general buy-back." },
   ] },
@@ -78,5 +78,9 @@ export const FAQ: FaqSection[] = [
   ] },
 ];
 
+/* 2026-12-23: three answers were rewritten when loose diamonds and ring building came off the site (src/lib/siteMode.ts). The answers before:
+   { q: "Can I design my own engagement ring?", a: "Yes. Choose any setting, then add the diamond you want: shape, carat, color, clarity and metal. [Start with a setting](/engagement-rings) or [start with a diamond](/diamonds)." },
+   { q: "Do you have large diamonds, like a 4 ct radiant?", a: "Yes. Choose any setting you like and add the diamond you want: shape, carat, color and clarity. [Browse settings](/engagement-rings) or [browse diamonds](/diamonds), or ask in chat and we'll send you options." },
+   { q: "Can I buy a loose diamond?", a: "Our diamonds are sold set in a ring: choose a diamond in our [diamond search](/diamonds) and pair it with any setting, and we make your finished ring." }, */
 /** Plain text of the FAQ, for Mia's instructions. */
 export const FAQ_TEXT = FAQ.map(s => `## ${s.title}\n` + s.items.map(i => `Q: ${i.q}\nA: ${i.a.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 (https://www.caratreign.com$2)")}`).join("\n")).join("\n\n");

@@ -10,13 +10,17 @@ import type { Setting, Stone } from "@/lib/setting";
 import { FAQ_TEXT } from "@/lib/faq";
 import { orderStatusFor, STAGE_LABEL } from "@/lib/orders";
 import { DAILY } from "@/lib/daily";
+import { LOOSE_STONES_ON } from "@/lib/siteMode";
+import { getRingStone } from "@/lib/ringStone";
+import { completeSel, addonFor } from "@/lib/options";
+import { RING_SHAPES } from "@/lib/ringfilters";
 
 // Mia, the Carat Reign diamond assistant. Each turn: load the conversation, ask Claude (with tools), store both sides.
 export const maxDuration = 60;
 const MODEL = "claude-sonnet-5-5";
 const MAX_USER_MSGS = 40;
 
-const SYSTEM = `You are Mia, the friendly diamond assistant on caratreign.com, chatting with a visitor in a small website chat bubble. You know everything about Carat Reign.
+const SYSTEM_STONES = `You are Mia, the friendly diamond assistant on caratreign.com, chatting with a visitor in a small website chat bubble. You know everything about Carat Reign.
 About Carat Reign: a New York fine-jewelry brand (showroom on Fifth Avenue, by appointment) selling diamond jewelry: engagement rings, wedding bands, earrings, necklaces, bracelets. Mostly lab-grown diamonds, natural diamonds available on request. Center diamonds graded by GIA or IGI. Metals: silver, 10K/14K/18K yellow, white and rose gold, platinum. Every order arrives in the signature pink Carat Reign box with a velvet ring box and the certificate in a drawer.
 Key links: engagement rings https://www.caratreign.com/engagement-rings · diamonds https://www.caratreign.com/diamonds · FAQ https://www.caratreign.com/faq · warranty https://www.caratreign.com/warranty · returns https://www.caratreign.com/return-policy · shipping https://www.caratreign.com/shipping-policy
 
@@ -99,8 +103,33 @@ Offers: FREESTUDS = free 0.5 ct lab-grown diamond studs in sterling silver with 
 FAQ (the official answers; follow them exactly):
 ${FAQ_TEXT}`;
 
+/* 2026-12-23 (his decision, src/lib/siteMode.ts): the site sells finished pieces only. Mia no longer searches loose diamonds or pairs a stone
+   with a setting; asked about a carat or a budget she shows finished rings at that carat with their full price, or asks what they want first.
+   The instructions and tools from before are kept above and below (SYSTEM_STONES, TOOLS_STONES) and come back with LOOSE_STONES_ON. */
+const rep = (t: string, pairs: [string, string][]) => { for (const [a, b] of pairs) { if (!t.includes(a)) throw new Error("mia prompt: missing " + a.slice(0, 40)); t = t.replace(a, b); } return t; };
+const SYSTEM_RINGS = rep(SYSTEM_STONES, [
+  [" · diamonds https://www.caratreign.com/diamonds", ""],
+  [`If they say "D color VVS", search diamonds with color D and clarity VVS1–VVS2, keeping the shape and carat from before.`, `If they say "D color VVS", show rings again at the Best quality (D, VVS1), keeping the shape and carat from before.`],
+  ["BUTTONS: Show settings | Only D color | Different budget", "BUTTONS: Show ovals | Best quality | Different budget"],
+  [`- "N carat" means at least N carats: use carat_min N and carat_max about N + 0.3.`, `- Engagement rings come with a center diamond of 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8 or 9 carats, in three qualities: Good (F color, VS2), Better (E, VS1), Best (D, VVS1). "N carat" means that weight; if they ask for a weight in between, use the nearest one and say so.`],
+  [`- search_products for jewelry; search_diamonds for center stones (shape, carat, color, clarity, price); search_settings for engagement-ring settings in the diamond's exact shape with their design words (e.g. words "hidden halo").
+- add_ring_to_bag to pair a chosen diamond with a chosen setting as one ring (default 10K unless they ask 14K/18K); add_to_bag for any other piece; open_checkout when they're ready. After adding a ring, remind them to pick their ring size in the bag.`,
+   `- THE MOST IMPORTANT RULE: this site sells finished jewelry only. There are no loose diamonds for sale and there is no "choose a setting, then choose a diamond" ring building. Never offer to show diamonds or stones on their own, never say "settings", never send anyone to a diamonds page. Everything you show is a finished piece with its full price.
+- search_rings for engagement rings: it returns finished rings with the center diamond at the carat and quality asked, and the full price of the ring. When someone asks "how much is 3 carat" (or any carat, budget or quality question about a diamond or an engagement ring), either call search_rings right away with that carat (if you don't know the shape yet, use round and offer other shapes as buttons) and say what rings at that carat start from, or, if they gave nothing to go on, ask one short question about what they want (shape or style) and then show finished rings. The card opens the ring's page already set to that carat and quality; there they pick metal, ring size and add it to the bag.
+- search_products for all other jewelry (earrings, necklaces, bracelets, bands); add_to_bag for those pieces; open_checkout when they're ready. An engagement ring is added to the bag on its own page, because the ring size is chosen there: point them to the card.`],
+  ["- Price match is for diamonds only, not rings: ask for the link and their email, call save_lead (notes: price match + link), and say the team will reply very soon.", "- Price match: ask for the link and their email, call save_lead (notes: price match + link), and say the team will reply very soon."],
+  [`- Recommend D–F color and VVS clarity as the ideal. For "the biggest diamond for $X", search the largest carat within budget at G color / VS clarity or better. A stated budget is for the stone only unless they say otherwise.`, `- Recommend the quality honestly: Good is already eye-clean and near-colorless; Best is the ideal. For "the biggest diamond for $X", call search_rings with max_price X and no carat: it finds the largest carat whose finished ring fits the budget. A stated budget is for the finished ring.`],
+  ["Videos: link the diamond's page, it has a 360° video. Certificates: link the diamond's page.", "Certificates: every center diamond comes with its IGI or GIA report in the box."],
+  ["- We don't sell loose diamonds on their own: every diamond is sold set in a ring. After they pick a stone, ask if they'd like to see settings for it.", "- We don't sell loose diamonds: every diamond is sold set in a finished piece. If they ask for a loose stone, say so warmly and show finished rings at that carat instead."],
+  ["- Holding a stone: hand off to a person (request_human).", "- A specific stone, a size above 9 carats or a grade we don't list: hand off to a person (request_human)."],
+  ["Fancy colors: yes, search them.", "Fancy colors (yellow, pink, blue, green): yes, search_rings with fancy_color shows finished fancy-color rings."],
+  ["- Same ring in another shape: ask which shape, find the same design in that shape (search_settings / search_products) and send the link;", "- Same ring in another shape: ask which shape, find the same design in that shape (search_rings with the design words) and show it;"],
+  ["- Matching wedding bands: suggest bands that match their setting.", "- Matching wedding bands: suggest bands that match their ring."],
+]);
+const SYSTEM = LOOSE_STONES_ON ? SYSTEM_STONES : SYSTEM_RINGS;
+
 const DAILY_NOTE = `PREVIEW MODE (this visitor sees "Carat Reign Daily"): every piece can be paid $15 a day straight from the bank, as many days as the price needs (a $1,089 ring = 73 days), never longer than 6 months (above that the daily amount goes up). Everyone is approved, no credit check (only ID + bank account). No interest: the total is exactly the price. It ships right away and they wear it while they keep paying; it is theirs from day one, not a rental or lease; they can pay it off early any time. Lead with the daily amount when you mention prices (e.g. "$15 a day, or $1,089 in full"). The page /daily explains it. The daily checkout is not live yet: if they want to start, take their email (save_lead, notes: wants Carat Reign Daily).`;
-const TOOLS = [
+const TOOLS_STONES = [
   { name: "search_products", description: "Search the Carat Reign catalog. Use simple shopper words, e.g. 'oval engagement ring platinum', 'tennis bracelet', 'studs'.",
     input_schema: { type: "object", properties: { query: { type: "string" }, max_price: { type: "number" } }, required: ["query"] } },
   { name: "search_diamonds", description: "Search loose certified diamonds (lab-grown) to set in any setting. Apply every requirement the visitor gave.",
@@ -127,6 +156,23 @@ const TOOLS = [
   { name: "request_human", description: "Ask a real person from the team to take over this conversation.",
     input_schema: { type: "object", properties: { reason: { type: "string" } }, required: ["reason"] } },
 ];
+
+const LADDER = [1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9];
+const QUALITY: Record<string, [string, string, string]> = { good: ["Good", "F", "VS2"], better: ["Better", "E", "VS1"], best: ["Best", "D", "VVS1"] };
+const FANCY = ["Yellow", "Pink", "Blue", "Green"];
+const TOOLS_RINGS = [
+  ...TOOLS_STONES.filter(t => !["search_diamonds", "search_settings", "add_ring_to_bag"].includes(t.name)).map(t => t.name === "add_to_bag" ? { ...t, description: "Put a regular product (earrings, necklace, bracelet, band) in the visitor's bag, by its handle from search_products. Not for engagement rings: those are added on the ring's own page." } : t.name === "search_products" ? { ...t, description: "Search the Carat Reign catalog for jewelry other than engagement rings. Use simple shopper words, e.g. 'tennis bracelet', 'studs', 'eternity band'. For engagement rings use search_rings." } : t),
+  { name: "search_rings", description: "Find finished engagement rings (the ring with its center diamond) and their full price. Use it for every engagement-ring, carat, diamond-size or budget question. Each card opens the ring's page set to that carat and quality.",
+    input_schema: { type: "object", properties: {
+      shape: { type: "string", enum: RING_SHAPES, description: "Center diamond shape. Round if they haven't said." },
+      carat: { type: "number", enum: LADDER, description: "Center diamond weight. Leave out only with max_price, to get the largest carat that fits the budget." },
+      quality: { type: "string", enum: ["good", "better", "best"], description: "good = F VS2 (default), better = E VS1, best = D VVS1" },
+      fancy_color: { type: "string", enum: FANCY, description: "Only for a fancy-color diamond ring" },
+      words: { type: "string", description: "Design words to match in the ring's name, e.g. 'hidden halo', 'three stone', 'bezel'" },
+      style: { type: "string", enum: RING_STYLES.map(s => s.label) }, metal: { type: "string", enum: RING_METALS.map(m => m.label) },
+      max_price: { type: "number", description: "Budget for the finished ring" } }, required: ["shape"] } },
+];
+const TOOLS = LOOSE_STONES_ON ? TOOLS_STONES : TOOLS_RINGS;
 
 type Card = { title: string; price: string; url: string; image?: string; ref?: string };
 type Block = { type: string; text?: string; id?: string; name?: string; input?: Record<string, unknown> };
@@ -216,8 +262,39 @@ export async function POST(req: NextRequest) {
           const s = await runSearch(String(inp.query || ""), 12);
           const max = typeof inp.max_price === "number" ? inp.max_price : undefined;
           const found = (s.designs || []).filter(p => !max || Number(p.price) <= max).slice(0, 4);
-          cards = found.map(p => ({ title: p.title, price: `$${Math.round(Number(p.price)).toLocaleString("en-US")}`, url: `/products/${p.handle}`, image: p.image?.url, ref: `product handle ${p.handle}` })); groups.push(cards);
-          out = found.length ? JSON.stringify(found.map(p => ({ title: p.title, price: Math.round(Number(p.price)), url: `https://www.caratreign.com/products/${p.handle}` }))) : "No matches. Suggest a nearby alternative or ask one clarifying question.";
+          let ringAdd = 0; const isRing = new Set<string>();
+          if (!LOOSE_STONES_ON && found.length) {
+            const full = await Promise.all(found.map(p => getProductByHandle(p.handle).catch(() => null)));
+            full.forEach((f, i) => { if (f?.tags.includes("Engagement Ring")) isRing.add(found[i].handle); });
+            if (isRing.size) { const gem = await getRingStone(); ringAdd = gem.base + addonFor(gem.options, completeSel(gem.options, { "Diamond Weight": "1 Carat", "Diamond Color": "F", "Diamond Clarity": "VS2" })); }
+          }
+          const fullPrice = (p: { handle: string; price: string }) => Math.round(Number(p.price) + (isRing.has(p.handle) ? ringAdd : 0));
+          cards = found.map(p => ({ title: p.title + (isRing.has(p.handle) ? " · from 1 ct" : ""), price: `$${fullPrice(p).toLocaleString("en-US")}`, url: `/products/${p.handle}`, image: p.image?.url, ref: `product handle ${p.handle}` })); groups.push(cards);
+          out = found.length ? JSON.stringify(found.map(p => ({ title: p.title, price: fullPrice(p), ...(isRing.has(p.handle) ? { note: "engagement ring: price is the finished ring with a 1 ct diamond, Good quality; use search_rings for other carats" } : {}), url: `https://www.caratreign.com/products/${p.handle}` }))) : "No matches. Suggest a nearby alternative or ask one clarifying question.";
+        } else if (u.name === "search_rings") {
+          const shape = RING_SHAPES.includes(String(inp.shape)) ? String(inp.shape) : "Round", metal = inp.metal ? String(inp.metal) : "";
+          const fancy = FANCY.includes(String(inp.fancy_color)) ? String(inp.fancy_color) : "";
+          const [qName, qColor, qClar] = QUALITY[String(inp.quality)] || QUALITY.good, qKey = QUALITY[String(inp.quality)] ? String(inp.quality) : "good";
+          const max = typeof inp.max_price === "number" ? inp.max_price : undefined;
+          const gem = await getRingStone();
+          const stoneAt = (ct: number) => gem.base + addonFor(gem.options, completeSel(gem.options, { "Diamond Weight": `${ct} Carat`, "Diamond Color": qColor, "Diamond Clarity": qClar }));
+          const words = String(inp.words || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 2 && !["ring", "rings", "setting", "engagement", "diamond", "with", "carat"].includes(w));
+          // white rings come from the list the site shows (photos cleaned); fancy-colour rings are the ones named "Fancy <colour>"
+          const base = ringQuery({ shapes: [shape], metals: metal ? [metal] : [], styles: inp.style ? [String(inp.style)] : [] }) + (fancy ? ` AND title:'Fancy ${fancy}'` : " AND -title:Fancy");
+          const query = fancy ? base.replace(" AND tag:photos-clean", "") : base;
+          let r = await getProductsByQuery(words.length ? query + " AND " + words.map(w => `title:*${w}*`).join(" AND ") : query, { first: 24 });
+          if (!r?.products.length && words.length) r = await getProductsByQuery(query, { first: 24 });
+          const seen = new Set<string>(); const all = (r?.products || []).filter(p => { const k = p.code || p.handle; if (seen.has(k)) return false; seen.add(k); return true; });
+          let ct = typeof inp.carat === "number" ? LADDER.reduce((a, b) => (Math.abs(b - (inp.carat as number)) < Math.abs(a - (inp.carat as number)) ? b : a), LADDER[0]) : 0;
+          const cheapest = all.length ? Math.min(...all.map(p => Number(p.price))) : 0;
+          if (!ct) ct = max ? ([...LADDER].reverse().find(n => stoneAt(n) + cheapest <= max) || 1) : 1; // no carat given: the largest that fits the budget, else 1 ct
+          const stone = stoneAt(ct);
+          const picks = all.filter(p => !max || Number(p.price) + stone <= max).slice(0, 4);
+          const total = (p: { price: string }) => Math.round(Number(p.price) + stone);
+          cards = picks.map(p => ({ title: `${p.title} · ${ct} ct`, price: `$${total(p).toLocaleString("en-US")}`, url: `/products/${p.handle}?ct=${ct}&q=${qKey}`, image: p.image?.url, ref: `ring handle ${p.handle} at ${ct} ct ${qName}` })); groups.push(cards);
+          const ladderNote = `Finished-ring prices at ${qName} quality (${fancy ? `fancy ${fancy.toLowerCase()}, ` : `${qColor}, `}${qClar}) on the least expensive of these rings: ` + LADDER.map(n => `${n} ct $${Math.round(cheapest + stoneAt(n)).toLocaleString("en-US")}`).join(", ") + ".";
+          out = picks.length ? JSON.stringify(picks.map(p => ({ title: p.title, metal: p.metal, shape: p.shape, carat: ct, quality: qName, price: total(p) }))) + ` (the price is the finished ring with its ${ct} ct diamond, in 10K gold or the metal named; 14K, 18K and platinum cost more and are chosen on the ring's page). ${ladderNote}`
+            : all.length ? `No finished ${shape.toLowerCase()} ring at ${ct} ct fits that budget. ${ladderNote} Tell them briefly and show the nearest carat that fits.` : "No rings match. Try fewer design words, no metal, or another shape.";
         } else if (u.name === "search_diamonds") {
           const cmin = typeof inp.carat_min === "number" ? inp.carat_min : undefined;
           const r = await searchDiamonds({ shapes: [String(inp.shape)], caratFrom: cmin, caratTo: typeof inp.carat_max === "number" ? inp.carat_max : (cmin ? cmin + 0.5 : undefined),
@@ -269,6 +346,7 @@ export async function POST(req: NextRequest) {
           const p = await getProductByHandle(String(inp.handle));
           const vr = p?.variants.find(x => x.available) || p?.variants[0];
           if (!p || !vr) out = "Product not found.";
+          else if (!LOOSE_STONES_ON && p.tags.includes("Engagement Ring")) out = "Engagement rings are added on the ring's own page, where they choose carat, quality and ring size. Point them to the ring's card (use search_rings to show it).";
           else if (past.some(m => ((m.meta?.actions as { type: string; variantId?: string }[] | undefined) || []).some(x => x.type === "add" && x.variantId === vr.id))) out = "Already in their bag. Don't add it again; just confirm.";
           else { actions.push({ type: "add", variantId: vr.id }); out = `Added ${p.title} ($${Math.round(vr.price).toLocaleString("en-US")}) to the bag.`; }
         } else if (u.name === "open_checkout") {

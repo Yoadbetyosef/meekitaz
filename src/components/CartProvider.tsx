@@ -13,7 +13,7 @@ type Ctx = {
   setOpen: (v: boolean) => void;
   add: (variantId: string, quantity?: number, karat?: string) => Promise<{ ok: boolean; error?: string }>;
   addConfigured: (variantId: string, handle: string, sel: Record<string, string>) => Promise<{ ok: boolean; error?: string }>;
-  addStoneRing: (variantId: string, karat: string, sel: Record<string, string>, size: string) => Promise<{ ok: boolean; error?: string }>;
+  addStoneRing: (variantId: string, karat: string, sel: Record<string, string>, size: string, fancy?: string) => Promise<{ ok: boolean; error?: string }>;
   setQty: (lineId: string, quantity: number) => Promise<void>;
   remove: (lineId: string) => Promise<void>;
   /** A ring (setting + diamond) goes into the bag. It stays in the browser until checkout. */
@@ -85,7 +85,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
     })(),
     add: async (variantId, quantity = 1, karat) => { const r = await run({ action: "add", variantId, quantity, karat: karat || "" }, true); if (r.cart) atc(variantId); return { ok: !!r.cart, error: r.error }; },
     addConfigured: async (variantId, handle, sel) => { const r = await run({ action: "configure", variantId, handle, sel }, true); if (r.cart) atc(variantId); return { ok: !!r.cart, error: r.error }; },
-    addStoneRing: async (variantId, karat, sel, size) => { const r = await run({ action: "ringStone", variantId, karat, sel, size }, true); if (r.cart) atc(variantId); return { ok: !!r.cart, error: r.error }; },
+    addStoneRing: async (variantId, karat, sel, size, fancy) => { const r = await run({ action: "ringStone", variantId, karat, sel, size, fancy }, true); if (r.cart) atc(variantId); return { ok: !!r.cart, error: r.error }; },
     setExpress: async on => { await run({ action: "express", on }, false); },
     addCare: async (plan, covers) => { const r = await run({ action: "care", plan, covers }, true); return { ok: !!r.cart, error: r.error }; },
     freeStuds: async () => { const r = await run({ action: "freeStuds" }, true); return { ok: !!r.cart, error: r.error }; },

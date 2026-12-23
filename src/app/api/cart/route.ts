@@ -60,7 +60,10 @@ export async function POST(req: Request) {
     if (!SIZES.has(size)) return NextResponse.json({ error: "bad_request" }, { status: 400 });
     try {
       const gem = await getRingStone();
-      const sel = completeSel(gem.options, body.sel as Record<string, string>), addon = gem.base + addonFor(gem.options, sel), label = selLabel(sel);
+      const sel0 = completeSel(gem.options, body.sel as Record<string, string>), addon = gem.base + addonFor(gem.options, sel0);
+      // a fancy-colour ring is priced by the same list; on the order its stone colour reads "Fancy Yellow", not the white grade the price came from
+      const fancy = ["Yellow", "Pink", "Blue", "Green"].includes(String(body.fancy || "")) ? String(body.fancy) : "";
+      const sel = fancy ? { ...sel0, "Diamond Color": `Fancy ${fancy}` } : sel0, label = selLabel(sel);
       const settingVariant = await ensureKaratVariant(body.variantId, karat);
       const variantId = await ensureConfiguredVariant(settingVariant, addon, label);
       const attributes = [...Object.entries(sel).map(([key, value]) => ({ key, value })), { key: "Ring size", value: size }, ...(karat ? [{ key: "Gold", value: karat }] : []), { key: "Arrives by", value: arrivalLabel() }];

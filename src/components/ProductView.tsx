@@ -88,13 +88,16 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const daily = useDaily();
   // pieces with an option tree (weight / colour / clarity / purity / extras): the picks, with defaults filled in
   const qp = useSearchParams();
-  const [rawSel, setRawSel] = useState<Sel>(() => { const k = qp.get("k"); const init: Sel = {}; if (k) init["Gold Purity"] = k; return init; });
+  const [rawSel, setRawSel] = useState<Sel>(() => { const k = qp.get("k"); const init: Sel = {}; if (k) init["Gold Purity"] = k; const ct = qp.get("ct"); if (gem && ct && /^\d(\.5)?$/.test(ct)) init["Diamond Weight"] = `${ct} Carat`; /* a link from the chat opens the ring at that carat */ return init; });
   const osel = useMemo(() => (options ? completeSel(options, rawSel) : {}), [options, rawSel]);
   const rows = useMemo(() => (options ? optionRows(options, osel) : []), [options, osel]);
   const addon = (options ? addonFor(options, osel) : 0) + (gem ? gem.base : 0);
   // 2026-12-23, engagement rings: colour and clarity are chosen as one Quality (Good / Better / Best / Custom), after beyondcarat.com.
   // The grades behind each name are the ones the price list has at that weight. Before: two separate rows, Diamond Color and Diamond Clarity.
-  const [tier, setTier] = useState<"good" | "better" | "best" | "custom">("good");
+  const [tier, setTier] = useState<"good" | "better" | "best" | "custom">(() => { const q = qp.get("q"); return q === "better" || q === "best" ? q : "good"; });
+  // 2026-12-23: a fancy-colour ring has the same weights and the same three qualities at the same prices; its stone colour is the fancy colour,
+  // so the white colour grade behind each quality is not shown, and there is no Custom.
+  const fancyRing = !!(gem && ring?.color);
   const qColors = rows.find(r => r.name === "Diamond Color")?.values.map(v => v.label) || [];
   const qExact = qColors.includes("F");
   const TIERS = (qExact ? [["good", "Good", "F", "VS2"], ["better", "Better", "E", "VS1"], ["best", "Best", "D", "VVS1"]] : [["good", "Good", "F-G", "VS-SI"], ["better", "Better", "E-F", "VS-SI"], ["best", "Best", "E-F", "VVS-VS"]]) as [typeof tier, string, string, string][];
@@ -172,7 +175,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const hasMetal = Boolean((ring && cv) || (!ring && ((karatOn && siblings.length > 0) || (hasOpts && siblings.length > 0) || (!karatOn && !hasOpts && siblings.length > 1))));
   const metalWord = nm(metalNow || "").replace(/\s*gold$/i, "");
   const purity = hasOpts && !gem ? (osel["Gold Purity"] || "") : kLabel;
-  const summary = [[purity, metalWord].filter(Boolean).join(" "), ...(ring && cv ? [cv.shape, ...(ring.color ? [`${ring.color} diamond`] : [])] : []) /* an engagement ring is the setting only: the diamond is chosen in step 2, so a colour is named only on the fancy-colour designs */, ...(hasOpts ? rows.filter(r => r.name !== "Gold Purity").map(r => String(osel[r.name] || "").replace(/ Carat$/i, " ct")) : []), ...real.map(o => sel[o.name] || "")].filter(Boolean);
+  const summary = [[purity, metalWord].filter(Boolean).join(" "), ...(ring && cv ? [cv.shape, ...(ring.color ? [`${ring.color} diamond`] : [])] : []) /* an engagement ring is the setting only: the diamond is chosen in step 2, so a colour is named only on the fancy-colour designs */, ...(hasOpts ? rows.filter(r => r.name !== "Gold Purity" && !(fancyRing && r.name === "Diamond Color")).map(r => String(osel[r.name] || "").replace(/ Carat$/i, " ct")) : []), ...real.map(o => sel[o.name] || "")].filter(Boolean);
   const priceNode = <><DailyBlock price={price} /><div className="pp-price"><b>{usd(price)}</b>{compareAt > 0 && <><s>{usd(compareAt)}</s><i>{ring && !gem ? "Setting only" : `Save ${usd(compareAt - price)}`}</i></>}</div></>;
   // the metal (and its colour) sit apart from the other choices: on a phone they are the slim bar at the top
   const metalNode = (
@@ -269,7 +272,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
             )}
     </>
   );
-  const gemLabel = gem ? [String(osel["Diamond Weight"] || "").replace(/ Carat$/i, " ct"), osel["Diamond Color"], osel["Diamond Clarity"]].filter(Boolean).join(" · ") : "";
+  const gemLabel = gem ? [String(osel["Diamond Weight"] || "").replace(/ Carat$/i, " ct"), fancyRing ? `Fancy ${ring?.color}` : osel["Diamond Color"], osel["Diamond Clarity"]].filter(Boolean).join(" · ") : "";
   // 2026-12-20 night: with no ring size chosen, Add to bag opens the ring sizes; choosing one puts the ring in the bag and opens the bag.
   // Before: toast("Choose your ring size first.") and a scroll to the top of the page.
   const [askSize, setAskSize] = useState(false);
@@ -277,7 +280,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
     if (!cv) return;
     const size = typeof picked === "string" ? picked : ringSize;
     if (!size) { setAskSize(true); return; }
-    const r = await addStoneRing(cv.variantId, karatOn && isGoldMetal(cv.metal) ? karat : "", osel, size);
+    const r = await addStoneRing(cv.variantId, karatOn && isGoldMetal(cv.metal) ? karat : "", osel, size, fancyRing ? ring?.color : undefined);
     if (!r.ok) toast(r.error === "not_configured" ? "This option is being connected for checkout. Please book an appointment and we will complete it with you." : "That did not go through. Please try again.");
   };
   const ctaNode = ring && cv && gem ? (
@@ -300,11 +303,11 @@ export default function ProductView({ product: p, siblings, related, ring, optio
       <div className="rp-shapes">{shapesHere.map(sh => (
         <button key={sh.label} type="button" className={`rp-sh${cv.shape === sh.label ? " on" : ""}`} aria-pressed={cv.shape === sh.label} onClick={() => pickRing(sh.label, cv.metal)}>
           <i><StoneImg img={sh.img} alt="" base={64} quality={70} /></i><b>{sh.label}</b></button>))}</div>) }] : []),
-    ...(gem && qColors.length ? [{ id: "quality", label: "Quality", value: `${tier === "custom" ? "Custom" : TIERS.find(x => x[0] === tier)?.[1]} · ${qC}, ${qK}`, ico: (tier === "custom" ? "C" : (TIERS.find(x => x[0] === tier)?.[1] || "G").charAt(0)), body: (
+    ...(gem && qColors.length ? [{ id: "quality", label: "Quality", value: `${tier === "custom" ? "Custom" : TIERS.find(x => x[0] === tier)?.[1]} · ${fancyRing ? "" : `${qC}, `}${qK}`, ico: (tier === "custom" ? "C" : (TIERS.find(x => x[0] === tier)?.[1] || "G").charAt(0)), body: (
       <div className="pq">
         <div className="po-vals">
-          {TIERS.map(([k, name, c, cl]) => <button key={k} type="button" className={`po-v${tier === k ? " on" : ""}`} aria-pressed={tier === k} onClick={() => setTier(k)}>{name}<small>{c}, {cl}</small></button>)}
-          <button type="button" className={`po-v${tier === "custom" ? " on" : ""}`} aria-pressed={tier === "custom"} onClick={() => setTier("custom")}>Custom</button>
+          {TIERS.map(([k, name, c, cl]) => <button key={k} type="button" className={`po-v${tier === k ? " on" : ""}`} aria-pressed={tier === k} onClick={() => setTier(k)}>{name}<small>{fancyRing ? cl : `${c}, ${cl}`}</small></button>)}
+          {!fancyRing && <button type="button" className={`po-v${tier === "custom" ? " on" : ""}`} aria-pressed={tier === "custom"} onClick={() => setTier("custom")}>Custom</button>}
         </div>
         {tier === "custom" && rows.filter(r => r.name === "Diamond Color" || r.name === "Diamond Clarity").map(r => (
           <div className="pq-c" key={r.name}><span className="pq-l">{r.name.replace(/^Diamond\s+/i, "")}</span>
