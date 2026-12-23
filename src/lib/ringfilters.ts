@@ -24,7 +24,7 @@ const or = (xs: string[]) => (xs.length === 1 ? xs[0] : `(${xs.join(" OR ")})`);
 export function ringQuery(sel: RingSel): string {
   // Fancy Colors: fancy pieces of one jewelry type, or of every type; helper products (configured copies, karat variants) never show.
   const ft = sel.fancy ? FANCY_TYPES.find(t => t.label === sel.type) : undefined;
-  const parts = sel.fancy ? [ft ? `tag:'${ft.tag}'` : `(${FANCY_TYPES.map(t => `tag:'${t.tag}'`).join(" OR ")})`, "-tag:Configured", "-tag:'Karat variant'"] : ["tag:'Engagement Ring'"];
+  const parts = sel.fancy ? [ft ? `tag:'${ft.tag}'` : `(${FANCY_TYPES.map(t => `tag:'${t.tag}'`).join(" OR ")})`, "-tag:Configured", "-tag:'Karat variant'"] : ["tag:'Engagement Ring'", ...(RING_CLEAN_ONLY ? ["tag:photos-clean"] : [])];
   // Fancy-colour pieces are titled "… Fancy Blue Cushion Cut Diamond …"; the fancy page lists only those, in one colour or all four.
   if (sel.fancy === "all") parts.push("title:Fancy");
   else if (sel.fancy && ["Yellow", "Pink", "Blue", "Green"].includes(sel.fancy)) parts.push(`title:'Fancy ${sel.fancy}'`);
@@ -127,3 +127,8 @@ export function floatingQuery(kind: string): string {
    chosen, the list asks for each design once, in this shape; the card still offers every shape of the design when it wakes, and choosing a
    shape in the filter works as before. Set to "" to get one card per design per shape back. */
 export const RING_LIST_SHAPE = "Round";
+
+/* 2026-12-23 (his request): some ring photos still carry the supplier's NATURE SPARKLE engraving. The background cleaner (/api/img/clean-once)
+   works through the catalogue and tags each product "photos-clean" when its photos are done. Until a ring has that tag it is left out of the
+   engagement rings lists and of the shapes and metals a card offers; it comes back by itself once cleaned. Set to false to show every ring. */
+export const RING_CLEAN_ONLY = true;

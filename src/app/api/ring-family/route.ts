@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getProductByHandle, getRingFamily, ringMetalOf } from "@/lib/shopify";
+import { RING_CLEAN_ONLY } from "@/lib/ringfilters";
 
 // For the product cards (2026-12-20). An engagement ring: its design in every shape and metal (the shape stones that come up on the photo).
 // Any other piece: the pictures of the card's own products (one per metal), for the angles shown when sliding across the photo.
@@ -11,7 +12,8 @@ export async function GET(req: NextRequest) {
   const handles = (sp.get("handles") || "").split(",").filter(h => /^[a-z0-9-]{1,255}$/.test(h)).slice(0, 6);
   const cache = { headers: { "Cache-Control": "s-maxage=600, stale-while-revalidate=3600" } };
   try {
-    const fam = /^NS-\d+$/.test(code) ? await getRingFamily(code, color) : [];
+    const famAll = /^NS-\d+$/.test(code) ? await getRingFamily(code, color) : [];
+    const fam = RING_CLEAN_ONLY && !color ? famAll.filter(v => v.clean) : famAll; // rings whose photos still carry the supplier's engraving are not offered on cards
     if (fam.length) return NextResponse.json({ items: fam.map(v => ({ handle: v.handle, title: v.title, shape: v.shape, metal: v.metal, price: v.price, compareAt: v.compareAt, images: v.images.filter(u => !HAND.test(u)).slice(0, 3), modelImage: v.modelImage })) }, cache);
     const ps = await Promise.all(handles.map(h => getProductByHandle(h).catch(() => null)));
     const items = ps.flatMap((p, i) => p ? [{ handle: handles[i], title: p.title, shape: "", metal: ringMetalOf(p.title), price: p.variants[0]?.price ?? 0, compareAt: p.variants[0]?.compareAt ?? 0, images: p.images.map(x => x.url).filter(u => u !== p.modelImage && !HAND.test(u)).slice(0, 4), modelImage: p.modelImage }] : []);

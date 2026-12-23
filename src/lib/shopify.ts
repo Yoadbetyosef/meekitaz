@@ -305,7 +305,7 @@ export async function searchProducts(query: string, opts: { first?: number; maxP
 }
 
 /* ---------------- Engagement-ring settings: one design in every shape and metal ---------------- */
-export type RingVariant = { id: string; handle: string; title: string; shape: string; metal: string; price: number; compareAt: number; images: string[]; variantId: string; modelImage?: string };
+export type RingVariant = { id: string; handle: string; title: string; shape: string; metal: string; price: number; compareAt: number; images: string[]; variantId: string; modelImage?: string; clean?: boolean };
 const SHAPE_NAMES = ["Round", "Oval", "Cushion", "Emerald", "Pear", "Princess", "Radiant", "Marquise", "Asscher", "Heart"];
 const METAL_RE = /(Rose gold|Yellow gold|White gold|Platinum|Silver)/i;
 export const ringMetalOf = (title: string) => { const m = title.match(METAL_RE); if (!m) return ""; const t = m[1].toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
@@ -318,7 +318,7 @@ export async function getRingFamily(code: string, color = ""): Promise<RingVaria
   const list = (d?.products.edges || []).map(e => e.node).filter(n => n.tags.includes("Engagement Ring") && n.tags.includes(code) && fancyColorOf(n.title) === color).map(n => ({
     id: n.id, handle: n.handle, title: n.title, shape: ringShapeOf(n.tags, n.title), metal: ringMetalOf(n.title), price: +n.priceRange.minVariantPrice.amount,
     compareAt: +n.compareAtPriceRange.minVariantPrice.amount > +n.priceRange.minVariantPrice.amount ? +n.compareAtPriceRange.minVariantPrice.amount : 0,
-    images: n.images.edges.map(i => i.node.url).filter(u => !isSupplierImage(u, n.tags)), variantId: n.variants.edges[0]?.node.id || "", modelImage: n.model?.value || undefined,
+    images: n.images.edges.map(i => i.node.url).filter(u => !isSupplierImage(u, n.tags)), variantId: n.variants.edges[0]?.node.id || "", modelImage: n.model?.value || undefined, clean: n.tags.includes("photos-clean"),
   })).filter(v => v.shape && v.metal && v.images.length > 0); // a shape or metal with no photo is not offered
   // the worn photo is made once per shape: a metal without its own shows the one of the same shape (yellow gold first), and a shape never shows another shape's
   const byShape: Record<string, string> = {}; for (const v of list) if (v.modelImage && (!byShape[v.shape] || /yellow/i.test(v.metal))) byShape[v.shape] = v.modelImage;
