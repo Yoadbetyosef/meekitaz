@@ -299,11 +299,6 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const careOpts = daily ? [["life425", "Lifetime Warranty", "Everything, for life: resizing, cleanings, re-plating, lost side stones, accidental damage", "+$425"]] as const : [["", "Manufacturer Warranty", "Included · lifetime, defects + 1 free resize", "Free"], ["3y", "3-Year Care", "Resizing, cleanings, re-plating, stone re-setting", "+$250"], ["life", "Lifetime Care", "Everything, for life + lost side stones", "+$390"]] as const;
   const stageRows: StageRow[] = !NEW_LAYOUT ? [] : [
     ...(hasMetal ? [{ id: "metal", label: "Metal", value: [nm(metalNow || ""), purity].filter(Boolean).join(" · ") || "Choose", body: metalNode, sw: SW[nm(metalNow || "")] || "#ddd" }] : []),
-    // 2026-12-23: earrings, necklaces, bracelets and bands made in several stone shapes get the same Shape row as the engagement rings
-    ...(!ring && pieceShapes && pieceShapes.items.length > 1 ? [{ id: "shape", label: "Diamond shape", value: pieceShapes.now, ico: "◇", body: (
-      <div className="rp-shapes">{pieceShapes.items.map(sh => (
-        <button key={sh.shape} type="button" className={`rp-sh${pieceShapes.now === sh.shape ? " on" : ""}`} aria-pressed={pieceShapes.now === sh.shape} onClick={() => { if (sh.shape !== pieceShapes.now) router.push(`/products/${sh.handle}`, { scroll: false }); }}>
-          <i><StoneImg img={sh.img} alt="" base={64} quality={70} /></i><b>{sh.shape}</b></button>))}</div>) }] : []),
     ...(ring && cv ? [{ id: "shape", label: "Diamond shape", value: cv.shape, ico: "◇", body: (
       <div className="rp-shapes">{shapesHere.map(sh => (
         <button key={sh.label} type="button" className={`rp-sh${cv.shape === sh.label ? " on" : ""}`} aria-pressed={cv.shape === sh.label} onClick={() => pickRing(sh.label, cv.metal)}>
@@ -339,6 +334,20 @@ export default function ProductView({ product: p, siblings, related, ring, optio
       <div className="pv2-chips">{wrow.values.map(v => { const on = osel[wrow.name] === v.label;
         return <button key={v.label} type="button" className={on ? "on" : ""} aria-pressed={on} onClick={() => setRawSel(x => ({ ...x, [wrow.name]: v.label }))}>{v.label.replace(/ Carat$/i, "")}</button>; })}</div>
     </div>) : undefined;
+  // 2026-12-23: earrings, necklaces, bracelets and bands made in other stone shapes offer the shape on the page, always in view above the
+  // other choices (his request: he did not see it as a closed row). Stones when every shape has its picture, otherwise the shapes by name.
+  const shapeNode = !ring && pieceShapes && pieceShapes.items.length > 1 ? (
+    <div className="pv2-w pv2-shp">
+      <div className="pv2-lbl"><span>Diamond shape</span><u>{pieceShapes.now}</u></div>
+      {pieceShapes.items.every(x => x.img) ? (
+        <div className="rp-shapes">{pieceShapes.items.map(sh => (
+          <button key={sh.shape} type="button" className={`rp-sh${pieceShapes.now === sh.shape ? " on" : ""}`} aria-pressed={pieceShapes.now === sh.shape} onClick={() => { if (sh.shape !== pieceShapes.now) router.push(`/products/${sh.handle}`, { scroll: false }); }}>
+            <i><StoneImg img={sh.img} alt="" base={64} quality={70} /></i><b>{sh.shape}</b></button>))}</div>
+      ) : (
+        <div className="pv2-chips pv2-chips-t">{pieceShapes.items.map(sh => (
+          <button key={sh.shape} type="button" className={pieceShapes.now === sh.shape ? "on" : ""} aria-pressed={pieceShapes.now === sh.shape} onClick={() => { if (sh.shape !== pieceShapes.now) router.push(`/products/${sh.handle}`, { scroll: false }); }}>{sh.shape}</button>))}</div>
+      )}
+    </div>) : undefined;
   const picksNode = ring && cv && !gem ? (() => { const pk = karatOn && isGoldMetal(cv.metal) ? karat : ""; const fc = fancyColorOf(cv.title) || ring.color || undefined;
     return <TopPicks color={fc} setting={{ ns: ring.ns, handle: cv.handle, variantId: cv.variantId, title: cv.title, shape: cv.shape, metal: cv.metal, price: cv.price + (pk ? karatStep(ring.ns, pk) : 0), image: cv.images[0] || "", karat: pk || undefined, color: fc }} />; })() : undefined;
   const special = p.tags.includes("One of One") || p.tags.includes("Ready to Ship");
@@ -356,7 +365,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
           /* the box photo still shows the old Meekitaz name on the lid, so it is left out of the new layout until there is a Carat Reign box picture: boxPic={{ src: BOX_IMG, alt: "…" }} */
           steps={ring && !gem ? <RingSteps step={1} onDiamond={cv ? chooseSetting : undefined} /> : null}
           price={priceNode} off={off} note={ring && !gem ? "The setting only. Your diamond is chosen in the next step." : gem ? "The ring with its diamond. Graded by IGI or GIA." : "By Carat Reign. Graded by IGI or GIA."}
-          weight={weightNode} rows={stageRows} extra={picksNode} cta={ctaNode} appt={apptNode}
+          weight={<>{shapeNode}{weightNode}</>} rows={stageRows} extra={picksNode} cta={ctaNode} appt={apptNode}
           actions={<><WishHeart item={wishItem} className="big" /><ShareArrow item={wishItem} className="big" /></>}
           trust={TRUST.map(([d, t]) => <div key={t}><Ic d={d} />{t}</div>)}
           acc={[

@@ -50,7 +50,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   const palette = isRing ? ["", ...FANCY_COLORS].filter(c => c !== myColor).map((c, i) => ({ color: c, items: (others[i] || []).map(v => ({ handle: v.handle, shape: v.shape, metal: v.metal })) })).filter(x => x.items.length) : [];
   const shapes = categories.find(c => c.slug === "engagement-rings")?.styles ?? [];
   const ps = pieceShapesP ? await pieceShapesP : null;
-  const pieceShapes = ps && ps.items.length > 1 ? { now: ps.now, items: ps.items.map(x => ({ ...x, img: shapes.find(s => s.label === x.shape)?.img || "" })).filter(x => x.img) } : undefined;
+  const pieceShapes = ps && ps.items.length > 1 ? { now: ps.now, items: ps.items.map(x => ({ ...x, img: shapes.find(s => s.label === x.shape)?.img || "" })) } : undefined; // a shape with no stone picture (Trillion, a mix of shapes) is offered by name
   // Shopify's search index can lag behind a handle rename, so this page is matched into its family by product id and always listed under its current handle.
   const fam = family.map(v => (v.id === p.id ? { ...v, handle: p.handle } : v));
   const ring = isRing && fam.some(v => v.id === p.id) && fam.length > 1 ? { family: fam.map(v => ({ ...v, title: brandify(v.title) })), shapes, ns: code, color: myColor, palette, swatches: palette.length && vdbConfigured ? await fancySwatches() : {} } : undefined;

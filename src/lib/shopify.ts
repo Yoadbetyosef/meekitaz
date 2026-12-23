@@ -171,44 +171,50 @@ export async function getSiblings(code: string, exceptHandle: string, exceptTitl
     .filter(x => { if (!x.metal && x.handle !== exceptHandle) return false; const k = x.metal || x.handle; if (seen.has(k) && x.handle !== exceptHandle) return false; seen.add(k); return true; });
 }
 
-/* 2026-12-23 (his request): earrings, necklaces, bracelets and bands whose design is made in several stone shapes (one design code covers them,
-   e.g. the bezel stud in eight shapes) offer the shape on the product page, like engagement rings. Two products are the same design in another
-   shape when their names are the same once the metal is taken off and the one shape word is set aside. Returns this piece's shapes, each
-   leading to the product in the same metal (or in any metal, when that shape is not made in this one). Empty when there is only one shape. */
+/* 2026-12-23 (his request): earrings, necklaces, bracelets and bands whose design is made in other stone shapes offer the shape on the product
+   page, like engagement rings. Two products are the same design in another shape when their names are the same once the metal is taken off and
+   the shape words are set aside ("Pear Cut Diamond Solitaire Pendant" / "Princess Cut …", "Oval, Pear and Round Diamond Huggie Drop Earrings" /
+   "Oval, Marquise and Round …"). Most designs have one code per shape, so the catalogue is searched by the rest of the name; when a name is
+   used by more than one design in a shape, the one with this piece's own code is taken, otherwise that shape is left out (two different designs
+   can share a name). Each shape leads to the product in the same metal. Empty when there is no other shape. */
+const PIECE_SHAPES: [string, string][] = [["elongated cushion", "Elongated Cushion"], ["sq\\.?\\s*cushion", "Cushion"], ["square cushion", "Cushion"], ["half[- ]moon", "Half Moon"],
+  ...["Round", "Oval", "Cushion", "Emerald", "Pear", "Princess", "Radiant", "Marquise", "Asscher", "Heart", "Trillion", "Baguette", "Kite", "Hexagon", "Trapezoid"].map(x => [x.toLowerCase(), x] as [string, string])];
+// a shape word names the stone unless the next word shows it names the piece ("Heart Charm", "Round Link", "Heart Pendant")
+const PIECE_SHAPE_RE = new RegExp(`\\b(${PIECE_SHAPES.map(x => x[0]).join("|")})(?:[- ]?(?:cut|shaped|shape))?\\b(?!\\s+(?:charm|pendant|necklace|motif|locket|link|chain|station|bracelet|earrings?|ring|band|hoops?|studs?|drop|clasp|lock))`, "gi");
+const shapeKey = (title: string) => {
+  const found: string[] = [];
+  const key = designTitle(title).replace(PIECE_SHAPE_RE, (_m, g: string) => { found.push(PIECE_SHAPES.find(x => new RegExp(`^${x[0]}$`, "i").test(g))?.[1] || g); return "{s}"; });
+  return found.length ? { key, seq: found, label: found.join("|") } : null; // seq: the shape at each place in the name
+};
 export async function getDesignShapes(code: string, handle: string, title: string): Promise<{ now: string; items: { shape: string; handle: string }[] }> {
   const none = { now: "", items: [] };
-  if (!code) return none;
-  // the catalogue writes the cushion of some designs as "Sq.Cushion" / "Square Cushion": it is the Cushion shape
-  const keyOf = (t: string) => { const dt = designTitle(t).replace(/\bsq\.?\s*cushion\b|\bsquare\s+cushion\b/, "cushion"); const hits = RING_SHAPES.filter(sh => new RegExp(`\\b${sh}\\b`, "i").test(dt)); if (hits.length !== 1) return null; return { shape: hits[0], key: dt.replace(new RegExp(`\\b${hits[0]}\\b`, "i"), "{shape}") }; };
-  const mine = keyOf(title); if (!mine) return none;
-  const d = await sf<{ products: { edges: { node: { handle: string; title: string; tags: string[] } }[] } }>(
-    `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags } } } }`, { q: `tag:${code}` });
-  const all = (d?.products.edges || []).map(e => e.node).filter(n => !n.tags.some(t => ["Configured", "Karat variant", "Diamond"].includes(t)));
-  const metal = (n: { title: string; tags: string[] }) => metalOf(n.tags) || ringMetalOf(n.title);
-  const me = all.find(n => n.handle === handle), myMetal = me ? metal(me) : ringMetalOf(title);
-  const items: { shape: string; handle: string }[] = [];
-  for (const sh of RING_SHAPES) {
-    const same = all.filter(n => { const k = keyOf(n.title); return !!k && k.key === mine.key && k.shape === sh; });
-    const pick = sh === mine.shape ? { handle } : same.find(n => metal(n) === myMetal) || same[0];
-    if (pick) items.push({ shape: sh, handle: pick.handle });
+  const mine = shapeKey(title); if (!mine) return none;
+  type N = { handle: string; title: string; tags: string[] };
+  const Q = `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags } } } }`;
+  const wordsQ = mine.key.replace(/\{s\}/g, " ").split(/[^a-z0-9]+/).filter(w => w.length > 2 && w !== "and").slice(0, 8).map(w => `title:${w}`).join(" AND ");
+  const [d1, d2] = await Promise.all([code ? sf<{ products: { edges: { node: N }[] } }>(Q, { q: `tag:${code}` }) : null, wordsQ ? sf<{ products: { edges: { node: N }[] } }>(Q, { q: wordsQ }) : null]);
+  const seen = new Set<string>(), all: N[] = [];
+  for (const e of [...(d1?.products.edges || []), ...(d2?.products.edges || [])]) { const n = e.node; if (seen.has(n.handle) || n.tags.some(t => ["Configured", "Karat variant", "Diamond", "One of One", "Ready to Ship"].includes(t))) continue; seen.add(n.handle); all.push(n); }
+  const metal = (n: N) => metalOf(n.tags) || ringMetalOf(n.title);
+  const me = all.find(n => n.handle === handle), myMetal = me ? metal(me) : ringMetalOf(title), myCode = code;
+  const by = new Map<string, N[]>();
+  for (const n of all) { const k = shapeKey(n.title); if (!k || k.key !== mine.key) continue; const g = by.get(k.label); if (g) g.push(n); else by.set(k.label, [n]); }
+  const picks: { seq: string[]; handle: string }[] = [{ seq: mine.seq, handle }];
+  for (const [label, group] of by) {
+    if (label === mine.label) continue;
+    const codes = new Set(group.map(n => designCode(n.tags) || n.handle));
+    const pool = codes.size === 1 ? group : myCode && group.some(n => designCode(n.tags) === myCode) ? group.filter(n => designCode(n.tags) === myCode) : [];
+    const pick = pool.find(n => metal(n) === myMetal) || pool[0];
+    if (pick) picks.push({ seq: label.split("|"), handle: pick.handle });
   }
-  if (items.length > 1) return { now: mine.shape, items };
-  // Not one code: many designs have a code per shape ("Pear Cut Diamond Solitaire Pendant Necklace", "Princess Cut …"). Those are matched by name
-  // across the catalogue, and only when the name points at exactly one design in every shape (two different designs can share a name; then no shape row).
-  const wordsQ = mine.key.replace("{shape}", " ").split(/[^a-z0-9]+/).filter(w => w.length > 2).slice(0, 8).map(w => `title:${w}`).join(" AND ");
-  if (!wordsQ) return none;
-  const d2 = await sf<{ products: { edges: { node: { handle: string; title: string; tags: string[] } }[] } }>(
-    `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags } } } }`, { q: wordsQ });
-  const wide = (d2?.products.edges || []).map(e => e.node).filter(n => !n.tags.some(t => ["Configured", "Karat variant", "Diamond", "One of One", "Ready to Ship"].includes(t)));
-  const out: { shape: string; handle: string }[] = [];
-  for (const sh of RING_SHAPES) {
-    const same = wide.filter(n => { const k = keyOf(n.title); return !!k && k.key === mine.key && k.shape === sh; });
-    if (!same.length) continue;
-    if (new Set(same.map(n => designCode(n.tags) || n.handle)).size !== 1) return none; // the name is not one design in this shape
-    const pick = sh === mine.shape ? { handle } : same.find(n => metal(n) === myMetal) || same[0];
-    out.push({ shape: sh, handle: pick.handle });
-  }
-  return out.length > 1 && out.some(x => x.handle === handle) ? { now: mine.shape, items: out } : none;
+  // a shape is named by the places where the versions differ: "Oval … with Round Accents" beside "Pear … with Round Accents" are "Oval" and "Pear"
+  const differ = mine.seq.map((_, i) => picks.some(x => x.seq[i] !== mine.seq[i]));
+  const name = (seq: string[]) => [...new Set(seq.filter((_, i) => differ[i]))].join(" · ") || [...new Set(seq)].join(" · ");
+  const items = picks.map(x => ({ shape: name(x.seq), handle: x.handle }));
+  const nowName = name(mine.seq);
+  const order = PIECE_SHAPES.map(x => x[1]), rank = (l: string) => { const i = order.indexOf(l.split(" · ")[0]); return (i < 0 ? 99 : i) + (l.includes(" · ") ? 100 : 0); };
+  items.sort((a, b) => rank(a.shape) - rank(b.shape) || a.shape.localeCompare(b.shape));
+  return items.length > 1 ? { now: nowName, items: items.slice(0, 14) } : none;
 }
 
 export async function getRelated(productType: string, exceptHandle: string, first = 4): Promise<Related[]> {
