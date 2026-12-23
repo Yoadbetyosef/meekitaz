@@ -7,7 +7,7 @@ import RtsVideoTile from "./RtsVideoTile";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { Product } from "@/lib/shopify";
-import { RING_METALS, RING_PRICE, RING_SHAPES, RING_STYLES } from "@/lib/ringfilters";
+import { RING_METALS, RING_PRICE, RING_SHAPES, RING_STYLES, RING_LIST_SHAPE } from "@/lib/ringfilters";
 import StoneSwatch from "./StoneSwatch";
 import Image from "next/image";
 import { categories } from "@/lib/data";
@@ -40,7 +40,7 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
 
   const api = useCallback((after: string | null) => {
     const q = new URLSearchParams({ handle, sort }); if (fancy) q.set("fancy", fancy); if (type) q.set("type", type);
-    if (shapes.length) q.set("shape", shapes.join(",")); if (metals.length) q.set("metal", metals.join(",")); if (styles.length) q.set("look", styles.join(","));
+    if (shapes.length) q.set("shape", shapes.join(",")); else if (!fancy && handle === "engagement-rings" && RING_LIST_SHAPE) q.set("shape", RING_LIST_SHAPE); // one card per design if (metals.length) q.set("metal", metals.join(",")); if (styles.length) q.set("look", styles.join(","));
     if (sp.get("min")) q.set("min", String(pmin)); if (sp.get("max")) q.set("max", String(pmax)); if (after) q.set("after", after);
     return fetch(`/api/products?${q}`).then(r => r.json());
     // eslint-disable-next-line react-hooks/exhaustive-deps

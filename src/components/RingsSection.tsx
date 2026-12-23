@@ -1,5 +1,5 @@
 import { getProductsByQuery, shopifyConfigured } from "@/lib/shopify";
-import { ringQuery, FANCY_TYPES } from "@/lib/ringfilters";
+import { ringQuery, FANCY_TYPES, RING_LIST_SHAPE } from "@/lib/ringfilters";
 import RingsBrowser from "./RingsBrowser";
 import { fancySwatches, vdbConfigured } from "@/lib/vdb";
 
@@ -15,7 +15,7 @@ async function fancyTypes(): Promise<string[]> {
 }
 
 export default async function RingsSection({ fancy }: { fancy?: string } = {}) {
-  const r = shopifyConfigured ? await getProductsByQuery(ringQuery({ shapes: [], metals: [], styles: [], fancy }), { first: 24 }) : null;
+  const r = shopifyConfigured ? await getProductsByQuery(ringQuery({ shapes: !fancy && RING_LIST_SHAPE ? [RING_LIST_SHAPE] : [], metals: [], styles: [], fancy }), { first: 24 }) : null;
   const types = fancy && shopifyConfigured ? await fancyTypes() : [];
   const swatches = fancy && vdbConfigured ? await fancySwatches() : {};
   return <RingsBrowser initial={r?.products ?? []} hasNext={r?.hasNext ?? false} cursor={r?.cursor ?? null} handle={fancy ? "fancy-colors" : "engagement-rings"} fancy={fancy} swatches={swatches} types={types} />;

@@ -122,3 +122,8 @@ export function floatingQuery(kind: string): string {
   const t: Record<string, string> = { Bracelets: "tag:'Bracelets'", Earrings: "tag:'Earrings'", Necklaces: "(tag:'Necklaces' OR tag:'Pendants')" };
   return t[kind] ? `(${FLOATING_QUERY}) AND ${t[kind]}` : FLOATING_QUERY;
 }
+
+/* 2026-12-23 (his request): the engagement rings list shows different designs side by side, not one design in every shape. With no shape
+   chosen, the list asks for each design once, in this shape; the card still offers every shape of the design when it wakes, and choosing a
+   shape in the filter works as before. Set to "" to get one card per design per shape back. */
+export const RING_LIST_SHAPE = "Round";
