@@ -37,20 +37,38 @@ function priceAt(w: NestedLeaf | undefined, color: string, clarity: string): num
   const k = ks.find(x => x.name === clarity) || ks.find(x => x.name === (clarity === "VVS2" ? "VVS-VS" : "VS-SI"));
   return k ? k.price || 0 : null;
 }
+/* 2026-12-23, later (his request: "the same ratio, everything the same as theirs"): the grades offered are the ones beyondcarat.com offers,
+   colour D / E / F and clarity VVS1 / VVS2 / VS1 / VS2, at every weight. VVS2, VS1 and VS2 are priced from the studs' list as before.
+   The list has no VVS1, so VVS1 = our VVS2 price times how much dearer VVS1 is than VVS2 on beyondcarat.com at that weight and colour
+   (VVS1_OVER_VVS2 below, read from their ring page on 2026-12-23; columns D, E, F). The version before this (colours D to G, no VVS1,
+   ranges at 1 ct) is commit affed6b. */
+const COLORS = ["D", "E", "F"] as const, CLARS = ["VVS1", "VVS2", "VS1", "VS2"] as const;
+const VVS1_OVER_VVS2: Record<number, [number, number, number]> = {
+  1: [1.123, 1.14, 1.146], 1.5: [1.419, 1.377, 1.348], 2: [1.653, 1.358, 1.386], 2.5: [1.707, 1.484, 1.452], 3: [1.928, 1.61, 1.435], 3.5: [1.9, 1.588, 1.421],
+  4: [2.854, 2.016, 2.017], 5: [2.571, 1.991, 2.023], 6: [3.943, 2.253, 1.952], 7: [3.959, 2.291, 2.107], 8: [2.489, 2.199, 2.223], 9: [2.493, 3.168, 2.698],
+};
 function ladder(o: ProductOptions): ProductOptions {
   const wg = o.nested.find(g => g.option_name === "Diamond Weight"), all = kids(wg);
   const at = (n: number) => all.find(w => w.name === `${n} Carat`);
+  const listed = (n: number, color: string, clarity: string): number | null => {
+    const whole = at(n), between = BETWEEN[n];
+    if (whole && !between) return priceAt(whole, color, clarity);
+    const a = priceAt(at(between ? between[0] : Math.floor(n)), color, clarity), b = priceAt(at(between ? between[1] : Math.ceil(n)), color, clarity);
+    return a == null || b == null ? null : Math.round((a + b) / 2);
+  };
   const out: NestedLeaf[] = [];
   for (const n of LADDER) {
-    const whole = at(n), between = BETWEEN[n];
-    if (whole && !between) { out.push(whole); continue; }
-    const lo = at(between ? between[0] : Math.floor(n)), hi = at(between ? between[1] : Math.ceil(n)); if (!lo || !hi) { if (whole) out.push(whole); continue; }
-    out.push({ name: `${n} Carat`, price: 0, compare_at_price: 0, optionData: [{ option_name: "Diamond Color", Options: colorsOf(hi).map(c => ({
-      name: c.name, price: 0, optionData: [{ option_name: "Diamond Clarity", Options: clarOf(c).map(k => {
-        const a = priceAt(lo, c.name, k.name), mid = Math.round(((a ?? (k.price || 0)) + (k.price || 0)) / 2);
-        return { name: k.name, price: mid, compare_at_price: mid * 2 };
-      }) }],
-    })) }] });
+    const colors: NestedLeaf[] = [];
+    COLORS.forEach((c, ci) => {
+      const ks: NestedLeaf[] = [];
+      for (const k of CLARS) {
+        const base = listed(n, c, k === "VVS1" ? "VVS2" : k); if (base == null) continue;
+        const price = k === "VVS1" ? Math.round(base * (VVS1_OVER_VVS2[n]?.[ci] ?? 1)) : base;
+        ks.push({ name: k, price, compare_at_price: price * 2 });
+      }
+      if (ks.length) colors.push({ name: c, price: 0, optionData: [{ option_name: "Diamond Clarity", Options: ks }] });
+    });
+    if (colors.length) out.push({ name: `${n} Carat`, price: 0, compare_at_price: 0, optionData: [{ option_name: "Diamond Color", Options: colors }] });
   }
   if (!out.length) return o;
   return { ...o, nested: [{ option_name: "Diamond Weight", Options: out }] };

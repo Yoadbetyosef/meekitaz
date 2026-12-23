@@ -97,7 +97,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   const [tier, setTier] = useState<"good" | "better" | "best" | "custom">("good");
   const qColors = rows.find(r => r.name === "Diamond Color")?.values.map(v => v.label) || [];
   const qExact = qColors.includes("F");
-  const TIERS = (qExact ? [["good", "Good", "F", "VS2"], ["better", "Better", "E", "VS1"], ["best", "Best", "D", "VVS2"]] : [["good", "Good", "F-G", "VS-SI"], ["better", "Better", "E-F", "VS-SI"], ["best", "Best", "E-F", "VVS-VS"]]) as [typeof tier, string, string, string][];
+  const TIERS = (qExact ? [["good", "Good", "F", "VS2"], ["better", "Better", "E", "VS1"], ["best", "Best", "D", "VVS1"]] : [["good", "Good", "F-G", "VS-SI"], ["better", "Better", "E-F", "VS-SI"], ["best", "Best", "E-F", "VVS-VS"]]) as [typeof tier, string, string, string][];
   const qWeight = osel["Diamond Weight"], qC = osel["Diamond Color"], qK = osel["Diamond Clarity"];
   useEffect(() => {
     if (!gem || tier === "custom" || !qColors.length) return;
