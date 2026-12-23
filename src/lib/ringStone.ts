@@ -65,6 +65,10 @@ function ladder(o: ProductOptions): ProductOptions {
     for (const n of LADDER) { const bt = BETWEEN[n]; if (bt && m[bt[0]] != null && m[bt[1]] != null) m[n] = Math.round((m[bt[0]] + m[bt[1]]) / 2); }
     vvs1[c] = m;
   });
+  for (const n of LADDER) { // a better colour is never cheaper than the one below it
+    if (vvs1.E[n] != null && vvs1.F[n] != null) vvs1.E[n] = Math.max(vvs1.E[n], vvs1.F[n]);
+    if (vvs1.D[n] != null && vvs1.E[n] != null) vvs1.D[n] = Math.max(vvs1.D[n], vvs1.E[n]);
+  }
   const out: NestedLeaf[] = [];
   for (const n of LADDER) {
     const colors: NestedLeaf[] = [];
