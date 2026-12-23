@@ -21,7 +21,7 @@ const csv = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 type Pop = "metal" | "shape" | "style" | "price" | "color" | "type" | null;
 const STONE_COLORS = ["Yellow", "Pink", "Blue", "Green"];
 
-export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle = "engagement-rings", fancy, swatches = {}, types = [] }: { initial: Product[]; hasNext: boolean; cursor: string | null; handle?: string; fancy?: string; swatches?: Record<string, string>; types?: string[] }) {
+export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle = "engagement-rings", fancy, swatches = {}, types = [], seed = 0 }: { initial: Product[]; hasNext: boolean; cursor: string | null; handle?: string; fancy?: string; swatches?: Record<string, string>; types?: string[]; seed?: number }) {
   const router = useRouter(), path = usePathname(), sp = useSearchParams();
   const shapes = csv(sp.get("style")), metals = csv(sp.get("metal")), styles = csv(sp.get("look"));
   const sort = sp.get("sort") || "best";
@@ -39,6 +39,8 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
   const wrap = useRef<HTMLDivElement>(null);
 
   const api = useCallback((after: string | null) => {
+    // the mixed list (every design once, shuffled by this visit's seed): only with no filter and the default order
+    if (seed && isDefault) return fetch(`/api/rings-mix?seed=${seed}&page=${after || 1}`).then(r => r.json());
     const q = new URLSearchParams({ handle, sort }); if (fancy) q.set("fancy", fancy); if (type) q.set("type", type);
     if (shapes.length) q.set("shape", shapes.join(",")); else if (!fancy && handle === "engagement-rings" && RING_LIST_SHAPE) q.set("shape", RING_LIST_SHAPE); // one card per design if (metals.length) q.set("metal", metals.join(",")); if (styles.length) q.set("look", styles.join(","));
     if (sp.get("min")) q.set("min", String(pmin)); if (sp.get("max")) q.set("max", String(pmax)); if (after) q.set("after", after);

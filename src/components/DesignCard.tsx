@@ -16,6 +16,7 @@ const famCache = new Map<string, Promise<Fam[]>>();
 const loadFam = (qs: string) => { let q = famCache.get(qs); if (!q) { q = fetch(`/api/ring-family?${qs}`).then(r => r.json()).then(j => (j.items || []) as Fam[]).catch(() => [] as Fam[]); famCache.set(qs, q); } return q; };
 const STONES: Record<string, { src: string; s: number }> = Object.fromEntries((categories.find(c => c.slug === "engagement-rings")?.styles ?? []).map(st => { const c = cutFor(st.img); return [st.label, { src: c?.src || st.img, s: c?.s || 1 }]; }));
 
+const GOLDS = ["White gold", "Yellow gold", "Rose gold"];
 const usd = (n: number | string, cur = "USD") => new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(+n);
 const Gem = () => <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M12 8h24l8 12-20 22L4 20z" /><path d="M4 20h40M12 8l12 34M36 8L24 42M18 20l6-12 6 12" /></svg>;
 
@@ -23,10 +24,15 @@ const Gem = () => <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" str
 /** `strip` (engagement rings list, 2026-12-20): a sale tag from the real compare-at price, an optional tag, and on hover a strip of small
  *  pictures (the piece, worn, the other metals) that change the photo when clicked; the worn photo no longer swaps in by itself on hover. */
 export default function DesignCard({ p, from, strip, tag }: { p: Product; from?: boolean; strip?: boolean; tag?: string }) {
-  const metals = shownMetals(p);
+  const [fam, setFam] = useState<Fam[] | null>(null);
+  // A card of the mixed rings list arrives with its yellow gold version only; its other golds come with the design's family when the card wakes.
+  const own = shownMetals(p);
+  const lazy = !!strip && own.length < 2 && !!p.code;
+  const famMetals = lazy && fam ? GOLDS.flatMap(m => { const v = fam.find(x => x.metal === m && x.shape === (p.shape || "")); return v ? [{ metal: v.metal, handle: v.handle, title: v.title, image: v.images[0] ? { url: v.images[0], alt: v.title } : undefined, modelImage: v.modelImage, price: String(v.price), compareAt: v.compareAt || undefined }] : []; }) : [];
+  const metals = famMetals.length > 1 ? famMetals.map(v => v.handle === p.handle ? { ...v, image: p.image, price: p.price, compareAt: p.compareAt } : v) : own;
   const [metal, setMetal] = useState(p.metal || metals[0]?.metal || "");
   const baseCur = metals.find(v => v.metal === metal) || { metal: p.metal || "", handle: p.handle, title: p.title, image: p.image, modelImage: p.modelImage, price: p.price, compareAt: p.compareAt };
-  const [fam, setFam] = useState<Fam[] | null>(null); const [shape, setShape] = useState(p.shape || ""); const [awake, setAwake] = useState(false);
+  const [shape, setShape] = useState(p.shape || ""); const [awake, setAwake] = useState(false);
   const wake = () => { if (!strip || awake) return; setAwake(true); const col = p.title.match(/Fancy (Yellow|Pink|Blue|Green)/i)?.[1] || ""; loadFam(new URLSearchParams({ code: p.code || "", color: col ? col.charAt(0).toUpperCase() + col.slice(1).toLowerCase() : "", handles: (metals.length ? metals.map(v => v.handle) : [p.handle]).join(",") }).toString()).then(setFam); };
   const orig = shape === (p.shape || "");
   const fv = strip && fam ? ((orig ? fam.find(v => v.handle === baseCur.handle) : undefined) || fam.find(v => !!v.shape && v.shape === shape && v.metal === metal) || (!orig ? fam.find(v => v.shape === shape) : undefined)) : undefined;
@@ -77,6 +83,11 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
           : <Image src={photoSrc(cur.image.url, 700, cur.title)} alt={cur.image.alt} width={800} height={800} sizes="(max-width:767px) 50vw, 380px" quality={75} unoptimized={isCleaned(photoSrc(cur.image.url, 700, cur.title))} />) : <Gem />}</>}</div>
       <div className="pcard-txt">
         <b>{title}</b>
+        {lazy && metals.length < 2 && (
+          <span className="pc-metals" aria-label="Metal" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
+            {GOLDS.map(m => <i key={m} className={m === metal ? "on" : ""} style={{ "--lc": METAL_LINE[m] || "#B3B8C0" } as React.CSSProperties} title={m} onMouseEnter={() => { wake(); if (m !== metal) { setMetal(m); setSeg(-1); } }} onClick={e => { e.preventDefault(); e.stopPropagation(); wake(); setMetal(m); setSeg(-1); }} />)}
+          </span>
+        )}
         {metals.length > 1 && (
           <span className="pc-metals" aria-label="Metal" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
             {metals.map(v => <i key={v.metal} className={v.metal === metal ? "on" : ""} style={{ "--lc": METAL_LINE[v.metal] || "#B3B8C0" } as React.CSSProperties} title={v.metal} onMouseEnter={strip ? () => { if (v.metal !== metal) { setMetal(v.metal); setSeg(-1); } } : undefined} onClick={e => { e.preventDefault(); e.stopPropagation(); setMetal(v.metal); setSeg(-1); setHeld(true); setOnModel(false); }} />)}

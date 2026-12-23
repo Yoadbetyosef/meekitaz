@@ -259,13 +259,13 @@ async function getCollectionBatch(handle: string, opts: { first?: number; after?
 
 /** Cards for a Shopify product search (used by the filtered category pages). */
 const PSORT: Record<string, { key: string; rev: boolean }> = { best: { key: "BEST_SELLING", rev: false }, new: { key: "CREATED_AT", rev: true }, price_asc: { key: "PRICE", rev: false }, price_desc: { key: "PRICE", rev: true } };
-async function getProductsByQueryRaw(query: string, opts: { first?: number; after?: string | null; sort?: string } = {}): Promise<{ products: Product[]; hasNext: boolean; cursor: string | null } | null> {
+async function getProductsByQueryRaw(query: string, opts: { first?: number; after?: string | null; sort?: string; page?: number } = {}): Promise<{ products: Product[]; hasNext: boolean; cursor: string | null } | null> {
   const so = PSORT[opts.sort || "best"] || PSORT.best;
   const d = await sf<{ products: { pageInfo: { hasNextPage: boolean; endCursor: string | null }; edges: { node: { id: string; handle: string; title: string; tags: string[]; priceRange: { minVariantPrice: { amount: string; currencyCode: string } }; compareAtPriceRange: { minVariantPrice: { amount: string } }; featuredImage?: { url: string; altText?: string } | null; model?: { value: string } | null } }[] } }>(
     `query($q:String!,$first:Int!,$after:String,$key:ProductSortKeys,$rev:Boolean){ products(first:$first, after:$after, query:$q, sortKey:$key, reverse:$rev){
       pageInfo{ hasNextPage endCursor }
       edges{ node{ id handle title tags priceRange{ minVariantPrice{ amount currencyCode } } compareAtPriceRange{ minVariantPrice{ amount } } featuredImage{ url altText } images(first:3){ edges{ node{ url altText } } } model: metafield(namespace:"meekitaz", key:"model_image"){ value } } } } }`,
-    { q: /Ready to Ship|One of One/.test(query) ? query : `(${query}) AND -tag:'Ready to Ship'${/engagement/i.test(query) ? " AND -tag:'One of One'" : ""}`, first: Math.min(120, (opts.first || 24) * 4), after: opts.after || null, key: so.key, rev: so.rev }); // Ready to Ship lives only in its own feed
+    { q: /Ready to Ship|One of One/.test(query) ? query : `(${query}) AND -tag:'Ready to Ship'${/engagement/i.test(query) ? " AND -tag:'One of One'" : ""}`, first: opts.page || Math.min(120, (opts.first || 24) * 4), after: opts.after || null, key: so.key, rev: so.rev }); // Ready to Ship lives only in its own feed
   const c = d?.products; if (!c) return null;
   const products = c.edges.map(e => e.node).filter(n => !n.tags.some(t => t.toLowerCase() === "fifa world cup 2026")).map(n => ({
     id: n.id, handle: n.handle, title: n.title, price: n.priceRange.minVariantPrice.amount, currency: n.priceRange.minVariantPrice.currencyCode,
@@ -422,4 +422,17 @@ export async function getReelByHandles(handles0: string[]): Promise<ReelItem[]> 
   const q = `query{ ${handles.map((h, k) => `p${k}: product(handle:"${h}"){ ${REEL_FIELDS} }`).join(" ")} }`;
   const d = await sf<Record<string, ReelNode | null>>(q, {}); // cached a few minutes, same reason
   return handles.map((_, k) => d?.[`p${k}`]).filter((n): n is ReelNode => !!n).map(reelItem);
+}
+
+/** Every product of a search, 250 at a time (for the mixed engagement rings list, src/lib/ringMix.ts). Null if any page fails. */
+export async function getAllByQuery(query: string, maxPages = 12): Promise<Product[] | null> {
+  const all: Product[] = []; let after: string | null = null;
+  for (let i = 0; i < maxPages; i++) {
+    const r = await getProductsByQueryRaw(query, { page: 250, after });
+    if (!r) return null;
+    all.push(...r.products);
+    if (!r.hasNext || !r.cursor) break;
+    after = r.cursor;
+  }
+  return all;
 }

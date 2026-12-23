@@ -1,6 +1,7 @@
 import { getProductsByQuery, shopifyConfigured } from "@/lib/shopify";
 import { ringQuery, FANCY_TYPES, RING_LIST_SHAPE } from "@/lib/ringfilters";
 import RingsBrowser from "./RingsBrowser";
+import { RING_MIX, newSeed, ringMixPage } from "@/lib/ringMix";
 import { fancySwatches, vdbConfigured } from "@/lib/vdb";
 
 /** The ring settings grid. With `fancy`, only the fancy-colour settings (one colour, or "all"), used on the Fancy Colors page. */
@@ -15,6 +16,9 @@ async function fancyTypes(): Promise<string[]> {
 }
 
 export default async function RingsSection({ fancy }: { fancy?: string } = {}) {
+  const seed = !fancy && RING_MIX ? newSeed() : 0;
+  const mixed = seed && shopifyConfigured ? await ringMixPage(seed, 1) : null;
+  if (mixed) return <RingsBrowser initial={mixed.products} hasNext={mixed.hasNext} cursor={mixed.cursor} handle="engagement-rings" swatches={{}} types={[]} seed={seed} />;
   const r = shopifyConfigured ? await getProductsByQuery(ringQuery({ shapes: !fancy && RING_LIST_SHAPE ? [RING_LIST_SHAPE] : [], metals: [], styles: [], fancy }), { first: 24 }) : null;
   const types = fancy && shopifyConfigured ? await fancyTypes() : [];
   const swatches = fancy && vdbConfigured ? await fancySwatches() : {};
