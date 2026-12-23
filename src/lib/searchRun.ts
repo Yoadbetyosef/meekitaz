@@ -2,7 +2,7 @@ import { unstable_cache } from "next/cache";
 import { searchProducts, getProductsByQuery, type Product } from "./shopify";
 import { cleanQuery, correctTerms, needsAI, parseIntent, type Go } from "./search";
 import { ringQuery } from "./ringfilters";
-import { RING_QUALITY, nearestCarat, withRingStone } from "./ringPrice";
+import { RING_QUALITY, nearestCarat, ringStonePrice, withRingStone } from "./ringPrice";
 
 /* The whole search. Server only.
    2026-12-23 (his yes, "as smart as the chat"): three things were added to the word search that was here (kept below as words()).
@@ -36,7 +36,9 @@ async function rings(raw: string, first: number): Promise<SearchOut | null> {
   const it = parseIntent(raw);
   const ct = it.ct ? nearestCarat(it.ct) : 1, quality = it.quality || "good", [qName, qColor, qClar] = RING_QUALITY[quality];
   const design = it.terms.split(" ").filter(w => w.length > 2 && !RING_STOP.has(w) && !(it.shape && w === it.shape.toLowerCase()));
-  const base = ringQuery({ shapes: it.shape ? [it.shape] : [], metals: it.metal ? [it.metal] : [], styles: [] }) + (it.fancy ? ` AND title:'Fancy ${it.fancy}'` : " AND -title:Fancy");
+  const stone = it.max ? await ringStonePrice(ct, quality) : 0; // a budget is for the finished ring: the catalogue is asked for rings that leave room for the diamond
+  if (it.max && it.max - stone < 100) return null;
+  const base = ringQuery({ shapes: it.shape ? [it.shape] : [], metals: it.metal ? [it.metal] : [], styles: [], max: it.max ? it.max - stone : undefined }) + (it.fancy ? ` AND title:'Fancy ${it.fancy}'` : " AND -title:Fancy");
   const query = (it.fancy ? base.replace(" AND tag:photos-clean", "") : base) + (design.length ? " AND " + design.map(w => `title:*${w}*`).join(" AND ") : "");
   const r = await getProductsByQuery(query, { first: 60 });
   if (!r || !r.products.length) return null;
