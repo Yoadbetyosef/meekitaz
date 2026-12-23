@@ -178,7 +178,8 @@ export async function getSiblings(code: string, exceptHandle: string, exceptTitl
 export async function getDesignShapes(code: string, handle: string, title: string): Promise<{ now: string; items: { shape: string; handle: string }[] }> {
   const none = { now: "", items: [] };
   if (!code) return none;
-  const keyOf = (t: string) => { const dt = designTitle(t); const hits = RING_SHAPES.filter(sh => new RegExp(`\\b${sh}\\b`, "i").test(dt)); if (hits.length !== 1) return null; return { shape: hits[0], key: dt.replace(new RegExp(`\\b${hits[0]}\\b`, "i"), "{shape}") }; };
+  // the catalogue writes the cushion of some designs as "Sq.Cushion" / "Square Cushion": it is the Cushion shape
+  const keyOf = (t: string) => { const dt = designTitle(t).replace(/\bsq\.?\s*cushion\b|\bsquare\s+cushion\b/, "cushion"); const hits = RING_SHAPES.filter(sh => new RegExp(`\\b${sh}\\b`, "i").test(dt)); if (hits.length !== 1) return null; return { shape: hits[0], key: dt.replace(new RegExp(`\\b${hits[0]}\\b`, "i"), "{shape}") }; };
   const mine = keyOf(title); if (!mine) return none;
   const d = await sf<{ products: { edges: { node: { handle: string; title: string; tags: string[] } }[] } }>(
     `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags } } } }`, { q: `tag:${code}` });
