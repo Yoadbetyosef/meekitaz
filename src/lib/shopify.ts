@@ -192,7 +192,8 @@ export async function getDesignShapes(code: string, handle: string, title: strin
   type N = { handle: string; title: string; tags: string[] };
   const Q = `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags } } } }`;
   const wordsQ = mine.key.replace(/\{s\}/g, " ").split(/[^a-z0-9]+/).filter(w => w.length > 2 && w !== "and").slice(0, 8).map(w => `title:${w}`).join(" AND ");
-  const [d1, d2] = await Promise.all([code ? sf<{ products: { edges: { node: N }[] } }>(Q, { q: `tag:${code}` }) : null, wordsQ ? sf<{ products: { edges: { node: N }[] } }>(Q, { q: wordsQ }) : null]);
+  const metalWord = (ringMetalOf(title).split(" ")[0] || "").toLowerCase(); // the name search stays inside this piece's own metal, so a common name is not cut off at 250 products
+  const [d1, d2] = await Promise.all([code ? sf<{ products: { edges: { node: N }[] } }>(Q, { q: `tag:${code}` }) : null, wordsQ ? sf<{ products: { edges: { node: N }[] } }>(Q, { q: metalWord ? `${wordsQ} AND title:${metalWord}` : wordsQ }) : null]);
   const seen = new Set<string>(), all: N[] = [];
   for (const e of [...(d1?.products.edges || []), ...(d2?.products.edges || [])]) { const n = e.node; if (seen.has(n.handle) || n.tags.some(t => ["Configured", "Karat variant", "Diamond", "One of One", "Ready to Ship"].includes(t))) continue; seen.add(n.handle); all.push(n); }
   const metal = (n: N) => metalOf(n.tags) || ringMetalOf(n.title);
@@ -212,7 +213,7 @@ export async function getDesignShapes(code: string, handle: string, title: strin
   const name = (seq: string[]) => [...new Set(seq.filter((_, i) => differ[i]))].join(" · ") || [...new Set(seq)].join(" · ");
   const items = picks.map(x => ({ shape: name(x.seq), handle: x.handle }));
   const nowName = name(mine.seq);
-  const order = PIECE_SHAPES.map(x => x[1]), rank = (l: string) => { const i = order.indexOf(l.split(" · ")[0]); return (i < 0 ? 99 : i) + (l.includes(" · ") ? 100 : 0); };
+  const order = ["Round", "Oval", "Cushion", "Elongated Cushion", "Emerald", "Pear", "Princess", "Radiant", "Marquise", "Asscher", "Heart", "Trillion", "Baguette"], rank = (l: string) => { const i = order.indexOf(l.split(" · ")[0]); return (i < 0 ? 99 : i) + (l.includes(" · ") ? 100 : 0); };
   items.sort((a, b) => rank(a.shape) - rank(b.shape) || a.shape.localeCompare(b.shape));
   return items.length > 1 ? { now: nowName, items: items.slice(0, 14) } : none;
 }
