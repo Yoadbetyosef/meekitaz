@@ -191,7 +191,23 @@ export async function getDesignShapes(code: string, handle: string, title: strin
     const pick = sh === mine.shape ? { handle } : same.find(n => metal(n) === myMetal) || same[0];
     if (pick) items.push({ shape: sh, handle: pick.handle });
   }
-  return items.length > 1 ? { now: mine.shape, items } : none;
+  if (items.length > 1) return { now: mine.shape, items };
+  // Not one code: many designs have a code per shape ("Pear Cut Diamond Solitaire Pendant Necklace", "Princess Cut …"). Those are matched by name
+  // across the catalogue, and only when the name points at exactly one design in every shape (two different designs can share a name; then no shape row).
+  const wordsQ = mine.key.replace("{shape}", " ").split(/[^a-z0-9]+/).filter(w => w.length > 2).slice(0, 8).map(w => `title:${w}`).join(" AND ");
+  if (!wordsQ) return none;
+  const d2 = await sf<{ products: { edges: { node: { handle: string; title: string; tags: string[] } }[] } }>(
+    `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags } } } }`, { q: wordsQ });
+  const wide = (d2?.products.edges || []).map(e => e.node).filter(n => !n.tags.some(t => ["Configured", "Karat variant", "Diamond", "One of One", "Ready to Ship"].includes(t)));
+  const out: { shape: string; handle: string }[] = [];
+  for (const sh of RING_SHAPES) {
+    const same = wide.filter(n => { const k = keyOf(n.title); return !!k && k.key === mine.key && k.shape === sh; });
+    if (!same.length) continue;
+    if (new Set(same.map(n => designCode(n.tags) || n.handle)).size !== 1) return none; // the name is not one design in this shape
+    const pick = sh === mine.shape ? { handle } : same.find(n => metal(n) === myMetal) || same[0];
+    out.push({ shape: sh, handle: pick.handle });
+  }
+  return out.length > 1 && out.some(x => x.handle === handle) ? { now: mine.shape, items: out } : none;
 }
 
 export async function getRelated(productType: string, exceptHandle: string, first = 4): Promise<Related[]> {
