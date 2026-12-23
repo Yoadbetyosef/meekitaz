@@ -42,7 +42,8 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
     // the mixed list (every design once, shuffled by this visit's seed): only with no filter and the default order
     if (seed && isDefault) return fetch(`/api/rings-mix?seed=${seed}&page=${after || 1}`).then(r => r.json());
     const q = new URLSearchParams({ handle, sort }); if (fancy) q.set("fancy", fancy); if (type) q.set("type", type);
-    if (shapes.length) q.set("shape", shapes.join(",")); else if (!fancy && handle === "engagement-rings" && RING_LIST_SHAPE) q.set("shape", RING_LIST_SHAPE); // one card per design if (metals.length) q.set("metal", metals.join(",")); if (styles.length) q.set("look", styles.join(","));
+    if (shapes.length) q.set("shape", shapes.join(",")); else if (!fancy && handle === "engagement-rings" && RING_LIST_SHAPE) q.set("shape", RING_LIST_SHAPE); // one card per design
+    if (metals.length) q.set("metal", metals.join(",")); if (styles.length) q.set("look", styles.join(","));
     if (sp.get("min")) q.set("min", String(pmin)); if (sp.get("max")) q.set("max", String(pmax)); if (after) q.set("after", after);
     return fetch(`/api/products?${q}`).then(r => r.json());
     // eslint-disable-next-line react-hooks/exhaustive-deps
