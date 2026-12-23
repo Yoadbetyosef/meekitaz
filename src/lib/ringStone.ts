@@ -56,14 +56,23 @@ function ladder(o: ProductOptions): ProductOptions {
     const a = priceAt(at(between ? between[0] : Math.floor(n)), color, clarity), b = priceAt(at(between ? between[1] : Math.ceil(n)), color, clarity);
     return a == null || b == null ? null : Math.round((a + b) / 2);
   };
+  // VVS1 per colour and weight. Their ratios jump from weight to weight, so two rules keep our list in order: a heavier stone is never cheaper
+  // than a lighter one of the same grade, and a weight priced "between" (7 ct) sits half-way between its neighbours here too.
+  const vvs1: Record<string, Record<number, number>> = {};
+  COLORS.forEach((c, ci) => {
+    const m: Record<number, number> = {}; let top = 0;
+    for (const n of LADDER) { if (BETWEEN[n]) continue; const b = listed(n, c, "VVS2"); if (b == null) continue; top = Math.max(top, Math.round(b * (VVS1_OVER_VVS2[n]?.[ci] ?? 1))); m[n] = top; }
+    for (const n of LADDER) { const bt = BETWEEN[n]; if (bt && m[bt[0]] != null && m[bt[1]] != null) m[n] = Math.round((m[bt[0]] + m[bt[1]]) / 2); }
+    vvs1[c] = m;
+  });
   const out: NestedLeaf[] = [];
   for (const n of LADDER) {
     const colors: NestedLeaf[] = [];
-    COLORS.forEach((c, ci) => {
+    COLORS.forEach(c => {
       const ks: NestedLeaf[] = [];
       for (const k of CLARS) {
-        const base = listed(n, c, k === "VVS1" ? "VVS2" : k); if (base == null) continue;
-        const price = k === "VVS1" ? Math.round(base * (VVS1_OVER_VVS2[n]?.[ci] ?? 1)) : base;
+        const base = k === "VVS1" ? vvs1[c][n] : listed(n, c, k); if (base == null) continue;
+        const price = base;
         ks.push({ name: k, price, compare_at_price: price * 2 });
       }
       if (ks.length) colors.push({ name: c, price: 0, optionData: [{ option_name: "Diamond Clarity", Options: ks }] });
