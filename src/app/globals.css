@@ -4331,3 +4331,7 @@ body:has(.rsz) .mia-launch{display:none}
 .pq .po-v small{margin-left:.6em;opacity:.6}
 .pq-c{display:grid;gap:8px}
 .pq-l{font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;opacity:.6}
+
+/* 2026-12-23 (his request): the shape stones in the search window had a warm tint. They are now the same clean white stones as the Shape row
+   on the engagement rings page (.rfx-im). Remove this rule to get the tinted stones back. */
+.sq-shape span img.stone-cut{filter:grayscale(1) brightness(1.08) contrast(1.12) drop-shadow(0 2px 3px rgba(30,28,27,.16))}

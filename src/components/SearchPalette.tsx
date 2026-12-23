@@ -76,7 +76,7 @@ export default function SearchPalette({ open, onClose }: { open: boolean; onClos
       <div className="sq" role="dialog" aria-modal="true" aria-label="Search" onKeyDown={onKey}>
         <div className="sq-field">
           <Mag />
-          <input ref={input} autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search diamonds, rings, earrings…" autoComplete="off" spellCheck={false} enterKeyHint="search" aria-label="Search" />
+          <input ref={input} autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search rings, earrings, necklaces…" autoComplete="off" spellCheck={false} enterKeyHint="search" aria-label="Search" />
           <button type="button" className="sq-x" onClick={onClose} aria-label="Close search">&times;</button>
         </div>
         <div className="sq-body">

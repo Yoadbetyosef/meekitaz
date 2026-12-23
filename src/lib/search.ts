@@ -18,7 +18,7 @@ export const CATEGORIES: { label: string; href: string; re: RegExp }[] = [
   { label: "Gemstones", href: "/gemstones", re: /\bgem|sapphire|ruby|emerald|amethyst|tanzanite|citrine|aquamarine|morganite|peridot|garnet|moissanite/ },
 ];
 const LOOSE_STONES = false; // 2026-12-19: no search shortcuts to the loose-diamonds page while Diamonds is not a category
-export const POPULAR = ["Oval engagement rings", "Tennis bracelet", "Studs", "Pink diamonds", "Yellow gold ring", "Necklace under $3,000"];
+export const POPULAR = ["Oval engagement rings", "Tennis bracelet", "Studs", "Pink diamond ring" /* before 2026-12-23: "Pink diamonds" (no loose stones on the site now) */, "Yellow gold ring", "Necklace under $3,000"];
 
 /** Text that is safe to hand to Shopify's search: letters, digits, spaces, apostrophes and hyphens inside words; no operators, quotes, parentheses or wildcards. */
 export function cleanQuery(raw: string): string {
@@ -42,12 +42,12 @@ export function parseIntent(raw: string): { go: Go[]; terms: string; max?: numbe
   const go: Go[] = [];
   if (fancy) {
     if (LOOSE_STONES) go.push({ label: `Fancy ${fancy.toLowerCase()} diamonds${shape ? ` · ${shape}` : ""}`, href: `/diamonds?color=${fancy}${shape ? `&sh=${shape}` : ""}`, hint: "Loose stones" });
-    go.push({ label: `Fancy ${fancy.toLowerCase()} rings${shape ? ` · ${shape}` : ""}`, href: `/fancy-colors?color=${fancy}${shape ? `&style=${shape}` : ""}`, hint: "Settings with a fancy stone" });
+    go.push({ label: `Fancy ${fancy.toLowerCase()} rings${shape ? ` · ${shape}` : ""}`, href: `/fancy-colors?color=${fancy}${shape ? `&style=${shape}` : ""}`, hint: "Finished rings with a fancy stone" });
   } else if ((shape || ct) && !other) {
     if (LOOSE_STONES) go.push({ label: `${shape || "All shapes"} diamonds${ct ? ` · ${ct} ct` : ""}`, href: `/diamonds?${[shape && `style=${shape}`, ct && `c=${num(ct)}-${num(ct + 0.5)}`].filter(Boolean).join("&")}`.replace(/\?$/, ""), hint: "Choose the stone first" });
-    go.push({ label: `${shape ? shape + " engagement rings" : "Engagement rings"}${metal ? ` · ${cap(metal)}` : ""}`, href: `/engagement-rings?${[shape && `style=${shape}`, metal && `metal=${encodeURIComponent(cap(metal))}`].filter(Boolean).join("&")}`.replace(/\?$/, ""), hint: "Choose the setting first" });
+    go.push({ label: `${shape ? shape + " engagement rings" : "Engagement rings"}${metal ? ` · ${cap(metal)}` : ""}`, href: `/engagement-rings?${[shape && `style=${shape}`, metal && `metal=${encodeURIComponent(cap(metal))}`].filter(Boolean).join("&")}`.replace(/\?$/, ""), hint: "Carat and quality are chosen on the ring" });
   } else if (isRing && !other) {
-    go.push({ label: `Engagement rings${metal ? ` · ${cap(metal)}` : ""}`, href: `/engagement-rings${metal ? `?metal=${encodeURIComponent(cap(metal))}` : ""}`, hint: "All settings" });
+    go.push({ label: `Engagement rings${metal ? ` · ${cap(metal)}` : ""}`, href: `/engagement-rings${metal ? `?metal=${encodeURIComponent(cap(metal))}` : ""}`, hint: "All rings" });
   }
   // what is left once the carat and price words are taken out is what the product search looks for
   const terms = cleanQuery(s.replace(/(\d+(?:\.\d+)?)\s*(?:ct|carats?)\b/g, " ").replace(/(?:under|below|less than|max|<)\s*\$?\s*[\d,]+/g, " "));

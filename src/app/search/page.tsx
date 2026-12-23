@@ -25,7 +25,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <small className="eyebrow">Search</small>
           <h1 className="h2">{q ? <>Results for &ldquo;{q}&rdquo;</> : "What are you looking for?"}</h1>
           <form action="/search" method="get" className="srch-form">
-            <input name="q" defaultValue={q} placeholder="Search diamonds, rings, earrings…" autoComplete="off" aria-label="Search" />
+            <input name="q" defaultValue={q} placeholder="Search rings, earrings, necklaces…" autoComplete="off" aria-label="Search" />
             <button type="submit">Search</button>
           </form>
           {intent && intent.go.length > 0 && (
