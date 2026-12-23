@@ -24,6 +24,9 @@ const strip = (o: ProductOptions): ProductOptions => ({
    grade (1.5 ct uses the 2 ct grades; the 1 ct list is in ranges, so D and E read its E-F, F and G its F-G, VVS2 its VVS-VS, VS1 and VS2 its
    VS-SI). To go back to the studs' own weights (0.5, 1, 2 ... 10), return strip(o) without ladder(). */
 const LADDER = [1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9];
+// 2026-12-23 (his request): in the studs' list 7 ct costs more than 8 ct. On rings 7 ct is priced half-way between 6 ct and 8 ct instead.
+// Empty this to use the list's own 7 ct prices again.
+const BETWEEN: Record<number, [number, number]> = { 7: [6, 8] };
 const kids = (g?: NestedGroup) => g?.Options || g?.options || [];
 const colorsOf = (w?: NestedLeaf) => kids((w?.optionData || []).find(g => g.option_name === "Diamond Color"));
 const clarOf = (c?: NestedLeaf) => kids((c?.optionData || []).find(g => g.option_name === "Diamond Clarity"));
@@ -39,9 +42,9 @@ function ladder(o: ProductOptions): ProductOptions {
   const at = (n: number) => all.find(w => w.name === `${n} Carat`);
   const out: NestedLeaf[] = [];
   for (const n of LADDER) {
-    const whole = at(n);
-    if (whole) { out.push(whole); continue; }
-    const lo = at(Math.floor(n)), hi = at(Math.ceil(n)); if (!lo || !hi) continue;
+    const whole = at(n), between = BETWEEN[n];
+    if (whole && !between) { out.push(whole); continue; }
+    const lo = at(between ? between[0] : Math.floor(n)), hi = at(between ? between[1] : Math.ceil(n)); if (!lo || !hi) { if (whole) out.push(whole); continue; }
     out.push({ name: `${n} Carat`, price: 0, compare_at_price: 0, optionData: [{ option_name: "Diamond Color", Options: colorsOf(hi).map(c => ({
       name: c.name, price: 0, optionData: [{ option_name: "Diamond Clarity", Options: clarOf(c).map(k => {
         const a = priceAt(lo, c.name, k.name), mid = Math.round(((a ?? (k.price || 0)) + (k.price || 0)) / 2);
