@@ -40,7 +40,7 @@ async function rings(raw: string, first: number): Promise<SearchOut | null> {
   if (it.max && it.max - stone < 100) return null;
   const base = ringQuery({ shapes: it.shape ? [it.shape] : [], metals: it.metal ? [it.metal] : [], styles: [], max: it.max ? it.max - stone : undefined }) + (it.fancy ? ` AND title:'Fancy ${it.fancy}'` : " AND -title:Fancy");
   const query = (it.fancy ? base.replace(" AND tag:photos-clean", "") : base) + (design.length ? " AND " + design.map(w => `title:*${w}*`).join(" AND ") : "");
-  const r = await getProductsByQuery(query, { first: 60 });
+  const r = await getProductsByQuery(query, { first: it.shape ? 60 : 150 }); // with no shape asked, each design comes back once per shape
   if (!r || !r.products.length) return null;
   const seen = new Set<string>(); // one card per design: with no shape asked, the same design comes back in every shape
   const one = r.products.filter(p => { const k = p.code || p.id; if (seen.has(k)) return false; seen.add(k); return true; });
