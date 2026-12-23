@@ -5,9 +5,9 @@ import StoneImg from "./StoneImg";
 import { useRouter } from "next/navigation";
 import { categories } from "@/lib/data";
 import { photoSrc, isCleaned } from "@/lib/img";
-import { CATEGORIES, POPULAR, matchCategories, parseIntent } from "@/lib/search";
+import { CATEGORIES, POPULAR, matchCategories, needsAI, parseIntent } from "@/lib/search";
 
-type Design = { handle: string; title: string; price: string; currency: string; image?: { url: string; alt: string }; metals: string[] };
+type Design = { qs?: string; ring?: boolean; handle: string; title: string; price: string; currency: string; image?: { url: string; alt: string }; metals: string[] };
 const usd = (n: number | string, cur = "USD") => new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(+n);
 const stripMetal = (t: string) => t.replace(/^(Rose gold|Yellow gold|White gold|Platinum|Silver) /i, "");
 const Mag = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>;
@@ -16,12 +16,13 @@ const Mag = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 export default function SearchPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
-  const cache = useRef(new Map<string, { list: Design[]; fixed: string }>()); // the same text is not fetched twice
+  const cache = useRef(new Map<string, { list: Design[]; fixed: string; note: string }>()); // the same text is not fetched twice
   const [q, setQ] = useState("");
   const [designs, setDesigns] = useState<Design[]>([]);
   const [done, setDone] = useState(false); // the results on screen belong to the current text
   const [failed, setFailed] = useState(false);
   const [fixed, setFixed] = useState("");
+  const [note, setNote] = useState(""); // what the search understood: "Finished rings with a 3 ct center diamond…", "Ideas for you: …"
   const [active, setActive] = useState(-1);
   const shapes = useMemo(() => categories.find(c => c.slug === "engagement-rings")?.styles || [], []);
   const text = q.trim();
@@ -36,18 +37,18 @@ export default function SearchPalette({ open, onClose }: { open: boolean; onClos
     if (!open || text.length < 2) { setDesigns([]); setDone(false); setFailed(false); return; }
     setDone(false); setFailed(false);
     const hit = cache.current.get(text.toLowerCase());
-    if (hit) { setDesigns(hit.list); setFixed(hit.fixed); setDone(true); setActive(-1); return; }
+    if (hit) { setDesigns(hit.list); setFixed(hit.fixed); setNote(hit.note); setDone(true); setActive(-1); return; }
     const ac = new AbortController();
     const t = setTimeout(async () => {
       try {
         const r = await fetch(`/api/search?q=${encodeURIComponent(text)}`, { signal: ac.signal });
         if (!r.ok) throw new Error("unavailable");
-        const j = await r.json(); const list: Design[] = j.designs || []; if (cache.current.size > 60) cache.current.clear(); const fx: string = j.corrected || ""; cache.current.set(text.toLowerCase(), { list, fixed: fx }); setDesigns(list); setFixed(fx); setDone(true); setActive(-1);
+        const j = await r.json(); const list: Design[] = j.designs || []; if (cache.current.size > 60) cache.current.clear(); const fx: string = j.corrected || "", nt: string = j.note || ""; cache.current.set(text.toLowerCase(), { list, fixed: fx, note: nt }); setDesigns(list); setFixed(fx); setNote(nt); setDone(true); setActive(-1);
       } catch (e) {
         if ((e as Error).name === "AbortError") return; // a newer keystroke replaced this request
         setFailed(true); setDone(true);
       }
-    }, 150);
+    }, needsAI(text) ? 700 : 150); // free text that the assistant reads waits for a pause in the typing
     return () => { clearTimeout(t); ac.abort(); };
   }, [text, open]);
 
@@ -55,7 +56,7 @@ export default function SearchPalette({ open, onClose }: { open: boolean; onClos
   const cats = useMemo(() => (text.length >= 2 ? matchCategories(text) : []), [text]);
   const rows = useMemo(() => {
     const out: { href: string }[] = [];
-    designs.slice(0, 6).forEach(d => out.push({ href: `/products/${d.handle}` }));
+    designs.slice(0, 6).forEach(d => out.push({ href: `/products/${d.handle}${d.qs || ""}` }));
     intent.go.forEach(g => out.push({ href: g.href }));
     cats.forEach(c => out.push({ href: c.href }));
     if (text.length >= 2) out.push({ href: `/search?q=${encodeURIComponent(text)}` });
@@ -97,13 +98,14 @@ export default function SearchPalette({ open, onClose }: { open: boolean; onClos
             <>
               <h5>Designs{done && designs.length ? ` · ${designs.length}` : ""}</h5>
               {done && fixed && designs.length > 0 && <p className="sq-fix">Showing results for <b>{fixed}</b></p>}
+              {done && note && designs.length > 0 && <p className="sq-fix">{note}</p>}
               {designs.slice(0, 6).map(d => {
-                const href = `/products/${d.handle}`, many = d.metals.length > 1, src = d.image ? photoSrc(d.image.url, 160, d.title) : "";
+                const href = `/products/${d.handle}${d.qs || ""}`, many = d.metals.length > 1, src = d.image ? photoSrc(d.image.url, 160, d.title) : "";
                 return (
                   <button key={d.handle} type="button" className={`sq-row${A(href)}`} onMouseEnter={() => setActive(idx(href))} onClick={() => go(href)}>
                     <span className="sq-im">{d.image && <Image src={src} alt="" width={72} height={72} quality={70} unoptimized={isCleaned(src)} />}</span>
                     <span className="sq-tx"><b>{many ? stripMetal(d.title) : d.title}</b><small>{many ? `${d.metals.length} metals` : d.metals[0] || ""}</small></span>
-                    <span className="sq-pr">{usd(d.price, d.currency)}</span>
+                    <span className="sq-pr">{d.ring && !d.qs ? "From " : ""}{usd(d.price, d.currency)}</span>
                   </button>);
               })}
               {done && failed && <p className="sq-none">Search is unavailable for a moment. Browse below, or try again.</p>}

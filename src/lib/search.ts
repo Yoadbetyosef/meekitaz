@@ -31,7 +31,7 @@ export function matchCategories(q: string) {
 }
 
 /** Reads a typed query: shape, carat, metal, fancy colour, price ceiling. Returns shortcuts into the existing filters, plus the words to search products with. */
-export function parseIntent(raw: string): { go: Go[]; terms: string; max?: number } {
+export function parseIntent(raw: string): { go: Go[]; terms: string; max?: number; shape?: string; ct?: number | null; metal?: string; fancy?: string; isRing?: boolean; other?: boolean; quality?: "good" | "better" | "best" } {
   const s = raw.toLowerCase().trim();
   const shape = RING_SHAPES.find(x => new RegExp(`\\b${x.toLowerCase()}\\b`).test(s));
   const cm = s.match(/(\d+(?:\.\d+)?)\s*(?:ct|carats?)\b/); const ct = cm && +cm[1] >= 0.3 && +cm[1] <= 20 ? +cm[1] : null; // the diamonds slider runs 0.5 to 20 ct
@@ -51,7 +51,18 @@ export function parseIntent(raw: string): { go: Go[]; terms: string; max?: numbe
   }
   // what is left once the carat and price words are taken out is what the product search looks for
   const terms = cleanQuery(s.replace(/(\d+(?:\.\d+)?)\s*(?:ct|carats?)\b/g, " ").replace(/(?:under|below|less than|max|<)\s*\$?\s*[\d,]+/g, " "));
-  return { go, terms, max };
+  const quality = /\bbest\b|\bvvs1\b|\bd colou?r\b/.test(s) ? "best" as const : /\bbetter\b|\bvs1\b|\be colou?r\b/.test(s) ? "better" as const : undefined;
+  return { go, terms, max, shape, ct, metal: metal ? cap(metal) : undefined, fancy, isRing, other, quality };
+}
+
+/* 2026-12-23: words that say nothing about a piece. A search made only of words the catalogue does not know ("gift for my wife",
+   "something for our anniversary") is read by the assistant model on the server and turned into catalogue searches (src/lib/searchRun.ts). */
+const FILLER = new Set(["for", "the", "and", "with", "under", "below", "less", "than", "max", "her", "his", "him", "she", "our", "you", "your", "that", "this", "some", "something", "any", "nice", "want", "need", "looking", "look", "show", "find", "buy", "best", "good", "better", "new", "from", "not", "too", "very", "are", "was", "what", "which", "who", "can", "get"]);
+export function needsAI(raw: string): boolean {
+  const words = cleanQuery(raw.toLowerCase()).split(" ").filter(w => w.length > 2 && !/^\d/.test(w) && !FILLER.has(w));
+  if (words.length < 2) return false;
+  const known = (w: string) => VOCAB.includes(w) || VOCAB.includes(w.replace(/s$/, "")) || CATEGORIES.some(c => c.re.test(w));
+  return !words.some(known);
 }
 
 /** Words the catalogue is made of. A search that finds nothing is retried once with each unknown word moved to its nearest word here. */

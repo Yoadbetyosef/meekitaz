@@ -259,16 +259,11 @@ export async function POST(req: NextRequest) {
       let out = "ok";
       try {
         if (u.name === "search_products") {
-          const s = await runSearch(String(inp.query || ""), 12);
+          const s = await runSearch(String(inp.query || ""), 12, { ai: false });
           const max = typeof inp.max_price === "number" ? inp.max_price : undefined;
           const found = (s.designs || []).filter(p => !max || Number(p.price) <= max).slice(0, 4);
-          let ringAdd = 0; const isRing = new Set<string>();
-          if (!LOOSE_STONES_ON && found.length) {
-            const full = await Promise.all(found.map(p => getProductByHandle(p.handle).catch(() => null)));
-            full.forEach((f, i) => { if (f?.tags.includes("Engagement Ring")) isRing.add(found[i].handle); });
-            if (isRing.size) { const gem = await getRingStone(); ringAdd = gem.base + addonFor(gem.options, completeSel(gem.options, { "Diamond Weight": "1 Carat", "Diamond Color": "F", "Diamond Clarity": "VS2" })); }
-          }
-          const fullPrice = (p: { handle: string; price: string }) => Math.round(Number(p.price) + (isRing.has(p.handle) ? ringAdd : 0));
+          const isRing = new Set(found.filter(p => p.ring).map(p => p.handle)); // runSearch already gives a ring its finished price (1 ct, Good)
+          const fullPrice = (p: { handle: string; price: string }) => Math.round(Number(p.price));
           cards = found.map(p => ({ title: p.title + (isRing.has(p.handle) ? " · from 1 ct" : ""), price: `$${fullPrice(p).toLocaleString("en-US")}`, url: `/products/${p.handle}`, image: p.image?.url, ref: `product handle ${p.handle}` })); groups.push(cards);
           out = found.length ? JSON.stringify(found.map(p => ({ title: p.title, price: fullPrice(p), ...(isRing.has(p.handle) ? { note: "engagement ring: price is the finished ring with a 1 ct diamond, Good quality; use search_rings for other carats" } : {}), url: `https://www.caratreign.com/products/${p.handle}` }))) : "No matches. Suggest a nearby alternative or ask one clarifying question.";
         } else if (u.name === "search_rings") {

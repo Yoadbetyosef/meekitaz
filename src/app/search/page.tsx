@@ -31,9 +31,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           {intent && intent.go.length > 0 && (
             <div className="srch-go">{intent.go.map(g => <Link key={g.href} href={g.href} className="srch-gopill"><b>{g.label}</b><small>{g.hint}</small></Link>)}</div>
           )}
+          {run?.note && list.length > 0 && <p className="srch-n">{run.note}</p>}
           {q && <p className="srch-n">{list.length ? `${list.length} design${list.length === 1 ? "" : "s"}${max ? ` under $${max.toLocaleString("en-US")}` : ""}${run?.corrected ? ` · showing results for “${run.corrected}”` : ""}` : ""}</p>}
           {list.length > 0 ? (
-            <div className="pgrid">{list.map(p => <DesignCard key={p.id} p={p} />)}</div>
+            <div className="pgrid">{list.map(p => <DesignCard key={p.id} p={p} from={!!p.ring && !p.qs} />)}</div>
           ) : (
             <div className="srch-empty">
               <p>{unavailable ? "Search is unavailable for a moment. Please try again, or browse the collections." : q ? `Nothing matched “${q}”. Try fewer words, a shape (oval, cushion), or a category.` : "Try one of these."}</p>
