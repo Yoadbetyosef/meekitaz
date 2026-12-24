@@ -7,7 +7,7 @@
 *{box-sizing:border-box}html,body{margin:0}
 body{font-family:"Jost",system-ui,sans-serif;background:#F3F1F3;color:#1E1C1B;-webkit-font-smoothing:antialiased;padding-bottom:90px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.mono,.t,.tabs button,.tool button,.tool span,.hd small,.cand em,.out button{font-family:"DMMono",monospace;text-transform:uppercase;letter-spacing:.095em;font-size:11px}
+.t,.tabs button,.tool button,.tool span,.hd small,.cand em,.out button{font-family:"DMMono",monospace;text-transform:uppercase;letter-spacing:.095em;font-size:11px}
 .bar{position:sticky;top:0;z-index:20;background:rgba(243,241,243,.95);backdrop-filter:blur(16px);padding:0 3vw;border-bottom:1px solid rgba(30,28,27,.1)}
 .bar .r1{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .bar b{font-weight:400;letter-spacing:.22em;font-size:16px}
@@ -32,8 +32,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .m{display:flex;gap:18px}.m a{display:flex;align-items:center;gap:8px;font-size:15px;opacity:.82}.m i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(30,28,27,.18)}
 .all{font-family:"DMMono",monospace;font-size:11px;letter-spacing:.095em;text-transform:uppercase;background:#1E1C1B;color:#fff;border-radius:999px;padding:1.05em 1.6em}
 /* lettering in mono */
-body.mono .l,body.mono .s,body.mono .m a,body.mono .p b{font-family:"DMMono",monospace;text-transform:uppercase;letter-spacing:.06em}
-body.mono .l{font-size:12.5px;padding:7px 0}body.mono .s{font-size:10.5px}body.mono .m a{font-size:12px}body.mono .p b{font-size:11.5px;line-height:1.45}
+body.tym .l,body.tym .s,body.tym .m a,body.tym .p b{font-family:"DMMono",monospace;text-transform:uppercase;letter-spacing:.06em}
+body.tym .l{font-size:12.5px;padding:7px 0}body.tym .s{font-size:10.5px}body.tym .m a{font-size:12px}body.tym .p b{font-size:11.5px;line-height:1.45}
 /* choosing */
 .w{padding:0 3vw}.hd{margin:44px 0 6px;display:flex;align-items:baseline;gap:14px}.hd h2{font-weight:400;font-size:30px;letter-spacing:-.02em;margin:0}.hd small{opacity:.55}
 .note{font-size:16px;opacity:.7;max-width:60em;margin:0 0 18px}
@@ -48,7 +48,7 @@ body.mono .l{font-size:12.5px;padding:7px 0}body.mono .s{font-size:10.5px}body.m
 .out{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#141110;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 3vw}
 .out p{margin:0;font-size:15px;opacity:.8}.out button{background:#F6F2CD;color:#1E1C1B;border-radius:999px;padding:1em 1.5em;white-space:nowrap}
 textarea{position:absolute;left:-9999px}
-</style></head><body class="mono">
+</style></head><body class="tym">
 <div class="bar"><div class="r1"><b>CARAT REIGN</b><div class="tabs" id="tabs"></div>
   <div class="tool"><span>Lettering</span><button data-ty="mono" class="on">Mono</button><button data-ty="sans">As now</button></div></div></div>
 <div class="nmg" id="sheet"></div>
@@ -91,7 +91,7 @@ function done(c){var a=!c.slots||c.slots.items.every(function(x){return (sel.slo
 function tabs(){document.getElementById('tabs').innerHTML=C.map(function(c,i){return '<button class="'+(i==cur?'on':'')+'" data-i="'+i+'">'+c.k+'<i>'+(done(c)?'✓':'')+'</i></button>'}).join('');
   document.querySelectorAll('#tabs button').forEach(function(b){b.onclick=function(){cur=+b.dataset.i;render()}})}
 function sum(){var n=C.filter(done).length;document.getElementById('sum').textContent=n+' of '+C.length+' categories chosen · lettering: '+(sel.type=='mono'?'mono':'as now')+'. When you are done, press the button and paste the text in the chat.'}
-function render(keep){document.body.className=sel.type=='mono'?'mono':'';document.querySelectorAll('.tool button').forEach(function(b){b.classList.toggle('on',b.dataset.ty==sel.type)});tabs();sheet();sum();if(!keep){pick();window.scrollTo(0,0)}else{var c=C[cur];if(c.slots)c.slots.items.forEach(function(x,i){var v=(sel.slots[c.k]||{})[x[0]];document.querySelectorAll('#sl'+i+' .cand').forEach(function(b){b.classList.toggle('on',!!v&&v.h==b.dataset.h)})})}}
+function render(keep){document.body.className=sel.type=='mono'?'tym':'';document.querySelectorAll('.tool button').forEach(function(b){b.classList.toggle('on',b.dataset.ty==sel.type)});tabs();sheet();sum();if(!keep){pick();window.scrollTo(0,0)}else{var c=C[cur];if(c.slots)c.slots.items.forEach(function(x,i){var v=(sel.slots[c.k]||{})[x[0]];document.querySelectorAll('#sl'+i+' .cand').forEach(function(b){b.classList.toggle('on',!!v&&v.h==b.dataset.h)})})}}
 document.querySelectorAll('.tool button').forEach(function(b){b.onclick=function(){sel.type=b.dataset.ty;save();render(1)}});
 document.getElementById('copy').onclick=function(){var t='CARAT REIGN top bar sheet, my choices\nLettering: '+(sel.type=='mono'?'mono':'as now')+'\n';
   C.forEach(function(c){t+='\n'+c.k+'\n';if(c.slots)c.slots.items.forEach(function(x){var v=(sel.slots[c.k]||{})[x[0]];t+='  picture '+x[0]+': '+(v?v.h:'(not chosen)')+'\n'});t+='  pieces: '+((sel.prods[c.k]||[]).map(function(d){return d.h}).join(', ')||'(not chosen)')+'\n'});
