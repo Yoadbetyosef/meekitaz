@@ -114,7 +114,7 @@ export default function OrderPage({ id, onClose, onMove }: { id: string; onClose
             <h3>Email {o.customer}</h3>
             <label>Subject<input value={mail.subject} onChange={e => setMail({ ...mail, subject: e.target.value })} /></label>
             <label>Message<textarea value={mail.text} onChange={e => setMail({ ...mail, text: e.target.value })} style={{ minHeight: 200, border: "1px solid rgba(28,26,27,.14)", borderRadius: 12, padding: 12, font: "15px/1.5 var(--body)" }} autoFocus /></label>
-            <p className="op-muted" style={{ margin: 0 }}>Sent from sales@meekitaz.com; her reply goes to hello@caratreign.com. Saved in the timeline.</p>
+            <p className="op-muted" style={{ margin: 0 }}>Sent from hello@caratreign.com; her reply goes to that inbox. Saved in the timeline.</p>
             <div><button type="button" className="sec" onClick={() => setMail(null)}>Cancel</button><button disabled={busy}>{busy ? "Sending…" : "Send"}</button></div>
           </form>
         </div>
