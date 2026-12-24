@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getProductByHandle, getRingFamily, ringMetalOf } from "@/lib/shopify";
+import { getProductByHandle, getRingFamily, getPieceShapeFamily, ringMetalOf } from "@/lib/shopify";
 import { RING_CLEAN_ONLY } from "@/lib/ringfilters";
 import { RING_FULL_PRICE, ringStonePrice } from "@/lib/ringPrice";
 
@@ -18,6 +18,13 @@ export async function GET(req: NextRequest) {
     const add = fam.length && RING_FULL_PRICE ? await ringStonePrice() : 0; // the card shows the finished ring (with its 1 ct diamond), like the list it sits in
     if (fam.length) return NextResponse.json({ items: fam.map(v => ({ handle: v.handle, title: v.title, shape: v.shape, metal: v.metal, price: v.price + add, compareAt: v.compareAt ? v.compareAt + 2 * add : v.compareAt, images: v.images.filter(u => !HAND.test(u)).slice(0, 3), modelImage: v.modelImage })) }, cache);
     const ps = await Promise.all(handles.map(h => getProductByHandle(h).catch(() => null)));
+    // 2026-12-23 (his request): earrings, necklaces, bracelets and bands made in other stone shapes show the shape stones on the card too, like the rings
+    const shapesFam = ps[0] ? await getPieceShapeFamily(code, handles[0], ps[0].title).catch(() => []) : [];
+    if (new Set(shapesFam.map(v => v.shape)).size > 1) {
+      const own = new Map(ps.flatMap((p, i) => p ? [[handles[i], p] as const] : []));
+      return NextResponse.json({ items: shapesFam.map(v => { const p = own.get(v.handle); // the card's own products keep their full set of pictures
+        return { ...v, images: (p ? p.images.map(x => x.url).filter(u => u !== p.modelImage) : v.images).filter(u => u !== v.modelImage && !HAND.test(u)).slice(0, p ? 4 : 3), modelImage: p?.modelImage || v.modelImage }; }) }, cache);
+    }
     const items = ps.flatMap((p, i) => p ? [{ handle: handles[i], title: p.title, shape: "", metal: ringMetalOf(p.title), price: p.variants[0]?.price ?? 0, compareAt: p.variants[0]?.compareAt ?? 0, images: p.images.map(x => x.url).filter(u => u !== p.modelImage && !HAND.test(u)).slice(0, 4), modelImage: p.modelImage }] : []);
     return NextResponse.json({ items }, cache);
   } catch { return NextResponse.json({ items: [] }); }

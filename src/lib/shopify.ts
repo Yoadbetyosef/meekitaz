@@ -186,36 +186,50 @@ const shapeKey = (title: string) => {
   const key = designTitle(title).replace(PIECE_SHAPE_RE, (_m, g: string) => { found.push(PIECE_SHAPES.find(x => new RegExp(`^${x[0]}$`, "i").test(g))?.[1] || g); return "{s}"; });
   return found.length ? { key, seq: found, label: found.join("|") } : null; // seq: the shape at each place in the name
 };
+type ShapeNode = { handle: string; title: string; tags: string[]; priceRange?: { minVariantPrice: { amount: string } }; compareAtPriceRange?: { minVariantPrice: { amount: string } }; images?: { edges: { node: { url: string } }[] }; model?: { value: string } | null };
+/** The versions of one piece in its other stone shapes, in every metal. `rich` also reads price, pictures and the worn photo (for the list cards). */
+async function shapeFamily(code: string, handle: string, title: string, rich = false) {
+  const mine = shapeKey(title); if (!mine) return null;
+  const extra = rich ? ` priceRange{ minVariantPrice{ amount } } compareAtPriceRange{ minVariantPrice{ amount } } images(first:4){ edges{ node{ url } } } model: metafield(namespace:"meekitaz", key:"model_image"){ value }` : "";
+  const Q = `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags${extra} } } } }`;
+  const wordsQ = mine.key.replace(/\{s\}/g, " ").split(/[^a-z0-9]+/).filter(w => w.length > 2 && w !== "and").slice(0, 8).map(w => `title:${w}`).join(" AND ");
+  // the list cards need every metal; the product page only this piece's own (so a common name is not cut off at 250 products)
+  const metalWord = rich ? "" : (ringMetalOf(title).split(" ")[0] || "").toLowerCase();
+  const [d1, d2] = await Promise.all([code ? sf<{ products: { edges: { node: ShapeNode }[] } }>(Q, { q: `tag:${code} AND NOT tag:Configured` }) : null, wordsQ ? sf<{ products: { edges: { node: ShapeNode }[] } }>(Q, { q: `${wordsQ}${metalWord ? ` AND title:${metalWord}` : ""} AND NOT tag:Configured` }) : null]);
+  const seen = new Set<string>(), all: ShapeNode[] = [];
+  for (const e of [...(d1?.products.edges || []), ...(d2?.products.edges || [])]) { const n = e.node; if (seen.has(n.handle) || n.tags.some(t => ["Configured", "Karat variant", "Diamond", "One of One", "Ready to Ship"].includes(t))) continue; seen.add(n.handle); all.push(n); }
+  const same = all.flatMap(n => { const k = shapeKey(n.title); return k && k.key === mine.key ? [{ n, label: k.label, code: designCode(n.tags) || n.handle }] : []; });
+  // another code that has this very shape is another design with the same name (the prong stud and the bezel stud): none of it belongs here
+  const others = new Set(same.filter(x => x.label === mine.label && x.code !== (code || handle) && x.n.handle !== handle).map(x => x.code));
+  const by = new Map<string, ShapeNode[]>();
+  for (const x of same) { if (others.has(x.code) && x.code !== code) continue; const g = by.get(x.label); if (g) g.push(x.n); else by.set(x.label, [x.n]); }
+  const groups: { seq: string[]; nodes: ShapeNode[] }[] = [];
+  for (const [label, group] of by) {
+    const codes = new Set(group.map(n => designCode(n.tags) || n.handle));
+    const pool = label === mine.label ? group.filter(n => !code || designCode(n.tags) === code || n.handle === handle) : codes.size === 1 ? group : code && group.some(n => designCode(n.tags) === code) ? group.filter(n => designCode(n.tags) === code) : [];
+    if (pool.length) groups.push({ seq: label.split("|"), nodes: pool });
+  }
+  if (!groups.some(g => g.seq.join("|") === mine.label)) groups.unshift({ seq: mine.seq, nodes: [] });
+  // a shape is named by the places where the versions differ: "Oval … with Round Accents" beside "Pear … with Round Accents" are "Oval" and "Pear"
+  const differ = mine.seq.map((_, i) => groups.some(x => x.seq[i] !== mine.seq[i]));
+  const name = (seq: string[]) => [...new Set(seq.filter((_, i) => differ[i]))].join(" · ") || [...new Set(seq)].join(" · ");
+  const order = ["Round", "Oval", "Cushion", "Elongated Cushion", "Emerald", "Pear", "Princess", "Radiant", "Marquise", "Asscher", "Heart", "Trillion", "Baguette"], rank = (l: string) => { const i = order.indexOf(l.split(" · ")[0]); return (i < 0 ? 99 : i) + (l.includes(" · ") ? 100 : 0); };
+  const out = groups.map(g => ({ shape: name(g.seq), nodes: g.nodes })).sort((a, b) => rank(a.shape) - rank(b.shape) || a.shape.localeCompare(b.shape));
+  return { now: name(mine.seq), groups: out };
+}
+const pieceMetal = (n: { title: string; tags: string[] }) => metalOf(n.tags) || ringMetalOf(n.title);
 export async function getDesignShapes(code: string, handle: string, title: string): Promise<{ now: string; items: { shape: string; handle: string }[] }> {
   const none = { now: "", items: [] };
-  const mine = shapeKey(title); if (!mine) return none;
-  type N = { handle: string; title: string; tags: string[] };
-  const Q = `query($q:String!){ products(first:250, query:$q){ edges{ node{ handle title tags } } } }`;
-  const wordsQ = mine.key.replace(/\{s\}/g, " ").split(/[^a-z0-9]+/).filter(w => w.length > 2 && w !== "and").slice(0, 8).map(w => `title:${w}`).join(" AND ");
-  const metalWord = (ringMetalOf(title).split(" ")[0] || "").toLowerCase(); // the name search stays inside this piece's own metal, so a common name is not cut off at 250 products
-  const [d1, d2] = await Promise.all([code ? sf<{ products: { edges: { node: N }[] } }>(Q, { q: `tag:${code}` }) : null, wordsQ ? sf<{ products: { edges: { node: N }[] } }>(Q, { q: metalWord ? `${wordsQ} AND title:${metalWord}` : wordsQ }) : null]);
-  const seen = new Set<string>(), all: N[] = [];
-  for (const e of [...(d1?.products.edges || []), ...(d2?.products.edges || [])]) { const n = e.node; if (seen.has(n.handle) || n.tags.some(t => ["Configured", "Karat variant", "Diamond", "One of One", "Ready to Ship"].includes(t))) continue; seen.add(n.handle); all.push(n); }
-  const metal = (n: N) => metalOf(n.tags) || ringMetalOf(n.title);
-  const me = all.find(n => n.handle === handle), myMetal = me ? metal(me) : ringMetalOf(title), myCode = code;
-  const by = new Map<string, N[]>();
-  for (const n of all) { const k = shapeKey(n.title); if (!k || k.key !== mine.key) continue; const g = by.get(k.label); if (g) g.push(n); else by.set(k.label, [n]); }
-  const picks: { seq: string[]; handle: string }[] = [{ seq: mine.seq, handle }];
-  for (const [label, group] of by) {
-    if (label === mine.label) continue;
-    const codes = new Set(group.map(n => designCode(n.tags) || n.handle));
-    const pool = codes.size === 1 ? group : myCode && group.some(n => designCode(n.tags) === myCode) ? group.filter(n => designCode(n.tags) === myCode) : [];
-    const pick = pool.find(n => metal(n) === myMetal) || pool[0];
-    if (pick) picks.push({ seq: label.split("|"), handle: pick.handle });
-  }
-  // a shape is named by the places where the versions differ: "Oval … with Round Accents" beside "Pear … with Round Accents" are "Oval" and "Pear"
-  const differ = mine.seq.map((_, i) => picks.some(x => x.seq[i] !== mine.seq[i]));
-  const name = (seq: string[]) => [...new Set(seq.filter((_, i) => differ[i]))].join(" · ") || [...new Set(seq)].join(" · ");
-  const items = picks.map(x => ({ shape: name(x.seq), handle: x.handle }));
-  const nowName = name(mine.seq);
-  const order = ["Round", "Oval", "Cushion", "Elongated Cushion", "Emerald", "Pear", "Princess", "Radiant", "Marquise", "Asscher", "Heart", "Trillion", "Baguette"], rank = (l: string) => { const i = order.indexOf(l.split(" · ")[0]); return (i < 0 ? 99 : i) + (l.includes(" · ") ? 100 : 0); };
-  items.sort((a, b) => rank(a.shape) - rank(b.shape) || a.shape.localeCompare(b.shape));
-  return items.length > 1 ? { now: nowName, items: items.slice(0, 14) } : none;
+  const f = await shapeFamily(code, handle, title); if (!f) return none;
+  const myMetal = ringMetalOf(title);
+  const items = f.groups.flatMap(g => { if (g.shape === f.now) return [{ shape: g.shape, handle }]; const pick = g.nodes.find(n => pieceMetal(n) === myMetal) || g.nodes[0]; return pick ? [{ shape: g.shape, handle: pick.handle }] : []; });
+  return items.length > 1 ? { now: f.now, items: items.slice(0, 14) } : none;
+}
+/** For the list cards: the piece in its other shapes and every metal, with price and pictures (the stones that come up on the card's photo). */
+export async function getPieceShapeFamily(code: string, handle: string, title: string): Promise<{ handle: string; title: string; shape: string; metal: string; price: number; compareAt: number; images: string[]; modelImage?: string }[]> {
+  const f = await shapeFamily(code, handle, title, true); if (!f || f.groups.length < 2) return [];
+  return f.groups.flatMap(g => g.nodes.map(n => { const price = +(n.priceRange?.minVariantPrice.amount || 0), cmp = +(n.compareAtPriceRange?.minVariantPrice.amount || 0);
+    return { handle: n.handle, title: n.title, shape: g.shape, metal: pieceMetal(n), price, compareAt: cmp > price ? cmp : 0, images: (n.images?.edges || []).map(i => i.node.url).filter(u => !isSupplierImage(u, n.tags)), modelImage: n.model?.value || undefined }; })).filter(v => v.metal && v.images.length > 0);
 }
 
 export async function getRelated(productType: string, exceptHandle: string, first = 4): Promise<Related[]> {
