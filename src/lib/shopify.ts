@@ -183,7 +183,10 @@ const PIECE_SHAPES: [string, string][] = [["elongated cushion", "Elongated Cushi
 const PIECE_SHAPE_RE = new RegExp(`\\b(${PIECE_SHAPES.map(x => x[0]).join("|")})(?:[- ]?(?:cut|shaped|shape))?\\b(?!\\s+(?:charm|pendant|necklace|motif|locket|link|chain|station|bracelet|earrings?|ring|band|hoops?|studs?|drop|clasp|lock))`, "gi");
 const shapeKey = (title: string) => {
   const found: string[] = [];
-  const key = designTitle(title).replace(PIECE_SHAPE_RE, (_m, g: string) => { found.push(PIECE_SHAPES.find(x => new RegExp(`^${x[0]}$`, "i").test(g))?.[1] || g); return "{s}"; });
+  const raw = designTitle(title).replace(/\b(east[- ]west|north[- ]south)\b/gi, " ").replace(PIECE_SHAPE_RE, (_m, g: string) => { found.push(PIECE_SHAPES.find(x => new RegExp(`^${x[0]}$`, "i").test(g))?.[1] || g); return "{s}"; });
+  // the name is compared as a set of words: the catalogue writes one design as "Oval Diamond Bezel Tennis Bracelet", "Bezel Cushion Diamond
+  // Tennis Bracelet" and "East-West Pear Shape Diamond Bezel Tennis Bracelet"
+  const key = raw.toLowerCase().split(/[^a-z0-9{}é]+/).filter(w => w && !["and", "with", "the", "a", "in", "on"].includes(w)).sort().join(" ");
   return found.length ? { key, seq: found, label: found.join("|") } : null; // seq: the shape at each place in the name
 };
 type ShapeNode = { handle: string; title: string; tags: string[]; priceRange?: { minVariantPrice: { amount: string } }; compareAtPriceRange?: { minVariantPrice: { amount: string } }; images?: { edges: { node: { url: string } }[] }; model?: { value: string } | null };
@@ -198,15 +201,16 @@ async function shapeFamily(code: string, handle: string, title: string, rich = f
   const [d1, d2] = await Promise.all([code ? sf<{ products: { edges: { node: ShapeNode }[] } }>(Q, { q: `tag:${code} AND NOT tag:Configured` }) : null, wordsQ ? sf<{ products: { edges: { node: ShapeNode }[] } }>(Q, { q: `${wordsQ}${metalWord ? ` AND title:${metalWord}` : ""} AND NOT tag:Configured` }) : null]);
   const seen = new Set<string>(), all: ShapeNode[] = [];
   for (const e of [...(d1?.products.edges || []), ...(d2?.products.edges || [])]) { const n = e.node; if (seen.has(n.handle) || n.tags.some(t => ["Configured", "Karat variant", "Diamond", "One of One", "Ready to Ship"].includes(t))) continue; seen.add(n.handle); all.push(n); }
+  const meNode = all.find(n => n.handle === handle), myCode = code || (meNode ? designCode(meNode.tags) : "") || handle; // a piece with no code in its tags still knows its own products
   const same = all.flatMap(n => { const k = shapeKey(n.title); return k && k.key === mine.key ? [{ n, label: k.label, code: designCode(n.tags) || n.handle }] : []; });
   // another code that has this very shape is another design with the same name (the prong stud and the bezel stud): none of it belongs here
-  const others = new Set(same.filter(x => x.label === mine.label && x.code !== (code || handle) && x.n.handle !== handle).map(x => x.code));
+  const others = new Set(same.filter(x => x.label === mine.label && x.code !== myCode && x.n.handle !== handle).map(x => x.code));
   const by = new Map<string, ShapeNode[]>();
-  for (const x of same) { if (others.has(x.code) && x.code !== code) continue; const g = by.get(x.label); if (g) g.push(x.n); else by.set(x.label, [x.n]); }
+  for (const x of same) { if (others.has(x.code) && x.code !== myCode) continue; const g = by.get(x.label); if (g) g.push(x.n); else by.set(x.label, [x.n]); }
   const groups: { seq: string[]; nodes: ShapeNode[] }[] = [];
   for (const [label, group] of by) {
     const codes = new Set(group.map(n => designCode(n.tags) || n.handle));
-    const pool = label === mine.label ? group.filter(n => !code || designCode(n.tags) === code || n.handle === handle) : codes.size === 1 ? group : code && group.some(n => designCode(n.tags) === code) ? group.filter(n => designCode(n.tags) === code) : [];
+    const pool = label === mine.label ? group.filter(n => designCode(n.tags) === myCode || n.handle === handle) : codes.size === 1 ? group : group.some(n => designCode(n.tags) === myCode) ? group.filter(n => designCode(n.tags) === myCode) : [];
     if (pool.length) groups.push({ seq: label.split("|"), nodes: pool });
   }
   if (!groups.some(g => g.seq.join("|") === mine.label)) groups.unshift({ seq: mine.seq, nodes: [] });
