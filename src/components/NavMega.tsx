@@ -4,15 +4,23 @@ import Link from "next/link";
 import { categories } from "@/lib/data";
 import { cutFor } from "@/lib/cutouts";
 import { RING_STYLES, RING_METALS } from "@/lib/ringfilters";
+import { NAV_PICKS } from "@/lib/navPicks";
 
 /* 2026-12-23 (chosen on /lab/nav-hover.html: "1 · The sheet"). With the pointer on a name in the top bar, a frosted sheet opens under the bar
    with that category's shortcuts: its pictures (shapes or styles), columns of filters, the metals, three pieces, and a button to the whole page.
    The name itself stays a link to the category page. Computers only (the names are not in the bar on phones).
    A shortcut leads to the category page with that filter where the page has it, and to the search where it does not (search understands
    "3 carat engagement ring", "earrings under 500", "oval necklace"). Set NAV_MEGA in Nav.tsx to false to switch the sheet off. */
+/* 2026-12-23, later: Yoad chose the lettering (the site's mono, in capitals), a photo for every shortcut circle of the categories that had none
+   (Bracelets, Fancy colors, One of One, Ready to ship — which now has a sheet too) and the three pieces of every sheet, on /lab/nav-picks.html.
+   His choices are in src/lib/navPicks.ts. NMG_MONO = false returns the lettering to the sans; NMG_PICKS = false returns the three pieces to the
+   first results of the "top" search and the photo circles to plain columns (the old columns are kept below as "plain"). */
+const NMG_MONO = true;
+const NMG_PICKS = true;
 type Pic = { label: string; href: string; src: string; s: number };
 type Col = { title: string; items: { label: string; href: string }[] };
-type Menu = { pics?: { title: string; items: Pic[] }; cols: Col[]; metals?: (m: string) => string; top?: string; all: string };
+type Slot = { label: string; href: string };
+type Menu = { pics?: { title: string; items: Pic[] }; photos?: { title: string; items: Slot[] }; plain?: Col[]; cols: Col[]; metals?: (m: string) => string; top?: string; all: string };
 
 const q = (s: string) => `/search?q=${encodeURIComponent(s)}`;
 const pics = (slug: string, href: (label: string) => string): Pic[] => (categories.find(c => c.slug === slug)?.styles ?? []).map(st => { const c = cutFor(st.img); return { label: st.label, href: href(st.label), src: c?.src || st.img, s: Math.min(1.9, c?.s || 1) }; });
@@ -41,7 +49,9 @@ export const MEGA: Record<string, Menu> = {
     metals: m => q(`${m} necklace`), top: "pendant necklace", all: "See all necklaces",
   },
   "/bracelets": {
-    cols: [{ title: "Style", items: ["Tennis bracelet", "Bezel tennis bracelet", "Four-prong tennis bracelet", "Bolo bracelet", "Bangle bracelet"].map(s => ({ label: s.replace(/ bracelet$/, ""), href: q(s) })) }, shapeCol("bracelet"), budgetCol("bracelet", [2000, 4000, 6000])],
+    photos: { title: "Style", items: [["Tennis", "four-prong tennis bracelet"], ["Bezel tennis", "bezel tennis bracelet"], ["Bolo", "bolo bracelet"], ["Bangle", "bangle bracelet"], ["Statement", "multi shape tennis bracelet"]].map(([label, s]) => ({ label, href: q(s) })) },
+    plain: [{ title: "Style", items: ["Tennis bracelet", "Bezel tennis bracelet", "Four-prong tennis bracelet", "Bolo bracelet", "Bangle bracelet"].map(s => ({ label: s.replace(/ bracelet$/, ""), href: q(s) })) }],
+    cols: [shapeCol("bracelet"), budgetCol("bracelet", [2000, 4000, 6000])],
     metals: m => q(`${m} bracelet`), top: "tennis bracelet", all: "See all bracelets",
   },
   "/bands": {
@@ -50,35 +60,61 @@ export const MEGA: Record<string, Menu> = {
     metals: m => q(`${m} band`), top: "eternity band", all: "See all bands",
   },
   "/fancy-colors": {
-    cols: [{ title: "Colour", items: ["Yellow", "Pink", "Blue", "Green"].map(c => ({ label: c, href: `/fancy-colors?color=${c}` })) }, { title: "Piece", items: ["Rings", "Earrings", "Necklaces", "Bracelets"].map(t => ({ label: t, href: `/fancy-colors?type=${t}` })) }],
+    photos: { title: "Colour", items: ["Yellow", "Pink", "Blue", "Green"].map(c => ({ label: c, href: `/fancy-colors?color=${c}` })) },
+    plain: [{ title: "Colour", items: ["Yellow", "Pink", "Blue", "Green"].map(c => ({ label: c, href: `/fancy-colors?color=${c}` })) }],
+    cols: [{ title: "Piece", items: ["Rings", "Earrings", "Necklaces", "Bracelets"].map(t => ({ label: t, href: `/fancy-colors?type=${t}` })) }],
     top: "fancy pink diamond ring", all: "See all fancy colors",
   },
   "/one-of-one": {
-    cols: [{ title: "Piece", items: [...["Rings", "Earrings", "Necklaces", "Bracelets"].map(t => ({ label: t, href: `/one-of-one?style=${t}` })), { label: "All pieces", href: "/one-of-one?style=all" }] }],
+    photos: { title: "Piece", items: ["Rings", "Earrings", "Necklaces", "Bracelets"].map(t => ({ label: t, href: `/one-of-one?style=${t}` })) },
+    plain: [{ title: "Piece", items: [...["Rings", "Earrings", "Necklaces", "Bracelets"].map(t => ({ label: t, href: `/one-of-one?style=${t}` })), { label: "All pieces", href: "/one-of-one?style=all" }] }],
+    cols: [],
     all: "See all One of One",
   },
-  // Ready to ship has no sheet: its page has no filters to offer, so the name is a plain link.
+  // Ready to ship had no sheet until Yoad's choices of 2026-12-23: now its four kinds of piece, each with a photo, and three pieces.
+  ...(NMG_PICKS ? { "/ready-to-ship": {
+    photos: { title: "Piece", items: [["Rings", "Ring"], ["Earrings", "Earrings"], ["Necklaces", "Necklace"], ["Bracelets", "Bracelet"]].map(([label, t]) => ({ label, href: `/ready-to-ship?type=${t}#results` })) },
+    cols: [],
+    all: "See all Ready to ship",
+  } as Menu } : {}),
 };
 
 type Top = { handle: string; qs?: string; ring?: boolean; title: string; price: string; image?: { url: string } };
 const topCache = new Map<string, Promise<Top[]>>();
 const loadTop = (text: string) => { let p = topCache.get(text); if (!p) { p = fetch(`/api/search?q=${encodeURIComponent(text)}`).then(r => r.json()).then(j => ((j.designs || []) as Top[]).filter(d => d.image?.url).slice(0, 3)).catch(() => []); topCache.set(text, p); } return p; };
-const usd = (n: string) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(+n);
+type Picked = { slots: Record<string, string>; pieces: { handle: string; title: string; price: number; image: string; ring?: boolean }[] };
+const pickCache = new Map<string, Promise<Picked>>();
+const loadPicks = (href: string) => { let p = pickCache.get(href); if (!p) { p = fetch(`/api/nav-picks?c=${encodeURIComponent(href)}`).then(r => r.json()).then(j => ({ slots: j.slots || {}, pieces: j.pieces || [] }) as Picked).catch(() => ({ slots: {}, pieces: [] })); pickCache.set(href, p); } return p; };
+const img400 = (u: string) => `${u}${u.includes("?") ? "&" : "?"}width=400`;
+const usd = (n: string | number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(+n);
 const noMetal = (t: string) => t.replace(/^(Rose gold|Yellow gold|White gold|Platinum|Silver) /i, "");
 
 export default function NavMega({ href, onEnter, onLeave, onPick }: { href: string; onEnter: () => void; onLeave: () => void; onPick: () => void }) {
   const m = MEGA[href];
   const [tops, setTops] = useState<Record<string, Top[]>>({});
-  useEffect(() => { const t = m?.top; if (!t || tops[t]) return; let live = true; loadTop(t).then(list => { if (live) setTops(x => ({ ...x, [t]: list })); }); return () => { live = false; }; }, [m, tops]);
+  const [picks, setPicks] = useState<Record<string, Picked>>({});
+  const picked = NMG_PICKS && !!NAV_PICKS[href];
+  useEffect(() => { if (!picked || picks[href]) return; let live = true; loadPicks(href).then(x => { if (live) setPicks(o => ({ ...o, [href]: x })); }); return () => { live = false; }; }, [href, picked, picks]);
+  const pk = picks[href];
+  const needTop = !picked || (!!pk && pk.pieces.length < 3); // the search fills in only where a chosen piece has left the catalogue
+  useEffect(() => { const t = m?.top; if (!needTop || !t || tops[t]) return; let live = true; loadTop(t).then(list => { if (live) setTops(x => ({ ...x, [t]: list })); }); return () => { live = false; }; }, [m, tops, needTop]);
   if (!m) return null;
-  const top = m.top ? tops[m.top] || [] : [];
+  const top = needTop && m.top ? tops[m.top] || [] : [];
+  const photos = NMG_PICKS ? m.photos : undefined;
+  const cols = [...(!photos && m.plain ? m.plain : []), ...m.cols];
   return (
-    <div className="nmg" onMouseEnter={onEnter} onMouseLeave={onLeave} onClick={e => { if ((e.target as Element).closest("a")) onPick(); }}>
+    <div className={`nmg${NMG_MONO ? " nmg-mono" : ""}`} onMouseEnter={onEnter} onMouseLeave={onLeave} onClick={e => { if ((e.target as Element).closest("a")) onPick(); }}>
       <div className="nmg-g">
         {m.pics && <div className="nmg-pics"><p className="nmg-t"><i />{m.pics.title}</p><div className="nmg-st">{m.pics.items.map(p => (
           // eslint-disable-next-line @next/next/no-img-element
           <Link key={p.label} href={p.href} className="nmg-s"><span><img src={`/_next/image?url=${encodeURIComponent(p.src)}&w=128&q=75`} alt="" loading="lazy" style={{ "--s": p.s } as React.CSSProperties} /></span>{p.label}</Link>))}</div></div>}
-        {m.cols.map(c => <div key={c.title} className="nmg-col"><p className="nmg-t"><i />{c.title}</p>{c.items.map(i => <Link key={i.label} href={i.href} className="nmg-l">{i.label}</Link>)}</div>)}
+        {photos && <div className="nmg-pics"><p className="nmg-t"><i />{photos.title}</p><div className="nmg-st">{photos.items.map(p => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <Link key={p.label} href={p.href} className="nmg-s nmg-ph"><span>{pk?.slots[p.label] && <img src={img400(pk.slots[p.label])} alt="" loading="lazy" />}</span>{p.label}</Link>))}</div></div>}
+        {cols.map(c => <div key={c.title} className="nmg-col"><p className="nmg-t"><i />{c.title}</p>{c.items.map(i => <Link key={i.label} href={i.href} className="nmg-l">{i.label}</Link>)}</div>)}
+        {picked && pk && pk.pieces.length >= 3 && <div className="nmg-tops">{pk.pieces.slice(0, 3).map(d => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <Link key={d.handle} href={`/products/${d.handle}`} className="nmg-p"><span><img src={img400(d.image)} alt="" loading="lazy" /></span><b>{noMetal(d.title)}</b><em>{d.ring ? "From " : ""}{usd(d.price)}</em></Link>))}</div>}
         {top.length > 0 && <div className="nmg-tops">{top.map(d => (
           // eslint-disable-next-line @next/next/no-img-element
           <Link key={d.handle} href={`/products/${d.handle}${d.qs || ""}`} className="nmg-p"><span><img src={`${d.image!.url}${d.image!.url.includes("?") ? "&" : "?"}width=400`} alt="" loading="lazy" /></span><b>{noMetal(d.title)}</b><em>{d.ring ? "From " : ""}{usd(d.price)}</em></Link>))}</div>}
