@@ -20,6 +20,7 @@ import CartProvider from "@/components/CartProvider";
 import CartDrawer from "@/components/CartDrawer";
 import HeroWarm from "@/components/HeroWarm";
 import MetaPixel from "@/components/MetaPixel";
+import GoogleTag from "@/components/GoogleTag";
 import { categories } from "@/lib/data";
 
 const prata = Marcellus({ weight: "400", subsets: ["latin"], variable: "--f-display", display: "swap" }); // headings — Marcellus (2026-11-03, "White Lotus" set)
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {false && <FreeStuds />}
           <MiaChat />
           <MetaPixel />{/* 2026-12-22: Meta Pixel; loads only when NEXT_PUBLIC_META_PIXEL_ID is set */}
+          <GoogleTag />{/* 2026-12-24: Google Analytics 4; loads only when NEXT_PUBLIC_GA4_ID is set */}
           <ShareSheet />
           <DreamList />
           <PressFx />
