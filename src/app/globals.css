@@ -4388,3 +4388,36 @@ body:has(.rsz) .mia-launch{display:none}
 /* 2026-12-23: the shape stones on product pages (the new strip on pieces and the ring's Diamond shape row) are the clean white stones, like the
    rings list and the search window. Remove this rule to get the warm-tinted stones back. */
 .rp-sh i img.stone-cut{filter:grayscale(1) brightness(1.08) contrast(1.12) drop-shadow(0 2px 3px rgba(30,28,27,.16))}
+
+/* ===== Top bar: the sheet that opens with the pointer on a name (2026-12-23, "1 · The sheet" of /lab/nav-hover.html; src/components/NavMega.tsx) ===== */
+.nmg-wrap{position:fixed;z-index:59;left:0;right:0;top:66px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .22s,transform .28s cubic-bezier(.2,.7,.2,1)}
+.nmg-wrap.on{opacity:1;pointer-events:auto;transform:none}
+@media(max-width:1180px),(hover:none){.nmg-wrap{display:none}}
+.nmg{background:rgba(243,241,243,.95);-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);padding:34px clamp(20px,3.75vw,48px) 28px;border-radius:0 0 28px 28px;box-shadow:0 30px 60px -30px rgba(30,28,27,.28);color:#1E1C1B;max-height:calc(100vh - 66px);overflow:auto}
+.crb.mega{background:rgba(243,241,243,.95)}
+.crb-link.hov{background:var(--butter,#F6F2CD);color:#1E1C1B;border-radius:999px}
+.nmg-g{display:flex;gap:clamp(24px,3.2vw,56px);align-items:flex-start}
+.nmg-t{font:400 11px var(--f-body);letter-spacing:.095em;text-transform:uppercase;opacity:.55;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.nmg-t i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.nmg-st{display:grid;grid-template-columns:repeat(5,74px);gap:12px 10px}
+.nmg-s{display:flex;flex-direction:column;align-items:center;gap:6px;font:400 13px var(--f-title);text-align:center;color:inherit;text-decoration:none;opacity:.78;transition:opacity .2s}
+.nmg-s:hover{opacity:1}
+.nmg-s span{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;transition:box-shadow .2s,transform .25s}
+.nmg-s:hover span{box-shadow:0 0 0 1.5px #1E1C1B;transform:translateY(-2px)}
+.nmg-s img{width:100%;height:100%;object-fit:contain;transform:scale(var(--s,1.4));filter:grayscale(1) brightness(1.08) contrast(1.12)}
+.nmg-col{min-width:130px}
+.nmg-l{display:block;font:400 17px var(--f-title);letter-spacing:-.01em;padding:5px 0;color:inherit;text-decoration:none;opacity:.82;transition:opacity .15s,transform .2s;white-space:nowrap}
+.nmg-l:hover{opacity:1;transform:translateX(4px)}
+.nmg-tops{margin-left:auto;flex:1 1 0;min-width:0;max-width:480px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.nmg-p{display:flex;flex-direction:column;gap:7px;color:inherit;text-decoration:none;min-width:0}
+.nmg-p span{aspect-ratio:1/1;border-radius:16px;background:#fff;overflow:hidden;display:block}
+.nmg-p img{width:100%;height:100%;object-fit:contain;transform:scale(1.1);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.nmg-p:hover img{transform:scale(1.2)}
+.nmg-p b{font:400 15px/1.25 var(--f-title);letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nmg-p em{font:400 11px var(--f-body);font-style:normal;letter-spacing:.095em;text-transform:uppercase;opacity:.6}
+.nmg-f{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(30,28,27,.1)}
+.nmg-m{display:flex;gap:18px;flex-wrap:wrap}
+.nmg-m a{display:flex;align-items:center;gap:8px;font:400 15px var(--f-title);color:inherit;text-decoration:none;opacity:.82}
+.nmg-m a:hover{opacity:1}
+.nmg-m span{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(30,28,27,.18)}
+.nmg-all{font:400 11px var(--f-body);letter-spacing:.095em;text-transform:uppercase;background:#1E1C1B;color:#fff;border-radius:999px;padding:1.05em 1.6em;text-decoration:none;white-space:nowrap}

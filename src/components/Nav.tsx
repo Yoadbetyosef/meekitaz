@@ -1,6 +1,7 @@
 "use client";
+import NavMega, { MEGA } from "./NavMega";
 import Logo from "./Logo";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -15,6 +16,8 @@ import SearchPalette from "./SearchPalette";
 // 2026-12-20: the phone sign in the top bar. Put the number here (digits with country code, e.g. "+12125550100") and the sign calls it;
 // while it is empty the sign leads to the Private clients form.
 const PHONE = "";
+// 2026-12-23: with the pointer on a name, a sheet of that category's shortcuts opens under the bar (NavMega.tsx). false: the names are plain links, as before.
+const NAV_MEGA = true;
 const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }, { href: "/bracelets", label: "Bracelets" }, { href: "/bands", label: "Bands" }, { href: "/fancy-colors", label: "Fancy colors" }, { href: "/one-of-one", label: "One of One" }, { href: "/ready-to-ship", label: "Ready to ship" }];
 const SUBS: Record<string, string> = { "/engagement-rings": "One stone. The whole conversation.", "/diamonds": "Loose stones, serious sizes.", "/earrings": "A ball cap. Two carats.", "/necklaces": "Layered. Then layered again.", "/bracelets": "Stacked for breakfast.", "/bands": "The one you never take off.", "/gemstones": "Emerald, sapphire, ruby." };
 const t_sub = (t: { href: string; sub?: string }) => t.sub || SUBS[t.href] || "";
@@ -38,7 +41,13 @@ export default function Nav() {
   const [top, setTop] = useState(true);
   useEffect(() => { const f = () => setTop(window.scrollY < 40); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
   const [on, setOn] = useState(0); // which category's photo shows in the frame of the open menu
-  const clear = pathname === "/" && top && !open;
+  // the sheet under the bar: opens with the pointer on a name (computers), stays while the pointer is on it, closes a moment after it leaves
+  const [mega, setMega] = useState(""); const megaT = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const megaOpen = (href: string) => { if (!NAV_MEGA || !MEGA[href] || !window.matchMedia("(hover:hover) and (min-width:1181px)").matches) return; if (megaT.current) clearTimeout(megaT.current); setMega(href); };
+  const megaStay = () => { if (megaT.current) clearTimeout(megaT.current); };
+  const megaLater = () => { if (megaT.current) clearTimeout(megaT.current); megaT.current = setTimeout(() => setMega(""), 240); };
+  useEffect(() => { setMega(""); }, [pathname]);
+  const clear = pathname === "/" && top && !open && !mega;
   // 2026-12-20, phones: on every page the bar is see-through (no frost) until the first scroll, then it turns frosted.
   const [atTop, setAtTop] = useState(true);
   useEffect(() => { const f = () => setAtTop(window.scrollY < 6); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, [pathname]);
@@ -46,10 +55,10 @@ export default function Nav() {
     <>
       {/* Carat Reign top bar (approved 2026-12-19): logo on the left, categories in the middle, "All categories" opens the menu.
           The pink glass pill that stood here before is kept whole in NavPill.old.tsx.txt (and its styles are still in globals.css). */}
-      <nav className={`crb${clear ? " clear" : ""}${open ? " open" : ""}${atTop && !open ? " attop" : ""}`} aria-label="Main">
+      <nav className={`crb${clear ? " clear" : ""}${open ? " open" : ""}${atTop && !open ? " attop" : ""}${mega ? " mega" : ""}`} aria-label="Main">
         <Link href="/" className="crb-logo" aria-label="Carat Reign, home"><Logo className="crb-logo-svg" /></Link>
         <div className="crb-mid">
-          {BAR_LINKS.map(l => { const on = pathname === l.href || pathname.startsWith(l.href + "/"); return <Link key={l.href} href={l.href} className={`crb-link${on ? " on" : ""}`} aria-current={on ? "page" : undefined}>{l.label}</Link>; })}
+          {BAR_LINKS.map(l => { const on = pathname === l.href || pathname.startsWith(l.href + "/"); return <Link key={l.href} href={l.href} className={`crb-link${on ? " on" : ""}${mega === l.href ? " hov" : ""}`} aria-current={on ? "page" : undefined} onMouseEnter={() => megaOpen(l.href)} onMouseLeave={megaLater} onClick={() => setMega("")}>{l.label}</Link>; })}
           <button className="crb-all" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Menu"} onClick={() => setOpen(o => !o)}>
             {/* 2026-12-20 night, phones: three lines in place of the white Shop button ("1 · Hamburger right", /lab/mobile-menu.html) */}<span className="crb-burg" aria-hidden="true"><i /><i /><i /></span>
             <span className="crb-all-d">{open ? "Close" : "All categories"}</span><span className="crb-all-m">{open ? "Close" : "Shop"}</span>
@@ -73,6 +82,7 @@ export default function Nav() {
           </button>
         </div>
       </nav>
+      {NAV_MEGA && <div className={`nmg-wrap${mega && !open ? " on" : ""}`} aria-hidden={!mega}>{mega && <NavMega href={mega} onEnter={megaStay} onLeave={megaLater} onPick={() => setMega("")} />}</div>}
       <SearchPalette open={searching} onClose={() => setSearching(false)} />
       {/* The open menu (approved 2026-12-19, "Names + frame" on Sky): the category names on the left, one framed photo on the right that follows the name under the pointer. */}
       <div id="menu" className={`crmn${open ? " open" : ""}`} aria-hidden={!open}>
