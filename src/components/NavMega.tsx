@@ -57,7 +57,7 @@ export const MEGA: Record<string, Menu> = {
     cols: [{ title: "Piece", items: [...["Rings", "Earrings", "Necklaces", "Bracelets"].map(t => ({ label: t, href: `/one-of-one?style=${t}` })), { label: "All pieces", href: "/one-of-one?style=all" }] }],
     all: "See all One of One",
   },
-  "/ready-to-ship": { cols: [], all: "See what ships now" },
+  // Ready to ship has no sheet: its page has no filters to offer, so the name is a plain link.
 };
 
 type Top = { handle: string; qs?: string; ring?: boolean; title: string; price: string; image?: { url: string } };
