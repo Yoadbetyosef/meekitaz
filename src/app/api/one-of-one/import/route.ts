@@ -17,6 +17,7 @@ async function liveMedia(r: Row) {
   return { imgs, vid };
 }
 const LOC = "gid://shopify/Location/95949258989";
+let necklacesPass = false; const tagDone = new Set<string>();
 const done = new Set<string>(), tried = new Set<string>(), priced = new Set<string>(); // handles whose video was already checked in this process
 const PUBS = ["gid://shopify/Publication/223010783469", "gid://shopify/Publication/222997545197", "gid://shopify/Publication/222997577965"];
 
@@ -48,6 +49,20 @@ export async function GET(req: NextRequest) {
   if (!ok) { console.log("[one-of-one] unauthorized call"); return NextResponse.json({ error: "unauthorized" }, { status: 401 }); }
   const t0 = Date.now(), budget = 240_000, log: string[] = []; let created = 0, skipped = 0, failed = 0;
   const list = [...(rows as Row[])].reverse();
+  // 2026-12-24: pendants that must also carry "Necklaces" (see below) are tagged first, in one short pass, so they do not wait behind the long list
+  if (!necklacesPass) {
+    for (const r of list) {
+      if (Date.now() - t0 > 120_000) break;
+      if (!(r.tags.includes("Pendants") && r.tags.includes("Necklaces")) || tagDone.has(r.sku)) continue;
+      try {
+        const f = await adminGraphql<{ products: { nodes: { id: string; tags: string[] }[] } }>(`query($q:String!){ products(first:1, query:$q){ nodes{ id tags } } }`, { q: `tag:'CGD-${r.sku}'` });
+        const pr = f?.products.nodes[0];
+        if (pr && !pr.tags.includes("Necklaces")) { await adminGraphql(`mutation($id:ID!,$t:[String!]!){ tagsAdd(id:$id, tags:$t){ userErrors{ message } } }`, { id: pr.id, t: ["Necklaces"] }); log.push(`# ${r.handle}: Necklaces tag added`); }
+        if (pr) tagDone.add(r.sku);
+      } catch { /* next run */ }
+    }
+    necklacesPass = list.filter(r => r.tags.includes("Pendants") && r.tags.includes("Necklaces")).every(r => tagDone.has(r.sku));
+  }
   for (const r of list) {
     if (Date.now() - t0 > budget) { log.push("budget reached; the next run continues"); break; }
     try {
