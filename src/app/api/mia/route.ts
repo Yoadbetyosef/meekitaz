@@ -180,7 +180,7 @@ type Block = { type: string; text?: string; id?: string; name?: string; input?: 
 async function notify(subject: string, html: string) {
   if (!process.env.RESEND_API_KEY) return;
   const to = process.env.CONTACT_TO || "hello@caratreign.com";
-  const from = process.env.CONTACT_FROM || "Carat Reign <sales@meekitaz.com>";
+  const from = process.env.CONTACT_FROM || "Carat Reign <hello@caratreign.com>";
   await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from, to: [to, "sales@meekitaz.com"], subject, html }) }).catch(() => {});
 }

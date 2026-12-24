@@ -76,7 +76,7 @@ export function guessCareCat(t: string): string {
 async function careMail(to: string, subject: string, html: string) {
   if (!process.env.RESEND_API_KEY || !to) return false;
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Carat Reign <sales@meekitaz.com>", to: [to], reply_to: process.env.CONTACT_TO || "hello@caratreign.com", subject, html }) }).catch(() => null);
+    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Carat Reign <hello@caratreign.com>", to: [to], reply_to: process.env.CONTACT_TO || "hello@caratreign.com", subject, html }) }).catch(() => null);
   return !!r?.ok;
 }
 const wrap = (eyebrow: string, title: string, body: string) => `<div style="font-family:Georgia,serif;color:#1C1A1B;max-width:520px;margin:auto;padding:32px;background:#FDF8F3">

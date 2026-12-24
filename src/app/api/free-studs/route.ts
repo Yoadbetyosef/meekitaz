@@ -27,7 +27,7 @@ async function saveCustomer(email: string): Promise<boolean> {
 
 async function sendCode(email: string) {
   if (!process.env.RESEND_API_KEY) return false;
-  const from = process.env.CONTACT_FROM || "Carat Reign <sales@meekitaz.com>";
+  const from = process.env.CONTACT_FROM || "Carat Reign <hello@caratreign.com>";
   const html = `<div style="font-family:Georgia,serif;color:#1C1A1B;max-width:520px;margin:auto;padding:32px;background:#FDF8F3">
 <p style="font:700 11px Arial;letter-spacing:.3em;text-transform:uppercase;color:#7E0508;margin:0 0 14px">First order treat</p>
 <h1 style="font-weight:400;font-size:30px;margin:0 0 14px">Your free diamond studs are waiting.</h1>

@@ -32,7 +32,7 @@ function mail(bag: SavedBag, id: string, second: boolean) {
 async function send(to: string, m: { subject: string; html: string; text: string }) {
   if (!process.env.RESEND_API_KEY) return false;
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Carat Reign <sales@meekitaz.com>", to: [to], reply_to: process.env.CONTACT_TO || "hello@caratreign.com", ...m }) }).catch(() => null);
+    body: JSON.stringify({ from: process.env.CONTACT_FROM || "Carat Reign <hello@caratreign.com>", to: [to], reply_to: process.env.CONTACT_TO || "hello@caratreign.com", ...m }) }).catch(() => null);
   return !!r?.ok;
 }
 
