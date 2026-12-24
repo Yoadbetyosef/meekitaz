@@ -1,7 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { searchProducts, getProductsByQuery, type Product } from "./shopify";
 import { cleanQuery, correctTerms, needsAI, parseIntent, type Go } from "./search";
-import { ringQuery } from "./ringfilters";
+import { RING_LIST_SHAPE, ringQuery } from "./ringfilters";
 import { RING_QUALITY, nearestCarat, ringStonePrice, withRingStone } from "./ringPrice";
 
 /* The whole search. Server only.
@@ -38,9 +38,11 @@ async function rings(raw: string, first: number): Promise<SearchOut | null> {
   const design = it.terms.split(" ").filter(w => w.length > 2 && !RING_STOP.has(w) && !(it.shape && w === it.shape.toLowerCase()));
   const stone = it.max ? await ringStonePrice(ct, quality) : 0; // a budget is for the finished ring: the catalogue is asked for rings that leave room for the diamond
   if (it.max && it.max - stone < 100) return null;
-  const base = ringQuery({ shapes: it.shape ? [it.shape] : [], metals: it.metal ? [it.metal] : [], styles: [], max: it.max ? it.max - stone : undefined }) + (it.fancy ? ` AND title:'Fancy ${it.fancy}'` : " AND -title:Fancy");
+  // with no shape asked, the rings are shown in round (one card per design, like the rings list): the catalogue's best sellers are otherwise
+  // the same three designs in every shape and metal
+  const base = ringQuery({ shapes: [it.shape || RING_LIST_SHAPE], metals: it.metal ? [it.metal] : [], styles: [], max: it.max ? it.max - stone : undefined }) + (it.fancy ? ` AND title:'Fancy ${it.fancy}'` : " AND -title:Fancy");
   const query = (it.fancy ? base.replace(" AND tag:photos-clean", "") : base) + (design.length ? " AND " + design.map(w => `title:*${w}*`).join(" AND ") : "");
-  const r = await getProductsByQuery(query, { first: it.shape ? 60 : 150 }); // with no shape asked, each design comes back once per shape
+  const r = await getProductsByQuery(query, { first: 100 });
   if (!r || !r.products.length) return null;
   const seen = new Set<string>(); // one card per design: with no shape asked, the same design comes back in every shape
   const one = r.products.filter(p => { const k = p.code || p.id; if (seen.has(k)) return false; seen.add(k); return true; });
