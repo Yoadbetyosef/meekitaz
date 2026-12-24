@@ -3,7 +3,7 @@ import { recordLead } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 // Appointment / contact requests from the "Private clients" form. They are emailed to hello@caratreign.com (override with CONTACT_TO).
-// Sending needs one of these set in Vercel: RESEND_API_KEY (the domain caratreign.com verified in Resend; From = CONTACT_FROM, default hello@caratreign.com)
+// Sending needs one of these set in Vercel: RESEND_API_KEY (the domain caratreign.com verified in Resend; From = CONTACT_FROM, default sales@meekitaz.com)
 // or WEB3FORMS_KEY (free, no DNS: the key is issued for the inbox that should receive the requests). APPOINTMENT_WEBHOOK_URL is still called if set.
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
 
