@@ -64,6 +64,8 @@ export async function GET(req: NextRequest) {
           const m = await adminGraphql<{ product: { tags: string[]; media: { nodes: { id: string; status: string }[] } } | null }>(`query($id:ID!){ product(id:$id){ tags media(first:60){ nodes{ id status } } } }`, { id });
           const media = m?.product?.media.nodes || [];
           const triedBefore = (m?.product?.tags || []).includes(`photos-tried-${r.try || "s3"}`);
+          // 2026-12-24 (Yoad): the new pendants also belong on the Necklaces page — its Shopify collection takes the tag "Necklaces"; rows that carry both tags get it added once
+          if (r.tags.includes("Pendants") && r.tags.includes("Necklaces") && !(m?.product?.tags || []).includes("Necklaces")) { await adminGraphql(`mutation($id:ID!,$t:[String!]!){ tagsAdd(id:$id, tags:$t){ userErrors{ message } } }`, { id, t: ["Necklaces"] }); log.push(`# ${r.handle}: Necklaces tag added`); }
           const failed = media.filter(x => x.status === "FAILED").map(x => x.id);
           if (failed.length) { // the site's Admin token has no write_files scope: a failed delete must not stop the photos from being added
             try { await adminGraphql(`mutation($ids:[ID!]!){ fileDelete(fileIds:$ids){ deletedFileIds userErrors{ message } } }`, { ids: failed }); log.push(`- ${r.handle}: ${failed.length} missing photos removed`); } catch { /* cleaned up by hand later */ }
