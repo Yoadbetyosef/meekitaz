@@ -229,7 +229,8 @@ export async function getDesignShapes(code: string, handle: string, title: strin
 export async function getPieceShapeFamily(code: string, handle: string, title: string): Promise<{ handle: string; title: string; shape: string; metal: string; price: number; compareAt: number; images: string[]; modelImage?: string }[]> {
   const f = await shapeFamily(code, handle, title, true); if (!f || f.groups.length < 2) return [];
   return f.groups.flatMap(g => g.nodes.map(n => { const price = +(n.priceRange?.minVariantPrice.amount || 0), cmp = +(n.compareAtPriceRange?.minVariantPrice.amount || 0);
-    return { handle: n.handle, title: n.title, shape: g.shape, metal: pieceMetal(n), price, compareAt: cmp > price ? cmp : 0, images: (n.images?.edges || []).map(i => i.node.url).filter(u => !isSupplierImage(u, n.tags)), modelImage: n.model?.value || undefined }; })).filter(v => v.metal && v.images.length > 0);
+    return { handle: n.handle, title: n.title, shape: g.shape, metal: pieceMetal(n), price, compareAt: cmp > price ? cmp : 0, images: (n.images?.edges || []).map(i => i.node.url).filter(u => !isSupplierImage(u, n.tags)), modelImage: n.model?.value || undefined }; })).filter(v => v.metal && v.images.length > 0)
+    .filter((v, i, arr) => arr.findIndex(x => x.shape === v.shape && x.metal === v.metal) === i); // one product per shape and metal (the catalogue repeats some)
 }
 
 export async function getRelated(productType: string, exceptHandle: string, first = 4): Promise<Related[]> {
