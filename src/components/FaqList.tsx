@@ -23,7 +23,7 @@ export default function FaqList({ sections }: { sections: FaqSection[] }) {
           {s.items.map(i => <details className="fq-qa" key={i.q} open={!!t}><summary>{i.q}</summary><p>{rich(i.a)}</p></details>)}
         </section>
       ))}
-      {!shown.length && <p className="fq-none">No answer found. Write to us at <a href="mailto:sales@meekitaz.com">sales@meekitaz.com</a>.</p>}
+      {!shown.length && <p className="fq-none">No answer found. Write to us at <a href="mailto:hello@caratreign.com">hello@caratreign.com</a>.</p>}
     </>
   );
 }

@@ -24,7 +24,7 @@ export default function Footer() {
           </div>
           <div className="f3-cols">
             <nav aria-label="Shop"><b>Shop</b>{categories.filter(c => c.slug !== "diamonds").map(c => <Link key={c.slug} href={`/${c.slug}`}>{c.nav}</Link>)}</nav>
-            <nav aria-label="House"><b>House</b><Link href="/#reviews">Reviews</Link><Link href="/#contact">Private clients</Link><a href="mailto:sales@meekitaz.com">sales@meekitaz.com</a><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></nav>
+            <nav aria-label="House"><b>House</b><Link href="/#reviews">Reviews</Link><Link href="/#contact">Private clients</Link><a href="mailto:hello@caratreign.com">hello@caratreign.com</a><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></nav>
             <nav aria-label="Help"><b>Help</b>{legalLinks.map(l => <Link key={l.href} href={l.href}>{l.label}</Link>)}</nav>
           </div>
         </div>

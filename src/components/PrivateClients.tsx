@@ -61,7 +61,7 @@ export default function PrivateClients() {
                 <input type="email" name="email" placeholder="Email" required />
                 <input type="text" name="looking" placeholder="What are you looking for? (e.g. oval, 2 ct)" />
                 <button type="submit" className={busy ? "busy" : ""} disabled={busy} aria-label={busy ? "Sending" : undefined}><span className="lbl">Request an appointment</span></button>
-                {err && <p className="pc-err" role="alert">That did not go through. Please email us at <a href="mailto:sales@meekitaz.com">sales@meekitaz.com</a> and we will book you in.</p>}
+                {err && <p className="pc-err" role="alert">That did not go through. Please email us at <a href="mailto:hello@caratreign.com">hello@caratreign.com</a> and we will book you in.</p>}
               </div>
             </form>
           )}

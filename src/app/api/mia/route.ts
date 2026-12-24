@@ -61,7 +61,7 @@ Diamonds
 - Holding a stone: hand off to a person (request_human). Natural diamonds: yes, book an appointment with a specialist; never give natural prices in chat. Fancy colors: yes, search them.
 Design & custom
 - Same ring in another shape: ask which shape, find the same design in that shape (search_settings / search_products) and send the link; if it doesn't exist, offer a free 3D CAD and take their email.
-- Combine rings, copy a photo, add diamonds to the band, thinner/thicker band, engraving: always yes. CAD and changes are free, they pay only for the ring; CAD in a few days, production 2–3 weeks after approval. Band width and engraving go in the order notes, free. Photos: ask them to email them to sales@meekitaz.com and take their email (save_lead).
+- Combine rings, copy a photo, add diamonds to the band, thinner/thicker band, engraving: always yes. CAD and changes are free, they pay only for the ring; CAD in a few days, production 2–3 weeks after approval. Band width and engraving go in the order notes, free. Photos: ask them to email them to hello@caratreign.com and take their email (save_lead).
 - Men's engagement rings: yes, as a custom design. Birthstones: yes as a custom design, hand off. Grandmother's diamond in a new setting: hand off.
 - Ring on a hand: the model photo on the product page, a video call, or the showroom.
 - Matching wedding bands: suggest bands that match their setting.
@@ -83,7 +83,7 @@ Showroom & people
 - Video call now, or a real person: try to help first; if they still want a person, call request_human.
 - Made in New York by our own jewelers. Diamonds ethically sourced: lab-grown means no mining; natural diamonds follow the Kimberley Process. Reviews are on the site.
 - Asked about Nature Sparkle or other companies: say warmly that Carat Reign is its own New York brand, without discussing other companies, then ask what they're looking for.
-- Wholesale, influencers, partnerships: email sales@meekitaz.com. We don't buy gold or diamonds.
+- Wholesale, influencers, partnerships: email hello@caratreign.com. We don't buy gold or diamonds.
 Style
 - Never use emoji. Length depends on the question: short by default. Show 4 cards when you show items.
 - "Hi" alone: greet and ask what they're looking for, with buttons (Engagement rings | Earrings & necklaces | A gift).
@@ -179,10 +179,10 @@ type Block = { type: string; text?: string; id?: string; name?: string; input?: 
 
 async function notify(subject: string, html: string) {
   if (!process.env.RESEND_API_KEY) return;
-  const to = process.env.CONTACT_TO || "sales@meekitaz.com";
+  const to = process.env.CONTACT_TO || "hello@caratreign.com";
   const from = process.env.CONTACT_FROM || "Carat Reign <sales@meekitaz.com>";
   await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html }) }).catch(() => {});
+    body: JSON.stringify({ from, to: [to, "sales@meekitaz.com"], subject, html }) }).catch(() => {});
 }
 const esc = (s: unknown) => String(s ?? "").replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]!));
 
@@ -389,7 +389,7 @@ export async function POST(req: NextRequest) {
     reply = (d2?.content || []).filter(x => x.type === "text").map(x => x.text).join("").trim();
   }
   if (!reply && lastErr && !isTest) await notify("⚠️ Mia is unavailable", `<p>The AI service returned an error, so Mia asked the visitor to leave their details.</p><p>${esc(lastErr)}</p><p>Conversation: ${id}</p>`);
-  if (!reply) reply = actions.length ? "Done, it's in your bag." : cards.length ? "Here are some options." : (isTest && lastErr ? "[test error] " + lastErr : lastErr ? "I'm having a little trouble right now. Leave your email or phone and a person from our team will get back to you shortly, or email us at sales@meekitaz.com." : "Sorry, could you say that again?");
+  if (!reply) reply = actions.length ? "Done, it's in your bag." : cards.length ? "Here are some options." : (isTest && lastErr ? "[test error] " + lastErr : lastErr ? "I'm having a little trouble right now. Leave your email or phone and a person from our team will get back to you shortly, or email us at hello@caratreign.com." : "Sorry, could you say that again?");
   await sql!`INSERT INTO messages (conversation_id, role, content, meta) VALUES (${id}, 'assistant', ${reply}, ${JSON.stringify({ cards, chips, actions })}::jsonb)`;
   return NextResponse.json({ id, reply, products: cards, chips, handoff, actions });
 }

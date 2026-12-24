@@ -32,7 +32,7 @@ export default function Page() {
             </section>
           ))}
         </div>
-        <div className="wr-note"><b>Good to know</b>Each care package covers one item, is a one-time payment, final sale and non-transferable. A warranty is not insurance: loss or theft of the whole piece isn’t covered, so we recommend insuring your jewelry. You send your piece to us; with a care package we cover the return shipping. Additional resizes outside a package are $25 for gold and $50 for platinum. Eternity bands and some delicate styles can’t be resized and may need to be remade. To start a claim, email <a href="mailto:sales@meekitaz.com">sales@meekitaz.com</a>.</div>
+        <div className="wr-note"><b>Good to know</b>Each care package covers one item, is a one-time payment, final sale and non-transferable. A warranty is not insurance: loss or theft of the whole piece isn’t covered, so we recommend insuring your jewelry. You send your piece to us; with a care package we cover the return shipping. Additional resizes outside a package are $25 for gold and $50 for platinum. Eternity bands and some delicate styles can’t be resized and may need to be remade. To start a claim, email <a href="mailto:hello@caratreign.com">hello@caratreign.com</a>.</div>
       </div>
     </main>
   );
