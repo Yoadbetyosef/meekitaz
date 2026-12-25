@@ -6,8 +6,8 @@ const PICKS = ["one-of-one-sjr63597pe-y", "one-of-one-sjpse210110pepr", "one-of-
 import { photoSrc } from "@/lib/img";
 
 // 2026-12-25: the four products in the sliding row under her photo on the phone home page ("2 · Tall row" on /lab/home-products.html). The earrings he
-// sent are first; the other three were put there as examples until he names his own. Change the handles here to change the row.
-const ROW = ["lab-grown-diamond-earrings-in-14k-yellow-gold-2-5-ctw-sjpse210257", "pink-moval-lab-grown-diamond-ring-in-14k-rose-white-gold-5-08-ctw", "lab-grown-diamond-pendant-necklace-in-14k-white-gold-1-59-ctw", "yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw"];
+// sent are first; the ring, necklace and bracelet are the ones he named the same day. Change the handles here to change the row.
+const ROW = ["lab-grown-diamond-earrings-in-14k-yellow-gold-2-5-ctw-sjpse210257", "oval-lab-grown-diamond-ring-in-14k-yellow-gold-2-9-ctw", "lab-grown-diamond-necklace-in-14k-yellow-gold-4-57-ctw", "oval-lab-grown-diamond-bracelet-in-14k-yellow-gold-1-5-ctw"];
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 /* Home · the one-of-ones, "Four in her gaze" (approved 2026-12-19): the new photo sits on the left and melts into the page with no frame; she looks
