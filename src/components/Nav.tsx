@@ -53,7 +53,7 @@ export default function Nav() {
   useEffect(() => { const f = () => setAtTop(window.scrollY < 6); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, [pathname]);
   // 2026-12-24 night, phones: on the home page the bar stays see-through with white lettering for as long as the opening photo is behind it (class "onopen").
   const [onOpen, setOnOpen] = useState(true);
-  useEffect(() => { const f = () => setOnOpen(window.scrollY < window.innerHeight - 70); f(); window.addEventListener("scroll", f, { passive: true }); window.addEventListener("resize", f); return () => { window.removeEventListener("scroll", f); window.removeEventListener("resize", f); }; }, [pathname]);
+  useEffect(() => { const f = () => setOnOpen(window.scrollY < window.innerHeight - 270) /* ends before the words low on the photo pass under the bar, so the logo never sits on them */; f(); window.addEventListener("scroll", f, { passive: true }); window.addEventListener("resize", f); return () => { window.removeEventListener("scroll", f); window.removeEventListener("resize", f); }; }, [pathname]);
   return (
     <>
       {/* Carat Reign top bar (approved 2026-12-19): logo on the left, categories in the middle, "All categories" opens the menu.
