@@ -4603,3 +4603,10 @@ body:has(.rsz) .mia-launch{display:none}
 @media(max-width:767px){
   .home-page:has(.hc-open-ps.film) .oo1-ph .oo1-her .oo1-cap{display:flex;left:0;right:0;top:0;bottom:0;padding:0 16px 18px;text-decoration:none}
 }
+
+/* 2026-12-25, phones (his request): her photo a touch more zoomed in, and the white of the sentence part melts into the grey behind her photo instead of
+   meeting it in a line. To undo, delete this block. */
+@media(max-width:767px){
+  .home-page:has(.hc-open-ps.film) .oo1-ph .oo1 .oo1-her img{transform:scale(1.05);transform-origin:50% 45%}
+  .home-page:has(.hc-open-ps.film) .abl{background:linear-gradient(to bottom,#fff 0%,#fff 45%,var(--home-bg,#F3F1F3) 100%)}
+}
