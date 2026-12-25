@@ -44,7 +44,7 @@ export default function ReelFloat({ items }: { items: Item[] }) {
   // clipped screen, where an observer with a margin proved unreliable)
   useEffect(() => {
     const el = ref.current; if (!el || near) return;
-    const check = () => { const r = el.getBoundingClientRect(), vh = window.innerHeight; if (r.top < vh * 4 && r.bottom > -vh * 4) setNear(true); };
+    const check = () => { if (!el.getClientRects().length) return; /* hidden (phones, 2026-12-25): no players, no films fetched */ const r = el.getBoundingClientRect(), vh = window.innerHeight; if (r.top < vh * 4 && r.bottom > -vh * 4) setNear(true); };
     check();
     window.addEventListener("scroll", check, { passive: true }); const t = setInterval(check, 1500);
     return () => { window.removeEventListener("scroll", check); clearInterval(t); };

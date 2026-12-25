@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
+import LazyVideo from "@/components/LazyVideo";
 import { getOneOfOneByHandles } from "@/lib/shopify";
 import { photoSrc } from "@/lib/img";
 
@@ -44,7 +45,7 @@ export default async function NewFancy() {
             <div className="oo1-row fc3-prods">
               {rows[k].map(i => (
                 <Link key={i.handle} href={`/products/${i.handle}`} className="oo1-p">
-                  <span className="oo1-im">{i.video && FILMED.includes(i.handle) ? <video src={i.video} poster={photoSrc(i.image!, 800, i.title)} muted loop playsInline autoPlay preload="metadata" aria-label={i.title} /> : <img src={photoSrc(i.image!, 800, i.title)} alt={i.title} loading="lazy" />}</span>
+                  <span className="oo1-im">{i.video && FILMED.includes(i.handle) ? <LazyVideo src={i.video} poster={photoSrc(i.image!, 800, i.title)} label={i.title} /> : <img src={photoSrc(i.image!, 800, i.title)} alt={i.title} loading="lazy" />}</span>
                   <b>{i.title}</b>
                   <span className="oo1-m"><span>{usd(i.price)}</span>{i.compare && i.compare > i.price ? <s>{usd(i.compare)}</s> : null}</span>
                 </Link>

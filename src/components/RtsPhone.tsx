@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LazyVideo from "@/components/LazyVideo";
 import { getOneOfOneByHandles } from "@/lib/shopify";
 
 /* Home, phones only · Ready to ship (2026-12-25, his choice "3 · Full picture, words inside" on /lab/rts-phone.html): no sliding strip of films; the film
@@ -13,7 +14,7 @@ export default async function RtsPhone() {
   return (
     <section className="rtsp" aria-label="Ready to ship">
       <Link href="/ready-to-ship" className="rtsp-f">
-        <video src={p.video} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
+        <LazyVideo src={p.video} />
         <span className="rtsp-in"><b>In stock and ready to ship.</b></span>
       </Link>
       {/* he asked for the link under the film, on the page ground, not on the film */}
