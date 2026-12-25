@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · how the product rows slide · try on your phone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C1A1B;--page:#F3F1F3;--mono:"DM Mono",ui-monospace,monospace;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0 auto;max-width:480px;background:var(--page);color:var(--ink);font-family:var(--sans);padding-bottom:120px}
+header{padding:26px 16px 4px}header h1{font-weight:400;font-size:26px;line-height:1.1;margin:8px 0}header p,.note{margin:0;color:#5d5a5b;line-height:1.45;font-size:15px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.blk{padding:34px 0 0}.hd{display:flex;justify-content:space-between;align-items:center;padding:0 16px 4px}.hd b{font-weight:400;font-size:21px}.note{padding:0 16px 14px}
+.pick{font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;border:1px solid rgba(28,26,27,.22);background:#fff;color:var(--ink);padding:10px 15px;border-radius:999px}.pick.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:flex;gap:12px;padding:0 16px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.row::-webkit-scrollbar{display:none}
+.row>*{flex:0 0 60.5%}
+.p{display:flex;flex-direction:column;gap:6px;min-width:0;-webkit-tap-highlight-color:transparent}.im{display:block;background:#fff;border-radius:10px;overflow:hidden;aspect-ratio:4/5}.im img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.p b{font-weight:400;font-size:15px;line-height:1.3;letter-spacing:-.01em;margin-top:4px}.p .m{font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;display:flex;gap:10px}.p .m s{opacity:.5}
+/* A: one card at a time */ .a{scroll-snap-type:x mandatory;scroll-padding-left:16px;overscroll-behavior-x:contain}.a>*{scroll-snap-align:start;scroll-snap-stop:always}
+/* B: free */ .b{overscroll-behavior-x:contain}
+/* C: page first */ .c{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.c .tr{display:flex;gap:12px;will-change:transform}.c .tr>*{flex:0 0 60.5%}.c{display:block}
+.sum{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid rgba(28,26,27,.12);padding:10px 16px;display:flex;gap:12px;align-items:center}
+.sum pre{margin:0;font-family:var(--mono);font-size:11px;white-space:pre-wrap;flex:1}.sum button{font-family:var(--mono);font-size:11px;letter-spacing:.095em;text-transform:uppercase;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:12px 16px}
+</style></head><body>
+<header><span class="mono">Carat Reign · try it on your phone</span><h1>How the product rows slide</h1>
+<p>Three rows, the same four products, each sliding in a different way. Slide each one sideways, and also scroll down the page with your thumb starting on a row. Then choose.</p></header>
+<div id="blocks"></div>
+<div class="sum"><pre id="out"></pre><button id="copy">Copy</button></div>
+<script>
+const S="https://cdn.shopify.com/s/files/1/0841/2905/4957/files/";
+const P=[["Marquise Lab Grown Diamond Earrings in 14K Yellow Gold, 1.76 ctw","SJE34108MQ-Y-1.jpg","$1,770","$3,540"],["Lab Grown Diamond Bracelet in 14K Yellow Gold, 2.7 ctw","SJBR20793-Y-1.jpg?v=1793381077","$2,670","$5,340"],["Lab Grown Diamond Necklace in 14K Yellow Gold, 6.38 ctw","SJN08737-Y-1.jpg?v=1793376247","$5,070","$10,140"],["Lab Grown Diamond Necklace in 14K Yellow Gold, 4.4 ctw","SJN08732-Y-1.jpg?v=1793375987","$4,230","$8,460"]];
+const cards=P.map(p=>`<a class="p"><span class="im"><img src="${S}${p[1]}${p[1].includes("?")?"&":"?"}width=800" alt="" loading="lazy" draggable="false"></span><b>${p[0]}</b><span class="m"><span>${p[2]}</span><s>${p[3]}</s></span></a>`).join("");
+const names={A:"One card at a time",B:"Free slide",C:"The page comes first"};
+const about={A:"Every flick moves exactly one product and it stops squarely at the edge. Nothing lands half-way.",B:"The row glides freely as far as you push it and stops wherever it stops.",C:"Scrolling down always moves the page, even with your thumb on a product. The row moves only on a clear sideways drag, then settles on a product."};
+document.getElementById("blocks").innerHTML=["A","B","C"].map(k=>`<section class="blk"><div class="hd"><b>${k} · ${names[k]}</b><button class="pick" data-v="${k}">Choose</button></div><p class="note">${about[k]}</p>${k==="C"?`<div class="row c"><div class="tr">${cards}</div></div>`:`<div class="row ${k.toLowerCase()}">${cards}</div>`}</section>`).join("");
+// C: sideways only on a clear sideways drag; settles on a card
+(()=>{const box=document.querySelector(".c"),tr=box.querySelector(".tr");let x=0,d=null,v=0,raf=0;
+const max=()=>Math.max(0,tr.scrollWidth-box.clientWidth+32),set=n=>{x=Math.max(-max()-40,Math.min(40,n));tr.style.transform=`translate3d(${x}px,0,0)`};
+const stops=()=>[...tr.children].map(c=>-(c.offsetLeft-16)).map(s=>Math.max(-max(),Math.min(0,s)));
+const settle=()=>{const t=x+v*180,s=stops().reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a);tr.style.transition="transform .42s cubic-bezier(.2,.8,.2,1)";set(s);x=s;};
+box.addEventListener("pointerdown",e=>{d={x0:e.clientX,y0:e.clientY,s:x,on:false,lx:e.clientX,lt:e.timeStamp};v=0;tr.style.transition="none";});
+box.addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.x0,dy=e.clientY-d.y0;if(!d.on){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.4){d.on=true;box.setPointerCapture(e.pointerId);}else return;}
+const dt=e.timeStamp-d.lt;if(dt>0)v=(e.clientX-d.lx)/dt;d.lx=e.clientX;d.lt=e.timeStamp;set(d.s+dx);});
+const end=()=>{if(!d)return;const on=d.on;d=null;if(on)settle();};
+box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end);box.addEventListener("lostpointercapture",end);})();
+let ch="";const show=()=>document.getElementById("out").textContent="CARAT REIGN product rows: "+(ch?ch+" · "+names[ch]:"—");
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{ch=b.dataset.v;document.querySelectorAll(".pick").forEach(x=>{x.classList.toggle("on",x===b);x.textContent=x===b?"Chosen":"Choose";});show();});
+document.getElementById("copy").onclick=e=>{navigator.clipboard.writeText(document.getElementById("out").textContent).then(()=>{e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1400);});};
+show();
+</script></body></html>
