@@ -4709,3 +4709,10 @@ body:has(.rsz) .mia-launch{display:none}
   .mkfoot.f3 .f3-em-l{display:none}.mkfoot.f3 .f3-em-s{display:inline}
   .mkfoot.f3 .f3-base{padding:0 0 18px}
 }
+
+/* 2026-12-25, phones (his request): on the photo at the end of the site, his stacked CARAT / REIGN logo (the file he sent, white) sits small at the
+   bottom left in place of the name across the screen. To get the wide name back, delete this block. */
+@media(max-width:767px){
+  .mkfoot.f3 .f3-giant .f3-logo{display:none}
+  .mkfoot.f3 .f3-giant::after{content:"";display:block;width:104px;height:56px;background:url(/media/hercarats/logo-stacked-white.png) left bottom/contain no-repeat}
+}
