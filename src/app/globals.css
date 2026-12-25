@@ -4683,3 +4683,7 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page .oo1-row,.home-page .oo1-row.fc3-prods,.home-page .oo1-row.flc-prods{scroll-snap-type:none!important}
   .home-page .oo1-row .oo1-p{scroll-snap-align:none}
 }
+
+/* 2026-12-25 afternoon: the second cut of the red-top opening film (FILM in OpeningFilm.tsx): its own first frame sits behind it while it loads. */
+.hc-open.film-camp.film-red.film-red2{background-image:url(/media/hercarats/opening-red2-first.webp)}
+@media(max-width:767px){.hc-open.film-camp.film-red.film-red2{background-image:url(/media/hercarats/opening-red2-m-first.webp)}}
