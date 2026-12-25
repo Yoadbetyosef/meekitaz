@@ -4596,3 +4596,10 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page:has(.hc-open-ps.film) .oo1-ph .oo1 .oo1-col{display:none}
   body:has(.hc-open-ps) .crb.attop{color:#fff!important;mix-blend-mode:normal!important;text-shadow:none}
 }
+
+/* 2026-12-25, phones (his request): "One of One." and the underlined "Shop one of one" link on her photo on the home page, written exactly like the
+   words on the Fancy colors photos (it uses their .fc3-cap styles); the whole photo is the link. To undo, delete this block and the oo1-cap line in OneOfOne.tsx. */
+.oo1-cap{display:none}
+@media(max-width:767px){
+  .home-page:has(.hc-open-ps.film) .oo1-ph .oo1-her .oo1-cap{display:flex;left:0;right:0;top:0;bottom:0;padding:0 16px 18px;text-decoration:none}
+}

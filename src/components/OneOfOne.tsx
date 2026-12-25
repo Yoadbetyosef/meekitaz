@@ -18,7 +18,11 @@ export default async function OneOfOne() {
   const claimed = items.filter(i => i.claimed).length;
   return (
     <section className="oo1" aria-label="One of One">
-      <div className="oo1-her"><img src="/media/hercarats/one-of-one-gaze.webp" alt="" loading="lazy" /></div>
+      <div className="oo1-her"><img src="/media/hercarats/one-of-one-gaze.webp" alt="" loading="lazy" />
+        {/* 2026-12-25: on the phone home page her photo carries the same words as the Fancy colors photos (name and an underlined link), bottom left;
+            the whole photo is the link. Shown only there (globals.css, .oo1-cap). */}
+        <Link href="/one-of-one" className="oo1-cap fc3-cap"><b>One of One.</b><i>Shop one of one <span aria-hidden="true">&rarr;</span></i></Link>
+      </div>
       {/* 2026-12-19 evening: the words, the four pieces and the button are one column in reading order (label, heading, pieces, button),
           centred in the height of the section. Before, the pieces sat top right and the heading with the button sat alone bottom right. */}
       <div className="oo1-col">
