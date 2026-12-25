@@ -5,6 +5,9 @@ import { getOneOfOne, getOneOfOneByHandles } from "@/lib/shopify";
 const PICKS = ["one-of-one-sjr63597pe-y", "one-of-one-sjpse210110pepr", "one-of-one-sjn08248", "one-of-one-sjbr20793"];
 import { photoSrc } from "@/lib/img";
 
+// 2026-12-25: the four products in the sliding row under her photo on the phone home page ("2 · Tall row" on /lab/home-products.html). The earrings he
+// sent are first; the other three were put there as examples until he names his own. Change the handles here to change the row.
+const ROW = ["lab-grown-diamond-earrings-in-14k-yellow-gold-2-5-ctw-sjpse210257", "pink-moval-lab-grown-diamond-ring-in-14k-rose-white-gold-5-08-ctw", "lab-grown-diamond-pendant-necklace-in-14k-white-gold-1-59-ctw", "yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw"];
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 /* Home · the one-of-ones, "Four in her gaze" (approved 2026-12-19): the new photo sits on the left and melts into the page with no frame; she looks
@@ -16,6 +19,7 @@ export default async function OneOfOne() {
   const picks = await getOneOfOneByHandles(PICKS).catch(() => []);
   const items = picks.length >= 4 ? picks : [...picks, ...(await getOneOfOne(8).catch(() => [])).filter(x => !picks.some(p => p.handle === x.handle))].slice(0, 4);
   const claimed = items.filter(i => i.claimed).length;
+  const row = await getOneOfOneByHandles(ROW).catch(() => []);
   return (
     <section className="oo1" aria-label="One of One">
       <div className="oo1-her"><img src="/media/hercarats/one-of-one-gaze.webp" alt="" loading="lazy" />
@@ -23,6 +27,17 @@ export default async function OneOfOne() {
             the whole photo is the link. Shown only there (globals.css, .oo1-cap). */}
         <Link href="/one-of-one" className="oo1-cap fc3-cap"><b>One of One.</b><i>Shop one of one <span aria-hidden="true">&rarr;</span></i></Link>
       </div>
+      {row.length > 0 && (
+        <div className="oo1-row">
+          {row.filter(i => i.image).map(i => (
+            <Link key={i.handle} href={`/products/${i.handle}`} className="oo1-p">
+              <span className="oo1-im"><img src={photoSrc(i.image!, 800, i.title)} alt={i.title} loading="lazy" /></span>
+              <b>{i.title}</b>
+              <span className="oo1-m"><span>{usd(i.price)}</span>{i.compare && i.compare > i.price ? <s>{usd(i.compare)}</s> : null}</span>
+            </Link>
+          ))}
+        </div>
+      )}
       {/* 2026-12-19 evening: the words, the four pieces and the button are one column in reading order (label, heading, pieces, button),
           centred in the height of the section. Before, the pieces sat top right and the heading with the button sat alone bottom right. */}
       <div className="oo1-col">

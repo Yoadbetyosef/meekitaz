@@ -4610,3 +4610,16 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page:has(.hc-open-ps.film) .oo1-ph .oo1 .oo1-her img{transform:scale(1.05);transform-origin:50% 45%}
   .home-page:has(.hc-open-ps.film) .abl{background:linear-gradient(to bottom,#fff 0%,#fff 45%,var(--home-bg,#F3F1F3) 100%)}
 }
+
+/* 2026-12-25, phones (he chose "2 · Tall row" on /lab/home-products.html): four products in a row you slide, right under her photo on the home page,
+   tall photos, one and a half in view. The products are named in ROW in OneOfOne.tsx. To undo, delete this block and the oo1-row part of OneOfOne.tsx. */
+.oo1-row{display:none}
+@media(max-width:767px){
+  .home-page:has(.hc-open-ps.film) .oo1-ph .oo1-row{display:flex;gap:12px;overflow-x:auto;padding:16px 16px 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:16px}
+  .home-page:has(.hc-open-ps.film) .oo1-ph .oo1-row::-webkit-scrollbar{display:none}
+  .oo1-row .oo1-p{flex:0 0 60.5vw;scroll-snap-align:start}
+  .oo1-row .oo1-im{aspect-ratio:4/5}
+  .oo1-row .oo1-p b{font-size:15px;margin-top:4px;-webkit-line-clamp:3}
+  .oo1-row .oo1-m{justify-content:flex-start;gap:10px}
+  .oo1-row .oo1-m s{opacity:.5}
+}
