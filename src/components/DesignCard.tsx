@@ -71,6 +71,9 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   const [rowOn, setRowOn] = useState(false); const row = useRef<HTMLSpanElement>(null);
   useEffect(() => { if (PHONE_ROW && strip && window.matchMedia("(hover:none) and (max-width:767px)").matches) setRowOn(true); }, [strip]);
   const grow = !/engagement ring/i.test(p.title);
+  // phones, "View by 1" (2026-12-25): one piece across shows every photo of the piece; its card wakes (asks for its photos) when it comes near the screen
+  const [one, setOne] = useState(false); const box = useRef<HTMLDivElement>(null);
+  useEffect(() => { const r = () => setOne(document.documentElement.dataset.pv === "1" && window.matchMedia("(max-width:767px)").matches); r(); window.addEventListener("cr-pv", r); return () => window.removeEventListener("cr-pv", r); }, []);
   const swipeStart = (e: React.TouchEvent) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, t: Date.now() }; };
   const swipeEnd = (e: React.TouchEvent) => {
     const s = touch.current; touch.current = null; if (!s || !model) return;
@@ -87,9 +90,10 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   useEffect(() => { const el = row.current; if (!rowOn || !el) return; el.scrollLeft = 0;
     if (grow) el.querySelectorAll<HTMLImageElement>("img.pc3-im:not(.w)").forEach(im => { if (im.complete && im.naturalWidth && !im.classList.contains("fit")) fitPiece(im); });
   }, [rowOn, cur.handle, fam, grow]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const el = box.current; if (!one || !strip || awake || !el) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); wake(); } }, { rootMargin: "300px 0px" }); io.observe(el); return () => io.disconnect(); }, [one, awake]); // eslint-disable-line react-hooks/exhaustive-deps
   const norm = (u: string) => u.split("?")[0].replace(/-clean(?=\.)/, "");
   const first = cur.image ? [cur.image.url] : [];
-  const ringPics = fv ? [...first, ...fv.images.filter(u => (!first[0] || norm(u) !== norm(first[0])) && (!model || norm(u) !== norm(model)))].slice(0, 3) : first;
+  const ringPics = fv ? [...first, ...fv.images.filter(u => (!first[0] || norm(u) !== norm(first[0])) && (!model || norm(u) !== norm(model)))].slice(0, one ? 8 : 3) : first;
   const pics = !strip ? [] : [...ringPics.map(u => ({ src: photoSrc(u, 700, cur.title), worn: false })), ...(model ? [{ src: model, worn: true }] : [])];
   const nSeg = pics.length; const at = Math.max(0, Math.min(seg, nSeg - 1));
   const slide = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -106,7 +110,7 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   const sub = !strip ? "" : shp && /engagement ring/i.test(cur.title) ? `${shp} cut${restT ? ` + ${restT}` : ""}` : cur.metal || "";
   return (
     <Link href={`/products/${cur.handle}${p.qs || ""}`} className={`pcard${strip ? " pc2 pc3" : ""}`} onMouseEnter={wake} onMouseLeave={rest}>
-      <div className={strip ? "pcard-img" : `pcard-img${model ? " has-model" : ""}${onModel || (!cur.image && model) ? " on-model" : ""}${held ? " hold" : ""}`} onTouchStart={rowOn ? wake : model ? e => { wake(); swipeStart(e); } : undefined} onTouchEnd={!rowOn && model ? swipeEnd : undefined} onMouseMove={strip ? slide : undefined}>{strip && off > 0 && <span className="pc2-sale">{off}% off</span>}{strip && tag && <span className="pc2-tag">{tag}</span>}{strip && nSeg > 1 && <span className="pc2-bars" aria-hidden="true">{Array.from({ length: nSeg }, (_, k) => <i key={k} className={k === at ? "on" : ""} />)}</span>}{strip && shapes.length > 1 && (
+      <div ref={box} className={strip ? "pcard-img" : `pcard-img${model ? " has-model" : ""}${onModel || (!cur.image && model) ? " on-model" : ""}${held ? " hold" : ""}`} onTouchStart={rowOn ? wake : model ? e => { wake(); swipeStart(e); } : undefined} onTouchEnd={!rowOn && model ? swipeEnd : undefined} onMouseMove={strip ? slide : undefined}>{strip && off > 0 && <span className="pc2-sale">{off}% off</span>}{strip && tag && <span className="pc2-tag">{tag}</span>}{strip && nSeg > 1 && <span className="pc2-bars" aria-hidden="true">{Array.from({ length: nSeg }, (_, k) => <i key={k} className={k === at ? "on" : ""} />)}</span>}{strip && shapes.length > 1 && (
           <span className="pc3-dock" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
             {shapes.map(n => <button key={n} type="button" title={n} aria-label={n} aria-pressed={n === shp} className={n === shp ? "on" : ""} onMouseEnter={() => pick(n)} onClick={e => { e.preventDefault(); e.stopPropagation(); pick(n); }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`/_next/image?url=${encodeURIComponent(STONES[n].src)}&w=96&q=75`} alt="" style={{ "--s": STONES[n].s } as React.CSSProperties} /></button>)}
           </span>

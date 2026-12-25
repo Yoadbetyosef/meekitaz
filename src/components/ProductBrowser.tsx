@@ -2,6 +2,7 @@
 import GridReelTile from "./GridReelTile";
 import { fillPage } from "@/lib/designs";
 import DesignCard from "./DesignCard";
+import ViewBy from "./ViewBy";
 import GridMood, { type Reveal } from "./GridMood";
 import Link from "next/link";
 import { Fragment, useState } from "react";
@@ -37,6 +38,7 @@ export default function ProductBrowser({ handle, style = "", type = "", initial,
       <div className="wrap">
         <div className="dres">
           <h2>{[style, type].filter(Boolean).join(" \u00b7 ") || "The collection"}</h2>
+          <ViewBy />
           <label className="dsort">Sort
             <select value={sort} onChange={e => { setSort(e.target.value); load(true, e.target.value); }}>
               <option value="best">Best selling</option><option value="new">Newest</option>

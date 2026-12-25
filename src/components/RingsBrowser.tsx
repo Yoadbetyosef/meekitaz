@@ -1,6 +1,7 @@
 "use client";
 import { fillPage } from "@/lib/designs";
 import DesignCard from "./DesignCard";
+import ViewBy from "./ViewBy";
 import GridMood from "./GridMood";
 import Link from "next/link";
 import RtsVideoTile from "./RtsVideoTile";
@@ -152,6 +153,7 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
 
         <div className="dres">
           <h2>The collection</h2>
+          <ViewBy />
           <label className="dsort">Sort
             <select value={sort} onChange={e => set({ sort: e.target.value === "best" ? null : e.target.value })}>
               <option value="best">Best selling</option><option value="new">Newest</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option>

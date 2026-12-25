@@ -4733,3 +4733,43 @@ body:has(.rsz) .mia-launch{display:none}
   .crb-logo,body:has(.hc-open-ps) .crb.attop .crb-logo{width:163px;height:18px;-webkit-mask-image:url(/media/hercarats/logo-line-white.png);mask-image:url(/media/hercarats/logo-line-white.png);-webkit-mask-position:left center;mask-position:left center}
   .mkfoot.f3 .f3-giant::after{width:100%;height:auto;aspect-ratio:1435/159;background-image:url(/media/hercarats/logo-line-white.png)}
 }
+
+/* ===== 2026-12-25 lists on phones (chosen on /lab/list-phone.html: "1 · Like GRWN, two across", then his notes: the card as large as it can be,
+   corners only slightly rounded, "View by 1" shows every photo and the share button, the metal as a small bar of the gold like GRWN, not a circle).
+   Phones only. Delete this block to get the phone cards of 2026-12-24 back (ViewBy then shows nothing). ===== */
+.pvb{display:none}
+@media(max-width:767px){
+  .pvb{display:inline-flex;align-items:baseline;gap:12px;font-family:var(--f-title);font-size:16px;letter-spacing:-.01em;margin-right:auto}
+  .pvb i{font-style:normal;opacity:.55}
+  .pvb button{background:none;border:0;padding:6px 4px;margin:-6px -4px;font:inherit;color:inherit;opacity:.4;cursor:pointer}
+  .pvb button.on{opacity:1;text-decoration:underline;text-underline-offset:4px}
+  .dres:has(.pvb) h2{flex:0 0 100%}
+  /* the grid runs almost edge to edge, whatever the page's own side space is */
+  .catbody:not(.dm-page) .pgrid:has(.pcard.pc3){width:calc(100vw - 8px);margin-left:calc(50% - 50vw + 4px);gap:20px 4px}
+  .pcard.pc3{border-radius:3px}
+  .pcard.pc3 .pcard-img{border-radius:3px 3px 0 0!important;aspect-ratio:4/5}
+  .pgrid .op-tile,.pgrid .gmood{border-radius:3px}
+  /* on the photo: one plain heart, nothing else */
+  .pcard.pc2 .pc2-sale{display:none}
+  .pcard.pc2 .pc-wish .wsh{display:none}
+  .pcard.pc2 .pc-wish .wh,.pcard.pc2 .pc-wish .wsh{background:none;box-shadow:none}
+  .pcard.pc2 .pc-wish svg{width:20px;height:20px}
+  /* under the photo: the name in full (two lines), the metals, the price */
+  .pcard.pc3 .pcard-txt{padding:10px 8px 12px;gap:7px}
+  .pcard.pc2 .pcard-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip;font-size:15px;line-height:1.25}
+  .pcard.pc3 .pc3-sub{display:none}
+  /* the metal: a small bar of the gold */
+  .pcard.pc2 .pc-metals{gap:7px;margin:1px 0}
+  .pcard.pc2 .pc-metals i{position:relative;width:24px;height:12px;border-radius:2px;border:0;outline:0;background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 40%,#fff) 0%,var(--lc) 100%);box-shadow:inset 0 0 0 1px rgba(30,28,27,.14)}
+  .pcard.pc2 .pc-metals i::after{content:"";position:absolute;inset:-11px -3px;border:0;border-radius:0;background:none!important}
+  .pcard.pc2 .pc-metals i.on{box-shadow:inset 0 0 0 1px #1E1C1B,0 3px 0 -1.5px #1E1C1B}
+  .rfx-mt i{width:26px;height:13px;border-radius:2px;background:linear-gradient(135deg,color-mix(in srgb,var(--m) 40%,#fff) 0%,var(--m) 100%)}
+  .rfx-mt{padding-left:12px}
+  /* View by 1: one piece across, and the share button comes back under the heart */
+  html[data-pv="1"] .catbody:not(.dm-page) .pgrid:has(.pcard.pc3){grid-template-columns:1fr;gap:28px}
+  html[data-pv="1"] .pcard.pc2 .pc-wish .wsh{display:grid}
+  html[data-pv="1"] .pcard.pc2 .pc-wish svg{width:22px;height:22px}
+  html[data-pv="1"] .pcard.pc2 .pcard-txt b{font-size:19px}
+  html[data-pv="1"] .pcard.pc3 .pcard-txt{padding:12px 12px 14px}
+  html[data-pv="1"] .pcard.pc2 .pc-metals i{width:30px;height:14px}
+}
