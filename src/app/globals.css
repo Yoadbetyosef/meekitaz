@@ -4725,3 +4725,11 @@ body:has(.rsz) .mia-launch{display:none}
   .crb-logo-svg{display:none}
   .mkfoot.f3 .f3-giant::after{width:58vw;height:31.3vw}
 }
+
+/* 2026-12-25 late afternoon, a few minutes later, phones (his request: "in one line and a bit bigger"): his serif logo is written in one line,
+   CARAT REIGN (logo-line-white.png, made from the two lines of the file he sent, nothing redrawn): in the top bar a little larger than the earlier
+   line logo, and across the full width on the photo at the end of the site. To go back to the stacked version, delete this block. */
+@media(max-width:767px){
+  .crb-logo,body:has(.hc-open-ps) .crb.attop .crb-logo{width:163px;height:18px;-webkit-mask-image:url(/media/hercarats/logo-line-white.png);mask-image:url(/media/hercarats/logo-line-white.png);-webkit-mask-position:left center;mask-position:left center}
+  .mkfoot.f3 .f3-giant::after{width:100%;height:auto;aspect-ratio:1435/159;background-image:url(/media/hercarats/logo-line-white.png)}
+}
