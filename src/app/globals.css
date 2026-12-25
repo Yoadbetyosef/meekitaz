@@ -4782,7 +4782,8 @@ body:has(.rsz) .mia-launch{display:none}
   .pcard.pc3::before{display:none}
   .pcard.pc3 .pcard-img{aspect-ratio:1/1;background:#fff!important;border-radius:3px!important;overflow:hidden}
   .pcard.pc3 .pcard-img .pc3-im:not(.fit):not(.w){transform:none}
-  .pcard.pc3 .pcard-img .pc3-im{mix-blend-mode:normal;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+  /* 2026-12-25 (5): the photos keep their see-through white (multiply), as before today: an enlarged piece reaches past its own place in the row, and with a solid white ground the next photo covered its edge (earrings looked cut on the right) */
+  .pcard.pc3 .pcard-img .pc3-im{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
   .pcard.pc3 .pcard-txt,html[data-pv="1"] .pcard.pc3 .pcard-txt{padding:9px 4px 0}
   .pcard.pc3 .pc2-bars{left:42%;right:42%;bottom:7px}
   .catbody:not(.dm-page) .pgrid:has(.pcard.pc3){gap:22px 4px}
