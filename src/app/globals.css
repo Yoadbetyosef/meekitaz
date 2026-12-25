@@ -4497,7 +4497,7 @@ body:has(.rsz) .mia-launch{display:none}
    title, pieces and button without her photo, because she is the opening. To go back: set PHONE_STILL to null and delete this block. */
 .hc-open-ps,.hc-open-cats,.hc-open-low{display:none}
 @media(max-width:767px){
-  .hc-open:has(.hc-open-ps){background:#D9D8DA none}/* her photo fills the whole first screen, plain: nothing blurred, nothing shaded */
+  .hc-open:has(.hc-open-ps:not(.film)){background:#D9D8DA none}/* her photo fills the whole first screen, plain: nothing blurred, nothing shaded */
   .hc-open:has(.hc-open-ps) video,.hc-open:has(.hc-open-ps) .hc-open-copy,.hc-open:has(.hc-open-ps) .hc-open-shade{display:none}
   .hc-open-ps{display:block;position:absolute;inset:0;overflow:hidden}
   /* her own photo only, on the whole screen; framed a little to the left so the pink stone on her right hand stays inside */
@@ -4564,4 +4564,11 @@ body:has(.rsz) .mia-launch{display:none}
 @media(max-width:767px){
   .home-page:has(.hc-open-ps) .oo1-ph .oo1,.home-page:has(.hc-open-ps) .fc3 .fc3-head{display:none}
   .home-page:has(.hc-open-ps) .fc3{padding-top:0}
+}
+
+/* 2026-12-25 morning, phones: our film is the main picture again in place of her photo (PHONE_FILM in OpeningFilm.tsx); the logo, Menu, sentence and mono
+   categories stay exactly as they were on her photo. To undo, set PHONE_FILM to false; this block then does nothing. */
+@media(max-width:767px){
+  .hc-open:has(.hc-open-ps.film) video{display:block}
+  .hc-open-ps.film{display:none}
 }

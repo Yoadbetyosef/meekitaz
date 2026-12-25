@@ -25,6 +25,9 @@ const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaig
 // and /lab/blonde-opening.html). The words and the button are off the opening on phones. Computers still open with the film and the words.
 // To go back to the film on phones: set PHONE_STILL to null (the phone styles are the block dated 2026-12-24 at the end of globals.css).
 const PHONE_STILL: string | null = "/media/hercarats/one-of-one-gaze.webp";
+// 2026-12-25 morning: he asked for our film back as the main picture on phones, with everything else left as it is (logo, Menu, the sentence and the
+// mono categories on it). PHONE_FILM = true plays the film in place of her photo; set it to false to show her photo again.
+const PHONE_FILM = true;
 const PHONE_CARDS = false;
 // 2026-12-24 late night: her photo is 3:4 and a phone screen is far taller, so the same photo was extended DOWNWARD only (Higgsfield outpaint) to fill the whole
 // screen. The original photo is drawn on top, untouched, at the size and place he chose ("3" on /lab/opening-mono.html); only the strip under it comes from PHONE_STILL_EXT.
@@ -42,7 +45,7 @@ export default function OpeningFilm() {
     const el = v.current; if (!el) return;
     el.muted = true; // React drops the attribute; without it phones refuse to autoplay
     const phone = window.matchMedia("(max-width:767px)").matches;
-    if (phone && PHONE_STILL) return; // phones open with her photo: the film is not asked for at all
+    if (phone && PHONE_STILL && !PHONE_FILM) return; // phones open with her photo: the film is not asked for at all
     const want = phone ? FILM.m : FILM.d;
     if (el.currentSrc && !el.currentSrc.endsWith(want)) { el.src = want; el.load(); } // a browser that ignores media= on <source>
     const go = () => { if (el.paused) el.play().catch(() => {}); };
@@ -70,12 +73,12 @@ export default function OpeningFilm() {
           <img className="hc-open-still" src={STILLS[STILL].d} alt={STILLS[STILL].alt} fetchPriority="high" />
         </picture>
       ) : (
-        <video ref={v} muted loop playsInline autoPlay={!PHONE_STILL} preload={PHONE_STILL ? "none" : "auto"}>{/* with PHONE_STILL the film is started by the effect, on computers only */}
+        <video ref={v} muted loop playsInline autoPlay={!PHONE_STILL || PHONE_FILM} preload={PHONE_STILL && !PHONE_FILM ? "none" : "auto"}>{/* with PHONE_STILL the film is started by the effect, on computers only */}
           <source src={FILM.m} media="(max-width:767px)" type="video/mp4" />
           <source src={FILM.d} type="video/mp4" />
         </video>
       )}
-      {PHONE_STILL && <div className="hc-open-ps" aria-hidden="true"><img className="fg" src={PHONE_STILL} alt="" fetchPriority="high" /></div>}
+      {PHONE_STILL && <div className={"hc-open-ps" + (PHONE_FILM ? " film" : "")} aria-hidden="true">{!PHONE_FILM && <img className="fg" src={PHONE_STILL} alt="" fetchPriority="high" />}</div>}
       <div className="hc-open-shade" aria-hidden="true" />
       <div className="hc-open-copy">
         <p className="hc-open-eb"><span>holiday sale</span></p>
