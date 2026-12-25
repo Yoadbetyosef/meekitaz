@@ -4510,8 +4510,7 @@ body:has(.rsz) .mia-launch{display:none}
   .hc-open-cats a span{flex:1}
   .hc-open-cats a i{font-style:normal;font-family:var(--f-title);font-size:18px;opacity:.9}
   .hc-open-cats a img{width:44px;height:44px;border-radius:50%;object-fit:cover}
-  .hc-open-ps::after{content:"";position:absolute;inset:0 0 auto 0;height:20%;background:linear-gradient(rgba(20,14,12,.3),transparent);pointer-events:none}
-  body:has(.hc-open-ps) .crb.clear{mix-blend-mode:normal;color:#fff}
+  body:has(.hc-open.film-laugh):has(.hc-open-ps) .crb.clear{mix-blend-mode:normal;color:#1E1C1B}/* her photo is light at the top: the bar is plain ink on it */
   .home-page:has(.hc-open-ps) .sh3{display:none}
   .home-page:has(.hc-open-ps) .oo1-ph .oo1-her{display:none}
 }
