@@ -94,7 +94,13 @@ export default function OpeningFilm() {
       {PHONE_STILL && PHONE_CARDS && <nav className="hc-open-cats" aria-label="Shop by category">
         {PHONE_CATS.map(([label, href, pic]) => <Link key={href} href={href}><span>{label}</span><i aria-hidden="true">&rsaquo;</i>{pic && <img src={`/media/cats/${pic}.webp`} alt="" loading="lazy" />}</Link>)}
       </nav>}
-      {PHONE_STILL && <div className="hc-open-low">
+      {/* 2026-12-25: on the film (PHONE_FILM) he chose "5" on /lab/film-cta.html: the sentence centred with one white button under it. The mono category row
+          below is kept for her photo; to bring it back on the film too, remove the PHONE_FILM test here. */}
+      {PHONE_STILL && PHONE_FILM && <div className="hc-open-low film">
+        <p>{PHONE_LINE}</p>
+        <Link className="hc-pill fill" href="/engagement-rings">Shop engagement rings <span aria-hidden="true">→</span></Link>
+      </div>}
+      {PHONE_STILL && !PHONE_FILM && <div className="hc-open-low">
         <p>{PHONE_LINE}</p>
         <nav aria-label="Shop by category">{PHONE_CATS.map(([label, href]) => <Link key={href} href={href}><span>{label}</span><svg viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5l5.5 5.5-5.5 5.5" /></svg></Link>)}</nav>
       </div>}
