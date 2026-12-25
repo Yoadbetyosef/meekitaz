@@ -4639,3 +4639,9 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page:has(.hc-open-ps.film) .fc3 .fc3-prods{display:flex;gap:12px;overflow-x:auto;margin:-6px -16px 0;padding:0 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:16px;min-width:0}
   .home-page:has(.hc-open-ps.film) .fc3 .fc3-prods::-webkit-scrollbar{display:none}
 }
+
+/* 2026-12-25, phones (his request): on the home page the pink photo ("Pink, obviously.") is taken off, and the green photo gets its own row of four
+   gemstone products under it (GEMS in NewFancy.tsx; the row uses the .fc3-prods styles above). To bring the pink photo back, delete this block. */
+@media(max-width:767px){
+  .home-page:has(.hc-open-ps.film) .fc3 .fc3-k2{display:none}
+}

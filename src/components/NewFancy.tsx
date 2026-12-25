@@ -7,6 +7,9 @@ import { photoSrc } from "@/lib/img";
 // 2026-12-25: phones, home page: the same sliding row of four products as under her One of One photo, here under the first Fancy colors photo.
 // He did not name the four; these fancy-colour rings were chosen for him to start with. Change the handles here to change the row.
 const ROW = ["yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw", "pink-moval-lab-grown-diamond-ring-in-14k-rose-white-gold-5-08-ctw", "yellow-pear-toi-et-moi-lab-grown-diamond-ring-in-14k-yellow-white-gold-1-86-ctw", "pink-emerald-lab-grown-diamond-ring-in-14k-rose-white-gold-8-15-ctw"];
+// 2026-12-25, later: the same row under the green photo, with gemstone pieces (emerald; chosen for him to start with), and on the phone home page the
+// pink photo is hidden (globals.css, .fc3-k2). Change the handles here to change the row.
+const GEMS = ["marquise-emerald-open-band-ring-in-yellow-gold-with-tension-setting", "heart-cut-emerald-stud-earrings-in-platinum-with-basket-setting", "three-stone-round-emerald-leaf-bypass-ring-in-yellow-gold-with-bezel-setting", "marquise-emerald-floral-cluster-bypass-ring-in-yellow-gold-with-prong-setting"];
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 /* Home · Fancy colors, "Three portraits" (approved 2026-12-19): the three colours side by side on the page ground, all seen at once, nothing pinned
@@ -22,21 +25,22 @@ const CARDS: { href: string; img: string; alt: string; name: string; go: string;
 ];
 
 export default async function NewFancy() {
-  const row = (await getOneOfOneByHandles(ROW).catch(() => [])).filter(i => i.image);
+  const [row0, row1] = await Promise.all([ROW, GEMS].map(h => getOneOfOneByHandles(h).then(r => r.filter(i => i.image)).catch(() => [])));
+  const rows = [row0, row1];
   return (
     <section className="fc3" id="new" aria-label="New: Fancy colors">
       <div className="fc3-head"><small>New &middot; Fancy colors</small><h2>Yellow, green, pink.</h2></div>
       <div className="fc3-row">
         {CARDS.map((c, k) => (
           <Fragment key={c.href}>
-          <Link href={c.href} className="fc3-card">
+          <Link href={c.href} className={`fc3-card fc3-k${k}`}>
             <span className="fc3-ph"><Image src={c.img} alt={c.alt} fill sizes="(max-width:767px) 92vw, 33vw" quality={78} style={c.pos ? { objectPosition: c.pos } : undefined} /></span>
             {/* name and button sit on the photo in white ("On the photo, white", approved 2026-12-19); the first version had them under the photo */}
             <span className="fc3-cap"><b>{c.name}</b><i>{c.go} <span aria-hidden="true">&rarr;</span></i></span>
           </Link>
-          {k === 0 && row.length > 0 && (
+          {rows[k] && rows[k].length > 0 && (
             <div className="oo1-row fc3-prods">
-              {row.map(i => (
+              {rows[k].map(i => (
                 <Link key={i.handle} href={`/products/${i.handle}`} className="oo1-p">
                   <span className="oo1-im"><img src={photoSrc(i.image!, 800, i.title)} alt={i.title} loading="lazy" /></span>
                   <b>{i.title}</b>
