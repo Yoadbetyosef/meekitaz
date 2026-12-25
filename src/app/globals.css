@@ -4676,3 +4676,10 @@ body:has(.rsz) .mia-launch{display:none}
   .rtsp-go{display:table;margin:22px auto 0;padding-bottom:3px;border-bottom:1px solid rgba(30,28,27,.7);color:#1E1C1B;text-decoration:none;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase}
   .home-page:has(.hc-open-ps.film):has(.rtsp) .br-pin{display:none}
 }
+
+/* 2026-12-25, phones (he tried three ways on /lab/row-feel.html and chose "B · Free slide"): the product rows on the home page glide freely and stop
+   wherever they stop; nothing pulls them onto a product. To get the pull back, delete this block. */
+@media(max-width:767px){
+  .home-page .oo1-row,.home-page .oo1-row.fc3-prods,.home-page .oo1-row.flc-prods{scroll-snap-type:none!important}
+  .home-page .oo1-row .oo1-p{scroll-snap-align:none}
+}
