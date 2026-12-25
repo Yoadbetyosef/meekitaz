@@ -61,7 +61,7 @@ export default function Nav() {
           {BAR_LINKS.map(l => { const on = pathname === l.href || pathname.startsWith(l.href + "/"); return <Link key={l.href} href={l.href} className={`crb-link${on ? " on" : ""}${mega === l.href ? " hov" : ""}`} aria-current={on ? "page" : undefined} onMouseEnter={() => megaOpen(l.href)} onMouseLeave={megaLater} onClick={() => setMega("")}>{l.label}</Link>; })}
           <button className="crb-all" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Menu"} onClick={() => setOpen(o => !o)}>
             {/* 2026-12-20 night, phones: three lines in place of the white Shop button ("1 · Hamburger right", /lab/mobile-menu.html) */}<span className="crb-burg" aria-hidden="true"><i /><i /><i /></span>
-            <span className="crb-all-d">{open ? "Close" : "All categories"}</span><span className="crb-all-m">{open ? "Close" : "Shop"}</span>
+            <span className="crb-all-d">{open ? "Close" : "All categories"}</span><span className="crb-all-m">{open ? "Close" : "Menu"}</span>{/* phones show this word in place of the three lines since 2026-12-24 (it said "Shop" before and was hidden) */}
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
           </button>
         </div>

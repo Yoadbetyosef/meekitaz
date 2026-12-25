@@ -4497,10 +4497,10 @@ body:has(.rsz) .mia-launch{display:none}
    title, pieces and button without her photo, because she is the opening. To go back: set PHONE_STILL to null and delete this block. */
 .hc-open-ps,.hc-open-cats{display:none}
 @media(max-width:767px){
-  .hc-open:has(.hc-open-ps){background:#D9D8DA none;height:168vw;max-height:100vh;max-height:100svh}/* the opening is as tall as her photo: nothing blurred, nothing shaded */
+  .hc-open:has(.hc-open-ps){background:#D9D8DA none}/* her photo fills the whole first screen, plain: nothing blurred, nothing shaded */
   .hc-open:has(.hc-open-ps) video,.hc-open:has(.hc-open-ps) .hc-open-copy,.hc-open:has(.hc-open-ps) .hc-open-shade,.hc-open-ps .bg{display:none}
   .hc-open-ps{display:block;position:absolute;inset:0;overflow:hidden}
-  .hc-open-ps .fg{position:absolute;display:block;max-width:none;top:0;left:50%;width:126%;height:auto;transform:translateX(-50%)}
+  .hc-open-ps .fg{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
   .hc-open-cats{display:flex;position:absolute;z-index:3;left:0;right:0;bottom:22px;gap:10px;padding:0 16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .hc-open-cats::-webkit-scrollbar{display:none}
   .hc-open-cats a{flex:0 0 min(68vw,280px);height:64px;border-radius:16px;display:flex;align-items:center;gap:10px;padding:0 10px 0 18px;scroll-snap-align:start;color:#fff;text-decoration:none;font-family:var(--f-body);font-size:11px;text-transform:uppercase;letter-spacing:.095em;white-space:nowrap;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.42)}
@@ -4510,4 +4510,19 @@ body:has(.rsz) .mia-launch{display:none}
   body:has(.hc-open.film-laugh):has(.hc-open-ps) .crb.clear{mix-blend-mode:normal;color:#fff}/* white top bar on her photo, as he asked */
   .home-page:has(.hc-open-ps) .sh3{display:none}
   .home-page:has(.hc-open-ps) .oo1-ph .oo1-her{display:none}
+}
+
+/* 2026-12-24 night, later, phones only: the top bar is built like GRWN's: his stacked CARAT REIGN logo on the left (the file he sent, drawn in the bar's
+   own colour), large on the home opening and small once the page scrolls or on other pages; on the right the word Menu, then heart, search and bag. The phone
+   sign is off the phone bar. To go back to the bar before this (line logo, phone, heart, search, bag, three lines), delete this block. */
+@media(max-width:767px){
+  .crb-logo{display:block;width:67px;height:36px;background:currentColor;-webkit-mask:url(/media/hercarats/logo-stacked-white.png) center/contain no-repeat;mask:url(/media/hercarats/logo-stacked-white.png) center/contain no-repeat;transition:width .3s,height .3s}
+  .crb-logo-svg{display:none}
+  body:has(.hc-open-ps) .crb.attop{align-items:flex-start;padding-top:16px}
+  body:has(.hc-open-ps) .crb.attop .crb-logo{width:46vw;height:24.8vw}
+  .crb-tel{display:none}
+  .crb-mid{order:2;margin-left:0;margin-right:16px}.crb-r{order:3}
+  .crb .crb-all,body:has(.hc-open.film-laugh) .crb.clear .crb-all{width:auto;height:26px}
+  .crb-all .crb-burg{display:none}
+  .crb-all .crb-all-m{display:inline;font:400 17px/1 var(--f-title);letter-spacing:0;text-transform:none}
 }

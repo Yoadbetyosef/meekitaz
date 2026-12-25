@@ -25,6 +25,7 @@ const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaig
 // and /lab/blonde-opening.html). The words and the button are off the opening on phones. Computers still open with the film and the words.
 // To go back to the film on phones: set PHONE_STILL to null (the phone styles are the block dated 2026-12-24 at the end of globals.css).
 const PHONE_STILL: string | null = "/media/hercarats/one-of-one-gaze.webp";
+const PHONE_CARDS = false;
 const PHONE_CATS = [["Engagement rings", "/engagement-rings", "engagement-rings"], ["Earrings", "/earrings", "earrings"], ["Necklaces", "/necklaces", "necklaces"], ["Bracelets", "/bracelets", "bracelets"], ["Bands", "/bands", "bands"], ["Fancy colors", "/fancy-colors", "fancy-colors"], ["One of One", "/one-of-one", "one-of-one"], ["Ready to ship", "/ready-to-ship", ""]];
 
 export default function OpeningFilm() {
@@ -82,7 +83,8 @@ export default function OpeningFilm() {
           <Link className="hc-pill line" href="/earrings">Shop earrings <span aria-hidden="true">→</span></Link> */}
         </div>
       </div>
-      {PHONE_STILL && <nav className="hc-open-cats" aria-label="Shop by category">
+      {/* 2026-12-24 night, later: he asked for her alone on the full screen, so the glass category cards are switched off (PHONE_CARDS); they are kept here to switch back on */}
+      {PHONE_STILL && PHONE_CARDS && <nav className="hc-open-cats" aria-label="Shop by category">
         {PHONE_CATS.map(([label, href, pic]) => <Link key={href} href={href}><span>{label}</span><i aria-hidden="true">&rsaquo;</i>{pic && <img src={`/media/cats/${pic}.webp`} alt="" loading="lazy" />}</Link>)}
       </nav>}
       <p className="hc-open-foot">Holiday sale · <b>50% off</b> · Limited time</p>
