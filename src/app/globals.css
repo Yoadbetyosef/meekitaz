@@ -4659,3 +4659,6 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page:has(.hc-open-ps.film) .flc .flc-prods{display:flex;gap:12px;overflow-x:auto;margin-top:28px;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:16px}
   .home-page:has(.hc-open-ps.film) .flc .flc-prods::-webkit-scrollbar{display:none}
 }
+
+/* 2026-12-25: a product in the sliding rows can show its turning film in place of the photo (FILMED in NewFancy.tsx). */
+.oo1-row .oo1-im video{width:100%;height:100%;object-fit:contain;display:block;background:#fff}

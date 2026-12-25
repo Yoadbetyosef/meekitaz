@@ -5,8 +5,10 @@ import { getOneOfOneByHandles } from "@/lib/shopify";
 import { photoSrc } from "@/lib/img";
 
 // 2026-12-25: phones, home page: the same sliding row of four products as under her One of One photo, here under the first Fancy colors photo.
-// He did not name the four; these fancy-colour rings were chosen for him to start with. Change the handles here to change the row.
-const ROW = ["yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw", "pink-moval-lab-grown-diamond-ring-in-14k-rose-white-gold-5-08-ctw", "yellow-pear-toi-et-moi-lab-grown-diamond-ring-in-14k-yellow-white-gold-1-86-ctw", "pink-emerald-lab-grown-diamond-ring-in-14k-rose-white-gold-8-15-ctw"];
+// The four are the ones he named later that day. Change the handles here to change the row.
+const ROW = ["pink-pear-lab-grown-diamond-ring-in-14k-rose-white-gold-3-58-ctw", "yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw", "pink-pear-lab-grown-diamond-pendant-necklace-in-14k-rose-gold-1-66-ctw", "yellow-oval-toi-et-moi-lab-grown-diamond-ring-in-14k-yellow-white-gold-2-46-ctw"];
+// pieces shown by their turning film in place of the photo (he asked for it on the yellow radiant ring)
+const FILMED = ["yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw"];
 // 2026-12-25, later: the same row under the green photo, with gemstone pieces (emerald; chosen for him to start with), and on the phone home page the
 // pink photo is hidden (globals.css, .fc3-k2). Change the handles here to change the row.
 const GEMS = ["marquise-emerald-open-band-ring-in-yellow-gold-with-tension-setting", "heart-cut-emerald-stud-earrings-in-platinum-with-basket-setting", "three-stone-round-emerald-leaf-bypass-ring-in-yellow-gold-with-bezel-setting", "marquise-emerald-floral-cluster-bypass-ring-in-yellow-gold-with-prong-setting"];
@@ -42,7 +44,7 @@ export default async function NewFancy() {
             <div className="oo1-row fc3-prods">
               {rows[k].map(i => (
                 <Link key={i.handle} href={`/products/${i.handle}`} className="oo1-p">
-                  <span className="oo1-im"><img src={photoSrc(i.image!, 800, i.title)} alt={i.title} loading="lazy" /></span>
+                  <span className="oo1-im">{i.video && FILMED.includes(i.handle) ? <video src={i.video} poster={photoSrc(i.image!, 800, i.title)} muted loop playsInline autoPlay preload="metadata" aria-label={i.title} /> : <img src={photoSrc(i.image!, 800, i.title)} alt={i.title} loading="lazy" />}</span>
                   <b>{i.title}</b>
                   <span className="oo1-m"><span>{usd(i.price)}</span>{i.compare && i.compare > i.price ? <s>{usd(i.compare)}</s> : null}</span>
                 </Link>

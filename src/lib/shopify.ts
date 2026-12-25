@@ -442,16 +442,16 @@ function ownMetal(url: string, tags: string[]): boolean {
   return !want || m[1].toUpperCase() === want;
 }
 /** The one-of-ones: products tagged "One of One". Sold ones (nothing left to sell) stay in the list, marked claimed. */
-export type OneOfOne = { handle: string; title: string; price: number; image?: string; claimed: boolean; isNew: boolean; sub?: string; compare?: number };
+export type OneOfOne = { handle: string; title: string; price: number; image?: string; claimed: boolean; isNew: boolean; sub?: string; compare?: number; video?: string };
 /** Hand-picked one-of-ones, in this order (the home-page block). Missing or sold-out handles are skipped by the caller's fallback. */
 export async function getOneOfOneByHandles(handles0: string[]): Promise<OneOfOne[]> {
   const handles = await currentHandles(handles0);
-  const q = `query{ ${handles.map((h, k) => `p${k}: product(handle:"${h}"){ handle title tags createdAt availableForSale priceRange{ minVariantPrice{ amount } } compareAtPriceRange{ minVariantPrice{ amount } } featuredImage{ url } }`).join(" ")} }`;
-  type N = { handle: string; title: string; tags: string[]; createdAt: string; availableForSale: boolean; priceRange: { minVariantPrice: { amount: string } }; compareAtPriceRange?: { minVariantPrice: { amount: string } } | null; featuredImage: { url: string } | null };
+  const q = `query{ ${handles.map((h, k) => `p${k}: product(handle:"${h}"){ handle title tags createdAt availableForSale priceRange{ minVariantPrice{ amount } } compareAtPriceRange{ minVariantPrice{ amount } } featuredImage{ url } film: metafield(namespace:"meekitaz", key:"video"){ value } }`).join(" ")} }`;
+  type N = { film?: { value: string } | null; handle: string; title: string; tags: string[]; createdAt: string; availableForSale: boolean; priceRange: { minVariantPrice: { amount: string } }; compareAtPriceRange?: { minVariantPrice: { amount: string } } | null; featuredImage: { url: string } | null };
   const d = await sf<Record<string, N | null>>(q, {});
   return handles.map((_, k) => d?.[`p${k}`]).filter((n): n is N => !!n).map(n => ({
     handle: n.handle, title: n.title.replace(/^(Yellow|White|Rose)( & White)? gold /i, ""), price: +n.priceRange.minVariantPrice.amount, image: n.featuredImage?.url,
-    claimed: !n.availableForSale, isNew: false, sub: ringMetalOf(n.title) || undefined, compare: +(n.compareAtPriceRange?.minVariantPrice.amount || 0) || undefined,
+    claimed: !n.availableForSale, isNew: false, sub: ringMetalOf(n.title) || undefined, compare: +(n.compareAtPriceRange?.minVariantPrice.amount || 0) || undefined, video: n.film?.value || undefined,
   }));
 }
 export async function getOneOfOne(first = 8): Promise<OneOfOne[]> {
