@@ -4526,3 +4526,11 @@ body:has(.rsz) .mia-launch{display:none}
   .crb-all .crb-burg{display:none}
   .crb-all .crb-all-m{display:inline;font:400 17px/1 var(--f-title);letter-spacing:0;text-transform:none}
 }
+/* 2026-12-24 night, later still, phones: the right side of the top bar drawn like GRWN's: the word Menu heavier, the signs bolder, the bag filled.
+   To undo, delete this block. */
+@media(max-width:767px){
+  .crb-all .crb-all-m{font-weight:500;font-size:18px}
+  .crb-ic svg{stroke-width:2}
+  .crb-ic[aria-label^="Open bag"] svg path:first-child{fill:currentColor}
+  .crb-r{gap:16px}.crb-mid{margin-right:18px}
+}
