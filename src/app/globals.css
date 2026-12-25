@@ -4548,3 +4548,12 @@ body:has(.rsz) .mia-launch{display:none}
 @media(max-width:767px){
   body:has(.hc-open-ps) .crb.onopen{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;color:#fff!important;mix-blend-mode:normal!important;text-shadow:none}
 }
+
+/* 2026-12-24 night, phones: the changing sentence after the opening is large ("3 · The whole screen" on /lab/big-line.html, then "on half to three quarters of a page"):
+   the sentence alone, about twice its old size, in the middle of a part about two thirds of the screen high; the small paragraph is not shown on phones.
+   Before: 27px, padding 56px 20px 60px (28px under it), with the paragraph. To go back, delete this block. */
+@media(max-width:767px){
+  .home-page .abl,.home-page .abl:has(+ .sh3.grow){min-height:66vh;min-height:66svh;display:flex;flex-direction:column;justify-content:center;padding:40px 16px}
+  .home-page .abl .abl-line{font-size:min(54px,13.8vw);line-height:1.08}
+  .home-page .abl .abl-para{display:none}
+}
