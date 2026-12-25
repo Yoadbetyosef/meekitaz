@@ -4542,3 +4542,9 @@ body:has(.rsz) .mia-launch{display:none}
   .crb-ic[aria-label^="Open bag"] svg path:first-child{fill:currentColor}
   .crb-r{gap:16px}.crb-mid{margin-right:18px}
 }
+
+/* 2026-12-24 night, phones: on the home page the top bar is see-through with WHITE lettering the whole time her opening photo is behind it, at the very top
+   and while scrolling over the photo; after the photo it is the usual light frosted bar with ink lettering. To undo, delete this block. */
+@media(max-width:767px){
+  body:has(.hc-open-ps) .crb.onopen{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;color:#fff!important;mix-blend-mode:normal!important;text-shadow:none}
+}

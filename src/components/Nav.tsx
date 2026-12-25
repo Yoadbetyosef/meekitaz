@@ -51,11 +51,14 @@ export default function Nav() {
   // 2026-12-20, phones: on every page the bar is see-through (no frost) until the first scroll, then it turns frosted.
   const [atTop, setAtTop] = useState(true);
   useEffect(() => { const f = () => setAtTop(window.scrollY < 6); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, [pathname]);
+  // 2026-12-24 night, phones: on the home page the bar stays see-through with white lettering for as long as the opening photo is behind it (class "onopen").
+  const [onOpen, setOnOpen] = useState(true);
+  useEffect(() => { const f = () => setOnOpen(window.scrollY < window.innerHeight - 70); f(); window.addEventListener("scroll", f, { passive: true }); window.addEventListener("resize", f); return () => { window.removeEventListener("scroll", f); window.removeEventListener("resize", f); }; }, [pathname]);
   return (
     <>
       {/* Carat Reign top bar (approved 2026-12-19): logo on the left, categories in the middle, "All categories" opens the menu.
           The pink glass pill that stood here before is kept whole in NavPill.old.tsx.txt (and its styles are still in globals.css). */}
-      <nav className={`crb${clear ? " clear" : ""}${open ? " open" : ""}${atTop && !open ? " attop" : ""}${mega ? " mega" : ""}`} aria-label="Main">
+      <nav className={`crb${clear ? " clear" : ""}${open ? " open" : ""}${atTop && !open ? " attop" : ""}${mega ? " mega" : ""}${pathname === "/" && onOpen && !open ? " onopen" : ""}`} aria-label="Main">
         <Link href="/" className="crb-logo" aria-label="Carat Reign, home"><Logo className="crb-logo-svg" /></Link>
         <div className="crb-mid">
           {BAR_LINKS.map(l => { const on = pathname === l.href || pathname.startsWith(l.href + "/"); return <Link key={l.href} href={l.href} className={`crb-link${on ? " on" : ""}${mega === l.href ? " hov" : ""}`} aria-current={on ? "page" : undefined} onMouseEnter={() => megaOpen(l.href)} onMouseLeave={megaLater} onClick={() => setMega("")}>{l.label}</Link>; })}
