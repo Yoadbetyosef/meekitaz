@@ -4557,3 +4557,11 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page .abl .abl-line{font-size:min(54px,13.8vw);line-height:1.08}
   .home-page .abl .abl-para{display:none}
 }
+
+/* 2026-12-25, phones: he asked to take off the One of One part and the "New · Fancy colors / Yellow, green, pink." heading on the home page, so the fancy yellow
+   photo comes straight after the large sentence, as it is. One of One is still reached from the menu and its own page. Computers are unchanged.
+   To bring them back on phones, delete this block. */
+@media(max-width:767px){
+  .home-page:has(.hc-open-ps) .oo1-ph .oo1,.home-page:has(.hc-open-ps) .fc3 .fc3-head{display:none}
+  .home-page:has(.hc-open-ps) .fc3{padding-top:0}
+}
