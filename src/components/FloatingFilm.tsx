@@ -9,7 +9,7 @@ import { photoSrc } from "@/lib/img";
 // 2026-12-25, phones, home page (his choice on /lab/floating-phone.html: the film and lettering of "2" with the sentence of "3", and "Explore Floating"
 // in mono in place of the black button): the film first, the sentence large and centred under it, the mono link, then a sliding row of four Floating
 // pieces. He did not name the four; these were chosen for him to start with. Change the handles here to change the row.
-const ROW = ["lab-grown-diamond-necklace-in-14k-yellow-gold-1-88-ctw", "lab-grown-diamond-bracelet-in-14k-yellow-gold-2-7-ctw", "lab-grown-diamond-necklace-in-14k-yellow-gold-4-4-ctw", "lab-grown-diamond-bracelet-in-14k-yellow-gold-2-ctw"];
+const ROW = ["marquise-lab-grown-diamond-earrings-in-14k-yellow-gold-1-76-ctw", "lab-grown-diamond-bracelet-in-14k-yellow-gold-2-7-ctw", "lab-grown-diamond-necklace-in-14k-yellow-gold-6-38-ctw", "lab-grown-diamond-earrings-in-14k-yellow-gold-2-53-ctw"]; // his picks, sent as four screenshots (2026-12-25 afternoon)
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 export default async function FloatingFilm() {
