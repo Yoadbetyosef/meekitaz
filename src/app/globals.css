@@ -4695,8 +4695,10 @@ body:has(.rsz) .mia-launch{display:none}
 .f3-em-s{display:none}
 @media(max-width:767px){
   .mkfoot.f3{min-height:0}
-  .mkfoot.f3 .mkfoot-in{padding:26px 16px 0;gap:22px}
-  .mkfoot.f3 .f3-giant{order:-1;margin-top:0}
+  /* later the same day he chose "2 · The name on the photo" on /lab/footer-photo.html: the ring close-up runs edge to edge at the top of the ending and
+     CARAT REIGN is written on it in white. Before: .mkfoot-in padding 26px 16px 0; .f3-giant{order:-1;margin-top:0} with the name in ink on the butter. */
+  .mkfoot.f3 .mkfoot-in{padding:0 16px 0;gap:22px}
+  .mkfoot.f3 .f3-giant{order:-1;margin:0 -16px;height:300px;display:flex;align-items:flex-end;padding:0 16px 18px;color:#fff;background:#d9d6d6 url(/media/hercarats/footer-ring.webp) 66% 50%/cover no-repeat}
   .mkfoot.f3 .f3-rw,.mkfoot.f3 .f3-sign label{display:none}
   .mkfoot.f3 .f3-up{gap:22px}
   .mkfoot.f3 .f3-l{gap:0;align-items:stretch}
