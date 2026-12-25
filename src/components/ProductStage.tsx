@@ -11,6 +11,11 @@ import { photoSrc, isCleaned } from "@/lib/img";
 
 export type StageRow = { id: string; label: string; value: string; body: React.ReactNode; sw?: string; ico?: string };
 type Pic = { url: string; alt: string };
+/* 2026-12-24 (chosen on /lab/film-cards.html: computer "3 · Photo, then film", phone "2 · Photo first, film second"): the film is the second
+   picture, right after the first photo, and plays by itself, silent, whenever it is in view. On phones the first photo carries a small "Film"
+   button that slides to it, and a row of marks under the photos follows the finger. Set FILM_SECOND to false to put the film back as the last
+   tile, playing only under the mouse or on a tap (how it was). */
+const FILM_SECOND = true;
 const HAND = /NS-\d+-\d+-\d+-1\.(jpe?g|png|webp)/i; // the supplier's own hand photo: shown as a photo, not as a cut-out piece
 
 export default function ProductStage({ crumb, title, sub, pics, worn, dark, video, boxPic, steps, price, off, note, weight, rows, extra, cta, appt, actions, trust, acc, onCta }: {
@@ -44,6 +49,22 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
   }, [onCta]);
 
   const shots = pics.slice(0, 8);
+  const vid = useRef<HTMLVideoElement>(null); const [at, setAt] = useState(0);
+  const nTiles = shots.length + (video ? 1 : 0) + (boxPic ? 1 : 0), filmAt = video ? (FILM_SECOND && shots.length ? 1 : shots.length) : -1;
+  // the film plays while it is in view and rests when it is not
+  useEffect(() => {
+    const v = vid.current; if (!FILM_SECOND || !v) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && e.intersectionRatio > 0.55) v.play().catch(() => {}); else v.pause(); }, { threshold: [0, 0.55, 1] });
+    io.observe(v); return () => io.disconnect();
+  }, [video]);
+  // phones: the marks under the photos follow the row
+  useEffect(() => {
+    const g = gal.current; if (!g) return;
+    const on = () => { const w = g.clientWidth; if (w && g.scrollWidth > w + 4) setAt(Math.round(g.scrollLeft / w)); };
+    g.addEventListener("scroll", on, { passive: true }); return () => g.removeEventListener("scroll", on);
+  }, []);
+  const toTile = (k: number) => { const g = gal.current; if (g) g.scrollTo({ left: k * g.clientWidth, behavior: "smooth" }); };
+  const filmTile = video ? <div key="film" className="pv2-g k pv2-film"><video ref={vid} src={`${video}#t=0.6`} muted loop playsInline preload="metadata" onMouseEnter={FILM_SECOND ? undefined : e => { e.currentTarget.play().catch(() => {}); }} onMouseLeave={FILM_SECOND ? undefined : e => e.currentTarget.pause()} onClick={e => { const v = e.currentTarget; if (v.paused) v.play().catch(() => {}); else v.pause(); }} /><small>Film</small></div> : null;
   return (
     <section className="pv2">
       <p className="pv2-crumb">{crumb.map((c, i) => <span key={i}>{i > 0 && <i>›</i>}{c.href ? <Link href={c.href}>{c.label}</Link> : <b>{c.label}</b>}</span>)}</p>
@@ -56,12 +77,14 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
               <div key={im.url} className={`pv2-g${photo ? " w" : dark ? " k" : ""}`}>
                 <Image src={src} alt={im.alt} fill priority={i < 4} sizes="(max-width:900px) 86vw, 34vw" quality={78} unoptimized={!photo && isCleaned(src)} />
                 {im.url === worn && <small>Worn</small>}
+                {FILM_SECOND && i === 0 && filmTile && <button type="button" className="pv2-chip" onClick={() => toTile(1)}>▶ Film</button>}
               </div>
             );
-          })}
-          {video && <div className="pv2-g k"><video src={`${video}#t=0.6`} muted loop playsInline preload="metadata" onMouseEnter={e => { e.currentTarget.play().catch(() => {}); }} onMouseLeave={e => e.currentTarget.pause()} onClick={e => { const v = e.currentTarget; if (v.paused) v.play().catch(() => {}); else v.pause(); }} /><small>Film</small></div>}
+          }).flatMap((tile, i) => FILM_SECOND && i === 0 && filmTile ? [tile, filmTile] : [tile])}
+          {(!FILM_SECOND || !shots.length) && filmTile}
           {boxPic && <div className="pv2-g box"><Image src={boxPic.src} alt={boxPic.alt} fill sizes="(max-width:900px) 86vw, 34vw" quality={78} /><small>How it arrives</small></div>}
         </div>
+        {FILM_SECOND && nTiles > 1 && <div className="pv2-dots" aria-hidden="true">{Array.from({ length: nTiles }, (_, k) => k === filmAt ? <i key={k} className={`f${k === at ? " on" : ""}`}>Film</i> : <i key={k} className={k === at ? "on" : ""} />)}</div>}
         <aside className="pv2-pan" ref={pan}>
           {steps}
           <div className="pv2-top"><h1>{title}</h1>{actions && <span className="pv2-act">{actions}</span>}</div>

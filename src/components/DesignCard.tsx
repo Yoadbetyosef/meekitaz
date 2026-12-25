@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import WishHeart, { ShareArrow } from "./WishHeart";
 import { DailyCardPrice } from "./DailyPrice";
 import Image from "next/image";
@@ -19,6 +19,31 @@ const STONES: Record<string, { src: string; s: number }> = Object.fromEntries((c
 const GOLDS = ["White gold", "Yellow gold", "Rose gold"];
 const usd = (n: number | string, cur = "USD") => new Intl.NumberFormat("en-US", { style: "currency", currency: cur, maximumFractionDigits: 0 }).format(+n);
 const Gem = () => <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M12 8h24l8 12-20 22L4 20z" /><path d="M4 20h40M12 8l12 34M36 8L24 42M18 20l6-12 6 12" /></svg>;
+
+/* 2026-12-24 (chosen on /lab/film-cards.html: phone lists "1 · Two in a row, bigger piece"). On phones (touch screens):
+   (1) the photos of a card sit side by side in a row that moves with the finger (the browser's own scrolling, so it is smooth and a
+       sideways move never opens the product), in place of the swipe that was guessed from where the finger went down and came up;
+   (2) every piece that is not an engagement ring is drawn to fill its card: the piece is measured in its photo once and enlarged to fit.
+   Set PHONE_ROW to false to get the earlier phone card back (photos stacked, flipped by a swipe, the piece at 110%). */
+const PHONE_ROW = true;
+/** Where the piece sits in its photo and how much it can grow to fill the card: measured on a tiny copy of the photo (white = background). */
+function fitPiece(img: HTMLImageElement) {
+  try {
+    const N = 56, c = document.createElement("canvas"); c.width = N; c.height = N;
+    const x = c.getContext("2d", { willReadFrequently: true }); if (!x || !img.naturalWidth) return;
+    x.fillStyle = "#fff"; x.fillRect(0, 0, N, N); x.drawImage(img, 0, 0, N, N);
+    const d = x.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const o = (j * N + i) * 4; if (d[o] < 236 || d[o + 1] < 236 || d[o + 2] < 236) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; } }
+    if (x1 < 0) return;
+    const bw = img.clientWidth, bh = img.clientHeight; if (!bw || !bh) return;
+    // the photo is drawn whole inside its box (contain): its drawn size and place in the box
+    const r = img.naturalWidth / img.naturalHeight, dw = Math.min(bw, bh * r), dh = dw / r, ox = (bw - dw) / 2, oy = (bh - dh) / 2;
+    const pw = ((x1 - x0 + 1) / N) * dw, ph = ((y1 - y0 + 1) / N) * dh, cx = ox + ((x0 + x1 + 1) / 2 / N) * dw, cy = oy + ((y0 + y1 + 1) / 2 / N) * dh;
+    const k = Math.max(1, Math.min(2.6, Math.min((bw * 0.8) / pw, (bh * 0.66) / ph)));
+    img.style.setProperty("--fit", k.toFixed(3)); img.style.setProperty("--fx", `${((cx / bw) * 100).toFixed(2)}%`); img.style.setProperty("--fy", `${((cy / bh) * 100).toFixed(2)}%`);
+    img.classList.add("fit");
+  } catch { /* a photo the page may not read: it keeps its usual size */ }
+}
 
 /** One card per design. The three gold dots swap the photo, link and price in place; the product page still offers every metal. */
 /** `strip` (engagement rings list, 2026-12-20): a sale tag from the real compare-at price, an optional tag, and on hover a strip of small
@@ -42,6 +67,10 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   const model = fv && fv.handle !== baseCur.handle ? fv.modelImage : cur.modelImage || fv?.modelImage || p.modelImage || metals.find(v => v.modelImage)?.modelImage;
   const [onModel, setOnModel] = useState(false); const [held, setHeld] = useState(false); // after choosing a metal, the piece photo stays up while the pointer is on the card, so the change is seen // phones: a tap on the dots or a horizontal swipe flips the photo
   const touch = useRef<{ x: number; y: number; t: number } | null>(null);
+  // phones: the photos stand in a row that the finger moves (PHONE_ROW)
+  const [rowOn, setRowOn] = useState(false); const row = useRef<HTMLSpanElement>(null);
+  useEffect(() => { if (PHONE_ROW && strip && window.matchMedia("(hover:none) and (max-width:767px)").matches) setRowOn(true); }, [strip]);
+  const grow = !/engagement ring/i.test(p.title);
   const swipeStart = (e: React.TouchEvent) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, t: Date.now() }; };
   const swipeEnd = (e: React.TouchEvent) => {
     const s = touch.current; touch.current = null; if (!s || !model) return;
@@ -54,6 +83,10 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   // on the hand. The metal does not change by sliding (the dots do that). Leaving the card puts the first picture back.
   // The version before this one (slices were the three metals + worn) is kept in DesignCard.slide-metals.old.tsx.txt.
   const [seg, setSeg] = useState(-1);
+  // phones: another metal or shape starts its row at the first photo again; photos that were already loaded are measured too
+  useEffect(() => { const el = row.current; if (!rowOn || !el) return; el.scrollLeft = 0;
+    if (grow) el.querySelectorAll<HTMLImageElement>("img.pc3-im:not(.w)").forEach(im => { if (im.complete && im.naturalWidth && !im.classList.contains("fit")) fitPiece(im); });
+  }, [rowOn, cur.handle, fam, grow]); // eslint-disable-line react-hooks/exhaustive-deps
   const norm = (u: string) => u.split("?")[0].replace(/-clean(?=\.)/, "");
   const first = cur.image ? [cur.image.url] : [];
   const ringPics = fv ? [...first, ...fv.images.filter(u => (!first[0] || norm(u) !== norm(first[0])) && (!model || norm(u) !== norm(model)))].slice(0, 3) : first;
@@ -73,11 +106,11 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   const sub = !strip ? "" : shp && /engagement ring/i.test(cur.title) ? `${shp} cut${restT ? ` + ${restT}` : ""}` : cur.metal || "";
   return (
     <Link href={`/products/${cur.handle}${p.qs || ""}`} className={`pcard${strip ? " pc2 pc3" : ""}`} onMouseEnter={wake} onMouseLeave={rest}>
-      <div className={strip ? "pcard-img" : `pcard-img${model ? " has-model" : ""}${onModel || (!cur.image && model) ? " on-model" : ""}${held ? " hold" : ""}`} onTouchStart={model ? e => { wake(); swipeStart(e); } : undefined} onTouchEnd={model ? swipeEnd : undefined} onMouseMove={strip ? slide : undefined}>{strip && off > 0 && <span className="pc2-sale">{off}% off</span>}{strip && tag && <span className="pc2-tag">{tag}</span>}{strip && nSeg > 1 && <span className="pc2-bars" aria-hidden="true">{Array.from({ length: nSeg }, (_, k) => <i key={k} className={k === at ? "on" : ""} />)}</span>}{strip && shapes.length > 1 && (
+      <div className={strip ? "pcard-img" : `pcard-img${model ? " has-model" : ""}${onModel || (!cur.image && model) ? " on-model" : ""}${held ? " hold" : ""}`} onTouchStart={rowOn ? wake : model ? e => { wake(); swipeStart(e); } : undefined} onTouchEnd={!rowOn && model ? swipeEnd : undefined} onMouseMove={strip ? slide : undefined}>{strip && off > 0 && <span className="pc2-sale">{off}% off</span>}{strip && tag && <span className="pc2-tag">{tag}</span>}{strip && nSeg > 1 && <span className="pc2-bars" aria-hidden="true">{Array.from({ length: nSeg }, (_, k) => <i key={k} className={k === at ? "on" : ""} />)}</span>}{strip && shapes.length > 1 && (
           <span className="pc3-dock" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
             {shapes.map(n => <button key={n} type="button" title={n} aria-label={n} aria-pressed={n === shp} className={n === shp ? "on" : ""} onMouseEnter={() => pick(n)} onClick={e => { e.preventDefault(); e.stopPropagation(); pick(n); }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`/_next/image?url=${encodeURIComponent(STONES[n].src)}&w=96&q=75`} alt="" style={{ "--s": STONES[n].s } as React.CSSProperties} /></button>)}
           </span>
-        )}{strip ? <><span className="pc-wish">{(() => { const w = { handle: cur.handle, title: cur.title, image: cur.image?.url || "", price: Number(cur.price), compareAt: cur.compareAt ? Number(cur.compareAt) : null }; return <><WishHeart item={w} /><ShareArrow item={w} /></>; })()}</span>{nSeg ? (awake ? pics : pics.slice(0, 1)).map((x, k) => <Image key={x.src} className={`pc3-im${x.worn ? " w" : ""}${k === at ? " on" : ""}`} src={x.src} alt={k === 0 ? cur.title : ""} aria-hidden={k !== at} width={800} height={x.worn ? 1000 : 800} sizes="(max-width:767px) 50vw, 380px" quality={x.worn ? 78 : 75} unoptimized={!x.worn && isCleaned(x.src)} />) : <Gem />}</> : <>{model && <Image className="pcard-model" src={model} alt={`${cur.title} worn`} width={800} height={1000} sizes="(max-width:767px) 50vw, 380px" quality={78} />}{model && <button type="button" className="pcard-flip" aria-label={onModel ? "Show the piece" : "Show it worn"} onClick={e => { e.preventDefault(); e.stopPropagation(); setOnModel(v => !v); }}><i /><i /></button>}<span className="pc-wish">{(() => { const w = { handle: cur.handle, title: cur.title, image: cur.image?.url || "", price: Number(cur.price), compareAt: cur.compareAt ? Number(cur.compareAt) : null }; return <><WishHeart item={w} /><ShareArrow item={w} /></>; })()}</span>{cur.image ? (metals.length > 1
+        )}{strip ? <><span className="pc-wish">{(() => { const w = { handle: cur.handle, title: cur.title, image: cur.image?.url || "", price: Number(cur.price), compareAt: cur.compareAt ? Number(cur.compareAt) : null }; return <><WishHeart item={w} /><ShareArrow item={w} /></>; })()}</span>{nSeg ? <span className={`pc3-sw${rowOn ? " row" : ""}`} ref={row} onScroll={rowOn ? e => { const el = e.currentTarget; const k = Math.round(el.scrollLeft / (el.clientWidth || 1)); if (k !== seg) setSeg(k); } : undefined}>{(awake || rowOn ? pics : pics.slice(0, 1)).map((x, k) => <Image key={x.src} className={`pc3-im${x.worn ? " w" : ""}${k === at ? " on" : ""}`} src={x.src} alt={k === 0 ? cur.title : ""} aria-hidden={k !== at} width={800} height={x.worn ? 1000 : 800} sizes="(max-width:767px) 50vw, 380px" quality={x.worn ? 78 : 75} unoptimized={!x.worn && isCleaned(x.src)} onLoad={rowOn && grow && !x.worn ? e => fitPiece(e.currentTarget) : undefined} />)}</span> : <Gem />}</> : <>{model && <Image className="pcard-model" src={model} alt={`${cur.title} worn`} width={800} height={1000} sizes="(max-width:767px) 50vw, 380px" quality={78} />}{model && <button type="button" className="pcard-flip" aria-label={onModel ? "Show the piece" : "Show it worn"} onClick={e => { e.preventDefault(); e.stopPropagation(); setOnModel(v => !v); }}><i /><i /></button>}<span className="pc-wish">{(() => { const w = { handle: cur.handle, title: cur.title, image: cur.image?.url || "", price: Number(cur.price), compareAt: cur.compareAt ? Number(cur.compareAt) : null }; return <><WishHeart item={w} /><ShareArrow item={w} /></>; })()}</span>{cur.image ? (metals.length > 1
           // every metal's photo is in the card (loaded lazily with it), stacked: a dot only changes which one shows, so the swap is instant
           ? metals.filter(v => v.image).map(v => { const src = photoSrc(v.image!.url, 700, v.title); return <Image key={v.metal} className={`pc-mimg${v.metal === cur.metal ? " on" : ""}`} src={src} alt={v.metal === cur.metal ? v.image!.alt : ""} aria-hidden={v.metal !== cur.metal} width={800} height={800} sizes="(max-width:767px) 50vw, 380px" quality={75} unoptimized={isCleaned(src)} />; })
           : <Image src={photoSrc(cur.image.url, 700, cur.title)} alt={cur.image.alt} width={800} height={800} sizes="(max-width:767px) 50vw, 380px" quality={75} unoptimized={isCleaned(photoSrc(cur.image.url, 700, cur.title))} />) : <Gem />}</>}</div>
