@@ -1,5 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
+import { getOneOfOneByHandles } from "@/lib/shopify";
+import { photoSrc } from "@/lib/img";
+
+// 2026-12-25: phones, home page: the same sliding row of four products as under her One of One photo, here under the first Fancy colors photo.
+// He did not name the four; these fancy-colour rings were chosen for him to start with. Change the handles here to change the row.
+const ROW = ["yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw", "pink-moval-lab-grown-diamond-ring-in-14k-rose-white-gold-5-08-ctw", "yellow-pear-toi-et-moi-lab-grown-diamond-ring-in-14k-yellow-white-gold-1-86-ctw", "pink-emerald-lab-grown-diamond-ring-in-14k-rose-white-gold-8-15-ctw"];
+const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 /* Home · Fancy colors, "Three portraits" (approved 2026-12-19): the three colours side by side on the page ground, all seen at once, nothing pinned
    and nothing swapping while you scroll. The colour comes from the photos only. The earlier block (one card pinned to the screen, the next colour
@@ -13,17 +21,31 @@ const CARDS: { href: string; img: string; alt: string; name: string; go: string;
   { href: "/fancy-colors?color=Pink", img: "/media/hercarats/fancy-pink.webp", alt: "Oval pink diamond ring worn with a diamond band", name: "Pink, obviously.", go: "Shop pink", pos: "50% 55%" },
 ];
 
-export default function NewFancy() {
+export default async function NewFancy() {
+  const row = (await getOneOfOneByHandles(ROW).catch(() => [])).filter(i => i.image);
   return (
     <section className="fc3" id="new" aria-label="New: Fancy colors">
       <div className="fc3-head"><small>New &middot; Fancy colors</small><h2>Yellow, green, pink.</h2></div>
       <div className="fc3-row">
-        {CARDS.map((c) => (
-          <Link key={c.href} href={c.href} className="fc3-card">
+        {CARDS.map((c, k) => (
+          <Fragment key={c.href}>
+          <Link href={c.href} className="fc3-card">
             <span className="fc3-ph"><Image src={c.img} alt={c.alt} fill sizes="(max-width:767px) 92vw, 33vw" quality={78} style={c.pos ? { objectPosition: c.pos } : undefined} /></span>
             {/* name and button sit on the photo in white ("On the photo, white", approved 2026-12-19); the first version had them under the photo */}
             <span className="fc3-cap"><b>{c.name}</b><i>{c.go} <span aria-hidden="true">&rarr;</span></i></span>
           </Link>
+          {k === 0 && row.length > 0 && (
+            <div className="oo1-row fc3-prods">
+              {row.map(i => (
+                <Link key={i.handle} href={`/products/${i.handle}`} className="oo1-p">
+                  <span className="oo1-im"><img src={photoSrc(i.image!, 800, i.title)} alt={i.title} loading="lazy" /></span>
+                  <b>{i.title}</b>
+                  <span className="oo1-m"><span>{usd(i.price)}</span>{i.compare && i.compare > i.price ? <s>{usd(i.compare)}</s> : null}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+          </Fragment>
         ))}
       </div>
     </section>
