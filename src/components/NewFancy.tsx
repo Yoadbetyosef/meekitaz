@@ -11,7 +11,7 @@ const ROW = ["pink-pear-lab-grown-diamond-ring-in-14k-rose-white-gold-3-58-ctw",
 const FILMED = ["yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw"];
 // 2026-12-25, later: the same row under the green photo, with gemstone pieces (emerald; chosen for him to start with), and on the phone home page the
 // pink photo is hidden (globals.css, .fc3-k2). Change the handles here to change the row.
-const GEMS = ["marquise-emerald-open-band-ring-in-yellow-gold-with-tension-setting", "heart-cut-emerald-stud-earrings-in-platinum-with-basket-setting", "three-stone-round-emerald-leaf-bypass-ring-in-yellow-gold-with-bezel-setting", "marquise-emerald-floral-cluster-bypass-ring-in-yellow-gold-with-prong-setting"];
+const GEMS = ["green-emerald-lab-grown-diamond-ring-in-14k-white-gold-6-31-ctw", "marquise-aquamarine-eternity-band-in-yellow-gold-with-u-prong-setting", "pave-cushion-blue-sapphire-cluster-eternity-band-in-yellow-gold-with-prong-setting", "heart-cut-emerald-stud-earrings-in-platinum-with-basket-setting"]; // his picks, 2026-12-25 afternoon; the emerald studs stay from the first set
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 /* Home · Fancy colors, "Three portraits" (approved 2026-12-19): the three colours side by side on the page ground, all seen at once, nothing pinned
