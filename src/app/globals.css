@@ -4687,3 +4687,23 @@ body:has(.rsz) .mia-launch{display:none}
 /* 2026-12-25 afternoon: the second cut of the red-top opening film (FILM in OpeningFilm.tsx): its own first frame sits behind it while it loads. */
 .hc-open.film-camp.film-red.film-red2{background-image:url(/media/hercarats/opening-red2-first.webp)}
 @media(max-width:767px){.hc-open.film-camp.film-red.film-red2{background-image:url(/media/hercarats/opening-red2-m-first.webp)}}
+
+/* 2026-12-25, phones (his choice on /lab/footer-phone.html: "3 · Three small columns" with the name across the screen as in "4"): the end of the site is
+   short: CARAT REIGN across the full width, the email line, the links in three narrow columns, the small print. The photo, the "Serious diamonds, worn
+   lightly." line and the Shop the collection button are hidden on phones, not removed; computers are unchanged. To go back to the long ending on
+   phones, delete this block. */
+.f3-em-s{display:none}
+@media(max-width:767px){
+  .mkfoot.f3{min-height:0}
+  .mkfoot.f3 .mkfoot-in{padding:26px 16px 0;gap:22px}
+  .mkfoot.f3 .f3-giant{order:-1;margin-top:0}
+  .mkfoot.f3 .f3-rw,.mkfoot.f3 .f3-sign label{display:none}
+  .mkfoot.f3 .f3-up{gap:22px}
+  .mkfoot.f3 .f3-l{gap:0;align-items:stretch}
+  .mkfoot.f3 .f3-sign{width:100%}
+  .mkfoot.f3 .f3-cols{grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:10px;letter-spacing:.07em}
+  .mkfoot.f3 .f3-cols nav{gap:9px}
+  .mkfoot.f3 .f3-cols b{margin-bottom:2px}
+  .mkfoot.f3 .f3-em-l{display:none}.mkfoot.f3 .f3-em-s{display:inline}
+  .mkfoot.f3 .f3-base{padding:0 0 18px}
+}
