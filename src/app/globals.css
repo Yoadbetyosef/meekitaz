@@ -4716,3 +4716,12 @@ body:has(.rsz) .mia-launch{display:none}
   .mkfoot.f3 .f3-giant .f3-logo{display:none}
   .mkfoot.f3 .f3-giant::after{content:"";display:block;width:104px;height:56px;background:url(/media/hercarats/logo-stacked-white.png) left bottom/contain no-repeat}
 }
+
+/* 2026-12-25 late afternoon, phones (his request): his stacked CARAT / REIGN logo is the logo of the phone site: small at the top left of the bar on
+   every page (as in the 2026-12-24 "built like GRWN's" block, without the large size on the home opening), and large on the photo at the end of the
+   site. To go back to the one-line logo in the bar and the small stacked one on the ending photo, delete this block. */
+@media(max-width:767px){
+  .crb-logo,body:has(.hc-open-ps) .crb.attop .crb-logo{display:block;width:67px;height:36px;background:currentColor;-webkit-mask:url(/media/hercarats/logo-stacked-white.png) center/contain no-repeat;mask:url(/media/hercarats/logo-stacked-white.png) center/contain no-repeat}
+  .crb-logo-svg{display:none}
+  .mkfoot.f3 .f3-giant::after{width:58vw;height:31.3vw}
+}
