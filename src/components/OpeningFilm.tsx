@@ -20,6 +20,13 @@ const STILL = null as keyof typeof STILLS | null;
 const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaign.mp4", m: "/media/hercarats/opening-campaign-m-720.mp4" /* lighter cut for phones; the 1080 one is opening-campaign-m.mp4 */, poster: "/media/hercarats/opening-campaign-poster.webp", posterM: "/media/hercarats/opening-campaign-m-poster.webp" }; // phones get his vertical cut of the same film
 // the brand film that was here before: { cls: "", d: "/media/hercarats/opening.mp4", m: "/media/hercarats/opening-720.mp4", poster: "/media/hercarats/opening-poster.jpg" }
 
+// 2026-12-24 night, phones only: her photo (the blonde, looking up, rings on both hands) opens the home page in place of the film, a little smaller than
+// full-bleed so her hands are not cut, and the categories sit low on it as wide see-through glass cards to drag sideways ("1 · Like Rolu", /lab/glass-categories.html
+// and /lab/blonde-opening.html). The words and the button are off the opening on phones. Computers still open with the film and the words.
+// To go back to the film on phones: set PHONE_STILL to null (the phone styles are the block dated 2026-12-24 at the end of globals.css).
+const PHONE_STILL: string | null = "/media/hercarats/one-of-one-gaze.webp";
+const PHONE_CATS = [["Engagement rings", "/engagement-rings", "engagement-rings"], ["Earrings", "/earrings", "earrings"], ["Necklaces", "/necklaces", "necklaces"], ["Bracelets", "/bracelets", "bracelets"], ["Bands", "/bands", "bands"], ["Fancy colors", "/fancy-colors", "fancy-colors"], ["One of One", "/one-of-one", "one-of-one"], ["Ready to ship", "/ready-to-ship", ""]];
+
 export default function OpeningFilm() {
   const v = useRef<HTMLVideoElement>(null);
   // 2026-12-20 night: on phones the film often sat frozen on a stretched picture. Why: the page first showed the wide computer still, and the
@@ -30,6 +37,7 @@ export default function OpeningFilm() {
     const el = v.current; if (!el) return;
     el.muted = true; // React drops the attribute; without it phones refuse to autoplay
     const phone = window.matchMedia("(max-width:767px)").matches;
+    if (phone && PHONE_STILL) return; // phones open with her photo: the film is not asked for at all
     const want = phone ? FILM.m : FILM.d;
     if (el.currentSrc && !el.currentSrc.endsWith(want)) { el.src = want; el.load(); } // a browser that ignores media= on <source>
     const go = () => { if (el.paused) el.play().catch(() => {}); };
@@ -57,11 +65,12 @@ export default function OpeningFilm() {
           <img className="hc-open-still" src={STILLS[STILL].d} alt={STILLS[STILL].alt} fetchPriority="high" />
         </picture>
       ) : (
-        <video ref={v} muted loop playsInline autoPlay preload="auto">
+        <video ref={v} muted loop playsInline autoPlay={!PHONE_STILL} preload={PHONE_STILL ? "none" : "auto"}>{/* with PHONE_STILL the film is started by the effect, on computers only */}
           <source src={FILM.m} media="(max-width:767px)" type="video/mp4" />
           <source src={FILM.d} type="video/mp4" />
         </video>
       )}
+      {PHONE_STILL && <div className="hc-open-ps" aria-hidden="true"><img className="bg" src={PHONE_STILL} alt="" /><img className="fg" src={PHONE_STILL} alt="" fetchPriority="high" /></div>}
       <div className="hc-open-shade" aria-hidden="true" />
       <div className="hc-open-copy">
         <p className="hc-open-eb"><span>holiday sale</span></p>
@@ -73,6 +82,9 @@ export default function OpeningFilm() {
           <Link className="hc-pill line" href="/earrings">Shop earrings <span aria-hidden="true">→</span></Link> */}
         </div>
       </div>
+      {PHONE_STILL && <nav className="hc-open-cats" aria-label="Shop by category">
+        {PHONE_CATS.map(([label, href, pic]) => <Link key={href} href={href}><span>{label}</span><i aria-hidden="true">&rsaquo;</i>{pic && <img src={`/media/cats/${pic}.webp`} alt="" loading="lazy" />}</Link>)}
+      </nav>}
       <p className="hc-open-foot">Holiday sale · <b>50% off</b> · Limited time</p>
     </section>
   );
