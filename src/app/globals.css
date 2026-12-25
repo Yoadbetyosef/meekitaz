@@ -4622,4 +4622,8 @@ body:has(.rsz) .mia-launch{display:none}
   .oo1-row .oo1-p b{font-size:15px;margin-top:4px;-webkit-line-clamp:3}
   .oo1-row .oo1-m{justify-content:flex-start;gap:10px}
   .oo1-row .oo1-m s{opacity:.5}
+  /* he asked: a touched photo must not grow */
+  .oo1-row .oo1-p{-webkit-tap-highlight-color:transparent}
+  .oo1-row .oo1-p:hover .oo1-im img,.oo1-row .oo1-p:active .oo1-im img{transform:none}
+  .oo1-row .oo1-im img{transition:none}
 }
