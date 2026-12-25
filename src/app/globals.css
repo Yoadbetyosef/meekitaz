@@ -4773,3 +4773,17 @@ body:has(.rsz) .mia-launch{display:none}
   html[data-pv="1"] .pcard.pc3 .pcard-txt{padding:12px 12px 14px}
   html[data-pv="1"] .pcard.pc2 .pc-metals i{width:30px;height:14px}
 }
+
+/* 2026-12-25 (2), phones, after his note "the card does not sit full with the photo, not clean, the slide does not move right":
+   the photo is a square that the picture fills edge to edge (no smaller ring, no empty bands), no card around it: the words sit on the page;
+   the photos cannot be picked up or pressed-and-held while sliding. Delete this block to get the first version of today back. */
+@media(max-width:767px){
+  .pcard.pc3{background:none;box-shadow:none;border-radius:0}
+  .pcard.pc3::before{display:none}
+  .pcard.pc3 .pcard-img{aspect-ratio:1/1;background:#fff!important;border-radius:3px!important;overflow:hidden}
+  .pcard.pc3 .pcard-img .pc3-im:not(.fit):not(.w){transform:none}
+  .pcard.pc3 .pcard-img .pc3-im{mix-blend-mode:normal;-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+  .pcard.pc3 .pcard-txt,html[data-pv="1"] .pcard.pc3 .pcard-txt{padding:9px 4px 0}
+  .pcard.pc3 .pc2-bars{left:42%;right:42%;bottom:7px}
+  .catbody:not(.dm-page) .pgrid:has(.pcard.pc3){gap:22px 4px}
+}

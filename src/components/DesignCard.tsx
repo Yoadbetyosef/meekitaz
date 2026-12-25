@@ -87,10 +87,11 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   // The version before this one (slices were the three metals + worn) is kept in DesignCard.slide-metals.old.tsx.txt.
   const [seg, setSeg] = useState(-1);
   // phones: another metal or shape starts its row at the first photo again; photos that were already loaded are measured too
-  useEffect(() => { const el = row.current; if (!rowOn || !el) return; el.scrollLeft = 0;
+  useEffect(() => { const el = row.current; if (rowOn && el) el.scrollLeft = 0; }, [rowOn, cur.handle]);
+  useEffect(() => { const el = row.current; if (!rowOn || !el) return;
     if (grow) el.querySelectorAll<HTMLImageElement>("img.pc3-im:not(.w)").forEach(im => { if (im.complete && im.naturalWidth && !im.classList.contains("fit")) fitPiece(im); });
   }, [rowOn, cur.handle, fam, grow]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { const el = box.current; if (!one || !strip || awake || !el) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); wake(); } }, { rootMargin: "300px 0px" }); io.observe(el); return () => io.disconnect(); }, [one, awake]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const el = box.current; if (!(one || rowOn) || !strip || awake || !el) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); wake(); } }, { rootMargin: "300px 0px" }); io.observe(el); return () => io.disconnect(); }, [one, rowOn, awake]); // eslint-disable-line react-hooks/exhaustive-deps
   const norm = (u: string) => u.split("?")[0].replace(/-clean(?=\.)/, "");
   const first = cur.image ? [cur.image.url] : [];
   const ringPics = fv ? [...first, ...fv.images.filter(u => (!first[0] || norm(u) !== norm(first[0])) && (!model || norm(u) !== norm(model)))].slice(0, one ? 8 : 3) : first;
