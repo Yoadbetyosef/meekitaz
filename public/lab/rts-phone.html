@@ -38,7 +38,7 @@ const body={
 3:w=>`<div class="f">${film}<div class="in"><h2>${w}</h2>${go}</div></div>`,
 4:w=>`<span class="tag">In stock</span><div class="f">${film}</div><h2>${w}</h2>${go}`};
 const names={1:"Arch window",2:"Emerald-cut window",3:"Full picture, words inside",4:"Circle"};
-const about={1:"The film plays in a tall arched window; heading and link under it.",2:"The window is cut like the stone itself, with eight sides; heading and link under it.",3:"The film fills almost the whole screen with our rounded corners; the heading and link sit on it in white.",4:"The film in a full circle, the small mono \\"In stock\\" above, heading and link under."};
+const about={1:"The film plays in a tall arched window; heading and link under it.",2:"The window is cut like the stone itself, with eight sides; heading and link under it.",3:"The film fills almost the whole screen with our rounded corners; the heading and link sit on it in white.",4:"The film in a full circle, the small mono 'In stock' above, heading and link under."};
 document.getElementById("phones").innerHTML=[1,2,3,4].map(n=>`<div class="ph"><div class="capn"><b>${n} · ${names[n]}</b><button class="pick" data-v="${n}">Choose</button></div><p>${about[n]}</p><div class="scr o${n}"><div class="sec">${body[n](W.b)}</div></div></div>`).join("");
 document.getElementById("words").innerHTML="<b style='font-weight:500'>The heading:</b>"+Object.entries(W).map(([k,v])=>`<label><input type="radio" name="w" value="${k}"${k==="b"?" checked":""}>${k.toUpperCase()} · ${v}</label>`).join("");
 let ch="",w="b";const show=()=>document.getElementById("out").textContent="CARAT REIGN Ready to ship on the phone home page: shape "+(ch?ch+" · "+names[ch]:"—")+"; heading "+w.toUpperCase()+" · "+W[w];
