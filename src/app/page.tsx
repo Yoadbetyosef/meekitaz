@@ -3,6 +3,7 @@ import FloatingFilm from "@/components/FloatingFilm";
 import AboutLine from "@/components/AboutLine";
 import ShopThree from "@/components/ShopThree";
 import NewFancy from "@/components/NewFancy";
+import RtsPhone from "@/components/RtsPhone";
 import OneOfOne from "@/components/OneOfOne";
 import ReelStrip from "@/components/ReelStrip";
 import Reviews from "@/components/Reviews";
@@ -29,6 +30,7 @@ export default function Home() {
           <div className="oo1-ph"><OneOfOne /></div>
           <NewFancy />
           <FloatingFilm />
+          <RtsPhone />{/* phones only, 2026-12-25: stands in for the black Ready to ship screen below (see RtsPhone.tsx) */}
           {/* 2026-12-19: taken off the home page (the component is still in the code): <FeedStrip /> */}
           {/* 2026-12-19 evening, later: One of One and the black screen swapped places too (before: black screen, then <OneOfOne />) */}
           <div className="oo1-pc"><OneOfOne /></div>

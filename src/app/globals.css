@@ -4662,3 +4662,17 @@ body:has(.rsz) .mia-launch{display:none}
 
 /* 2026-12-25: a product in the sliding rows can show its turning film in place of the photo (FILMED in NewFancy.tsx). */
 .oo1-row .oo1-im video{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+
+/* 2026-12-25, phones (his choice on /lab/rts-phone.html, see RtsPhone.tsx): Ready to ship on the home page is one ring film filling almost the whole
+   screen, with the heading and a mono link on it in white. The black screen with the sliding films is hidden on phones, not removed. To go back to
+   the black screen on phones, delete this block. */
+.rtsp{display:none}
+@media(max-width:767px){
+  .home-page:has(.hc-open-ps.film) .rtsp{display:block;position:relative;z-index:6;background:var(--home-bg,#F3F1F3);padding:16px 16px 44px}
+  .rtsp-f{display:block;position:relative;height:86vh;height:86svh;border-radius:10px;overflow:hidden;background:#000;color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  .rtsp-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .rtsp-in{position:absolute;left:0;right:0;bottom:26px;display:flex;flex-direction:column;align-items:center}
+  .rtsp-in b{font:400 34px/1.06 var(--f-title);letter-spacing:-.02em;text-align:center;padding:0 16px}
+  .rtsp-in i{margin-top:20px;font-style:normal;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.7)}
+  .home-page:has(.hc-open-ps.film):has(.rtsp) .br-pin{display:none}
+}
