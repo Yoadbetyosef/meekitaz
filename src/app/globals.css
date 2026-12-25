@@ -4473,3 +4473,21 @@ body:has(.rsz) .mia-launch{display:none}
   .hc-open.film-laugh .hc-open-copy{bottom:max(92px,13svh)}
   .hc-open .hc-open-cta .hc-pill{font-size:15px;padding:1.15em 2.3em;min-width:min(78vw,320px);justify-content:center}
 }
+
+/* 2026-12-24 night, phones: One of One moves up between the jewelry photo and Fancy colors and is laid out as he chose ("A", her photo almost a full
+   screen high): label and heading centred on top, her photo in the rounded frame, the pieces in a row to drag sideways (two in view, the next one
+   peeking), the button centred. Computers are unchanged. To go back to the phone layout before this (her on top, pieces, heading; after the Floating
+   collection), delete this block and the oo1-ph line in src/app/page.tsx. */
+.oo1-ph{display:none}.oo1-pc{display:contents}
+@media(max-width:767px){
+  .oo1-pc{display:none}.oo1-ph{display:contents}
+  .oo1{display:flex;flex-direction:column;padding:64px 0 8px}
+  .oo1-col{display:contents}
+  .oo1-col .oo1-copy{order:1;margin:0 16px 24px;align-items:center;text-align:center}
+  .oo1-lab::before{display:none}
+  .oo1-her{order:2;position:relative;width:auto;height:76vh;height:76svh;aspect-ratio:auto;margin:0 16px;border-radius:10px;overflow:hidden}
+  .oo1-her img{object-position:50% 22%}
+  .oo1-col .oo1-zone{order:3;margin:10px 0 0;padding:0 16px;gap:10px;scroll-padding-left:16px}
+  .oo1-col .oo1-p{flex:0 0 42%;scroll-snap-align:start}
+  .oo1-col .oo1-btn{order:4;align-self:center;margin-top:22px}
+}
