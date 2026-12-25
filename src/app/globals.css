@@ -4590,7 +4590,9 @@ body:has(.rsz) .mia-launch{display:none}
    (no heading, pieces or button). Also: the top bar lettering is white at the very top of the home page, over the film. To undo, delete this block. */
 @media(max-width:767px){
   .home-page:has(.hc-open-ps.film) .oo1-ph .oo1{display:block;padding:0;margin:0;min-height:0}
-  .home-page:has(.hc-open-ps.film) .oo1-ph .oo1 .oo1-her{display:block;position:relative;order:0;margin:0;border-radius:0;width:100%;height:auto;aspect-ratio:3/4}
+  /* 2026-12-25 later: almost the size she had as the opening picture, with the rounded corners of the other photos. Before: margin:0;border-radius:0;width:100%;height:auto;aspect-ratio:3/4 */
+  .home-page:has(.hc-open-ps.film) .oo1-ph .oo1 .oo1-her{display:block;position:relative;order:0;margin:0 16px;border-radius:10px;overflow:hidden;width:auto;height:88vh;height:88svh;aspect-ratio:auto}
+  .home-page:has(.hc-open-ps.film) .oo1-ph .oo1 .oo1-her img{object-position:49% 30%}
   .home-page:has(.hc-open-ps.film) .oo1-ph .oo1 .oo1-col{display:none}
   body:has(.hc-open-ps) .crb.attop{color:#fff!important;mix-blend-mode:normal!important;text-shadow:none}
 }
