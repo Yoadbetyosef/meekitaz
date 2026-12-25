@@ -4792,5 +4792,5 @@ body:has(.rsz) .mia-launch{display:none}
    tall photo; the photo's ground and the box are the same white, so there are no bands. Delete to get the square back. */
 @media(max-width:767px){
   .pcard.pc3 .pcard-img{aspect-ratio:4/5}
-  .pcard.pc3 .pcard-img .pc3-im:not(.fit):not(.w){transform:scale(1.12)}
+  /* the ring at its full size, never cut at the sides (1.12 cut wide rings) */
 }
