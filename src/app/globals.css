@@ -4463,13 +4463,13 @@ body:has(.rsz) .mia-launch{display:none}
    and the button sit higher and the button is bigger. To go back, delete this block. Before it: logo 15px high, icons 24px (drawing 21px), menu lines 22px wide,
    words bottom clamp(22px,5vh,48px), button 12.5px letters with 1.05em 1.7em padding. */
 @media(max-width:767px){
-  .crb-logo-svg{height:19px}
-  .crb-ic{width:28px;height:28px}.crb-ic svg{width:25px;height:25px}
-  .crb .crb-all,body:has(.hc-open.film-laugh) .crb.clear .crb-all{width:28px;height:28px}
-  .crb-burg{width:26px;gap:6px}.crb-burg i{height:1.75px}
+  .crb-logo-svg{height:17.5px}
+  .crb-ic{width:26px;height:26px}.crb-ic svg{width:24px;height:24px}
+  .crb .crb-all,body:has(.hc-open.film-laugh) .crb.clear .crb-all{width:26px;height:26px}
+  .crb-burg{width:25px;gap:6px}.crb-burg i{height:1.75px}
   .crb-all[aria-expanded="true"] .crb-burg i:nth-child(1){transform:translateY(7.75px) rotate(45deg)}
   .crb-all[aria-expanded="true"] .crb-burg i:nth-child(3){transform:translateY(-7.75px) rotate(-45deg)}
-  .crb-r{gap:15px}.crb-mid{margin-left:16px}
+  .crb-r{gap:13px}.crb-mid{margin-left:14px}
   .hc-open.film-laugh .hc-open-copy{bottom:max(92px,13svh)}
   .hc-open .hc-open-cta .hc-pill{font-size:15px;padding:1.15em 2.3em;min-width:min(78vw,320px);justify-content:center}
 }
