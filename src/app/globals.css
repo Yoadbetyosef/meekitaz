@@ -4794,3 +4794,21 @@ body:has(.rsz) .mia-launch{display:none}
   .pcard.pc3 .pcard-img{aspect-ratio:4/5}
   /* the ring at its full size, never cut at the sides (1.12 cut wide rings) */
 }
+
+/* 2026-12-25 (4), phones (his note when approving): once the photos of a card are being slid (any photo after the first), the sale tag and the
+   share button show on the photo. And Ready to ship gets the same list (edge to edge, tall, slightly rounded, no card, View by 1 / 2), on its black films.
+   Delete this block to undo both. */
+@media(max-width:767px){
+  .pcard.pc2 .pcard-img.slid .pc2-sale{display:inline-block;left:8px;top:8px}
+  .pcard.pc2 .pcard-img.slid .pc-wish .wsh{display:grid}
+  .rts-grid{width:calc(100vw - 8px);margin-left:calc(50% - 50vw + 4px);gap:22px 4px}
+  .rts-card.rc2{background:none;box-shadow:none;border-radius:0}
+  .rts-card.rc2 .rts-media{aspect-ratio:4/5;border-radius:3px}
+  .rts-txt{padding:9px 4px 0}
+  .rts-txt b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip;font-size:15px;line-height:1.25}
+  .rts-mood{border-radius:3px}
+  .rts-head:has(.pvb) h2{flex:0 0 100%}
+  html[data-pv="1"] .rts-grid{grid-template-columns:1fr;gap:28px}
+  html[data-pv="1"] .rts-mood{grid-column:auto}
+  html[data-pv="1"] .rts-txt b{font-size:19px}
+}

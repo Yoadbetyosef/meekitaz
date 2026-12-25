@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import WishHeart from "@/components/WishHeart";
+import ViewBy from "@/components/ViewBy";
 import type { ReelItem } from "@/lib/shopify";
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
@@ -154,7 +155,7 @@ export default function RtsGrid({ initial, hasNext: h0, cursor: c0, type, sort: 
   return (
     <section className="rts-grid-wrap" id="results">
       <div className="wrap">
-        <div className="rts-head"><h2>The collection</h2>
+        <div className="rts-head"><h2>The collection</h2><ViewBy />
           <label className="dsort">Sort<select value={sort} onChange={e => { setSort(e.target.value); load(null, e.target.value, false); }}>
             <option value="new">Newest</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option>
           </select></label>
