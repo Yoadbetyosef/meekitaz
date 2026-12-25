@@ -28,7 +28,7 @@ const PHONE_STILL: string | null = "/media/hercarats/one-of-one-gaze.webp";
 const PHONE_CARDS = false;
 // 2026-12-24 late night: her photo is 3:4 and a phone screen is far taller, so the same photo was extended DOWNWARD only (Higgsfield outpaint) to fill the whole
 // screen. The original photo is drawn on top, untouched, at the size and place he chose ("3" on /lab/opening-mono.html); only the strip under it comes from PHONE_STILL_EXT.
-const PHONE_STILL_EXT = "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261225_040832_ceeada02-3576-4934-a536-761423b0c4e2.png";
+// not used: he decided against extending the photo. const PHONE_STILL_EXT = "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261225_040832_ceeada02-3576-4934-a536-761423b0c4e2.png";
 const PHONE_LINE = "Lab-grown diamond jewelry, 50% off";
 const PHONE_CATS = [["Engagement rings", "/engagement-rings", "engagement-rings"], ["Earrings", "/earrings", "earrings"], ["Necklaces", "/necklaces", "necklaces"], ["Bracelets", "/bracelets", "bracelets"], ["Bands", "/bands", "bands"], ["Fancy colors", "/fancy-colors", "fancy-colors"], ["One of One", "/one-of-one", "one-of-one"], ["Ready to ship", "/ready-to-ship", ""]];
 
@@ -75,7 +75,7 @@ export default function OpeningFilm() {
           <source src={FILM.d} type="video/mp4" />
         </video>
       )}
-      {PHONE_STILL && <div className="hc-open-ps" aria-hidden="true"><img className="bg" src={PHONE_STILL_EXT} alt="" /><img className="fg" src={PHONE_STILL} alt="" fetchPriority="high" /></div>}
+      {PHONE_STILL && <div className="hc-open-ps" aria-hidden="true"><img className="fg" src={PHONE_STILL} alt="" fetchPriority="high" /></div>}
       <div className="hc-open-shade" aria-hidden="true" />
       <div className="hc-open-copy">
         <p className="hc-open-eb"><span>holiday sale</span></p>

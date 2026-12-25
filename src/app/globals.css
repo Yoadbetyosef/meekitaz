@@ -4497,13 +4497,12 @@ body:has(.rsz) .mia-launch{display:none}
    title, pieces and button without her photo, because she is the opening. To go back: set PHONE_STILL to null and delete this block. */
 .hc-open-ps,.hc-open-cats,.hc-open-low{display:none}
 @media(max-width:767px){
-  .hc-open:has(.hc-open-ps){background:#D9D8DA none;max-height:217vw}/* her photo fills the whole first screen, plain: nothing blurred, nothing shaded */
+  .hc-open:has(.hc-open-ps){background:#D9D8DA none}/* her photo fills the whole first screen, plain: nothing blurred, nothing shaded */
   .hc-open:has(.hc-open-ps) video,.hc-open:has(.hc-open-ps) .hc-open-copy,.hc-open:has(.hc-open-ps) .hc-open-shade{display:none}
   .hc-open-ps{display:block;position:absolute;inset:0;overflow:hidden}
-  /* the original at the zoom and place of "3": 139.7vw wide, shifted 17.5vw left, from the top. Under it the downward extension, laid so its copy of the original sits exactly beneath */
-  .hc-open-ps img{position:absolute;display:block;max-width:none;width:139.7vw;height:auto;left:-17.5vw}
-  .hc-open-ps .fg{top:0}
-  .hc-open-ps .bg{top:-30.86vw}
+  /* her own photo only, on the whole screen; framed a little to the left so the pink stone on her right hand stays inside */
+  .hc-open-ps .bg{display:none}
+  .hc-open-ps .fg{position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% 30%}
   .hc-open-low{position:absolute;z-index:3;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));color:#fff}
   .hc-open-low p{margin:0 18px 14px;width:168px;font:400 21px/1.15 var(--f-title);letter-spacing:-.01em}
   .hc-open-low nav{display:flex;gap:22px;overflow-x:auto;padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
