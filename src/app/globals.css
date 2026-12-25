@@ -4627,3 +4627,8 @@ body:has(.rsz) .mia-launch{display:none}
   .oo1-row .oo1-p:hover .oo1-im img,.oo1-row .oo1-p:active .oo1-im img{transform:none}
   .oo1-row .oo1-im img{transition:none}
 }
+
+/* 2026-12-25: the opening film with the red top (FILM in OpeningFilm.tsx): its own first frame sits behind it while it loads. To go back to the
+   black-top film, switch the FILM lines in OpeningFilm.tsx; this block then does nothing. */
+.hc-open.film-camp.film-red{background-image:url(/media/hercarats/opening-red-first.webp)}
+@media(max-width:767px){.hc-open.film-camp.film-red{background-image:url(/media/hercarats/opening-red-m-first.webp)}}

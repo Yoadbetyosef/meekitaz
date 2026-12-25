@@ -17,7 +17,9 @@ const STILLS = {
 const STILL = null as keyof typeof STILLS | null;
 // 2026-12-19 night: his campaign film (black top, jeans, the chair, the ring close-up) opens the home page. The laughing film before it is the line below:
 // const FILM = { cls: "film-laugh", d: "/media/hercarats/opening-laugh.mp4", m: "/media/hercarats/opening-laugh.mp4", poster: "/media/hercarats/opening-laugh-poster.webp" };
-const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaign.mp4", m: "/media/hercarats/opening-campaign-m-720.mp4" /* lighter cut for phones; the 1080 one is opening-campaign-m.mp4 */, poster: "/media/hercarats/opening-campaign-poster.webp", posterM: "/media/hercarats/opening-campaign-m-poster.webp" }; // phones get his vertical cut of the same film
+// 2026-12-25: the same film re-shot with the red top, sent by him as two files (wide for computers, tall for phones). The one before is the next line.
+const FILM = { cls: "film-laugh film-camp film-red", d: "/media/hercarats/opening-red.mp4", m: "/media/hercarats/opening-red-m-720.mp4" /* lighter cut for phones; the 1080 one is opening-red-m.mp4 */, poster: "/media/hercarats/opening-red-first.webp", posterM: "/media/hercarats/opening-red-m-first.webp" };
+// const FILM = { cls: "film-laugh film-camp", d: "/media/hercarats/opening-campaign.mp4", m: "/media/hercarats/opening-campaign-m-720.mp4" /* lighter cut for phones; the 1080 one is opening-campaign-m.mp4 */, poster: "/media/hercarats/opening-campaign-poster.webp", posterM: "/media/hercarats/opening-campaign-m-poster.webp" }; // phones get his vertical cut of the same film
 // the brand film that was here before: { cls: "", d: "/media/hercarats/opening.mp4", m: "/media/hercarats/opening-720.mp4", poster: "/media/hercarats/opening-poster.jpg" }
 
 // 2026-12-24 night, phones only: her photo (the blonde, looking up, rings on both hands) opens the home page in place of the film, a little smaller than
