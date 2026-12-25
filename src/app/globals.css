@@ -4537,7 +4537,7 @@ body:has(.rsz) .mia-launch{display:none}
 /* 2026-12-24 night, later still, phones: the right side of the top bar drawn like GRWN's: the word Menu heavier, the signs bolder, the bag filled.
    To undo, delete this block. */
 @media(max-width:767px){
-  .crb-all .crb-all-m{font-weight:500;font-size:18px}
+  .crb-all .crb-all-m{font:400 13px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase}/* the word Menu in the site mono, capitals (he asked, 2026-12-24); before: Jost 500 18px */
   .crb-ic svg{stroke-width:2}
   .crb-ic[aria-label^="Open bag"] svg path:first-child{fill:currentColor}
   .crb-r{gap:16px}.crb-mid{margin-right:18px}
