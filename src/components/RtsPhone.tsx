@@ -14,8 +14,10 @@ export default async function RtsPhone() {
     <section className="rtsp" aria-label="Ready to ship">
       <Link href="/ready-to-ship" className="rtsp-f">
         <video src={p.video} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
-        <span className="rtsp-in"><b>In stock and ready to ship.</b><i>Shop ready to ship <span aria-hidden="true">&rarr;</span></i></span>
+        <span className="rtsp-in"><b>In stock and ready to ship.</b></span>
       </Link>
+      {/* he asked for the link under the film, on the page ground, not on the film */}
+      <Link href="/ready-to-ship" className="rtsp-go">Shop ready to ship <span aria-hidden="true">&rarr;</span></Link>
     </section>
   );
 }
