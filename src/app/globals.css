@@ -5053,3 +5053,24 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
   .tb-pr{padding:44px 16px}.tb-pr p{font-size:15px;gap:6px 16px}
   .tb-under{font-size:14px;gap:6px 14px}
 }
+
+/* 2026-12-26 (21), computers, his choices on the preview with the small switcher: "Photo and pieces 2 · Whole photo, screen height, four under" and
+   "Black ring section 3 · Film left, words right". Each section photo (One of One, Fancy colors, Green with envy) is shown whole, never cut, in its own
+   shape at the height of the screen, centred, with its four pieces in one row under it. The Ready to ship card shows the whole ring film on the left
+   and the words with the arrow on the right. Delete this block to go back to "photo and four, side by side" and the wide cut film. */
+@media(min-width:768px){
+  .home-page .oo1-ph .oo1{grid-template-columns:1fr;gap:18px}
+  .home-page .oo1-row,.home-page .fc3-prods{grid-template-columns:repeat(4,1fr);gap:10px}
+  .home-page .fc3-row{grid-template-columns:1fr;gap:18px}
+  .home-page .fc3 .fc3-k0{order:1}.home-page .fc3 .fc3-k0+.fc3-prods{order:2;margin-bottom:var(--hgap)}
+  .home-page .fc3 .fc3-k1{order:3}.home-page .fc3 .fc3-k1+.fc3-prods{order:4}
+  .home-page .oo1-ph .oo1-her,.home-page .fc3-card{height:calc(100vh - 136px);min-height:0;width:auto;margin:0;border-radius:10px;justify-self:center}
+  .home-page .oo1-ph .oo1-her{aspect-ratio:1600/2137}
+  .home-page .fc3-card{width:fit-content}
+  .home-page .fc3-ph{position:relative;inset:auto;display:block;height:100%;aspect-ratio:auto}
+  .home-page .fc3-ph img{position:static!important;height:100%!important;width:auto!important;max-width:none;display:block}
+  .home-page .rtsp-f{display:grid;grid-template-columns:1fr 1fr;align-items:center;height:78vh}
+  .home-page .rtsp-f video{position:relative;inset:auto;height:78vh;object-fit:contain}
+  .home-page .rtsp-in{position:static;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px;padding:0 6vw}
+  .home-page .rtsp-in b{font-size:clamp(40px,4.4vw,72px)}
+}
