@@ -116,6 +116,8 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   return (
     <Link href={`/products/${cur.handle}${p.qs || ""}`} className={`pcard${strip ? " pc2 pc3" : ""}`} onMouseEnter={wake} onMouseLeave={rest}>
       <div ref={box} className={strip ? `pcard-img${at > 0 ? " slid" : ""}` : `pcard-img${model ? " has-model" : ""}${onModel || (!cur.image && model) ? " on-model" : ""}${held ? " hold" : ""}`} onTouchStart={rowOn ? wake : model ? e => { wake(); swipeStart(e); } : undefined} onTouchEnd={!rowOn && model ? swipeEnd : undefined} onMouseMove={strip ? slide : undefined}>{strip && off > 0 && <span className="pc2-sale">{off}% off</span>}{strip && tag && <span className="pc2-tag">{tag}</span>}{strip && nSeg > 1 && <span className="pc2-bars" aria-hidden="true">{Array.from({ length: nSeg }, (_, k) => <i key={k} className={k === at ? "on" : ""} />)}</span>}{strip && shapes.length > 1 && (
+        {/* 2026-12-26, his choice "1 · Outlined pill" on /lab/ooo-tag.html: only One of One pieces carry it, in every list */}
+        {p.one && <span className="pc-one">One of One</span>}
           <span className="pc3-dock" onClick={e => { e.preventDefault(); e.stopPropagation(); }}>
             {shapes.map(n => <button key={n} type="button" title={n} aria-label={n} aria-pressed={n === shp} className={n === shp ? "on" : ""} onMouseEnter={() => pick(n)} onClick={e => { e.preventDefault(); e.stopPropagation(); pick(n); }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={`/_next/image?url=${encodeURIComponent(STONES[n].src)}&w=96&q=75`} alt="" style={{ "--s": STONES[n].s } as React.CSSProperties} /></button>)}
           </span>

@@ -20,8 +20,8 @@ type Pic = { url: string; alt: string };
 const FILM_SECOND = true;
 const HAND = /NS-\d+-\d+-\d+-1\.(jpe?g|png|webp)/i; // the supplier's own hand photo: shown as a photo, not as a cut-out piece
 
-export default function ProductStage({ crumb, title, sub, pics, worn, dark, video, boxPic, steps, price, off, note, weight, rows, extra, cta, appt, actions, trust, acc, onCta, amount = 0, whole = true }: {
-  amount?: number; whole?: boolean;
+export default function ProductStage({ crumb, title, sub, pics, worn, dark, video, boxPic, steps, price, off, note, weight, rows, extra, cta, appt, actions, trust, acc, onCta, amount = 0, whole = true, one = false }: {
+  amount?: number; whole?: boolean; one?: boolean;
   crumb: { label: string; href?: string }[]; title: string; sub: string[]; pics: Pic[]; worn?: string; dark?: boolean; video?: string; boxPic?: { src: string; alt: string };
   steps?: React.ReactNode; price: React.ReactNode; off: number; note?: string; weight?: React.ReactNode; rows: StageRow[]; extra?: React.ReactNode;
   cta: React.ReactNode; appt?: React.ReactNode; actions?: React.ReactNode; trust: React.ReactNode; acc: { title: string; body: React.ReactNode }[]; onCta?: (seen: boolean) => void;
@@ -115,6 +115,7 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
         {FILM_SECOND && nTiles > 1 && <div className="pv2-dots" aria-hidden="true">{Array.from({ length: nTiles }, (_, k) => k === filmAt ? <i key={k} className={`f${k === at ? " on" : ""}`}>Film</i> : <i key={k} className={k === at ? "on" : ""} />)}</div>}
         <aside className="pv2-pan" ref={pan}>
           {steps}
+          {one && <p className="pv2-one"><span>One of One</span></p>}
           <div className="pv2-top"><h1>{title}</h1>{actions && <span className="pv2-act">{actions}</span>}</div>
           {/* 2026-12-25 (chosen on /lab/audit.html: rating "A · plain line under the name") */}
           <Link href="/#reviews" className="pv2-stars"><b aria-hidden="true">★★★★★</b><span>{RATING} · {REVIEWS} reviews</span></Link>
