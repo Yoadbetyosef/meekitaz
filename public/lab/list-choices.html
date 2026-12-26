@@ -1,0 +1,104 @@
+<!doctype html><html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · lists and filters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F3F1F3;color:#1c1b1d;font:16px/1.5 Jost,system-ui,sans-serif}
+.he{direction:rtl;text-align:right;font-family:system-ui,Arial,sans-serif}
+header{padding:40px 5vw 10px}h1{font-weight:400;font-size:34px;margin:0 0 6px}h2{font-weight:400;font-size:26px;margin:0 0 6px}
+section{padding:26px 5vw 40px;border-top:1px solid #dcd9dc}
+.note{color:#6b6870;font-size:15px;max-width:900px}
+.mono{font:12px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.pill{border:1px solid #c9c6ca;border-radius:999px;padding:8px 16px;background:#fff;font-size:14px;white-space:nowrap}
+.pill.on{background:#1c1b1d;color:#fff;border-color:#1c1b1d}
+.rowp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.cat{background:#fff;border-radius:16px;padding:16px 18px}.cat b{font-weight:500;font-size:18px}
+.cat label{display:flex;gap:8px;align-items:center;font-size:14px;padding:3px 0;cursor:pointer}
+.cat .sub{color:#6b6870;font-size:12px;margin:10px 0 2px}
+.prev{margin-top:22px;background:#fff;border-radius:16px;padding:18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:#F8F7F8;border-radius:12px;overflow:hidden;position:relative;padding-bottom:10px}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;background:#fff}
+.card .t{font-size:13px;padding:8px 10px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card .p{font:12px "DM Mono",monospace;padding:2px 10px 0;color:#6b6870}
+.card.x{outline:2px solid #12A150}.tag{position:absolute;top:10px;left:10px;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;border:1px solid #1c1b1d;border-radius:999px;padding:3px 8px;background:#fff}
+.opts{display:grid;gap:26px;margin-top:20px}
+.opt{background:#fff;border-radius:18px;padding:20px}.opt h3{margin:0 0 4px;font-weight:500;font-size:20px;display:flex;gap:12px;align-items:center}
+.pick{margin-inline-start:auto;border:1px solid #1c1b1d;border-radius:999px;padding:8px 18px;font-size:14px}.pick.on{background:#12A150;border-color:#12A150;color:#fff}
+.two{display:grid;grid-template-columns:1fr 400px;gap:24px;align-items:start;margin-top:14px}
+.desk{border:1px solid #e3e0e3;border-radius:12px;padding:18px;background:#F3F1F3;min-height:330px;position:relative;overflow:hidden}
+.phone{width:390px;height:680px;border:10px solid #1c1b1d;border-radius:44px;background:#F3F1F3;overflow:hidden;position:relative;margin:0 auto}
+.phone .in{height:100%;overflow:auto;padding:16px 14px}
+.ttl{font-size:22px;margin:0 0 10px}.cnt{color:#6b6870;font-size:13px}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.phone .mg{grid-template-columns:repeat(2,1fr)}
+.mg img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff;border-radius:10px;display:block}
+.dd{position:relative}.menu{position:absolute;top:44px;left:0;z-index:4;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.14);padding:12px;min-width:220px;display:none}
+.dd.open .menu{display:block}.menu label{display:flex;gap:8px;padding:5px 4px;font-size:14px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{background:#1c1b1d;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
+.scroll{display:flex;gap:8px;overflow:auto;padding-bottom:4px;scrollbar-width:none}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:320px;max-width:88%;background:#fff;box-shadow:-12px 0 40px rgba(0,0,0,.14);padding:18px;transform:translateX(105%);transition:transform .25s;z-index:5;overflow:auto}
+.drawer.open{transform:none}.drawer h4{margin:14px 0 6px;font-weight:500}.drawer .go{position:sticky;bottom:0;margin-top:16px;width:100%;background:#1c1b1d;color:#fff;border-radius:999px;padding:13px}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;height:78%;border-radius:22px 22px 0 0;transform:translateY(105%)}.sheet.open{transform:none}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 20px;background:#fff;border-radius:16px;padding:16px 18px;margin-top:14px}
+.groups label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.sum{position:sticky;bottom:0;background:#1c1b1d;color:#fff;padding:14px 5vw;display:flex;gap:16px;align-items:center;z-index:9}
+.sum code{font:12px "DM Mono",monospace;flex:1;white-space:normal}.sum button{background:#fff;color:#1c1b1d;border-radius:999px;padding:10px 20px;white-space:nowrap}
+@media(max-width:1000px){.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><h1>Carat Reign · lists and filters</h1><p class="note he">שני חלקים: מה נכנס בין הפריטים בכל קטגוריה, ואיך נראה ועובד הסינון. בוחרים, ובסוף לוחצים "Copy my choices" בפס השחור למטה ושולחים לי. שום דבר כאן לא משנה את האתר.</p></header>
+
+<section><h2>1 · What comes between the pieces</h2>
+<p class="note he">לכל קטגוריה: מה נכנס לרשימה בין הפריטים הרגילים, וכל כמה פריטים. היום בעגילים, שרשראות וצמידים נכנס One of One או Fancy colors אחרי כל שני פריטים, ובשאר לא נכנס כלום. התצוגה למטה מראה איך זה נראה לקטגוריה שסימנת אחרונה (הפריטים שנכנסים מסומנים בירוק רק כאן, לא באתר).</p>
+<div class="cats" id="cats"></div>
+<div class="prev"><div class="rowp"><b id="pvname" style="font-weight:500;font-size:18px"></b><span class="cnt" id="pvdesc"></span></div><div class="grid" id="pv"></div></div>
+</section>
+
+<section><h2>2 · Filters</h2>
+<p class="note he">היום: בטבעות אירוסין יש סינון (צורה, מתכת, סגנון, מחיר), ובשאר הקטגוריות יש רק עיגולי "Shop by style" ומיון. ההצעה: סינון אחד, זהה בכל הקטגוריות. שלושה עיצובים, כל אחד במחשב ובטלפון. אפשר ללחוץ ולנסות. תבחר עיצוב אחד, ומתחת תסמן אילו סינונים אתה רוצה.</p>
+<div class="opts" id="opts"></div>
+<h2 style="margin-top:34px">Which filters</h2>
+<p class="note he">אילו קבוצות סינון יופיעו (בכל קטגוריה רק מה שרלוונטי לה: למשל גודל טבעת לא יופיע בעגילים).</p>
+<div class="groups" id="groups"></div>
+</section>
+<div class="sum"><code id="sum"></code><button id="copy">Copy my choices</button></div>
+<script>
+const CARDS={"rings": [{"t": "Yellow gold Oval Diamond Hidden Halo Solitaire Engagement Ri", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2116-2-4-0.jpg?v=1792333989", "p": 1694, "one": false}, {"t": "Yellow gold Emerald Diamond Side Stone Engagement Ring with ", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2117-2-5-0.jpg?v=1792333900", "p": 1844, "one": false}, {"t": "White gold Princess Diamond Engagement Ring with Double Pron", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2118-3-7-0.jpg?v=1792333805", "p": 1574, "one": false}, {"t": "Yellow gold Round Diamond Hidden Halo Solitaire Engagement R", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2122-2-1-0.jpg?v=1792333554", "p": 1944, "one": false}, {"t": "Yellow gold Marquise Diamond Hidden Halo Solitaire Engagemen", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2122-2-3-0.jpg?v=1792333536", "p": 1944, "one": false}, {"t": "Yellow gold Three-Stone Emerald Diamond Ring with Heart Side", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2126-2-5-0.jpg?v=1792333175", "p": 2144, "one": false}, {"t": "Yellow gold Marquise Diamond Marquise Side Stone Engagement ", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2127-2-3-0.jpg?v=1792333120", "p": 1844, "one": false}, {"t": "Yellow gold Cushion Diamond Side Stone Engagement Ring with ", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2128-2-6-0.jpg?v=1792333006", "p": 1834, "one": false}, {"t": "Yellow gold Cushion Diamond Solitaire Engagement Ring with H", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2129-2-6-0.jpg?v=1792332926", "p": 1724, "one": false}, {"t": "Yellow gold Marquise Diamond Graduated Side Stone Engagement", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2130-2-3-0.jpg?v=1792332869", "p": 1974, "one": false}, {"t": "Yellow gold Emerald Diamond Solitaire Engagement Ring with D", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2131-2-5-0.jpg?v=1792332766", "p": 2434, "one": false}, {"t": "Yellow gold Emerald Diamond Graduated Side Stone Engagement ", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2130-2-5-0.jpg?v=1792332850", "p": 1974, "one": false}, {"t": "Yellow gold Round Diamond Accented Engagement Ring", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2132-2-1-0.jpg?v=1792332712", "p": 1984, "one": false}, {"t": "Yellow gold Radiant Diamond Engagement Ring with Hidden Halo", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2133-2-10-0.jpg?v=1792332540", "p": 2234, "one": false}], "neck": [{"t": "Lab Grown Diamond Necklace in 14K Yellow Gold, 19.26 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJNSN13681-Y-1.jpg?v=1793375904", "p": 19170, "one": true}, {"t": "Lab Grown Diamond Necklace in 14K White Gold, 35.78 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08260-W-1.jpg?v=1793375902", "p": 29070, "one": true}, {"t": "Lab Grown Diamond Necklace in 14K White Gold, 67.77 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08250-W-1.jpg?v=1793375901", "p": 50040, "one": true}, {"t": "Pear & Marquise Lab Grown Diamond Necklace in 14K Yellow Gol", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08579PEMQ-Y-1.jpg?v=1793375886", "p": 8490, "one": true}, {"t": "Emerald Lab Grown Diamond Necklace in 14K Yellow Gold, 4 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08580EM-Y-1.jpg?v=1793375888", "p": 8010, "one": true}, {"t": "Lab Grown Diamond Necklace in 14K Yellow Gold, 6 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08523-Y-1.jpg?v=1793375885", "p": 4500, "one": true}, {"t": "Pear Lab Grown Diamond Necklace in 14K Yellow Gold, 6.46 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08337PE-Y-1.jpg?v=1793375870", "p": 6960, "one": true}, {"t": "Round Lab Grown Diamond Necklace in 14K Yellow Gold, 9.52 ct", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08364-Y-1.jpg?v=1793375872", "p": 10980, "one": true}, {"t": "Heart Lab Grown Diamond Necklace in 14K Yellow & White Gold,", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08346HT-YW-1.jpg?v=1793375874", "p": 31350, "one": true}, {"t": "Lab Grown Diamond Necklace in 14K White Gold, 21.82 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08261-W-1.jpg?v=1793375877", "p": 20010, "one": true}, {"t": "Lab Grown Diamond Necklace in 14K Yellow Gold, 2.36 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08422MS-Y-1.jpg?v=1793375882", "p": 5970, "one": true}, {"t": "Lab Grown Diamond Necklace in 14K Yellow Gold, 4.57 ctw", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08421MS-Y-1.jpg?v=1793375880", "p": 6960, "one": true}, {"t": "Pear Lab Grown Diamond Necklace in 14K Yellow Gold, 19.55 ct", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08385PE-Y-1.jpg?v=1793375879", "p": 14340, "one": true}, {"t": "Round Lab Grown Diamond Necklace in 14K Yellow Gold, 1.07 ct", "i": "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/SJN08226-Y-1.jpg?v=1793375865", "p": 1530, "one": true}]};
+const CATS=["Engagement rings","Earrings","Necklaces","Bracelets","Bands","Gemstones"];
+const WHAT=[["A","Nothing, only the list"],["B","One of One"],["C","Fancy colors"],["D","One of One and Fancy colors, in turn"],["E","Ready to ship"],["F","One of One, Fancy colors and Ready to ship, in turn"]];
+const EVERY=[2,3,4,6];
+const st={mix:{},design:"",groups:{}};
+CATS.forEach(c=>st.mix[c]={w:["Earrings","Necklaces","Bracelets"].includes(c)?"D":"A",n:2,inp:"yes"});
+let last="Necklaces";
+const $=s=>document.querySelector(s);
+function cats(){ $("#cats").innerHTML=CATS.map((c,i)=>`<div class="cat"><b>${c}</b><div class="sub mono">What comes in</div>${WHAT.map(([k,t])=>`<label><input type="radio" name="w${i}" value="${k}" ${st.mix[c].w===k?"checked":""}> ${k} · ${t}</label>`).join("")}<div class="sub mono">After every</div><div class="rowp">${EVERY.map(n=>`<button class="pill ${st.mix[c].n===n?"on":""}" data-c="${i}" data-n="${n}">${n} pieces</button>`).join("")}</div><div class="sub mono">Also between my own picks</div><div class="rowp"><button class="pill ${st.mix[c].inp==="yes"?"on":""}" data-c="${i}" data-inp="yes">Yes</button><button class="pill ${st.mix[c].inp==="no"?"on":""}" data-c="${i}" data-inp="no">No, only after my picks end</button></div></div>`).join("");
+  document.querySelectorAll("#cats input").forEach(r=>r.onchange=()=>{const c=CATS[+r.name.slice(1)];st.mix[c].w=r.value;last=c;draw();});
+  document.querySelectorAll("#cats button").forEach(b=>b.onclick=()=>{const c=CATS[+b.dataset.c];if(b.dataset.n)st.mix[c].n=+b.dataset.n;else st.mix[c].inp=b.dataset.inp;last=c;cats();draw();}); }
+function preview(){ const m=st.mix[last],main=CARDS.rings,ex=CARDS.neck;const kinds={A:[],B:["One of One"],C:["Fancy colors"],D:["One of One","Fancy colors"],E:["Ready to ship"],F:["One of One","Fancy colors","Ready to ship"]}[m.w];
+  let out=[],e=0;main.slice(0,12).forEach((p,i)=>{out.push(card(p));if(kinds.length&&(i+1)%m.n===0){out.push(card(ex[e%ex.length],kinds[e%kinds.length]));e++;}});
+  $("#pv").innerHTML=out.slice(0,16).join("");$("#pvname").textContent=last;$("#pvdesc").textContent=kinds.length?`${kinds.join(" / ")} after every ${m.n} pieces`:"Only the list, nothing comes in"; }
+const card=(p,tag)=>`<div class="card ${tag?"x":""}">${tag?`<span class="tag">${tag}</span>`:""}<img loading="lazy" src="${p.i}&width=400"><div class="t">${p.t}</div><div class="p">$${p.p.toLocaleString("en-US")}</div></div>`;
+const F={Style:["Studs","Hoops","Drop","Tennis","Pendant"],Shape:["Round","Oval","Emerald","Pear","Cushion","Marquise"],Metal:["Yellow gold","White gold","Rose gold","Platinum"],Price:["Under $1,000","$1,000 to $2,500","$2,500 to $5,000","Over $5,000"]};
+const imgs=n=>`<div class="mg">${CARDS.rings.concat(CARDS.neck).slice(0,n).map(p=>`<img loading="lazy" src="${p.i}&width=300">`).join("")}</div>`;
+const sort=`<span class="pill" style="margin-inline-start:auto">Sort: Recommended ▾</span>`;
+function d1(ph){return `<p class="ttl">Earrings</p><div class="${ph?"scroll":"rowp"}">${Object.keys(F).map(g=>`<div class="dd"><button class="pill" data-dd>${g} ▾</button><div class="menu">${F[g].map(o=>`<label><input type="checkbox" data-chip="${o}"> ${o}</label>`).join("")}</div></div>`).join("")}${ph?"":sort}</div><div class="chips"></div><div class="cnt" style="margin-top:8px">214 pieces</div>${imgs(ph?4:8)}`;}
+function d2(ph){return `<p class="ttl">Earrings</p><div class="rowp"><button class="pill on" data-open>☰ Filter and sort</button><span class="cnt">214 pieces</span></div><div class="chips"></div>${imgs(ph?4:8)}<div class="drawer ${ph?"sheet":""}"><div class="rowp"><b style="font-weight:500;font-size:18px">Filter and sort</b><button data-close style="margin-inline-start:auto;font-size:22px">×</button></div>${Object.keys(F).map(g=>`<h4>${g}</h4><div class="rowp">${F[g].map(o=>`<button class="pill" data-tog="${o}">${o}</button>`).join("")}</div>`).join("")}<h4>Sort</h4><div class="rowp"><span class="pill on">Recommended</span><span class="pill">Newest</span><span class="pill">Price low to high</span><span class="pill">Price high to low</span></div><button class="go" data-close>Show 214 pieces</button></div>`;}
+function d3(ph){const q=["Yellow gold","Under $1,000","Studs","Oval","Hoops","White gold","Round","One of One"];return `<p class="ttl">Earrings</p><div class="scroll"><button class="pill" data-open>☰ All filters</button>${q.map(o=>`<button class="pill" data-tog="${o}">${o}</button>`).join("")}</div><div class="rowp"><span class="cnt">214 pieces</span>${ph?"":sort}</div>${imgs(ph?4:8)}<div class="drawer ${ph?"sheet":""}"><div class="rowp"><b style="font-weight:500;font-size:18px">All filters</b><button data-close style="margin-inline-start:auto;font-size:22px">×</button></div>${Object.keys(F).map(g=>`<h4>${g}</h4><div class="rowp">${F[g].map(o=>`<button class="pill" data-tog="${o}">${o}</button>`).join("")}</div>`).join("")}<button class="go" data-close>Show 214 pieces</button></div>`;}
+const DES=[["1","One bar of drop-downs","שורה אחת של תפריטים נפתחים (Style, Shape, Metal, Price) ומיון בצד. מה שנבחר מופיע מתחת כתגיות שאפשר להסיר. הכי מוכר, הכל גלוי.",d1],["2","One button, side panel","כפתור אחד \"Filter and sort\" שפותח חלונית עם כל הסינונים והמיון (במחשב מהצד, בטלפון מלמטה). הכי נקי, הרשימה מקבלת את כל המסך.",d2],["3","Quick chips","שורת כפתורים מהירים של הסינונים הנפוצים (לחיצה אחת מסננת) ולידם \"All filters\" שפותח את החלונית המלאה. הכי מהיר בטלפון.",d3]];
+function opts(){ $("#opts").innerHTML=DES.map(([k,name,he,fn])=>`<div class="opt"><h3>${k} · ${name}<button class="pick ${st.design===k?"on":""}" data-pick="${k}">${st.design===k?"Chosen ✓":"Choose this"}</button></h3><p class="note he">${he}</p><div class="two"><div class="desk">${fn(false)}</div><div class="phone"><div class="in">${fn(true)}</div></div></div></div>`).join("");
+  document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{st.design=b.dataset.pick;document.querySelectorAll("[data-pick]").forEach(x=>{const on=x.dataset.pick===st.design;x.classList.toggle("on",on);x.textContent=on?"Chosen ✓":"Choose this";});sum();});
+  document.querySelectorAll("[data-dd]").forEach(b=>b.onclick=e=>{e.stopPropagation();const d=b.parentElement,was=d.classList.contains("open");document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));if(!was)d.classList.add("open");});
+  document.querySelectorAll(".menu").forEach(m=>m.onclick=e=>e.stopPropagation());
+  document.querySelectorAll("[data-chip]").forEach(c=>c.onchange=()=>{const box=c.closest(".desk,.in"),ch=box.querySelector(".chips");ch.innerHTML=[...box.querySelectorAll("[data-chip]:checked")].map(x=>`<span class="chip">${x.dataset.chip} ×</span>`).join("");});
+  document.querySelectorAll("[data-tog]").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>b.closest(".desk,.phone").querySelector(".drawer").classList.add("open"));
+  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".drawer").classList.remove("open")); }
+document.addEventListener("click",()=>document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open")));
+const GROUPS=[["style","Style / type (studs, hoops, tennis, pendant…)",1],["shape","Stone shape",1],["metal","Metal colour",1],["price","Price",1],["carat","Carat weight",0],["collection","Collection (One of One, Fancy colors, Ready to ship)",0],["color","Stone colour (fancy and gemstones)",0],["instock","Ready to ship only",0],["sort","Sort (Recommended, Newest, Price)",1]];
+GROUPS.forEach(g=>st.groups[g[0]]=!!g[2]);
+function groups(){ $("#groups").innerHTML=GROUPS.map(g=>`<label><input type="checkbox" data-g="${g[0]}" ${st.groups[g[0]]?"checked":""}> ${g[1]}</label>`).join("");document.querySelectorAll("[data-g]").forEach(c=>c.onchange=()=>{st.groups[c.dataset.g]=c.checked;sum();}); }
+function sum(){ const mix=CATS.map(c=>{const m=st.mix[c];return `${c} ${m.w}`+(m.w==="A"?"":`/${m.n}/${m.inp==="yes"?"in picks":"after picks"}`);}).join(" · ");
+  $("#sum").textContent=`CARAT REIGN lists: ${mix} | filter design ${st.design||"?"} | filters: ${Object.keys(st.groups).filter(k=>st.groups[k]).join(", ")}`; }
+function draw(){preview();sum();}
+cats();opts();groups();draw();
+$("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#sum").textContent);$("#copy").textContent="Copied ✓";setTimeout(()=>$("#copy").textContent="Copy my choices",2500);}catch(e){}};
+</script></body></html>
