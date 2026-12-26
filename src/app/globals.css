@@ -4981,3 +4981,17 @@ body:has(.sbar) .hc-open{height:calc(100vh - var(--sb));height:calc(100svh - var
 .stars svg,.stars path{fill:var(--star)!important;color:var(--star)!important}
 .pv2-stars b,.tline-s{color:var(--star);font-weight:400;letter-spacing:2px}
 .tline-s{font-size:15px;margin-right:2px}
+
+/* 2026-12-25 (16), his note: the trust line sits at the top, above the opening film, on the page grey, with its stars and small drawings in green.
+   It is a second thin bar right under the dark sale bar (home page only); the top bar and the film start under it. Delete to put it back under the film. */
+body:has(.tline){--tb:38px}
+body:has(.sbar){padding-top:calc(var(--sb) + var(--tb,0px))}
+body:has(.sbar) .crb{top:calc(var(--sb) + var(--tb,0px))}
+body:has(.sbar) .hc-open{height:calc(100vh - var(--sb) - var(--tb,0px));height:calc(100svh - var(--sb) - var(--tb,0px))}
+.tline{position:fixed;z-index:60;left:0;right:0;top:var(--sb,0px);height:var(--tb);padding:0 20px;flex-wrap:nowrap;align-items:center;gap:0 clamp(16px,2.4vw,34px);background:var(--home-bg,#F3F1F3);border-bottom:1px solid rgba(30,28,27,.08);font-size:14px;overflow-x:auto;scrollbar-width:none}
+.tline::-webkit-scrollbar{display:none}
+.tline-i svg{stroke:var(--star)}
+@media(max-width:767px){
+  body:has(.tline){--tb:34px}
+  .tline{justify-content:flex-start;padding:0 14px;font-size:13px;gap:0 18px}
+}
