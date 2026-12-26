@@ -1,4 +1,5 @@
 // Shopify Storefront API client (server only).
+import { PICKS } from "./picks";
 import { collapseDesigns, gemFacets, hasPhoto } from "./designs";
 import { cardImage, isSupplierImage } from "./supplierImages";
 import { RING_SHAPES } from "./ringfilters";
@@ -267,7 +268,54 @@ export async function getProductsByQuery(query: string, opts: { first?: number; 
   }
   return r;
 }
+/* ---------------- His picks first (2026-12-26) ----------------
+   A category's default list opens with the pieces in PICKS (src/lib/picks.ts), in his order, then goes on as before without them.
+   The cursor "P|<n>" is a place inside the picks; "P|end" starts the rest of the category. */
+type RawNode = { id: string; handle: string; title: string; tags: string[]; priceRange: { minVariantPrice: { amount: string; currencyCode: string } }; compareAtPriceRange: { minVariantPrice: { amount: string } }; featuredImage?: { url: string; altText?: string } | null; model?: { value: string } | null };
+export async function getByHandles(handles: string[]): Promise<Product[]> {
+  const out: Product[] = [];
+  for (let i = 0; i < handles.length; i += 25) {
+    const part = handles.slice(i, i + 25);
+    const d = await sf<Record<string, RawNode | null>>(`query{ ${part.map((h, k) => `p${k}: product(handle:${JSON.stringify(h)}){ id handle title tags priceRange{ minVariantPrice{ amount currencyCode } } compareAtPriceRange{ minVariantPrice{ amount } } featuredImage{ url altText } images(first:3){ edges{ node{ url altText } } } model: metafield(namespace:"meekitaz", key:"model_image"){ value } }`).join(" ")} }`);
+    if (!d) continue;
+    for (let k = 0; k < part.length; k++) {
+      const n = d[`p${k}`]; if (!n) continue;
+      const p: Product = {
+        id: n.id, handle: n.handle, title: n.title, price: n.priceRange.minVariantPrice.amount, currency: n.priceRange.minVariantPrice.currencyCode,
+        compareAt: +n.compareAtPriceRange.minVariantPrice.amount > +n.priceRange.minVariantPrice.amount ? +n.compareAtPriceRange.minVariantPrice.amount : 0,
+        image: cardImage(n as unknown as Parameters<typeof cardImage>[0]), modelImage: n.model?.value || handPhoto(n as unknown as { images?: { edges: { node: { url: string } }[] } }),
+        one: n.tags.includes("One of One"), edit: n.tags.includes(EDIT_TAG), ring: isRingTags(n.tags), code: n.tags.find(t => /^NS-\d+$/.test(t)) || "", metal: ringMetalOf(n.title), shape: n.tags.find(t => RING_SHAPES.includes(t)) || gemFacets(n.title, n.tags).shape, stone: gemFacets(n.title, n.tags).stone,
+      };
+      if (hasPhoto(p)) out.push(p);
+    }
+  }
+  return out;
+}
+/** The picked pieces as list cards: each keeps its own place and photo, and gets the other metals of its design for the colour dots. */
+async function pickCards(handles: string[]): Promise<Product[]> {
+  const own = await getByHandles(handles).catch(() => [] as Product[]);
+  const codes = [...new Set(own.map(p => p.code).filter(Boolean))] as string[];
+  const fam = codes.length ? await getProductsByQueryRaw(`(${codes.map(c => `tag:'${c}'`).join(" OR ")}) AND -tag:'Configured' AND -tag:'Karat variant'`, { page: 250 }).catch(() => null) : null;
+  return own.map(p => {
+    const v = { metal: p.metal || "", handle: p.handle, title: p.title, image: p.image, modelImage: p.modelImage, price: p.price, compareAt: p.compareAt };
+    const card = fam?.products.find(c => (c.variants || []).some(x => x.handle === p.handle));
+    return { ...p, variants: card?.variants?.length ? card.variants : [v] };
+  });
+}
 export async function getCollectionPage(handle: string, opts: { first?: number; after?: string | null; sort?: string } = {}): Promise<Page> {
+  const list = PICKS[handle] || [];
+  if (!list.length || (opts.sort && opts.sort !== "best")) return getCollectionPage0(handle, opts);
+  const a = opts.after || null, size = opts.first || 24;
+  if (!a || (a.startsWith("P|") && a !== "P|end")) {
+    const from = a ? Math.max(0, parseInt(a.slice(2), 10) || 0) : 0, to = from + size;
+    return { products: await pickCards(list.slice(from, to)), hasNext: true, cursor: to < list.length ? `P|${to}` : "P|end" };
+  }
+  const r = await getCollectionPage0(handle, { ...opts, after: a === "P|end" ? null : a });
+  if (!r) return r;
+  const set = new Set(list);
+  return { ...r, products: r.products.filter(p => !set.has(p.handle) && !(p.variants || []).some(v => set.has(v.handle))) };
+}
+async function getCollectionPage0(handle: string, opts: { first?: number; after?: string | null; sort?: string } = {}): Promise<Page> {
   const cat = EDIT_CAT[handle];
   if (!cat || (opts.sort && opts.sort !== "best")) return getCollectionPageRaw(handle, opts);
   if (isPhase2(opts.after)) return toPhase2(await getProductsByQueryRaw(`tag:'${EDIT_TAG}' AND tag:'${cat}' AND -tag:'Configured' AND -tag:'Karat variant'`, { ...opts, after: inner(opts.after) }));
