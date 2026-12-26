@@ -5121,3 +5121,22 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .pv2-gbar em{display:block;height:100%;border-radius:4px;background:#1E1C1B}.pv2-gift.gp.on .pv2-gbar em{background:var(--star,#12A150)}
 /* (24, 2 again): no fade between see-through and solid on phones, so the bar is never half see-through over the page while it changes */
 @media(max-width:767px){.crb{transition:none}}
+
+/* (25) 26 Dec 2026 — /pick: Yoad's own page for marking favourites. Used by that page only; remove with src/app/pick. */
+.pk{padding:calc(var(--sb,38px) + 84px) 20px 120px;max-width:1500px;margin:0 auto}
+.pk-top{position:sticky;top:calc(var(--sb,38px) + 64px);z-index:5;background:#F3F1F3;padding:12px 0 10px;border-bottom:1px solid #dcd9dc}
+.pk-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.pk-h{font-size:22px;font-weight:500}.pk-n{color:#6b6870;font-size:14px}.pk-only{font-size:14px;display:flex;gap:6px;align-items:center;margin-left:auto}
+.pk-copy{background:#1c1b1d;color:#fff;border-radius:999px;padding:10px 20px;font-size:14px}.pk-copy:disabled{opacity:.35}
+.pk-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pk-cats button{border:1px solid #c9c6ca;border-radius:999px;padding:7px 14px;font-size:13px;background:#fff}.pk-cats button.on{background:#1c1b1d;color:#fff;border-color:#1c1b1d}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:16px}
+.pk-card{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border:2px solid transparent;border-radius:12px;padding:0 0 10px;overflow:hidden;cursor:pointer}
+.pk-card.on{border-color:#12A150}
+.pk-img{display:block;aspect-ratio:1/1;background:#fff}.pk-img img{width:100%;height:100%;object-fit:contain;display:block}
+.pk-star{position:absolute;top:8px;right:10px;font-size:26px;line-height:1;color:#b9b6ba}.pk-card.on .pk-star{color:#12A150}
+.pk-one{position:absolute;top:12px;left:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #1c1b1d;border-radius:999px;padding:3px 8px;background:#fff}
+.pk-t{font-size:13px;line-height:1.3;padding:8px 10px 0}.pk-p{font-size:13px;color:#6b6870;padding:2px 10px 0}
+.pk-more{display:flex;gap:12px;justify-content:center;align-items:center;margin:28px 0;color:#6b6870;font-size:14px}
+.pk-more button{border:1px solid #1c1b1d;border-radius:999px;padding:11px 22px;font-size:14px;background:#fff}
+.pk-list{margin-top:24px}.pk-list summary{cursor:pointer;font-size:14px}.pk-list textarea{width:100%;margin-top:10px;font:12px/1.5 ui-monospace,monospace;padding:12px;border:1px solid #c9c6ca;border-radius:10px;background:#fff}
