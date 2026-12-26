@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carat Reign · the One of One tag</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F3F1F3;color:#1E1C1B;font-family:Jost,system-ui,sans-serif;font-size:16px}
+.top{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 24px;background:#fff;border-bottom:1px solid rgba(0,0,0,.12)}
+.top b{font-weight:500;font-size:18px;margin-right:10px}.top button{font:400 14px Jost;padding:9px 16px;border-radius:99px;border:1px solid rgba(0,0,0,.25);background:#fff;cursor:pointer}.top button.on{background:#1E1C1B;color:#fff}
+.top .ok{margin-left:auto;background:#12A150;color:#fff;border-color:#12A150}
+main{max-width:1400px;margin:0 auto;padding:10px 24px 80px}
+h2{font:400 12px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:#5d5a5b;margin:30px 0 12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ph{width:390px;border:9px solid #1E1C1B;border-radius:36px;background:#F3F1F3;padding:14px 8px;overflow:hidden}.ph .grid{grid-template-columns:1fr 1fr;gap:8px}.ph .x{display:none}
+.card{background:#fff;border-radius:10px;overflow:hidden;position:relative}.ph .card{background:none;border-radius:0}
+.im{aspect-ratio:4/5;background:#fff center/72% no-repeat;position:relative}.ph .im{border-radius:3px}
+.off{position:absolute;left:12px;top:12px;background:#F6F2CD;border-radius:99px;padding:4px 10px;font:400 10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+.tx{padding:12px 14px 14px}.ph .tx{padding:8px 2px}.tx b{display:block;font-weight:400;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph .tx b{font-size:13px;white-space:normal}
+.tx small{display:block;font:400 10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#8b8889;margin:4px 0}.tx p{margin:0;font:400 12px "DM Mono",monospace}.tx s{color:#8b8889;margin-left:6px}
+.t{display:none}
+[data-o="1"] .t1,[data-o="2"] .t2,[data-o="3"] .t3,[data-o="4"] .t4,[data-o="5"] .t5{display:block}
+.t1{position:absolute;left:12px;bottom:12px;background:#fff;border:1px solid #1E1C1B;border-radius:99px;padding:5px 12px;font:400 10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.t2{position:absolute;left:12px;bottom:12px;background:#1E1C1B;color:#fff;border-radius:99px;padding:6px 12px;font:400 10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.t3{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid #1E1C1B;background:#fff;font:400 15px Jost;line-height:42px;text-align:center}
+.t4{font:400 10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em;color:#1E1C1B;margin:0 0 5px}.t4 i{font-style:normal;color:#12A150}
+.t5{position:absolute;left:0;right:0;bottom:0;background:#1E1C1B;color:#fff;text-align:center;padding:7px;font:400 10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.12em}
+.ph .t1,.ph .t2{left:8px;bottom:8px;font-size:9px;padding:4px 9px}.ph .t3{right:8px;bottom:8px;width:36px;height:36px;line-height:34px;font-size:13px}
+/* product page */
+.pp{background:#fff;border-radius:12px;padding:28px;max-width:520px}.ph .pp{padding:14px;border-radius:10px}
+.pp h1{margin:0;font:400 30px/1.12 Jost;letter-spacing:-.02em}.ph .pp h1{font-size:24px}.pp .st{color:#12A150;letter-spacing:2px}.pp .pr{font-size:30px;margin:14px 0 0}.pp .pr s{font-size:16px;color:#8b8889;margin-left:8px}
+.q{display:none;margin:0 0 10px}
+[data-o="1"] .q1,[data-o="2"] .q2,[data-o="3"] .q3,[data-o="4"] .q4,[data-o="5"] .q5{display:block}
+.q1 span{display:inline-block;border:1px solid #1E1C1B;border-radius:99px;padding:5px 12px;font:400 11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.q2 span{display:inline-block;background:#1E1C1B;color:#fff;border-radius:99px;padding:6px 14px;font:400 11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.q3{display:none;align-items:center;gap:12px}[data-o="3"] .q3{display:flex}.q3 u{text-decoration:none;flex:none;width:46px;height:46px;border-radius:50%;border:1px solid #1E1C1B;font-size:16px;line-height:44px;text-align:center}.q3 span{font-size:15px;color:#4d4a4b}
+.q4{font:400 11px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.1em}.q4 i{font-style:normal;color:#12A150}
+.q5{background:#1E1C1B;color:#fff;border-radius:10px;padding:12px 16px;margin:14px 0 0!important}.q5 b{display:block;font-weight:400;font-size:18px}.q5 span{font-size:14px;opacity:.8}
+.note{max-width:780px;color:#4d4a4b;margin:14px 0 0}
+</style></head><body data-o="1">
+<div class="top"><b>The One of One tag</b>
+<button data-k="1" class="on">1 · Outlined pill</button><button data-k="2">2 · Dark pill</button><button data-k="3">3 · Round 1/1 mark</button><button data-k="4">4 · Line above the name</button><button data-k="5">5 · Dark band</button>
+<button class="ok" id="ok">Choose this one</button></div>
+<main>
+<p class="note">Only the One of One pieces carry the tag; the ordinary pieces beside them stay as they are. The words are the ones the site already says about these pieces: made once, not remade.</p>
+<h2>In the lists (Earrings, Necklaces, Bracelets, Fancy colors, One of One)</h2>
+<div class="row"><div class="grid" id="g1"></div><div class="ph"><div class="grid" id="g2"></div></div></div>
+<h2>On the product page</h2>
+<div class="row"><div id="p1"></div><div class="ph" id="p2"></div></div>
+</main>
+<script>
+var A="https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2499-3-1-0.jpg?v=1792311287&width=400";
+function card(n,p,o,one,x){return '<div class="card'+(x?' x':'')+'"><div class="im" style="background-image:url('+A+')"><span class="off">50% off</span>'+(one?'<span class="t t1">One of One</span><span class="t t2">One of One · made once</span><span class="t t3">1/1</span><span class="t t5">One of One · never remade</span>':'')+'</div><div class="tx">'+(one?'<div class="t t4"><i>●</i> One of One · made once</div>':'')+'<b>'+n+'</b><small>Yellow gold</small><p>'+p+'<s>'+o+'</s></p></div></div>'}
+var cards=card("Baguette Diamond Bar Stud Earrings","$629","$1,258",0)+card("Cushion Lab Grown Diamond Earrings, 2.28 ctw","$3,060","$6,120",1)+card("Cushion Diamond Solitaire Stud Earrings","$759","$1,518",0,1)+card("Yellow Cushion Diamond Earrings, 4.22 ctw","$5,580","$11,160",1,1);
+document.getElementById("g1").innerHTML=cards;document.getElementById("g2").innerHTML=cards;
+var pp='<div class="pp"><p class="q q1"><span>One of One</span></p><p class="q q2"><span>One of One · made once</span></p><p class="q q4"><i>●</i> One of One · made once, never remade</p><h1>Cushion Lab Grown Diamond Earrings in 14K Yellow Gold, 2.28 ctw</h1><div style="margin-top:8px"><span class="st">★★★★★</span> 4.9 · 271 reviews</div><div class="q q3" style="margin-top:14px"><u>1/1</u><span>One of One. Made once; when it is claimed, it is gone.</span></div><div class="pr">$3,060<s>$6,120</s></div><p class="q q5"><b>One of One</b><span>Made once, for whoever claims it first. We do not remake it.</span></p></div>';
+document.getElementById("p1").innerHTML=pp;document.getElementById("p2").innerHTML=pp;
+var N=["1 · Outlined pill","2 · Dark pill","3 · Round 1/1 mark","4 · Line above the name","5 · Dark band"];
+document.querySelectorAll(".top button[data-k]").forEach(function(b){b.onclick=function(){document.body.dataset.o=b.dataset.k;document.querySelectorAll(".top button[data-k]").forEach(function(x){x.classList.toggle("on",x===b)})}});
+document.getElementById("ok").onclick=function(){var t="CARAT REIGN One of One tag: "+N[document.body.dataset.o-1];if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent="Copied. Paste it in the chat"};
+</script></body></html>
