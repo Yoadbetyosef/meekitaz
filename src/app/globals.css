@@ -4869,7 +4869,8 @@ body:has(.rsz) .mia-launch{display:none}
 @media(min-width:768px){
   .crb{height:78px}
   .crb-logo-svg{height:24px}
-  .crb-link{font-size:14px;padding:10px 13px}
+  .crb-link{font-size:13px;padding:10px 10px}
+  .crb-mid{margin-left:18px}
   .crb-all{font-size:17px;padding:9px 18px}
   .crb-r{gap:20px}
   .crb-ic,.crb .nav-wish{width:28px;height:28px}
