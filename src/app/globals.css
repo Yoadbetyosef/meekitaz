@@ -4927,3 +4927,12 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page .rtsp-in::after{content:"";flex:none;width:64px;height:64px;border-radius:50%;background:#fff var(--arr) center/24px 24px no-repeat;transition:transform .25s}
   .home-page .rtsp-go{display:none}
 }
+
+/* 2026-12-25 (12), computers: his serif logo, in one line, in the top bar and as the large name at the end of every page, in place of the
+   earlier drawn letters (phones already carry it). The earlier logo is still in the code (the Logo component); delete this block to see it again. */
+@media(min-width:768px){
+  .crb-logo{display:block;width:226px;height:25px;background:currentColor;-webkit-mask:url(/media/hercarats/logo-line-white.png) left center/contain no-repeat;mask:url(/media/hercarats/logo-line-white.png) left center/contain no-repeat}
+  .crb-logo-svg{display:none}
+  .mkfoot.f3 .f3-giant .f3-logo{display:none}
+  .mkfoot.f3 .f3-giant::after{content:"";display:block;width:100%;aspect-ratio:1435/159;background:currentColor;-webkit-mask:url(/media/hercarats/logo-line-white.png) center/contain no-repeat;mask:url(/media/hercarats/logo-line-white.png) center/contain no-repeat}
+}
