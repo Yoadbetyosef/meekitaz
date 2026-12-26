@@ -5084,3 +5084,7 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
   html[data-rts="5"] .home-page .rtsp-f{height:auto;aspect-ratio:1/1;width:min(100%,84vh);margin:0 auto}
   html[data-rts="5"] .home-page .rtsp-f video{object-fit:contain}
 }
+@media(min-width:768px){
+  .labsw{left:14px;bottom:14px;transform:none;padding:8px 12px;gap:4px;font-size:12px}
+  .labsw b{min-width:104px}.labsw button{padding:4px 10px}.labsw i{font-style:normal;color:#5d5a5b;margin-left:6px}
+}

@@ -7,7 +7,7 @@ export default function LabSwitch() {
   const [a, setA] = useState("1"), [b, setB] = useState("1");
   useEffect(() => { document.documentElement.dataset.hl = a; document.documentElement.dataset.rts = b; }, [a, b]);
   const row = (name: string, list: string[][], v: string, set: (x: string) => void) => (
-    <div><b>{name}</b>{list.map(([k, t]) => <button key={k} className={v === k ? "on" : ""} onClick={() => set(k)}>{t}</button>)}</div>
+    <div><b>{name}</b>{list.map(([k, t]) => <button key={k} title={t} className={v === k ? "on" : ""} onClick={() => set(k)}>{k === "0" ? "Now" : k}</button>)}<i>{list.find(x => x[0] === v)?.[1]}</i></div>
   );
   return <div className="labsw">{row("Photo and pieces", A, a, setA)}{row("Black ring section", B, b, setB)}</div>;
 }
