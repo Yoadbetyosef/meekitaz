@@ -37,7 +37,7 @@ function fitPiece(img: HTMLImageElement, grow = true) {
     if (x1 < 0) return;
     // 2026-12-25: a photo with no white ground (on a model, on a hand) is not a piece to enlarge: it fills its whole card instead
     let edge = 0, on = 0; for (let i = 0; i < N; i++) for (const o of [i * 4, ((N - 1) * N + i) * 4, (i * N) * 4, (i * N + N - 1) * 4]) { edge++; if (d[o] < 236 || d[o + 1] < 236 || d[o + 2] < 236) on++; }
-    if (on / edge > 0.6) { img.classList.add("full"); return; }
+    if (on / edge > 0.6) { img.dataset.fit = "full"; return; } // kept on the picture itself (data-fit): the class list is rewritten whenever the card is slid
     if (!grow) return;
     const bw = img.clientWidth, bh = img.clientHeight; if (!bw || !bh) return;
     // the photo is drawn whole inside its box (contain): its drawn size and place in the box
@@ -45,7 +45,7 @@ function fitPiece(img: HTMLImageElement, grow = true) {
     const pw = ((x1 - x0 + 1) / N) * dw, ph = ((y1 - y0 + 1) / N) * dh, cx = ox + ((x0 + x1 + 1) / 2 / N) * dw, cy = oy + ((y0 + y1 + 1) / 2 / N) * dh;
     const k = Math.max(1, Math.min(2.6, Math.min((bw * 0.8) / pw, (bh * 0.66) / ph)));
     img.style.setProperty("--fit", k.toFixed(3)); img.style.setProperty("--fx", `${((cx / bw) * 100).toFixed(2)}%`); img.style.setProperty("--fy", `${((cy / bh) * 100).toFixed(2)}%`);
-    img.classList.add("fit");
+    img.classList.add("fit"); img.dataset.fit = "fit";
   } catch { /* a photo the page may not read: it keeps its usual size */ }
 }
 
@@ -93,7 +93,7 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   // phones: another metal or shape starts its row at the first photo again; photos that were already loaded are measured too
   useEffect(() => { const el = row.current; if (rowOn && el) el.scrollLeft = 0; }, [rowOn, cur.handle]);
   useEffect(() => { const el = row.current; if (!rowOn || !el) return;
-    el.querySelectorAll<HTMLImageElement>("img.pc3-im:not(.w)").forEach(im => { if (im.complete && im.naturalWidth && !im.classList.contains("fit") && !im.classList.contains("full")) fitPiece(im, grow); });
+    el.querySelectorAll<HTMLImageElement>("img.pc3-im:not(.w)").forEach(im => { if (im.complete && im.naturalWidth && !im.dataset.fit) fitPiece(im, grow); });
   }, [rowOn, cur.handle, fam, grow]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const el = box.current; if (!(one || rowOn) || !strip || awake || !el) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); wake(); } }, { rootMargin: "300px 0px" }); io.observe(el); return () => io.disconnect(); }, [one, rowOn, awake]); // eslint-disable-line react-hooks/exhaustive-deps
   const norm = (u: string) => u.split("?")[0].replace(/-clean(?=\.)/, "");

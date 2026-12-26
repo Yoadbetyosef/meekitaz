@@ -4846,3 +4846,11 @@ body:has(.rsz) .mia-launch{display:none}
 @media(hover:none) and (max-width:767px){
   .pcard.pc3 .pcard-img .pc3-sw.row .pc3-im.full{object-fit:cover!important;transform:none;mix-blend-mode:normal}
 }
+
+/* 2026-12-25 (9), phones: what a card photo was found to be (a piece to enlarge / a model photo to fill the card) is now kept on the picture as
+   data-fit, because its class list is rewritten each time the card is slid: that is why a model photo went back to a small square, and an
+   enlarged piece went back to small, as soon as the photos were moved. */
+@media(hover:none) and (max-width:767px){
+  .pcard.pc3 .pcard-img .pc3-sw.row .pc3-im[data-fit="fit"]{transform-origin:var(--fx,50%) var(--fy,50%);transform:translate(calc(50% - var(--fx,50%)),calc(50% - var(--fy,50%))) scale(var(--fit,1.1))}
+  .pcard.pc3 .pcard-img .pc3-sw.row .pc3-im[data-fit="full"]{object-fit:cover!important;transform:none;mix-blend-mode:normal}
+}
