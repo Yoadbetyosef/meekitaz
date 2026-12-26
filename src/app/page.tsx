@@ -1,3 +1,4 @@
+import LabSwitch from "@/components/LabSwitch";
 import OpeningFilm from "@/components/OpeningFilm";
 import FloatingFilm from "@/components/FloatingFilm";
 import AboutLine from "@/components/AboutLine";
@@ -16,6 +17,7 @@ export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <main className="home-page">
+      <LabSwitch />
       {/* 2026-12-19: the opening and Shop by category freeze, a black screen rises over them and Ready to ship climbs onto it (see HomeStage.tsx).
           Ready to ship used to sit lower down, after One of One. */}
       <StageA>

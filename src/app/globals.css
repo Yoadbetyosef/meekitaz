@@ -5053,3 +5053,34 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
   .tb-pr{padding:44px 16px}.tb-pr p{font-size:15px;gap:6px 16px}
   .tb-under{font-size:14px;gap:6px 14px}
 }
+
+/* PREVIEW ONLY (desk-lab2): computer layouts to choose from. html[data-hl] = photo with its pieces under it; html[data-rts] = the black ring section. */
+.labsw{display:none}
+@media(min-width:768px){
+  .labsw{display:grid;gap:6px;position:fixed;z-index:200;left:50%;bottom:14px;transform:translateX(-50%);background:#fff;border:1px solid rgba(0,0,0,.2);border-radius:14px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.18);font:400 13px var(--f-title);max-width:96vw}
+  .labsw div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.labsw b{font-weight:500;min-width:128px}
+  .labsw button{font:inherit;padding:6px 12px;border-radius:99px;border:1px solid rgba(0,0,0,.25);background:#fff;cursor:pointer}.labsw button.on{background:#1E1C1B;color:#fff}
+  /* photo, then its four pieces in one row under it */
+  html:not([data-hl="0"]) .home-page .oo1-ph .oo1{grid-template-columns:1fr;gap:18px}
+  html:not([data-hl="0"]) .home-page .oo1-row,html:not([data-hl="0"]) .home-page .fc3-prods{grid-template-columns:repeat(4,1fr);gap:10px}
+  html:not([data-hl="0"]) .home-page .fc3-row{grid-template-columns:1fr;gap:18px}
+  html:not([data-hl="0"]) .home-page .fc3 .fc3-k0{order:1}html:not([data-hl="0"]) .home-page .fc3 .fc3-k0+.fc3-prods{order:2;margin-bottom:var(--hgap)}
+  html:not([data-hl="0"]) .home-page .fc3 .fc3-k1{order:3}html:not([data-hl="0"]) .home-page .fc3 .fc3-k1+.fc3-prods{order:4}
+  html:not([data-hl="0"]) .home-page .oo1-ph .oo1-her,html:not([data-hl="0"]) .home-page .fc3-card{min-height:0;height:88vh}
+  html[data-hl="2"] .home-page .oo1-ph .oo1-her,html[data-hl="2"] .home-page .fc3-card{height:62vh}
+  html[data-hl="3"] .home-page .oo1-ph .oo1-her,html[data-hl="3"] .home-page .fc3-card{height:84vh;width:62%;justify-self:center}
+  html[data-hl="3"] .home-page .oo1-row,html[data-hl="3"] .home-page .fc3-prods{width:62%;justify-self:center}
+  html[data-hl="4"] .home-page .oo1-ph .oo1-her,html[data-hl="4"] .home-page .fc3-card{height:92vh;border-radius:0;margin:0 calc(var(--hp) * -1)}
+  html[data-hl="4"] .home-page .fc3-card .fc3-ph{border-radius:0}
+  /* the black ring section */
+  html[data-rts="1"] .home-page .rtsp-f video,html[data-rts="2"] .home-page .rtsp-f video{object-fit:contain}
+  html[data-rts="2"] .home-page .rtsp-f{height:calc(100vh - 120px)}
+  html[data-rts="3"] .home-page .rtsp-f{display:grid;grid-template-columns:1fr 1fr;align-items:center;height:78vh}
+  html[data-rts="3"] .home-page .rtsp-f video{position:relative;inset:auto;height:78vh;object-fit:contain}
+  html[data-rts="3"] .home-page .rtsp-in{position:static;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px;padding:0 6vw}
+  html[data-rts="3"] .home-page .rtsp-in b{font-size:clamp(40px,4.4vw,72px)}
+  html[data-rts="4"] .home-page .rtsp-f{height:88vh;width:min(100%,calc(88vh * .8));margin:0 auto}
+  html[data-rts="4"] .home-page .rtsp-f video{object-fit:contain}
+  html[data-rts="5"] .home-page .rtsp-f{height:auto;aspect-ratio:1/1;width:min(100%,84vh);margin:0 auto}
+  html[data-rts="5"] .home-page .rtsp-f video{object-fit:contain}
+}
