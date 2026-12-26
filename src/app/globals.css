@@ -4840,3 +4840,9 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page:has(.hc-open-ps.film) .flc .flc-mgo{display:block;width:52px;height:52px;margin:-52px 16px 0 auto;padding:0;border:0;border-radius:50%;font-size:0;background:#1E1C1B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/20px 20px no-repeat}
   .home-page:has(.hc-open-ps.film) .flc .flc-mgo span{display:none}
 }
+
+/* 2026-12-25 (8), phones: a card photo taken on a model or a hand (no white ground) fills the whole card, edge to edge, like the worn photos;
+   before, it was drawn whole inside the tall card, so it looked smaller with empty bands. Delete to undo (and the "full" lines in DesignCard). */
+@media(hover:none) and (max-width:767px){
+  .pcard.pc3 .pcard-img .pc3-sw.row .pc3-im.full{object-fit:cover!important;transform:none;mix-blend-mode:normal}
+}
