@@ -8,7 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { photoSrc, isCleaned } from "@/lib/img";
-import { RATING, REVIEWS } from "@/lib/offer";
+import { RATING, REVIEWS, GIFT_MIN, GIFT_PIC, GIFT_NAME, ETA_DAYS } from "@/lib/offer";
 
 export type StageRow = { id: string; label: string; value: string; body: React.ReactNode; sw?: string; ico?: string };
 type Pic = { url: string; alt: string };
@@ -19,7 +19,8 @@ type Pic = { url: string; alt: string };
 const FILM_SECOND = true;
 const HAND = /NS-\d+-\d+-\d+-1\.(jpe?g|png|webp)/i; // the supplier's own hand photo: shown as a photo, not as a cut-out piece
 
-export default function ProductStage({ crumb, title, sub, pics, worn, dark, video, boxPic, steps, price, off, note, weight, rows, extra, cta, appt, actions, trust, acc, onCta }: {
+export default function ProductStage({ crumb, title, sub, pics, worn, dark, video, boxPic, steps, price, off, note, weight, rows, extra, cta, appt, actions, trust, acc, onCta, amount = 0, whole = true }: {
+  amount?: number; whole?: boolean;
   crumb: { label: string; href?: string }[]; title: string; sub: string[]; pics: Pic[]; worn?: string; dark?: boolean; video?: string; boxPic?: { src: string; alt: string };
   steps?: React.ReactNode; price: React.ReactNode; off: number; note?: string; weight?: React.ReactNode; rows: StageRow[]; extra?: React.ReactNode;
   cta: React.ReactNode; appt?: React.ReactNode; actions?: React.ReactNode; trust: React.ReactNode; acc: { title: string; body: React.ReactNode }[]; onCta?: (seen: boolean) => void;
@@ -82,6 +83,13 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
     g.querySelectorAll<HTMLImageElement>(".pv2-g:not(.w):not(.k):not(.box) img").forEach(im => { if (im.complete) test(im); const h = () => test(im); im.addEventListener("load", h); offs.push(() => im.removeEventListener("load", h)); });
     return () => offs.forEach(f => f());
   }, [shotKey]);
+  // before the ads (batch 2): the arrival date is worked out on the visitor's own clock, and the line about what the price covers from the name
+  const [eta, setEta] = useState("");
+  useEffect(() => { const d = new Date(); d.setDate(d.getDate() + ETA_DAYS); setEta(d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })); }, []);
+  const ctw = Number(title.match(/([\d.]+)\s*ctw?\b/i)?.[1] || 0);
+  const isRing = /\bring\b/i.test(title), isBracelet = /bracelet|bangle/i.test(title);
+  const frame = isRing && whole ? `Complete ring, including ${ctw ? `the ${ctw} ct of lab-grown diamonds` : "its lab-grown center diamond"}. No extra charge for the center stone.`
+    : isBracelet && ctw && amount ? `${ctw} ct in all · $${Math.round(amount / ctw).toLocaleString("en-US")} per carat` : "";
   const toTile = (k: number) => { const g = gal.current; if (g) g.scrollTo({ left: k * g.clientWidth, behavior: "smooth" }); };
   const filmTile = video ? <div key="film" className="pv2-g k pv2-film"><video ref={vid} src={`${video}#t=0.6`} muted loop playsInline preload="metadata" onMouseEnter={FILM_SECOND ? undefined : e => { e.currentTarget.play().catch(() => {}); }} onMouseLeave={FILM_SECOND ? undefined : e => e.currentTarget.pause()} onClick={e => { const v = e.currentTarget; if (v.paused) v.play().catch(() => {}); else v.pause(); }} /><small>Film</small></div> : null;
   return (
@@ -111,6 +119,9 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
           <Link href="/#reviews" className="pv2-stars"><b aria-hidden="true">★★★★★</b><span>{RATING} · {REVIEWS} reviews</span></Link>
           {sub.length > 0 && <p className="pv2-sub"><i />{sub.join(" · ")}</p>}
           <div className="pv2-price">{off > 0 && <span className="pv2-tag">{off}% off</span>}{price}{note && <p>{note}</p>}</div>
+          {/* 2026-12-25, before the ads (batch 2): what the price covers, and the free gift when the piece is over the gift line (gift box "B · butter card") */}
+          {frame && <p className="pv2-frame">{frame}</p>}
+          {amount >= GIFT_MIN && <div className="pv2-gift">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>Your free gift: {GIFT_NAME}</b><small>This piece is over ${GIFT_MIN.toLocaleString("en-US")}, so they are included.</small></div></div>}
           {weight}
           {rows.length > 0 && (
             <div className="pv2-rows">
@@ -127,7 +138,10 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
           )}
           {extra}
           <div className="pv2-cta" ref={ctaRef}>{cta}{appt}</div>
+          {/* 2026-12-25, before the ads (batch 2): when it arrives (his rule: 3 weeks from the order), and the grading-report line with the two labs' own marks */}
+          {eta && <p className="pv2-eta"><i />Order today, arrives by {eta}</p>}
           <div className="pv2-trust">{trust}</div>
+          <p className="pv2-cert"><span>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/labs/igi.png" alt="IGI" />{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/labs/gia.png" alt="GIA" /></span>Every diamond comes with its own IGI or GIA grading report.</p>
           <div className="pv2-acc">
             {acc.map((a, i) => (
               <div key={a.title} className={accOpen === i ? "open" : ""}>

@@ -4963,3 +4963,15 @@ body:has(.sbar) .crb{top:var(--sb)}
 /* 2026-12-25 (13b): with the sale bar on top, the opening is one screen minus the bar, so its offer strip sits at the bottom of the first screen; the words and the button stand above the strip */
 body:has(.sbar) .hc-open{height:calc(100vh - var(--sb));height:calc(100svh - var(--sb))}
 @media(min-width:768px){.hc-open:has(.hc-offer) .hc-open-copy{transform:translateY(-58px)}}
+
+/* 2026-12-25 (14), before the ads, batch 2, product page: what the price covers, the gift card (butter), the arrival line, the grading-report line.
+   To undo: delete this block and the lines marked "batch 2" in ProductStage.tsx. */
+.pv2-frame{margin:2px 0 0;font-family:var(--f-title);font-size:15px;line-height:1.4;letter-spacing:-.01em;color:#4d4a4b}
+.pv2-gift{display:flex;align-items:center;gap:12px;background:var(--butter,#F6F2CD);border-radius:10px;padding:10px 14px;margin-top:4px}
+.pv2-gift img{flex:none;width:52px;height:52px;border-radius:6px;object-fit:contain;background:#fff}
+.pv2-gift b{display:block;font-family:var(--f-title);font-weight:400;font-size:16px;letter-spacing:-.01em}
+.pv2-gift small{display:block;font-family:var(--f-title);font-size:13px;color:#5d5a5b;margin-top:1px}
+.pv2-eta{display:flex;align-items:center;gap:8px;margin:2px 0 0;font-family:var(--f-title);font-size:15px;letter-spacing:-.01em}
+.pv2-eta i{flex:none;width:7px;height:7px;border-radius:50%;background:#5FBF7A}
+.pv2-cert{display:flex;align-items:center;gap:12px;margin:0;padding-top:12px;border-top:1px solid rgba(30,28,27,.1);font-family:var(--f-title);font-size:14px;line-height:1.4;letter-spacing:-.01em;color:#4d4a4b}
+.pv2-cert span{flex:none;display:inline-flex;align-items:center;gap:8px}.pv2-cert img{height:26px;width:auto;display:block}

@@ -364,6 +364,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
           video={p.videoUrl || PRODUCT_VIDEOS[p.handle]?.src || undefined}
           /* the box photo still shows the old Meekitaz name on the lid, so it is left out of the new layout until there is a Carat Reign box picture: boxPic={{ src: BOX_IMG, alt: "…" }} */
           steps={ring && !gem ? <RingSteps step={1} onDiamond={cv ? chooseSetting : undefined} /> : null}
+          amount={price} whole={!(ring && !gem)}
           price={priceNode} off={off} note={ring && !gem ? "The setting only. Your diamond is chosen in the next step." : gem ? "The ring with its diamond. Graded by IGI or GIA." : "By Carat Reign. Graded by IGI or GIA."}
           weight={<>{shapeNode}{weightNode}</>} rows={stageRows} extra={picksNode} cta={ctaNode} appt={apptNode}
           actions={<><WishHeart item={wishItem} className="big" /><ShareArrow item={wishItem} className="big" /></>}

@@ -9,3 +9,7 @@ export const OFFER_LINE = "50% off everything + free 1 ct studs over $1,500";
 export const PHONE_SHOWN = "+1 917-495-4300";
 export const PHONE_TEL = "+19174954300";
 export const TRUST = ["30-day returns", "Lifetime warranty", "Free insured shipping", "Free first resize"];
+// the gift: his pick on 2026-12-25, the round white gold studs (product white-gold-round-diamond-solitaire-stud-earrings), 1 ct
+export const GIFT_NAME = "1 ct diamond studs";
+export const GIFT_PIC = "https://cdn.shopify.com/s/files/1/0841/2905/4957/files/NS-2499-3-1-0.jpg?v=1792311287&width=240";
+export const ETA_DAYS = 21; // his rule: 3 weeks from the moment of the order
