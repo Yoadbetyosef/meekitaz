@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { categories } from "@/lib/data";
-import { getCollectionPage, getProductsByQuery, shopifyConfigured } from "@/lib/shopify";
+import { getCollectionPage, getProductsByQuery, picksFirst, shopifyConfigured } from "@/lib/shopify";
+import { typePicks } from "@/lib/picks";
 import { RING_FULL_PRICE, ringStonePrice, withRingStone } from "@/lib/ringPrice";
 import { floatingQuery, gemQuery, MIX_KIND, mixQueries, oneOfOneQuery, ringQuery, styleQuery } from "@/lib/ringfilters";
 
@@ -31,7 +32,7 @@ export async function GET(req: NextRequest) {
     ? await getProductsByQuery(ringQuery({ shapes: list(sp.get("shape")), metals: list(sp.get("metal")), styles: list(sp.get("look")), min: less(num(sp.get("min"))), max: less(num(sp.get("max"))), fancy: handle === "fancy-colors" ? (sp.get("fancy") || "all") : undefined, type: handle === "fancy-colors" ? sp.get("type") || undefined : undefined }), opts)
     : handle === "gemstones" && sp.get("type") ? await getProductsByQuery(gemQuery(sp.get("style") || "", sp.get("type") || ""), opts)
     : handle === "floating" ? await getProductsByQuery(floatingQuery(sp.get("style") || ""), opts)
-    : EXTRA.includes(handle) && sp.get("style") ? await getProductsByQuery(oneOfOneQuery(handle, sp.get("style") || ""), opts)
+    : EXTRA.includes(handle) && sp.get("style") ? await picksFirst(handle === "one-of-one" && opts.sort === "new" ? typePicks(handle, sp.get("style") || "") : [], opts, o => getProductsByQuery(oneOfOneQuery(handle, sp.get("style") || ""), o))
     : sp.get("style") ? await getProductsByQuery(styleQuery(handle, sp.get("style") || ""), opts)
     : await getCollectionPage(handle, opts);
   if (!r0) return NextResponse.json({ error: "unavailable" }, { status: 502 });

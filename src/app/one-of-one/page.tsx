@@ -5,7 +5,8 @@ import { getCollectionPage, shopifyConfigured, type Product } from "@/lib/shopif
 import { fillPage } from "@/lib/designs";
 import OneCircles from "@/components/OneCircles";
 import { oneOfOneQuery } from "@/lib/ringfilters";
-import { getProductsByQuery } from "@/lib/shopify";
+import { getProductsByQuery, picksFirst } from "@/lib/shopify";
+import { typePicks } from "@/lib/picks";
 import OooPhoto from "@/components/OooPhoto";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ export default async function OneOfOnePage({ searchParams }: { searchParams: Pro
   const style = asked === undefined ? "Rings" : asked === "all" ? "" : asked; // the page opens on rings; "All" is ?style=all
   let r: { products: Product[]; hasNext: boolean; cursor: string | null } | null = null;
   if (shopifyConfigured) {
-    const f = await fillPage([], { cursor: null, hasNext: true }, after => style ? getProductsByQuery(oneOfOneQuery("one-of-one", style), { first: 24, after, sort: "new" }) : getCollectionPage("one-of-one", { first: 24, after, sort: "new" }), 24, 5).catch(() => null);
+    const f = await fillPage([], { cursor: null, hasNext: true }, after => style ? picksFirst(typePicks("one-of-one", style), { first: 24, after, sort: "new" }, o => getProductsByQuery(oneOfOneQuery("one-of-one", style), o)) : getCollectionPage("one-of-one", { first: 24, after, sort: "new" }), 24, 5).catch(() => null);
     if (f && (f.items.length || !f.failed)) r = { products: f.items, hasNext: f.hasNext, cursor: f.cursor };
   }
   const heroM = getImageProps({ src: "/media/ooo/hero-m.webp", alt: "", fill: true, sizes: "100vw", quality: 80 }).props;

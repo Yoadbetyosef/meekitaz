@@ -1,5 +1,6 @@
-/* Yoad's picks (26 Dec 2026): the pieces he marked on the /pick page, in the order he marked them. On each category's default list
-   ("Best selling") these come first, in this order; the rest of the category follows as before. Filters and the other sort orders ignore this.
+/* Yoad's picks (26 Dec 2026, second list the same day): the pieces he marked on the /pick page, in the order he marked them. On each list's default
+   order these come first, in this order; the rest follows as before. Filters and the other sort orders ignore this.
+   Keys: a page ("necklaces", "one-of-one"), or a page and one of its jewelry types ("one-of-one|Rings", "fancy-colors|Earrings").
    To change the picks: edit the lists. To go back to the old order: empty a list (or all of them). Nothing in Shopify was changed for this. */
 export const PICKS: Record<string, string[]> = {
  "engagement-rings": [
@@ -541,7 +542,6 @@ export const PICKS: Record<string, string[]> = {
   "lab-grown-diamond-bracelet-in-14k-yellow-gold-5-06-ctw",
   "lab-grown-diamond-bracelet-in-14k-yellow-gold-5-12-ctw",
   "lab-grown-diamond-bracelet-in-14k-yellow-gold-6-25-ctw",
-  "lab-grown-diamond-bracelet-in-14k-yellow-gold-1-89-ctw",
   "lab-grown-diamond-bracelet-in-14k-yellow-gold-2-45-ctw",
   "lab-grown-diamond-bracelet-in-14k-yellow-gold-5-2-ctw",
   "yellow-gold-emerald-cut-diamond-tennis-bracelet-with-bezel-setting",
@@ -550,7 +550,6 @@ export const PICKS: Record<string, string[]> = {
  ],
  "bands": [
   "lab-grown-diamond-ring-in-14k-yellow-gold-2-99-ctw",
-  "lab-grown-diamond-ring-in-14k-yellow-gold-2-33-ctw",
   "yellow-gold-round-diamond-half-eternity-band-with-prong-setting",
   "yellow-gold-round-diamond-channel-set-half-eternity-band",
   "yellow-gold-round-diamond-half-eternity-band-with-prong-setting-4",
@@ -689,5 +688,43 @@ export const PICKS: Record<string, string[]> = {
   "emerald-cut-pink-sapphire-stud-earrings-in-silver-with-basket-setting",
   "princess-cut-aquamarine-stud-earrings-in-silver-with-basket-setting",
   "pear-cut-morganite-stud-earrings-in-platinum-with-basket-setting"
+ ],
+ "one-of-one": [
+  "cushion-lab-grown-diamond-ring-in-14k-rose-gold-4-9-ctw",
+  "pear-emerald-lab-grown-diamond-ring-in-14k-yellow-gold-7-06-ctw",
+  "oval-lab-grown-diamond-earrings-in-14k-yellow-gold-5-68-ctw",
+  "lab-grown-diamond-earrings-in-14k-yellow-gold-3-59-ctw",
+  "lab-grown-diamond-earrings-in-14k-yellow-gold-8-98-ctw",
+  "pear-lab-grown-diamond-pendant-necklace-in-14k-yellow-gold-3-01-ctw",
+  "marquise-lab-grown-diamond-earrings-in-14k-yellow-gold-1-76-ctw",
+  "oval-heart-lab-grown-diamond-pendant-necklace-in-14k-yellow-gold-3-15-ctw",
+  "asscher-pear-lab-grown-diamond-earrings-in-14k-white-gold-20-ctw",
+  "asscher-emerald-lab-grown-diamond-earrings-in-14k-yellow-gold-3-ctw",
+  "oval-lab-grown-diamond-ring-in-14k-yellow-gold-2-9-ctw",
+  "oval-lab-grown-diamond-ring-in-14k-yellow-gold-2-ctw",
+  "pear-lab-grown-diamond-ring-in-14k-yellow-gold-2-ctw",
+  "pear-lab-grown-diamond-ring-in-14k-yellow-gold-3-22-ctw",
+  "marquise-lab-grown-diamond-bracelet-in-14k-yellow-gold-1-ctw",
+  "marquise-lab-grown-diamond-bracelet-in-14k-yellow-gold-2-16-ctw",
+  "heart-lab-grown-diamond-earrings-in-14k-yellow-gold-2-95-ctw",
+  "radiant-lab-grown-diamond-earrings-in-14k-yellow-gold-2-6-ctw",
+  "pink-emerald-lab-grown-diamond-earrings-in-14k-rose-gold-7-49-ctw",
+  "pink-oval-lab-grown-diamond-earrings-in-14k-rose-white-gold-6-26-ctw",
+  "cushion-lab-grown-diamond-ring-in-14k-white-gold-2-3-ctw",
+  "pear-lab-grown-diamond-earrings-in-14k-yellow-gold-2-29-ctw",
+  "pear-lab-grown-diamond-earrings-in-14k-yellow-gold-1-83-ctw",
+  "lab-grown-diamond-bracelet-in-14k-yellow-gold-1-89-ctw"
+ ],
+ "one-of-one|Rings": [
+  "oval-lab-grown-diamond-ring-in-14k-rose-gold-4-77-ctw",
+  "emerald-lab-grown-diamond-ring-in-14k-yellow-gold-9-1-ctw"
  ]
 };
+
+const KIND: Record<string, RegExp> = { Rings: /-ring-/, Earrings: /earrings/, Necklaces: /necklace/, Bracelets: /bracelet/ };
+/** One of One by jewelry type: the pieces he marked inside that type first, then the ones of that type he marked on the whole page. */
+export function typePicks(page: string, type: string): string[] {
+  const re = KIND[type]; if (!re) return [];
+  const own = PICKS[`${page}|${type}`] || [];
+  return [...own, ...(PICKS[page] || []).filter(h => re.test(h) && !own.includes(h))];
+}

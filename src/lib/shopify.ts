@@ -302,18 +302,22 @@ async function pickCards(handles: string[]): Promise<Product[]> {
     return { ...p, variants: card?.variants?.length ? card.variants : [v] };
   });
 }
-export async function getCollectionPage(handle: string, opts: { first?: number; after?: string | null; sort?: string } = {}): Promise<Page> {
-  const list = PICKS[handle] || [];
-  if (!list.length || (opts.sort && opts.sort !== "best")) return getCollectionPage0(handle, opts);
+export async function picksFirst(list: string[], opts: { first?: number; after?: string | null; sort?: string }, base: (o: { first?: number; after?: string | null; sort?: string }) => Promise<Page>): Promise<Page> {
+  if (!list.length) return base(opts);
   const a = opts.after || null, size = opts.first || 24;
   if (!a || (a.startsWith("P|") && a !== "P|end")) {
     const from = a ? Math.max(0, parseInt(a.slice(2), 10) || 0) : 0, to = from + size;
     return { products: await pickCards(list.slice(from, to)), hasNext: true, cursor: to < list.length ? `P|${to}` : "P|end" };
   }
-  const r = await getCollectionPage0(handle, { ...opts, after: a === "P|end" ? null : a });
+  const r = await base({ ...opts, after: a === "P|end" ? null : a });
   if (!r) return r;
   const set = new Set(list);
   return { ...r, products: r.products.filter(p => !set.has(p.handle) && !(p.variants || []).some(v => set.has(v.handle))) };
+}
+export async function getCollectionPage(handle: string, opts: { first?: number; after?: string | null; sort?: string } = {}): Promise<Page> {
+  // the picks lead the list's own default order: best-selling on the category pages, newest on One of One
+  if ((opts.sort || "best") !== (handle === "one-of-one" ? "new" : "best")) return getCollectionPage0(handle, opts);
+  return picksFirst(PICKS[handle] || [], opts, o => getCollectionPage0(handle, o));
 }
 async function getCollectionPage0(handle: string, opts: { first?: number; after?: string | null; sort?: string } = {}): Promise<Page> {
   const cat = EDIT_CAT[handle];
