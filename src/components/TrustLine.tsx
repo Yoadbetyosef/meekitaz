@@ -12,7 +12,7 @@ const IC = [
 export default function TrustLine() {
   return (
     <div className="tline" aria-label="Why Carat Reign">
-      <Link href="/#reviews" className="tline-i"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" /></svg>{RATING} · {REVIEWS} reviews</Link>
+      <Link href="/#reviews" className="tline-i"><b className="tline-s" aria-hidden="true">★★★★★</b>{RATING} · {REVIEWS} reviews</Link>
       {TRUST.map((t, k) => <span key={t} className="tline-i">{IC[k]}{t}</span>)}
     </div>
   );

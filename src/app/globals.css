@@ -4975,3 +4975,9 @@ body:has(.sbar) .hc-open{height:calc(100vh - var(--sb));height:calc(100svh - var
 .pv2-eta i{flex:none;width:7px;height:7px;border-radius:50%;background:#5FBF7A}
 .pv2-cert{display:flex;align-items:center;gap:12px;margin:0;padding-top:12px;border-top:1px solid rgba(30,28,27,.1);font-family:var(--f-title);font-size:14px;line-height:1.4;letter-spacing:-.01em;color:#4d4a4b}
 .pv2-cert span{flex:none;display:inline-flex;align-items:center;gap:8px}.pv2-cert img{height:26px;width:auto;display:block}
+
+/* 2026-12-25 (15): the stars are green everywhere on the site (his note), and the trust line shows five of them, not one. Delete to get the ink stars back. */
+:root{--star:#12A150}
+.stars svg,.stars path{fill:var(--star)!important;color:var(--star)!important}
+.pv2-stars b,.tline-s{color:var(--star);font-weight:400;letter-spacing:2px}
+.tline-s{font-size:15px;margin-right:2px}
