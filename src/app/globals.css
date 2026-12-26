@@ -5080,3 +5080,9 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .pc-one{position:absolute;left:12px;bottom:12px;z-index:3;background:#fff;border:1px solid #1E1C1B;border-radius:99px;padding:5px 12px;font-family:var(--f-body);font-size:10px;line-height:1;text-transform:uppercase;letter-spacing:.1em;color:#1E1C1B;pointer-events:none}
 .pv2-one{margin:0 0 2px}.pv2-one span{display:inline-block;border:1px solid #1E1C1B;border-radius:99px;padding:6px 12px;font-family:var(--f-body);font-size:11px;line-height:1;text-transform:uppercase;letter-spacing:.1em}
 @media(max-width:767px){.pc-one{left:8px;bottom:8px;font-size:9px;padding:4px 9px}}
+
+/* 2026-12-26 (23): the IGI and GIA marks he sent (public/brand/labs/igi.png, gia.png; the files were missing before, so the line showed broken pictures).
+   Shown a little larger on the grading-report line of the product page; multiply lets their white ground sit on any page colour. */
+.pv2-cert{flex-wrap:wrap;row-gap:8px}
+.pv2-cert span{gap:14px}
+.pv2-cert img{height:34px;mix-blend-mode:multiply}
