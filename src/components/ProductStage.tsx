@@ -63,6 +63,24 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
     const on = () => { const w = g.clientWidth; if (w && g.scrollWidth > w + 4) setAt(Math.round(g.scrollLeft / w)); };
     g.addEventListener("scroll", on, { passive: true }); return () => g.removeEventListener("scroll", on);
   }, []);
+  // 2026-12-25, phones: a gallery photo with no white ground (on a model, on a hand) fills its whole tile, like on the list cards.
+  // Found from the photo's own edge: mostly not white = a photo, not a piece on white. Marked on the picture as data-fit="full".
+  const shotKey = shots.map(x => x.url).join("|");
+  useEffect(() => {
+    const g = gal.current; if (!g) return;
+    const test = (im: HTMLImageElement) => {
+      if (im.dataset.fit || !im.naturalWidth) return;
+      try {
+        const N = 40, c = document.createElement("canvas"); c.width = N; c.height = N; const x = c.getContext("2d", { willReadFrequently: true }); if (!x) return;
+        x.fillStyle = "#fff"; x.fillRect(0, 0, N, N); x.drawImage(im, 0, 0, N, N); const d = x.getImageData(0, 0, N, N).data;
+        let edge = 0, on = 0; for (let i = 0; i < N; i++) for (const o of [i * 4, ((N - 1) * N + i) * 4, (i * N) * 4, (i * N + N - 1) * 4]) { edge++; if (d[o] < 236 || d[o + 1] < 236 || d[o + 2] < 236) on++; }
+        im.dataset.fit = on / edge > 0.6 ? "full" : "piece";
+      } catch { /* a photo the page may not read keeps its usual look */ }
+    };
+    const offs: (() => void)[] = [];
+    g.querySelectorAll<HTMLImageElement>(".pv2-g:not(.w):not(.k):not(.box) img").forEach(im => { if (im.complete) test(im); const h = () => test(im); im.addEventListener("load", h); offs.push(() => im.removeEventListener("load", h)); });
+    return () => offs.forEach(f => f());
+  }, [shotKey]);
   const toTile = (k: number) => { const g = gal.current; if (g) g.scrollTo({ left: k * g.clientWidth, behavior: "smooth" }); };
   const filmTile = video ? <div key="film" className="pv2-g k pv2-film"><video ref={vid} src={`${video}#t=0.6`} muted loop playsInline preload="metadata" onMouseEnter={FILM_SECOND ? undefined : e => { e.currentTarget.play().catch(() => {}); }} onMouseLeave={FILM_SECOND ? undefined : e => e.currentTarget.pause()} onClick={e => { const v = e.currentTarget; if (v.paused) v.play().catch(() => {}); else v.pause(); }} /><small>Film</small></div> : null;
   return (

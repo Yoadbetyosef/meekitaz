@@ -4854,3 +4854,9 @@ body:has(.rsz) .mia-launch{display:none}
   .pcard.pc3 .pcard-img .pc3-sw.row .pc3-im[data-fit="fit"]{transform-origin:var(--fx,50%) var(--fy,50%);transform:translate(calc(50% - var(--fx,50%)),calc(50% - var(--fy,50%))) scale(var(--fit,1.1))}
   .pcard.pc3 .pcard-img .pc3-sw.row .pc3-im[data-fit="full"]{object-fit:cover!important;transform:none;mix-blend-mode:normal}
 }
+
+/* 2026-12-25 (10), phones, product page: a gallery photo taken on a model or a hand (found in ProductStage, data-fit="full") fills its whole
+   tall tile edge to edge, like on the list cards. Delete to undo. */
+@media(max-width:767px){
+  .pv2-g img[data-fit="full"]{object-fit:cover;mix-blend-mode:normal;transform:none}
+}
