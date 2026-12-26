@@ -4859,3 +4859,70 @@ body:has(.rsz) .mia-launch{display:none}
    tall tile edge to edge, like on the list cards. Delete to undo. */
 /* on computers too: there the same photos sat small inside a framed tile */
 .pv2-g img[data-fit="full"]{object-fit:cover;mix-blend-mode:normal;transform:none}
+
+/* ===== 2026-12-25 (11), computers: the home page in the same parts and look as on phones (chosen on /lab/home-desktop.html: "1 · Photo and four,
+   side by side"). After the opening and the line about us: One of One, Fancy colors, Gemstones (a large photo with the name and a round arrow, and
+   its four pieces beside it, the sides alternating), Floating (film, the sentence, a round arrow, four pieces), Ready to ship (one large film
+   with the words and a round arrow). The jewelry photo with three buttons, the old One of One column, the Fancy heading and the pink photo, the
+   black rising Ready to ship screen and the big Floating heading are switched off here, not deleted. The top bar is the same, only larger (his note).
+   Delete this whole block to get the computer home page of before today back. ===== */
+@media(min-width:768px){
+  .crb{height:78px}
+  .crb-logo-svg{height:24px}
+  .crb-link{font-size:14px;padding:10px 13px}
+  .crb-all{font-size:17px;padding:9px 18px}
+  .crb-r{gap:20px}
+  .crb-ic,.crb .nav-wish{width:28px;height:28px}
+  .crb-ic svg,.crb .nav-wish svg{width:25px;height:25px}
+
+  .home-page{--hp:clamp(20px,3.75vw,48px);--hgap:clamp(70px,10vh,120px);--arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E1C1B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");--arrw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E")}
+  .home-page .abl{background:linear-gradient(to bottom,#fff 0%,#fff 45%,var(--home-bg,#F3F1F3) 100%)}
+  .home-page .sh3{display:none}
+  .home-page .oo1-ph{display:contents}
+  .home-page .oo1-pc{display:none}
+  .home-page .br-pin{display:none}
+  /* the words on the photos: the name large, a round arrow */
+  .home-page .fc3-cap{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px;left:28px;right:28px;bottom:26px;color:#fff}
+  .home-page .fc3-cap b{font-size:clamp(34px,3.4vw,56px);line-height:1.02;letter-spacing:-.02em;min-width:0}
+  .home-page .fc3-cap i{flex:none;display:block;width:64px;height:64px;padding:0;border:0;border-radius:50%;font-size:0;letter-spacing:0;box-shadow:none;background:#fff var(--arr) center/24px 24px no-repeat;transition:transform .25s}
+  .home-page .fc3-cap i span{display:none}
+  .home-page .fc3-card:hover .fc3-cap i,.home-page .oo1-her:hover .fc3-cap i,.home-page .rtsp-f:hover .rtsp-in::after{transform:translateX(4px)}
+  .home-page .cap-br{display:inline}
+  /* the four pieces beside a photo */
+  .home-page .oo1-row{display:grid;grid-template-columns:1fr 1fr;gap:26px 10px;align-content:center;overflow:visible;padding:0;margin:0}
+  .home-page .oo1-row .oo1-p{gap:8px}
+  .home-page .oo1-row .oo1-im{aspect-ratio:1/1;border-radius:3px!important}
+  .home-page .oo1-row .oo1-p b{font-size:16px}
+  .home-page .oo1-row .oo1-m{justify-content:flex-start}
+  .home-page .oo1-row .oo1-m s{opacity:.5}
+  /* One of One */
+  .home-page .oo1-ph .oo1{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;height:auto;min-height:0;overflow:visible;padding:0 var(--hp) var(--hgap)}
+  .home-page .oo1-ph .oo1-her{position:relative;left:auto;bottom:auto;height:auto;min-height:88vh;aspect-ratio:auto;border-radius:10px;overflow:hidden}
+  .home-page .oo1-ph .oo1-her img{position:absolute;inset:0;object-position:49% 30%;-webkit-mask-image:none;mask-image:none}
+  .home-page .oo1-ph .oo1-cap{display:flex;position:absolute;left:0;right:0;top:0;bottom:0;padding:0 28px 26px;text-decoration:none}
+  .home-page .oo1-ph .oo1-col{display:none}
+  /* Fancy colors and Gemstones */
+  .home-page .fc3{padding:0 var(--hp)}
+  .home-page .fc3-head,.home-page .fc3 .fc3-k2{display:none}
+  .home-page .fc3-row{grid-template-columns:1fr 1fr;gap:var(--hgap) 22px;margin:0 0 var(--hgap);align-items:stretch}
+  .home-page .fc3-card{min-height:88vh}
+  .home-page .fc3-ph{position:absolute;inset:0;aspect-ratio:auto}
+  .home-page .fc3 .fc3-k0+.fc3-prods{order:1}.home-page .fc3 .fc3-k0{order:2}.home-page .fc3 .fc3-k1{order:3}.home-page .fc3 .fc3-k1+.fc3-prods{order:4}
+  /* Floating */
+  .home-page .flc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;grid-template-areas:"film mh go" "film pr pr";column-gap:22px;row-gap:34px;height:auto;min-height:0;overflow:visible;padding:0 var(--hp) var(--hgap)}
+  .home-page .flc-film{grid-area:film;position:relative;left:auto;top:auto;width:100%;align-self:center}
+  .home-page .flc-h,.home-page .flc-b{display:none}
+  .home-page .flc .flc-mh{display:block;grid-area:mh;align-self:end;margin:0;padding:0;text-align:left;font:400 clamp(34px,3.4vw,56px)/1.04 var(--f-title);letter-spacing:-.02em}
+  .home-page .flc .flc-mgo{display:block;grid-area:go;align-self:end;width:64px;height:64px;margin:0;padding:0;border:0;border-radius:50%;font-size:0;background:#1E1C1B var(--arrw) center/24px 24px no-repeat;transition:transform .25s}
+  .home-page .flc .flc-mgo:hover{transform:translateX(4px)}
+  .home-page .flc .flc-mgo span{display:none}
+  .home-page .flc .flc-prods{grid-area:pr;align-self:start;grid-template-columns:repeat(4,1fr);gap:10px}
+  /* Ready to ship */
+  .home-page .rtsp{display:block;position:relative;z-index:6;background:var(--home-bg,#F3F1F3);padding:0 var(--hp) var(--hgap)}
+  .home-page .rtsp-f{display:block;position:relative;height:86vh;min-height:480px;border-radius:10px;overflow:hidden;background:#000;color:#fff;text-decoration:none}
+  .home-page .rtsp-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .home-page .rtsp-in{position:absolute;left:28px;right:28px;bottom:26px;display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px}
+  .home-page .rtsp-in b{font:400 clamp(34px,3.4vw,56px)/1.02 var(--f-title);letter-spacing:-.02em;max-width:8em}
+  .home-page .rtsp-in::after{content:"";flex:none;width:64px;height:64px;border-radius:50%;background:#fff var(--arr) center/24px 24px no-repeat;transition:transform .25s}
+  .home-page .rtsp-go{display:none}
+}
