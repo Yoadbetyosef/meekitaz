@@ -132,3 +132,10 @@ export const RING_LIST_SHAPE = "Round";
    works through the catalogue and tags each product "photos-clean" when its photos are done. Until a ring has that tag it is left out of the
    engagement rings lists and of the shapes and metals a card offers; it comes back by itself once cleaned. Set to false to show every ring. */
 export const RING_CLEAN_ONLY = true;
+
+/** Category pages that also show the One of One and Fancy colors pieces of their kind, woven through the whole list (see weave in designs.ts). */
+export const MIX_KIND: Record<string, string> = { earrings: "Earrings", necklaces: "Necklaces", bracelets: "Bracelets" };
+export const mixQueries = (kind: string) => ({
+  ooo: `${oneOfOneQuery("one-of-one", kind)} AND -tag:'Fancy'`,
+  fancy: ringQuery({ shapes: [], metals: [], styles: [], fancy: "all", type: kind }),
+});

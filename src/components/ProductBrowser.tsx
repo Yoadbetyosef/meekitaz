@@ -1,6 +1,6 @@
 "use client";
 import GridReelTile from "./GridReelTile";
-import { fillPage } from "@/lib/designs";
+import { fillPage, weave } from "@/lib/designs";
 import DesignCard from "./DesignCard";
 import ViewBy from "./ViewBy";
 import GridMood, { type Reveal } from "./GridMood";
@@ -18,19 +18,33 @@ const MOOD: Record<string, { src: string; poster: string; reveal?: Reveal }> = {
 };
 
 
-export default function ProductBrowser({ handle, style = "", type = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4, slotM, slotAtM = 4 }: { handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number; slotM?: React.ReactNode /* a different piece for phones, at its own place; `slot` is then for computers only */; slotAtM?: number }) {
+export default function ProductBrowser({ handle, style = "", type = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4, slotM, slotAtM = 4, mix: mix0 }: { mix?: { oa: string | null; fa: string | null; on: boolean; fn: boolean }; handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number; slotM?: React.ReactNode /* a different piece for phones, at its own place; `slot` is then for computers only */; slotAtM?: number }) {
   const [items, setItems] = useState<Product[]>(initial);
   const [hasNext, setHasNext] = useState(h0);
   const [cursor, setCursor] = useState<string | null>(c0);
   const [sort, setSort] = useState(sort0); // must match the order the first page was fetched in, or the cursor points nowhere
   const [busy, setBusy] = useState(false);
+  const [mix, setMix] = useState(mix0); // where the One of One / Fancy colors pieces of this list have got to
 
   async function load(reset: boolean, s = sort) {
     setBusy(true);
     try {
       const page = (after: string | null) => { const q = new URLSearchParams({ handle, sort: s }); if (style) q.set("style", style); if (type) q.set("type", type); if (after) q.set("after", after); return fetch(`/api/products?${q}`).then(r => (r.ok ? r.json() : null)); };
       const r = await fillPage(reset ? [] : items, reset ? { cursor: null, hasNext: true } : { cursor, hasNext }, page);
-      if (!(reset && r.failed && !r.items.length)) { setItems(r.items); setCursor(r.cursor); setHasNext(r.hasNext); }
+      if (reset && r.failed && !r.items.length) return;
+      let next = r.items;
+      // "Show more" on Earrings / Necklaces / Bracelets (best-selling order only): the new part of the list gets its One of One and Fancy colors pieces too
+      if (!reset && mix && s === "best" && !style && !type && (mix.on || mix.fn)) {
+        const q = new URLSearchParams({ handle, extras: "1", on: mix.on ? "1" : "0", fn: mix.fn ? "1" : "0" }); if (mix.oa) q.set("oa", mix.oa); if (mix.fa) q.set("fa", mix.fa);
+        const e = await fetch(`/api/products?${q}`).then(x => (x.ok ? x.json() : null)).catch(() => null);
+        if (e) {
+          const seen = new Set(r.items.map(x => x.id));
+          next = r.items.slice(0, items.length).concat(weave(r.items.slice(items.length), e.ooo?.products || [], e.fancy?.products || [], seen));
+          setMix({ oa: e.ooo ? e.ooo.cursor ?? null : mix.oa, fa: e.fancy ? e.fancy.cursor ?? null : mix.fa, on: e.ooo ? !!e.ooo.hasNext : false, fn: e.fancy ? !!e.fancy.hasNext : false });
+        }
+      }
+      if (reset) setMix(undefined);
+      setItems(next); setCursor(r.cursor); setHasNext(r.hasNext);
     } finally { setBusy(false); }
   }
   return (
