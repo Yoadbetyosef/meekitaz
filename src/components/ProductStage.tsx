@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { photoSrc, isCleaned } from "@/lib/img";
+import { RATING, REVIEWS } from "@/lib/offer";
 
 export type StageRow = { id: string; label: string; value: string; body: React.ReactNode; sw?: string; ico?: string };
 type Pic = { url: string; alt: string };
@@ -106,6 +107,8 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
         <aside className="pv2-pan" ref={pan}>
           {steps}
           <div className="pv2-top"><h1>{title}</h1>{actions && <span className="pv2-act">{actions}</span>}</div>
+          {/* 2026-12-25 (chosen on /lab/audit.html: rating "A · plain line under the name") */}
+          <Link href="/#reviews" className="pv2-stars"><b aria-hidden="true">★★★★★</b><span>{RATING} · {REVIEWS} reviews</span></Link>
           {sub.length > 0 && <p className="pv2-sub"><i />{sub.join(" · ")}</p>}
           <div className="pv2-price">{off > 0 && <span className="pv2-tag">{off}% off</span>}{price}{note && <p>{note}</p>}</div>
           {weight}

@@ -15,7 +15,7 @@ import SearchPalette from "./SearchPalette";
 // (Engagement rings, Earrings, Necklaces) and the rest behind the "All categories" button; that button now shows only where the seven do not fit.
 // 2026-12-20: the phone sign in the top bar. Put the number here (digits with country code, e.g. "+12125550100") and the sign calls it;
 // while it is empty the sign leads to the Private clients form.
-const PHONE = "";
+const PHONE = "+19174954300"; // 2026-12-25: his number, +1 917-495-4300 (was empty: the sign led to the contact form)
 // 2026-12-23: with the pointer on a name, a sheet of that category's shortcuts opens under the bar (NavMega.tsx). false: the names are plain links, as before.
 const NAV_MEGA = true;
 const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }, { href: "/bracelets", label: "Bracelets" }, { href: "/bands", label: "Bands" }, { href: "/fancy-colors", label: "Fancy colors" }, { href: "/one-of-one", label: "One of One" }, { href: "/ready-to-ship", label: "Ready to ship" }];

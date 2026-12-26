@@ -4936,3 +4936,27 @@ body:has(.rsz) .mia-launch{display:none}
   .mkfoot.f3 .f3-giant .f3-logo{display:none}
   .mkfoot.f3 .f3-giant::after{content:"";display:block;width:100%;aspect-ratio:1435/159;background:currentColor;-webkit-mask:url(/media/hercarats/logo-line-white.png) center/contain no-repeat;mask:url(/media/hercarats/logo-line-white.png) center/contain no-repeat}
 }
+
+/* ===== 2026-12-25 (13), before the ads, first batch (choices on /lab/audit.html): the dark sale bar on every page (with the phone number at its
+   right end on computers), the offer strip on the opening, the trust line under the opening, the rating line on product pages.
+   To undo: remove <SaleBar /> (layout.tsx), <TrustLine /> (page.tsx), the hc-offer line (OpeningFilm.tsx), the pv2-stars line (ProductStage.tsx), and this block. ===== */
+.sbar{display:none}
+body:has(.sbar){--sb:34px;padding-top:var(--sb)}
+body:has(.sbar) .crb{top:var(--sb)}
+.sbar{position:fixed;z-index:60;left:0;right:0;top:0;height:var(--sb);display:flex;align-items:center;justify-content:center;padding:0 clamp(20px,3.75vw,48px);background:#1E1C1B;color:#fff;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;line-height:1.35;text-align:center}
+.sbar b{font-weight:400;color:var(--butter,#F6F2CD)}.sbar i{font-style:normal;opacity:.5;margin:0 .35em}
+.sbar-tel{position:absolute;right:clamp(20px,3.75vw,48px);top:50%;transform:translateY(-50%);color:inherit;text-decoration:none;white-space:nowrap}
+.hc-offer{position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;padding:13px 16px;background:#1E1C1B;color:#fff;text-align:center;font-family:var(--f-title);font-size:clamp(16px,1.5vw,20px);letter-spacing:-.01em;line-height:1.25}
+.tline{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(16px,2.4vw,34px);padding:16px 20px;background:#fff;color:#1E1C1B;font-family:var(--f-title);font-size:15px;letter-spacing:-.01em;border-bottom:1px solid rgba(30,28,27,.08)}
+.tline-i{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:inherit;text-decoration:none}
+.tline-i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.pv2-stars{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font-family:var(--f-title);font-size:15px;letter-spacing:-.01em;margin:-2px 0 2px}
+.pv2-stars b{font-weight:400;letter-spacing:2px;font-size:14px}
+@media(max-width:1099px){.sbar-tel{display:none}}
+@media(max-width:767px){
+  body:has(.sbar){--sb:44px}
+  .sbar{padding:0 14px;font-size:10px}
+  .hc-offer{font-size:15px;padding:11px 12px calc(11px + env(safe-area-inset-bottom,0px))}
+  .hc-open:has(.hc-offer) .hc-open-low.film{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .tline{font-size:14px;gap:8px 16px;padding:14px 12px}
+}

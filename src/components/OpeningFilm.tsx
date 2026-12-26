@@ -1,4 +1,5 @@
 "use client";
+import { OFFER_LINE } from "@/lib/offer";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 
@@ -100,6 +101,8 @@ export default function OpeningFilm() {
       </nav>}
       {/* 2026-12-25: on the film (PHONE_FILM) he chose "5" on /lab/film-cta.html: the sentence centred with one white button under it. The mono category row
           below is kept for her photo; to bring it back on the film too, remove the PHONE_FILM test here. */}
+      {/* 2026-12-25 (chosen on /lab/audit.html: opening offer "B · dark strip along the bottom"): the offer on a solid dark strip, so it reads on every frame of the film */}
+      <p className="hc-offer">{OFFER_LINE}</p>
       {PHONE_STILL && PHONE_FILM && <div className="hc-open-low film">
         <p>{PHONE_LINE}</p>
         <Link className="hc-pill fill" href="/engagement-rings">Shop engagement rings <span aria-hidden="true">→</span></Link>
