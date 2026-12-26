@@ -5119,3 +5119,5 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .pv2-gift.gp b{font-size:16px;line-height:1.25}
 .pv2-gbar{display:block;height:4px;border-radius:4px;background:rgba(30,28,27,.12);margin-top:10px;overflow:hidden}
 .pv2-gbar em{display:block;height:100%;border-radius:4px;background:#1E1C1B}.pv2-gift.gp.on .pv2-gbar em{background:var(--star,#12A150)}
+/* (24, 2 again): no fade between see-through and solid on phones, so the bar is never half see-through over the page while it changes */
+@media(max-width:767px){.crb{transition:none}}
