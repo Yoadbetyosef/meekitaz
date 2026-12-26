@@ -5088,3 +5088,14 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
   .labsw{left:14px;bottom:14px;transform:none;padding:8px 12px;gap:4px;font-size:12px}
   .labsw b{min-width:104px}.labsw button{padding:4px 10px}.labsw i{font-style:normal;color:#5d5a5b;margin-left:6px}
 }
+/* PREVIEW ONLY, second round: the photos are never cut. Each photo keeps its own shape; only its size changes (1 medium, 2 screen height, 3 large). */
+@media(min-width:768px){
+  html:not([data-hl="0"]) .home-page .oo1-ph .oo1-her,html:not([data-hl="0"]) .home-page .fc3-card{height:80vh;min-height:0;width:auto;margin:0;border-radius:10px;justify-self:center}
+  html:not([data-hl="0"]) .home-page .oo1-ph .oo1-her{aspect-ratio:1600/2137}
+  html:not([data-hl="0"]) .home-page .fc3-card{width:fit-content}
+  html:not([data-hl="0"]) .home-page .fc3-ph{position:relative;inset:auto;display:block;height:100%;aspect-ratio:auto}
+  html:not([data-hl="0"]) .home-page .fc3-ph img{position:static!important;height:100%!important;width:auto!important;max-width:none;display:block}
+  html[data-hl="2"] .home-page .oo1-ph .oo1-her,html[data-hl="2"] .home-page .fc3-card{height:calc(100vh - 136px)}
+  html[data-hl="3"] .home-page .oo1-ph .oo1-her,html[data-hl="3"] .home-page .fc3-card{height:125vh}
+  html[data-hl="3"] .home-page .oo1-row,html[data-hl="3"] .home-page .fc3-prods{width:auto;justify-self:stretch}
+}
