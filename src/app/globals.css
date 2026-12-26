@@ -4825,3 +4825,18 @@ body:has(.rsz) .mia-launch{display:none}
   .home-page .fc3-cap i span{font-size:20px;line-height:1}
   .home-page .cap-br{display:inline}
 }
+
+/* 2026-12-25 (7), phones, home: (a) the arrow in the round button is now a drawn arrow, exactly in the middle of the circle (the letter arrow sat low);
+   (b) Ready to ship and Floating get the same look: the words large on the left, a round arrow button on the right, in place of their thin
+   underlined lines (white button on the Ready to ship film; dark button for Floating, whose words sit on the light page). Delete to undo. */
+@media(max-width:767px){
+  .home-page .fc3-cap i{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E1C1B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/20px 20px no-repeat}
+  .home-page .fc3-cap i span{display:none}
+  .home-page .rtsp-in{left:16px;right:16px;bottom:18px;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:12px}
+  .home-page .rtsp-in b{text-align:left;padding:0;min-width:0}
+  .home-page .rtsp-in::after{content:"";flex:none;width:52px;height:52px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E1C1B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/20px 20px no-repeat}
+  .home-page .rtsp-go{display:none}
+  .home-page:has(.hc-open-ps.film) .flc .flc-mh{text-align:left;padding:0 80px 0 16px}
+  .home-page:has(.hc-open-ps.film) .flc .flc-mgo{display:block;width:52px;height:52px;margin:-52px 16px 0 auto;padding:0;border:0;border-radius:50%;font-size:0;background:#1E1C1B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/20px 20px no-repeat}
+  .home-page:has(.hc-open-ps.film) .flc .flc-mgo span{display:none}
+}
