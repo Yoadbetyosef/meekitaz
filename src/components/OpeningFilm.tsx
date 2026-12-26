@@ -1,5 +1,4 @@
 "use client";
-import { OFFER_LINE } from "@/lib/offer";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 
@@ -86,9 +85,11 @@ export default function OpeningFilm() {
       {PHONE_STILL && <div className={"hc-open-ps" + (PHONE_FILM ? " film" : "")} aria-hidden="true">{!PHONE_FILM && <img className="fg" src={PHONE_STILL} alt="" fetchPriority="high" />}</div>}
       <div className="hc-open-shade" aria-hidden="true" />
       <div className="hc-open-copy">
-        <p className="hc-open-eb"><span>holiday sale</span></p>
-        <h1>50% off lab-grown diamond jewelry</h1>
-        <p className="hc-open-body"><b>Every piece at half price.</b>{" "}<br />Rings, bands, earrings and more.</p>
+        {/* 2026-12-25 night (he chose "5 · The offer is the headline" on /lab/offer-line.html): no yellow tag and no dark strip; the offer itself is the headline.
+            Before it: <p className="hc-open-eb"><span>holiday sale</span></p> <h1>50% off lab-grown diamond jewelry</h1>
+            <p className="hc-open-body"><b>Every piece at half price.</b> Rings, bands, earrings and more.</p> */}
+        <h1 className="hc-o5">50% off everything</h1>
+        <p className="hc-open-body hc-o5b">+ free 1 ct diamond studs over $1,500</p>
         <div className="hc-open-cta">
           <Link className="hc-pill fill" href="/engagement-rings">Shop engagement rings <span aria-hidden="true">→</span></Link>
           {/* 2026-12-19: one button only. The second one was:
@@ -102,9 +103,10 @@ export default function OpeningFilm() {
       {/* 2026-12-25: on the film (PHONE_FILM) he chose "5" on /lab/film-cta.html: the sentence centred with one white button under it. The mono category row
           below is kept for her photo; to bring it back on the film too, remove the PHONE_FILM test here. */}
       {/* 2026-12-25 (chosen on /lab/audit.html: opening offer "B · dark strip along the bottom"): the offer on a solid dark strip, so it reads on every frame of the film */}
-      <p className="hc-offer">{OFFER_LINE}</p>
-      {PHONE_STILL && PHONE_FILM && <div className="hc-open-low film">
-        <p>{PHONE_LINE}</p>
+      {/* off since "5": <p className="hc-offer">{OFFER_LINE}</p> */}
+      {PHONE_STILL && PHONE_FILM && <div className="hc-open-low film o5">
+        {/* before "5": <p>{PHONE_LINE}</p> */}
+        <p className="hc-o5m"><b>50% off everything</b><i>+ free 1 ct diamond studs over $1,500</i></p>
         <Link className="hc-pill fill" href="/engagement-rings">Shop engagement rings <span aria-hidden="true">→</span></Link>
       </div>}
       {PHONE_STILL && !PHONE_FILM && <div className="hc-open-low">

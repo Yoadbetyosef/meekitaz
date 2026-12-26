@@ -5016,3 +5016,13 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .cd-gift i{display:block;height:4px;border-radius:4px;background:rgba(30,28,27,.14);overflow:hidden}
 .cd-gift em{display:block;height:100%;border-radius:4px;background:#1E1C1B;transition:width .4s}
 .cd-gift.on em{background:var(--star,#12A150)}
+
+/* 2026-12-25 (19), he chose "5 · The offer is the headline" (/lab/offer-line.html): big "50% off everything", the free studs under it, in white.
+   No yellow tag, no dark strip. To undo: put the old lines back in OpeningFilm.tsx (they are in its comments) and delete this block. */
+.hc-open .hc-open-copy h1.hc-o5{font-family:var(--f-title);font-size:clamp(26px,3.2vw,48px);line-height:1.08;letter-spacing:-.02em;color:#fff;margin:0}
+.hc-open .hc-open-copy .hc-o5b{font-size:clamp(15px,1.5vw,22px);color:#fff;opacity:1;margin:0}
+@media(max-width:767px){
+  .hc-open-low.film.o5 .hc-o5m{margin:0;color:#fff;text-align:center}
+  .hc-o5m b{display:block;font-weight:400;font-size:30px;line-height:1.08;letter-spacing:-.02em}
+  .hc-o5m i{display:block;font-style:normal;margin-top:.35em;font-size:17px;letter-spacing:-.01em}
+}
