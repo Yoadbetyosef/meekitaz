@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { categories } from "@/lib/data";
 import { getCollectionPage, getProductsByQuery, shopifyConfigured } from "@/lib/shopify";
 import { RING_FULL_PRICE, ringStonePrice, withRingStone } from "@/lib/ringPrice";
-import { floatingQuery, gemQuery, oneOfOneQuery, ringQuery, styleQuery } from "@/lib/ringfilters";
+import { floatingQuery, gemQuery, MIX_KIND, mixQueries, oneOfOneQuery, ringQuery, styleQuery } from "@/lib/ringfilters";
 
 
 const list = (v: string | null) => (v ? v.split(",").map(x => x.trim()).filter(Boolean).slice(0, 12) : []);
@@ -13,6 +13,16 @@ export async function GET(req: NextRequest) {
   const handle = sp.get("handle") || "";
   const EXTRA = ["one-of-one", "ready-to-ship", "floating"]; // collections with their own pages, newest first
   if (!shopifyConfigured || (!categories.some(c => c.slug === handle) && !EXTRA.includes(handle))) return NextResponse.json({ products: [], hasNext: false, cursor: null });
+  // the next One of One and Fancy colors pieces for a category list (woven in by the browser on "Show more")
+  const kind = MIX_KIND[handle];
+  if (sp.get("extras") && kind) {
+    const q = mixQueries(kind);
+    const [ooo, fancy] = await Promise.all([
+      sp.get("on") === "0" ? null : getProductsByQuery(q.ooo, { first: 10, after: sp.get("oa"), sort: "new" }).catch(() => null),
+      sp.get("fn") === "0" ? null : getProductsByQuery(q.fancy, { first: 5, after: sp.get("fa"), sort: "new" }).catch(() => null),
+    ]);
+    return NextResponse.json({ ooo, fancy });
+  }
   const opts = { first: 24, after: sp.get("after"), sort: sp.get("sort") || (EXTRA.includes(handle) ? "new" : "best") };
   const rings = handle === "engagement-rings" || handle === "fancy-colors";
   const add = rings && RING_FULL_PRICE ? await ringStonePrice() : 0; // the price filter is on the finished ring, the catalogue on the ring alone

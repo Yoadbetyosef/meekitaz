@@ -53,3 +53,18 @@ export async function fillPage(base: Product[], start: { cursor: string | null; 
   }
   return { items, cursor, hasNext, failed };
 }
+
+/** 2026-12-26: Earrings, Necklaces and Bracelets carry the One of One and Fancy colors pieces of their kind all the way down the list, not only at the top:
+ *  after every two catalogue pieces comes one of them (two One of Ones, then a fancy-colour piece, and so on). `seen` holds the ids already on the page. */
+export function mixOrder(ooo: Product[], fancy: Product[], seen: Set<string>): Product[] {
+  const take = (l: Product[]) => l.filter(x => hasPhoto(x) && !seen.has(x.id) && (seen.add(x.id), true));
+  const a = take(ooo), b = take(fancy), extra: Product[] = [];
+  while (a.length || b.length) { if (a.length) extra.push(a.shift()!); if (b.length) extra.push(b.shift()!); if (a.length) extra.push(a.shift()!); }
+  return extra;
+}
+/** Puts one piece from `pool` after every two of `main`; gives back the woven list and what is left of the pool for the next "Show more". */
+export function weave(main: Product[], pool: Product[]): { out: Product[]; rest: Product[] } {
+  const rest = pool.slice(), out: Product[] = [];
+  main.forEach((x, i) => { out.push(x); if (i % 2 === 1 && rest.length) out.push(rest.shift()!); });
+  return { out, rest };
+}
