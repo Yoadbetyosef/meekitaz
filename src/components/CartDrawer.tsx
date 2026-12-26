@@ -1,4 +1,6 @@
 "use client";
+import { Check, Stars5 } from "./TrustBits";
+import { RATING, REVIEWS } from "@/lib/offer";
 import SizePicker from "./SizePicker";
 import { DailyPlanPicker, DailyLine, DailyOwn, DailyArrival } from "./DailyPrice";
 import { useDaily } from "./DailyMode";
@@ -157,7 +159,9 @@ export default function CartDrawer() {
             </div>
             <div className="cd-sum">
               <div><span>Subtotal</span><span>{money(subtotal, cur)}</span></div>
-              {(cart?.savings ?? 0) > 0 && <div className="save"><span>You save</span><span>−{money(cart!.savings, cur)}</span></div>}
+              {/* bag A (2026-12-25 night): the saving and the free studs as two green lines; the gift's own price is not counted in "You save" */}
+              {(cart?.savings ?? 0) > 0 && <div className="save"><span>You save</span><span>−{money(cart!.savings - (giftLine && giftLine.compareAt ? giftLine.compareAt - giftLine.price : 0), cur)}</span></div>}
+              {giftLine && giftLine.paid < 0.005 && <div className="save"><span>Free 1 ct diamond studs</span><span>−{money(giftLine.price, cur)}</span></div>}
               {daily ? <>
                 <label className="cd-exp"><input type="checkbox" checked={express} disabled={busy} onChange={e => setExpress(e.target.checked)} /><span><b>Express shipping</b><small>Insured, arrives in 3–5 business days</small></span><em>$150</em></label>
                 <div><span>Shipping</span><span>{express ? "Express · $150" : "Free · insured"}</span></div>
@@ -177,6 +181,7 @@ export default function CartDrawer() {
             : needSize ? <button className="cd-co" disabled>Select your ring size to continue</button>
               : rings.length > 0 ? <button className="cd-co" disabled={busy} onClick={checkout}>{busy ? "One moment…" : "Checkout"}</button>
               : <a className="cd-co" href={cart!.checkoutUrl}>Checkout</a>}
+            <div className="tb-under cd-under"><span><Stars5 /> {RATING} · {REVIEWS} reviews</span><span><Check />30-day returns</span><span><Check />Lifetime warranty</span></div>
             {installments(subtotal) && <p className="cd-inst">{installments(subtotal)}</p>}
             <div className="cd-wallets" aria-label="Ways to pay" role="group">
               <small>Pay with</small>

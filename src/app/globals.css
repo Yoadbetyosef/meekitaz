@@ -5026,3 +5026,30 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
   .hc-o5m b{display:block;font-weight:400;font-size:30px;line-height:1.08;letter-spacing:-.02em}
   .hc-o5m i{display:block;font-style:normal;margin-top:.35em;font-size:17px;letter-spacing:-.01em}
 }
+
+/* 2026-12-25 (20), his choices on /lab/trust-places.html: under-button A · gift A · doubts A · bag A · menu B · promise B.
+   Pieces are in TrustBits.tsx. Delete this block and the lines that use them to go back. */
+.tb-ck{font-style:normal;color:var(--star,#12A150);font-weight:500;margin-right:6px}
+.tb-st{color:var(--star,#12A150);font-weight:400;letter-spacing:2px}
+.tb-under{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-title);font-size:15px;letter-spacing:-.01em;color:#1E1C1B}
+.tb-under a{color:inherit;text-decoration:none}.tb-under span,.tb-under a{white-space:nowrap}
+.cd-under{justify-content:center;margin-top:12px;font-size:14px}
+.cd-sum .save{color:var(--star,#12A150);font-weight:400}
+.pv2-gift.ga{background:#fff;border:1px solid var(--star,#12A150);border-radius:12px;padding:12px 14px;gap:14px}
+.pv2-gift.ga img{width:64px;height:64px;background:#F3F1F3;border-radius:8px}
+.pv2-gift.ga b{font-weight:500;font-size:17px}.pv2-gift.ga small{font-size:14px}
+.pv2-gfree{margin-left:auto;text-align:right;font-family:var(--f-body);font-size:13px;text-transform:uppercase;color:var(--star,#12A150)}.pv2-gfree s{display:block;color:#8b8889}
+.tb-qa{position:relative;z-index:6;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1416px;margin:0 auto;padding:56px clamp(20px,3.75vw,48px);background:var(--home-bg,#F3F1F3)}
+.tb-qa div{background:#fff;border:1px solid rgba(30,28,27,.1);border-radius:12px;padding:18px}
+.tb-qa b{display:block;font-family:var(--f-title);font-weight:500;font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+.tb-qa p{margin:0;font-family:var(--f-title);font-size:16px;line-height:1.4;color:#4d4a4b}
+.tb-pr{position:relative;z-index:6;text-align:center;padding:64px 20px;background:#fff;border-top:1px solid rgba(30,28,27,.08);font-family:var(--f-title);color:#1E1C1B}
+.tb-pr>b{display:block;font-weight:400;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.03em;line-height:1.05}
+.tb-pr p{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:14px 0 0;font-size:17px}.tb-pr a{color:inherit;text-decoration:none}
+.tb-mg{display:flex;align-items:center;gap:14px;border:1px solid var(--star,#12A150);border-radius:12px;padding:12px 14px;margin-bottom:14px;background:#fff;color:#1E1C1B;max-width:420px;font-family:var(--f-title)}
+.tb-mg img{width:60px;height:60px;object-fit:contain;border-radius:8px;background:#F3F1F3;flex:none}.tb-mg b{display:block;font-weight:500;font-size:17px}.tb-mg small{font-size:14px;color:#5d5a5b}
+@media(max-width:767px){
+  .tb-qa{grid-template-columns:1fr;gap:10px;padding:36px 16px}
+  .tb-pr{padding:44px 16px}.tb-pr p{font-size:15px;gap:6px 16px}
+  .tb-under{font-size:14px;gap:6px 14px}
+}

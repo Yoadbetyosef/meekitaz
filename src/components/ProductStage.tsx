@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { photoSrc, isCleaned } from "@/lib/img";
 import { RATING, REVIEWS, GIFT_MIN, GIFT_PIC, GIFT_NAME, ETA_DAYS } from "@/lib/offer";
+import { UnderButton } from "./TrustBits";
 
 export type StageRow = { id: string; label: string; value: string; body: React.ReactNode; sw?: string; ico?: string };
 type Pic = { url: string; alt: string };
@@ -121,7 +122,8 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
           <div className="pv2-price">{off > 0 && <span className="pv2-tag">{off}% off</span>}{price}{note && <p>{note}</p>}</div>
           {/* 2026-12-25, before the ads (batch 2): what the price covers, and the free gift when the piece is over the gift line (gift box "B · butter card") */}
           {frame && <p className="pv2-frame">{frame}</p>}
-          {amount >= GIFT_MIN && <div className="pv2-gift">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>Your free gift: {GIFT_NAME}</b><small>This piece is over ${GIFT_MIN.toLocaleString("en-US")}, so they are included.</small></div></div>}
+          {/* gift A (2026-12-25 night): green-edged card, "Free with this piece", the price struck. The butter card before it: <b>Your free gift: {GIFT_NAME}</b><small>This piece is over $1,500, so they are included.</small> */}
+          {amount >= GIFT_MIN && <div className="pv2-gift ga">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>Free with this piece</b><small>{GIFT_NAME}, white gold</small></div><span className="pv2-gfree">Free<s>$419</s></span></div>}
           {weight}
           {rows.length > 0 && (
             <div className="pv2-rows">
@@ -138,9 +140,11 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
           )}
           {extra}
           <div className="pv2-cta" ref={ctaRef}>{cta}{appt}</div>
+          <UnderButton gift={amount >= GIFT_MIN} />
           {/* 2026-12-25, before the ads (batch 2): when it arrives (his rule: 3 weeks from the order), and the grading-report line with the two labs' own marks */}
           {eta && <p className="pv2-eta"><i />Order today, arrives by {eta}</p>}
-          <div className="pv2-trust">{trust}</div>
+          {/* the four small drawings that were here say the same as the checks above, so they are off: <div className="pv2-trust">{trust}</div> */}
+          {false && <div className="pv2-trust">{trust}</div>}
           <p className="pv2-cert"><span>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/labs/igi.png" alt="IGI" />{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/brand/labs/gia.png" alt="GIA" /></span>Every diamond comes with its own IGI or GIA grading report.</p>
           <div className="pv2-acc">
             {acc.map((a, i) => (

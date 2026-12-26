@@ -1,4 +1,5 @@
 import TopLine from "@/components/TopLine";
+import { PromiseBlock } from "@/components/TrustBits";
 import type { Metadata, Viewport } from "next";
 import { Marcellus, Marcellus_SC, Cormorant_Garamond, Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <HeroWarm map={Object.fromEntries(categories.map(c => [c.slug, { d: c.desktop, m: c.mobile }]))} />
           <div className="mk-page" id="mk-page">{children}</div>
+          <PromiseBlock />
           <Footer />
           <Toast />
           {/* 2026-12-20: the "Free diamond studs" sticker and its pop-up are off (he will make something new). To bring them back: put <FreeStuds /> here again. */}

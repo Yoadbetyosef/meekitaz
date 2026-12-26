@@ -1,4 +1,5 @@
 "use client";
+import { MenuGift } from "./TrustBits";
 import NavMega, { MEGA } from "./NavMega";
 import Logo from "./Logo";
 import { useEffect, useState, useRef } from "react";
@@ -91,6 +92,7 @@ export default function Nav() {
       <div id="menu" className={`crmn${open ? " open" : ""}`} aria-hidden={!open}>
         <div className="crmn-in">
           <div className="crmn-names">
+            <MenuGift />
             {menuTiles.map((t, i) => (
               <Link key={t.href} href={t.href} className={on === i ? "on" : ""} tabIndex={open ? 0 : -1} onMouseEnter={() => setOn(i)} onFocus={() => setOn(i)}>
                 <small>{String(i + 1).padStart(2, "0")}</small>{t.label}

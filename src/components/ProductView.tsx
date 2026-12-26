@@ -28,6 +28,7 @@ import TopPicks from "./TopPicks";
 import { GOLD_COLORS, hasKarat, isGoldMetal, karatsFor, karatStep } from "@/lib/karat";
 import { toast } from "./Toast";
 import Reviews from "./Reviews";
+import { Doubts } from "./TrustBits";
 import { track, numId } from "@/lib/pixel";
 import { realReviews } from "@/lib/data";
 import { photoSrc, isCleaned } from "@/lib/img";
@@ -432,6 +433,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
           </section>
         )}
       </div>
+      <Doubts />
       <Reviews list={realReviews} />
 
       {/* 2026-12-20, phones: "4 · Floating button" (chosen on /lab/mobile-product.html after trying "1 · The bar that stays"): one ink button floats at the

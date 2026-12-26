@@ -7,6 +7,7 @@ import RtsPhone from "@/components/RtsPhone";
 import OneOfOne from "@/components/OneOfOne";
 import ReelStrip from "@/components/ReelStrip";
 import Reviews from "@/components/Reviews";
+import { Doubts } from "@/components/TrustBits";
 import PrivateClients from "@/components/PrivateClients";
 import { StageA, Hold, BlackRise } from "@/components/HomeStage";
 
@@ -40,6 +41,7 @@ export default function Home() {
       {/* 2026-12-19: taken off the home page (the component is still in the code): <HouseCodes /> */}
       {/* 2026-12-19: "As seen in" taken off the home page (the component is still in the code): <PressRow /> */}
       {/* 2026-12-19: taken off the home page (the component is still in the code): <BrandStories /> */}
+      <Doubts />
       <Reviews />
       <PrivateClients />
     </main>
