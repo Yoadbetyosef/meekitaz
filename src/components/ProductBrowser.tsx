@@ -1,6 +1,6 @@
 "use client";
 import GridReelTile from "./GridReelTile";
-import { fillPage, weave } from "@/lib/designs";
+import { fillPage, mixOrder, weave } from "@/lib/designs";
 import DesignCard from "./DesignCard";
 import ViewBy from "./ViewBy";
 import GridMood, { type Reveal } from "./GridMood";
@@ -18,7 +18,7 @@ const MOOD: Record<string, { src: string; poster: string; reveal?: Reveal }> = {
 };
 
 
-export default function ProductBrowser({ handle, style = "", type = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4, slotM, slotAtM = 4, mix: mix0 }: { mix?: { oa: string | null; fa: string | null; on: boolean; fn: boolean }; handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number; slotM?: React.ReactNode /* a different piece for phones, at its own place; `slot` is then for computers only */; slotAtM?: number }) {
+export default function ProductBrowser({ handle, style = "", type = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4, slotM, slotAtM = 4, mix: mix0 }: { mix?: { oa: string | null; fa: string | null; on: boolean; fn: boolean; pool: Product[] }; handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number; slotM?: React.ReactNode /* a different piece for phones, at its own place; `slot` is then for computers only */; slotAtM?: number }) {
   const [items, setItems] = useState<Product[]>(initial);
   const [hasNext, setHasNext] = useState(h0);
   const [cursor, setCursor] = useState<string | null>(c0);
@@ -34,14 +34,21 @@ export default function ProductBrowser({ handle, style = "", type = "", initial,
       if (reset && r.failed && !r.items.length) return;
       let next = r.items;
       // "Show more" on Earrings / Necklaces / Bracelets (best-selling order only): the new part of the list gets its One of One and Fancy colors pieces too
-      if (!reset && mix && s === "best" && !style && !type && (mix.on || mix.fn)) {
-        const q = new URLSearchParams({ handle, extras: "1", on: mix.on ? "1" : "0", fn: mix.fn ? "1" : "0" }); if (mix.oa) q.set("oa", mix.oa); if (mix.fa) q.set("fa", mix.fa);
-        const e = await fetch(`/api/products?${q}`).then(x => (x.ok ? x.json() : null)).catch(() => null);
-        if (e) {
-          const seen = new Set(r.items.map(x => x.id));
-          next = r.items.slice(0, items.length).concat(weave(r.items.slice(items.length), e.ooo?.products || [], e.fancy?.products || [], seen));
-          setMix({ oa: e.ooo ? e.ooo.cursor ?? null : mix.oa, fa: e.fancy ? e.fancy.cursor ?? null : mix.fa, on: e.ooo ? !!e.ooo.hasNext : false, fn: e.fancy ? !!e.fancy.hasNext : false });
+      if (!reset && mix && s === "best" && !style && !type) {
+        const tail = r.items.slice(items.length);
+        let m = mix;
+        if (m.pool.length < Math.ceil(tail.length / 2) && (m.on || m.fn)) { // not enough waiting: fetch the next ones
+          const q = new URLSearchParams({ handle, extras: "1", on: m.on ? "1" : "0", fn: m.fn ? "1" : "0" }); if (m.oa) q.set("oa", m.oa); if (m.fa) q.set("fa", m.fa);
+          const e = await fetch(`/api/products?${q}`).then(x => (x.ok ? x.json() : null)).catch(() => null);
+          if (e) {
+            const seen = new Set(r.items.map(x => x.id).concat(m.pool.map(x => x.id)));
+            m = { oa: e.ooo ? e.ooo.cursor ?? null : m.oa, fa: e.fancy ? e.fancy.cursor ?? null : m.fa, on: e.ooo ? !!e.ooo.hasNext : false, fn: e.fancy ? !!e.fancy.hasNext : false,
+              pool: m.pool.concat(mixOrder(e.ooo?.products || [], e.fancy?.products || [], seen)) };
+          }
         }
+        const w = weave(tail, m.pool);
+        next = r.items.slice(0, items.length).concat(w.out);
+        setMix({ ...m, pool: w.rest });
       }
       if (reset) setMix(undefined);
       setItems(next); setCursor(r.cursor); setHasNext(r.hasNext);

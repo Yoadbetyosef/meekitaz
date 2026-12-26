@@ -1,7 +1,7 @@
 import type { CategoryPage } from "@/lib/data";
 import type { Product } from "@/lib/shopify";
 import { getCollectionPage, getProductsByQuery, shopifyConfigured } from "@/lib/shopify";
-import { fillPage, weave } from "@/lib/designs";
+import { fillPage, mixOrder, weave } from "@/lib/designs";
 import { gemQuery, MIX_KIND, mixQueries, styleQuery } from "@/lib/ringfilters";
 import ProductBrowser from "./ProductBrowser";
 
@@ -14,7 +14,7 @@ export default async function ProductGrid({ page, style = "", type = "" }: { pag
     : style ? (o: { first: number; after: string | null }) => getProductsByQuery(styleQuery(page.slug, style), o)
     : (o: { first: number; after: string | null }) => getCollectionPage(page.slug, o);
   let r: { products: Product[]; hasNext: boolean; cursor: string | null } | null = null;
-  let mix: { oa: string | null; fa: string | null; on: boolean; fn: boolean } | undefined;
+  let mix: { oa: string | null; fa: string | null; on: boolean; fn: boolean; pool: Product[] } | undefined;
   if (shopifyConfigured) {
     const f = await fillPage([], { cursor: null, hasNext: true }, after => query({ first: 24, after }), 24, 5);
     r = f.failed && !f.items.length ? null : { products: f.items, hasNext: f.hasNext, cursor: f.cursor };
@@ -28,8 +28,9 @@ export default async function ProductGrid({ page, style = "", type = "" }: { pag
         getProductsByQuery(q.ooo, { first: 10, sort: "new" }).catch(() => null),
         getProductsByQuery(q.fancy, { first: 5, sort: "new" }).catch(() => null),
       ]);
-      mix = { oa: ooo?.cursor ?? null, fa: fancy?.cursor ?? null, on: !!ooo?.hasNext, fn: !!fancy?.hasNext };
-      r = { ...r, products: weave(r.products, ooo?.products || [], fancy?.products || [], new Set(r.products.map(x => x.id))) };
+      const w = weave(r.products, mixOrder(ooo?.products || [], fancy?.products || [], new Set(r.products.map(x => x.id))));
+      mix = { oa: ooo?.cursor ?? null, fa: fancy?.cursor ?? null, on: !!ooo?.hasNext, fn: !!fancy?.hasNext, pool: w.rest };
+      r = { ...r, products: w.out };
     }
   }
   if (r && (r.products.length > 0 || style || type)) return <ProductBrowser key={`${style}|${type}`} handle={page.slug} style={style} type={type} initial={r.products} hasNext={r.hasNext} cursor={r.cursor} mix={mix} />;
