@@ -5140,3 +5140,4 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .pk-more{display:flex;gap:12px;justify-content:center;align-items:center;margin:28px 0;color:#6b6870;font-size:14px}
 .pk-more button{border:1px solid #1c1b1d;border-radius:999px;padding:11px 22px;font-size:14px;background:#fff}
 .pk-list{margin-top:24px}.pk-list summary{cursor:pointer;font-size:14px}.pk-list textarea{width:100%;margin-top:10px;font:12px/1.5 ui-monospace,monospace;padding:12px;border:1px solid #c9c6ca;border-radius:10px;background:#fff}
+.pk-subs button{border-style:dashed}.pk-subs button.on{border-style:solid}

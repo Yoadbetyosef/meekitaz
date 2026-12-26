@@ -10,9 +10,14 @@ const CATS = [
   ["bands", "Bands"], ["gemstones", "Gemstones"], ["fancy-colors", "Fancy colors"], ["one-of-one", "One of One"],
 ] as const;
 const KEY = "cr-picks-v1";
+// Fancy colors and One of One are also browsed by jewelry type, the way their pages are: the marks made inside a type are kept as that type's own order.
+const SUBS: Record<string, string[]> = { "fancy-colors": ["Rings", "Earrings", "Necklaces", "Bracelets", "Bands"], "one-of-one": ["Rings", "Earrings", "Necklaces", "Bracelets"] };
+const label = (k: string) => { const [c, s] = k.split("|"); return (CATS.find(x => x[0] === c)?.[1] || c) + (s ? " · " + s : ""); };
 
 export default function PickPage() {
-  const [cat, setCat] = useState<string>("necklaces");
+  const [cat, setCat] = useState<string>("fancy-colors");
+  const [sub, setSub] = useState<string>("");
+  const key = sub ? `${cat}|${sub}` : cat;
   const [items, setItems] = useState<P[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
   const [more, setMore] = useState(false);
@@ -26,9 +31,11 @@ export default function PickPage() {
   useEffect(() => { try { setPicks(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {} }, []);
   const save = (n: Record<string, Pick>) => { setPicks(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
 
-  const load = useCallback(async (c: string, after: string | null, id: number) => {
+  const load = useCallback(async (k: string, after: string | null, id: number) => {
     setBusy(true);
+    const [c, s] = k.split("|");
     const q = new URLSearchParams({ handle: c }); if (after) q.set("after", after);
+    if (s) q.set(c === "fancy-colors" ? "type" : "style", s);
     const r = await fetch(`/api/products?${q}`).then(x => (x.ok ? x.json() : null)).catch(() => null);
     if (id !== run.current) return;
     setBusy(false);
@@ -37,27 +44,30 @@ export default function PickPage() {
     setCursor(r.cursor || null); setMore(Boolean(r.hasNext && r.cursor));
   }, []);
 
-  useEffect(() => { const id = ++run.current; setItems([]); setCursor(null); setMore(false); setAll(false); load(cat, null, id); }, [cat, load]);
+  useEffect(() => { const id = ++run.current; setItems([]); setCursor(null); setMore(false); setAll(false); load(key, null, id); }, [key, load]);
   // "Load everything": keeps asking for the next page until the category ends
-  useEffect(() => { if (all && more && !busy) load(cat, cursor, run.current); }, [all, more, busy, cursor, cat, load]);
+  useEffect(() => { if (all && more && !busy) load(key, cursor, run.current); }, [all, more, busy, cursor, key, load]);
 
-  const toggle = (p: P) => { const n = { ...picks }; if (n[p.handle]) delete n[p.handle]; else n[p.handle] = { cat, title: p.title, img: p.image?.url }; save(n); };
+  const toggle = (p: P) => { const n = { ...picks }; if (n[p.handle]) delete n[p.handle]; else n[p.handle] = { cat: key, title: p.title, img: p.image?.url }; save(n); };
   const total = Object.keys(picks).length;
-  const here = useMemo(() => Object.values(picks).filter(v => v.cat === cat).length, [picks, cat]);
-  const text = useMemo(() => CATS.map(([slug, name]) => { const hs = Object.entries(picks).filter(([, v]) => v.cat === slug).map(([h]) => h); return hs.length ? `${name}:\n${hs.join("\n")}` : ""; }).filter(Boolean).join("\n\n"), [picks]);
+  const here = useMemo(() => Object.values(picks).filter(v => v.cat === key).length, [picks, key]);
+  const text = useMemo(() => { const ks: string[] = []; for (const v of Object.values(picks)) if (!ks.includes(v.cat)) ks.push(v.cat);
+    const order = CATS.flatMap(([slug]) => [slug, ...(SUBS[slug] || []).map(s => `${slug}|${s}`)]);
+    return ks.sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(k => `${label(k)}:\n${Object.entries(picks).filter(([, v]) => v.cat === k).map(([h]) => h).join("\n")}`).join("\n\n"); }, [picks]);
   const copy = async () => { try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch {} };
-  const shown: P[] = only ? Object.entries(picks).filter(([, v]) => v.cat === cat).map(([handle, v]) => ({ handle, title: v.title, price: "", image: v.img ? { url: v.img } : undefined })) : items;
+  const shown: P[] = only ? Object.entries(picks).filter(([, v]) => v.cat === key).map(([handle, v]) => ({ handle, title: v.title, price: "", image: v.img ? { url: v.img } : undefined })) : items;
 
   return (
     <main className="pk">
       <div className="pk-top">
         <div className="pk-row">
           <b className="pk-h">My picks</b>
-          <span className="pk-n">{total} marked · {here} in this category</span>
+          <span className="pk-n">{total} marked · {here} in {label(key)}</span>
           <label className="pk-only"><input type="checkbox" checked={only} onChange={e => setOnly(e.target.checked)} /> Show only my picks</label>
           <button className="pk-copy" onClick={copy} disabled={!total}>{copied ? "Copied ✓" : "Copy my list"}</button>
         </div>
-        <div className="pk-cats">{CATS.map(([slug, name]) => <button key={slug} className={slug === cat ? "on" : ""} onClick={() => setCat(slug)}>{name}</button>)}</div>
+        <div className="pk-cats">{CATS.map(([slug, name]) => <button key={slug} className={slug === cat ? "on" : ""} onClick={() => { setCat(slug); setSub(""); }}>{name}</button>)}</div>
+        {SUBS[cat] && <div className="pk-cats pk-subs">{["", ...SUBS[cat]].map(s => <button key={s || "all"} className={s === sub ? "on" : ""} onClick={() => setSub(s)}>{s || "All together"}</button>)}</div>}
       </div>
       <div className="pk-grid">
         {shown.map(p => { const on = Boolean(picks[p.handle]); return (
@@ -72,7 +82,7 @@ export default function PickPage() {
       </div>
       {!only && <div className="pk-more">
         {busy && <span>Loading…</span>}
-        {!busy && more && <><button onClick={() => load(cat, cursor, run.current)}>Show more</button><button onClick={() => setAll(true)}>Load the whole category</button></>}
+        {!busy && more && <><button onClick={() => load(key, cursor, run.current)}>Show more</button><button onClick={() => setAll(true)}>Load the whole category</button></>}
         {!busy && !more && items.length > 0 && <span>That is all {items.length} pieces.</span>}
       </div>}
       {total > 0 && <details className="pk-list"><summary>The list as text ({total})</summary><textarea readOnly value={text} rows={12} /></details>}
