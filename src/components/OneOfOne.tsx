@@ -25,7 +25,7 @@ export default async function OneOfOne() {
       <div className="oo1-her"><img src="/media/hercarats/one-of-one-gaze.webp" alt="" loading="lazy" />
         {/* 2026-12-25: on the phone home page her photo carries the same words as the Fancy colors photos (name and an underlined link), bottom left;
             the whole photo is the link. Shown only there (globals.css, .oo1-cap). */}
-        <Link href="/one-of-one" className="oo1-cap fc3-cap"><b>One of One.</b><i>Shop one of one <span aria-hidden="true">&rarr;</span></i></Link>
+        <Link href="/one-of-one" className="oo1-cap fc3-cap"><b>One <br className="cap-br" />of One.</b><i>Shop one of one <span aria-hidden="true">&rarr;</span></i></Link>
       </div>
       {row.length > 0 && (
         <div className="oo1-row">

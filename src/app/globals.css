@@ -4813,3 +4813,15 @@ body:has(.rsz) .mia-launch{display:none}
   html[data-pv="1"] .rts-mood{grid-column:auto}
   html[data-pv="1"] .rts-txt b{font-size:19px}
 }
+
+/* 2026-12-25 (6), phones, home photos (chosen on /lab/home-cta.html: "2 · Big name, round arrow button"; on One of One, Fancy colors and Gemstones):
+   the name large at the bottom left, a round white button with the arrow at the bottom right, in place of the small name and the thin underlined line.
+   The photos are untouched. Delete this block to get the small caption with the underlined line back. */
+.cap-br{display:none}
+@media(max-width:767px){
+  .home-page .fc3-cap{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:12px}
+  .home-page .fc3-cap b{font-size:34px;line-height:1.02;letter-spacing:-.02em;min-width:0}
+  .home-page .fc3-cap i{flex:none;display:grid;place-items:center;gap:0;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:#fff;color:#1E1C1B;box-shadow:none;font-size:0;letter-spacing:0}
+  .home-page .fc3-cap i span{font-size:20px;line-height:1}
+  .home-page .cap-br{display:inline}
+}
