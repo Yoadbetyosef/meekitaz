@@ -9,7 +9,9 @@ const CATS = [
   ["engagement-rings", "Engagement rings"], ["earrings", "Earrings"], ["necklaces", "Necklaces"], ["bracelets", "Bracelets"],
   ["bands", "Bands"], ["gemstones", "Gemstones"], ["fancy-colors", "Fancy colors"], ["one-of-one", "One of One"],
 ] as const;
-const KEY = "cr-picks-v1";
+const KEY = "cr-picks-v2", OLD = "cr-picks-v1";
+// v2: every page (and every jewelry type inside a page) keeps its own marks, so one piece can lead several lists. A mark is stored as "<page>::<handle>".
+const id = (k: string, h: string) => `${k}::${h}`;
 // Fancy colors and One of One are also browsed by jewelry type, the way their pages are: the marks made inside a type are kept as that type's own order.
 const SUBS: Record<string, string[]> = { "fancy-colors": ["Rings", "Earrings", "Necklaces", "Bracelets", "Bands"], "one-of-one": ["Rings", "Earrings", "Necklaces", "Bracelets"] };
 const label = (k: string) => { const [c, s] = k.split("|"); return (CATS.find(x => x[0] === c)?.[1] || c) + (s ? " · " + s : ""); };
@@ -28,7 +30,13 @@ export default function PickPage() {
   const [copied, setCopied] = useState(false);
   const run = useRef(0);
 
-  useEffect(() => { try { setPicks(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {} }, []);
+  useEffect(() => { try {
+    const now = localStorage.getItem(KEY);
+    if (now) { setPicks(JSON.parse(now)); return; }
+    const old = JSON.parse(localStorage.getItem(OLD) || "{}") as Record<string, Pick>, n: Record<string, Pick> = {}; // the marks made before v2 stay, each under the page it was made on
+    for (const [h, v] of Object.entries(old)) n[id(v.cat, h)] = v;
+    setPicks(n); localStorage.setItem(KEY, JSON.stringify(n));
+  } catch {} }, []);
   const save = (n: Record<string, Pick>) => { setPicks(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
 
   const load = useCallback(async (k: string, after: string | null, id: number) => {
@@ -48,14 +56,14 @@ export default function PickPage() {
   // "Load everything": keeps asking for the next page until the category ends
   useEffect(() => { if (all && more && !busy) load(key, cursor, run.current); }, [all, more, busy, cursor, key, load]);
 
-  const toggle = (p: P) => { const n = { ...picks }; if (n[p.handle]) delete n[p.handle]; else n[p.handle] = { cat: key, title: p.title, img: p.image?.url }; save(n); };
+  const toggle = (p: P) => { const n = { ...picks }, i = id(key, p.handle); if (n[i]) delete n[i]; else n[i] = { cat: key, title: p.title, img: p.image?.url }; save(n); };
   const total = Object.keys(picks).length;
   const here = useMemo(() => Object.values(picks).filter(v => v.cat === key).length, [picks, key]);
   const text = useMemo(() => { const ks: string[] = []; for (const v of Object.values(picks)) if (!ks.includes(v.cat)) ks.push(v.cat);
     const order = CATS.flatMap(([slug]) => [slug, ...(SUBS[slug] || []).map(s => `${slug}|${s}`)]);
-    return ks.sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(k => `${label(k)}:\n${Object.entries(picks).filter(([, v]) => v.cat === k).map(([h]) => h).join("\n")}`).join("\n\n"); }, [picks]);
+    return ks.sort((a, b) => order.indexOf(a) - order.indexOf(b)).map(k => `${label(k)}:\n${Object.entries(picks).filter(([, v]) => v.cat === k).map(([h]) => h.split("::")[1]).join("\n")}`).join("\n\n"); }, [picks]);
   const copy = async () => { try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch {} };
-  const shown: P[] = only ? Object.entries(picks).filter(([, v]) => v.cat === key).map(([handle, v]) => ({ handle, title: v.title, price: "", image: v.img ? { url: v.img } : undefined })) : items;
+  const shown: P[] = only ? Object.entries(picks).filter(([, v]) => v.cat === key).map(([i, v]) => ({ handle: i.split("::")[1], title: v.title, price: "", image: v.img ? { url: v.img } : undefined })) : items;
 
   return (
     <main className="pk">
@@ -70,7 +78,7 @@ export default function PickPage() {
         {SUBS[cat] && <div className="pk-cats pk-subs">{["", ...SUBS[cat]].map(s => <button key={s || "all"} className={s === sub ? "on" : ""} onClick={() => setSub(s)}>{s || "All together"}</button>)}</div>}
       </div>
       <div className="pk-grid">
-        {shown.map(p => { const on = Boolean(picks[p.handle]); return (
+        {shown.map(p => { const on = Boolean(picks[id(key, p.handle)]); return (
           <button key={p.handle} className={`pk-card${on ? " on" : ""}`} onClick={() => toggle(p)} aria-pressed={on}>
             <span className="pk-img">{p.image?.url && /* eslint-disable-next-line @next/next/no-img-element */ <img src={p.image.url + (p.image.url.includes("?") ? "&" : "?") + "width=480"} alt="" loading="lazy" />}</span>
             <span className="pk-star">{on ? "★" : "☆"}</span>
