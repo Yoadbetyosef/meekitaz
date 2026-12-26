@@ -1,4 +1,4 @@
-import SaleBar from "@/components/SaleBar";
+import TopLine from "@/components/TopLine";
 import type { Metadata, Viewport } from "next";
 import { Marcellus, Marcellus_SC, Cormorant_Garamond, Mrs_Saint_Delafield } from "next/font/google";
 import "./globals.css";
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <DailyMode>
         <CartProvider>
           <DailyBar />
-          <SaleBar />
+          <TopLine />
           <Nav />
           <HeroWarm map={Object.fromEntries(categories.map(c => [c.slug, { d: c.desktop, m: c.mobile }]))} />
           <div className="mk-page" id="mk-page">{children}</div>

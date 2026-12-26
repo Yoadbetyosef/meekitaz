@@ -1,7 +1,6 @@
 import OpeningFilm from "@/components/OpeningFilm";
 import FloatingFilm from "@/components/FloatingFilm";
 import AboutLine from "@/components/AboutLine";
-import TrustLine from "@/components/TrustLine";
 import ShopThree from "@/components/ShopThree";
 import NewFancy from "@/components/NewFancy";
 import RtsPhone from "@/components/RtsPhone";
@@ -21,7 +20,7 @@ export default function Home() {
       <StageA>
         <Hold>
           <OpeningFilm />{/* the opening; the earlier opening (Intro, yellow curtain + Hero, Film) is kept in the code — see OpeningFilm.tsx */}
-          {/* 2026-12-19: the line about us replaces Shop by category here; <Categories /> is still in the code */}<TrustLine /><AboutLine />
+          {/* 2026-12-19: the line about us replaces Shop by category here; <Categories /> is still in the code */}<AboutLine />
           <ShopThree />{/* 2026-12-19: photo in the middle with Shop earrings / necklaces / bracelets */}
           {/* 2026-12-19 evening: Fancy colors and the black Ready to ship screen swapped places. Before: Hold ended after <ShopThree />,
               then the black screen, then <FloatingFilm />, then <NewFancy />. Now Fancy colors comes where the black screen was,

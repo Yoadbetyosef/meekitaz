@@ -4995,3 +4995,17 @@ body:has(.sbar) .hc-open{height:calc(100vh - var(--sb) - var(--tb,0px));height:c
   body:has(.tline){--tb:34px}
   .tline{justify-content:flex-start;padding:0 14px;font-size:13px;gap:0 18px}
 }
+
+/* 2026-12-25 (17), his note: one line at the top, not a black one and a grey one. Grey, with the green stars and drawings, moving slowly.
+   Delete this block (and swap TopLine back for SaleBar + TrustLine) to return to the two bars. */
+body:has(.sbar.tk){--sb:38px;--tb:0px}
+.sbar.tk{display:block;padding:0;overflow:hidden;background:var(--home-bg,#F3F1F3);color:#1E1C1B;border-bottom:1px solid rgba(30,28,27,.08);font-family:var(--f-title);font-size:14px;letter-spacing:-.01em;text-transform:none;text-align:left}
+.tk-move{display:flex;width:max-content;height:100%;animation:tk-go 38s linear infinite}
+.sbar.tk:hover .tk-move{animation-play-state:paused}
+.tk-run{display:flex;align-items:center;flex:none}
+.tk-i{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:inherit;text-decoration:none;padding:0 clamp(16px,2vw,28px)}
+.tk-i svg{width:17px;height:17px;fill:none;stroke:var(--star);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.sbar.tk b{color:inherit;font-weight:500}.sbar.tk .tk-s{color:var(--star);font-weight:400;letter-spacing:2px;font-size:15px}
+@keyframes tk-go{to{transform:translateX(-50%)}}
+@media(max-width:767px){body:has(.sbar.tk){--sb:36px}.sbar.tk{font-size:13px}.tk-move{animation-duration:30s}}
+@media(prefers-reduced-motion:reduce){.tk-move{animation:none}}
