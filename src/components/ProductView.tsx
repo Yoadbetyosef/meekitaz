@@ -351,6 +351,8 @@ export default function ProductView({ product: p, siblings, related, ring, optio
     </div>) : undefined;
   const picksNode = ring && cv && !gem ? (() => { const pk = karatOn && isGoldMetal(cv.metal) ? karat : ""; const fc = fancyColorOf(cv.title) || ring.color || undefined;
     return <TopPicks color={fc} setting={{ ns: ring.ns, handle: cv.handle, variantId: cv.variantId, title: cv.title, shape: cv.shape, metal: cv.metal, price: cv.price + (pk ? karatStep(ring.ns, pk) : 0), image: cv.images[0] || "", karat: pk || undefined, color: fc }} />; })() : undefined;
+  // mobile fixes: a product page always opens at its top, not part-way down (it could keep the scroll of the page one came from)
+  useEffect(() => { if (!window.location.hash) window.scrollTo(0, 0); }, [p.handle]);
   const special = p.tags.includes("One of One") || p.tags.includes("Ready to Ship");
 
 

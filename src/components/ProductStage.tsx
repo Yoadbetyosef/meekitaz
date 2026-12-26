@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 import { photoSrc, isCleaned } from "@/lib/img";
 import { RATING, REVIEWS, GIFT_MIN, GIFT_PIC, GIFT_NAME, ETA_DAYS } from "@/lib/offer";
 import { UnderButton } from "./TrustBits";
+import { useCart } from "./CartProvider";
 
 export type StageRow = { id: string; label: string; value: string; body: React.ReactNode; sw?: string; ico?: string };
 type Pic = { url: string; alt: string };
@@ -91,6 +92,10 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
   const isRing = /\bring\b/i.test(title), isBracelet = /bracelet|bangle/i.test(title);
   const frame = isRing && whole ? `Complete ring, including ${ctw ? `the ${ctw} ct of lab-grown diamonds` : "its lab-grown center diamond"}. No extra charge for the center stone.`
     : isBracelet && ctw && amount ? `${ctw} ct in all · $${Math.round(amount / ctw).toLocaleString("en-US")} per carat` : "";
+  // mobile fixes (4): what is already in the bag, without the gift itself, care packages and express shipping
+  const { cart } = useCart();
+  const inBag = (cart?.lines || []).filter(l => !l.attributes.some(x => x.key === "Gift") && !l.handle.startsWith("care-package") && l.handle !== "express-shipping-3-5-days").reduce((t, l) => t + l.price * l.quantity, 0);
+  const withThis = inBag + amount;
   const toTile = (k: number) => { const g = gal.current; if (g) g.scrollTo({ left: k * g.clientWidth, behavior: "smooth" }); };
   const filmTile = video ? <div key="film" className="pv2-g k pv2-film"><video ref={vid} src={`${video}#t=0.6`} muted loop playsInline preload="metadata" onMouseEnter={FILM_SECOND ? undefined : e => { e.currentTarget.play().catch(() => {}); }} onMouseLeave={FILM_SECOND ? undefined : e => e.currentTarget.pause()} onClick={e => { const v = e.currentTarget; if (v.paused) v.play().catch(() => {}); else v.pause(); }} /><small>Film</small></div> : null;
   return (
@@ -124,7 +129,10 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
           {/* 2026-12-25, before the ads (batch 2): what the price covers, and the free gift when the piece is over the gift line (gift box "B · butter card") */}
           {frame && <p className="pv2-frame">{frame}</p>}
           {/* gift A (2026-12-25 night): green-edged card, "Free with this piece", the price struck. The butter card before it: <b>Your free gift: {GIFT_NAME}</b><small>This piece is over $1,500, so they are included.</small> */}
-          {amount >= GIFT_MIN && <div className="pv2-gift ga">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>Free with this piece</b><small>{GIFT_NAME}, white gold</small></div><span className="pv2-gfree">Free<s>$419</s></span></div>}
+          {/* 2026-12-26 (mobile fixes, 4): the gift card tells the truth about the bag. A piece of $1,500 or more brings the studs by itself; a smaller piece
+              shows how far the bag (what is in it now, plus this piece) is from the gift, with a progress line, and says "unlocked" only when it gets there. */}
+          {amount >= GIFT_MIN ? <div className="pv2-gift ga">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>Free with this piece</b><small>{GIFT_NAME}, white gold</small></div><span className="pv2-gfree">Free<s>$419</s></span></div>
+            : amount > 0 && <div className={`pv2-gift ga gp${withThis >= GIFT_MIN ? " on" : ""}`}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>{withThis >= GIFT_MIN ? "Add this piece and your free 1 ct diamond studs are unlocked" : <>You’re ${Math.ceil(GIFT_MIN - withThis).toLocaleString("en-US")} away from free 1 ct diamond studs</>}</b><small>{inBag > 0 ? "Counting your bag and this piece" : "With this piece in your bag"} · free over ${GIFT_MIN.toLocaleString("en-US")}</small><i className="pv2-gbar"><em style={{ width: `${Math.min(100, Math.round((withThis / GIFT_MIN) * 100))}%` }} /></i></div></div>}
           {weight}
           {rows.length > 0 && (
             <div className="pv2-rows">

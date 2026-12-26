@@ -5086,3 +5086,36 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .pv2-cert{flex-wrap:wrap;row-gap:8px}
 .pv2-cert span{gap:14px}
 .pv2-cert img{height:34px;mix-blend-mode:multiply}
+
+/* ===== 2026-12-26 (24), phones: five fixes before the marketing launch (his list).
+   1 the logo is a plain picture now, not a mask (on iPhones the mask showed a white block and black squares); 2 the pinned top bar is solid once the page
+   is scrolled, so nothing shows through it; 3 the top line shows one message at a time, centred, instead of running past cut at both edges;
+   4 the gift card on the product page (see ProductStage.tsx); 5 the chat button is smaller on product pages and sits above the Add to bag button.
+   Delete this block to undo 1, 2, 3 and 5. ===== */
+@media(max-width:767px){
+  /* 1 */
+  .crb-logo,body:has(.hc-open-ps) .crb.attop .crb-logo{background:url(/media/hercarats/logo-line-white.png) left center/contain no-repeat;-webkit-mask:none;mask:none;-webkit-mask-image:none;mask-image:none;filter:brightness(0) invert(.11);flex:none}
+  .crb.clear .crb-logo,body:has(.hc-open-ps) .crb.attop .crb-logo,body:has(.hc-open-ps) .crb.onopen .crb-logo,body.on-black .crb:not(.open) .crb-logo{filter:none}
+  .crb{padding-left:max(16px,env(safe-area-inset-left))}
+  /* 2 */
+  .crb:not(.attop):not(.clear):not(.onopen){background:#F3F1F3;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:rgba(30,28,27,.08)}
+  body.on-black .crb:not(.open):not(.attop){background:#1E1C1B}
+  /* 3 */
+  .sbar.tk .tk-move{animation:none;display:block;width:100%;position:relative}
+  .sbar.tk .tk-run[aria-hidden]{display:none}
+  .sbar.tk .tk-run{display:block;position:relative;height:100%}
+  .sbar.tk .tk-i{position:absolute;inset:0;justify-content:center;padding:0 10px;opacity:0;animation:tk-rot 21s linear infinite}
+  .sbar.tk .tk-i:nth-child(2){animation-delay:3s}.sbar.tk .tk-i:nth-child(3){animation-delay:6s}.sbar.tk .tk-i:nth-child(4){animation-delay:9s}
+  .sbar.tk .tk-i:nth-child(5){animation-delay:12s}.sbar.tk .tk-i:nth-child(6){animation-delay:15s}.sbar.tk .tk-i:nth-child(7){animation-delay:18s}
+  /* 5 */
+  body:has(.pv2-g) .mia-launch.plain{width:40px;height:40px;right:10px;bottom:calc(92px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 16px rgba(30,28,27,.2)}
+  body:has(.pv2-g) .mia-launch.plain .mia-sign{width:19px;height:19px}
+}
+@keyframes tk-rot{0%{opacity:0;transform:translateY(6px)}1.6%{opacity:1;transform:none}12.6%{opacity:1;transform:none}14.28%{opacity:0;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-6px)}}
+@media(max-width:767px) and (prefers-reduced-motion:reduce){.sbar.tk .tk-i{animation:none}.sbar.tk .tk-i:first-child{opacity:1}}
+/* 4: the progress line inside the gift card, for pieces under the gift line */
+.pv2-gift.gp{align-items:flex-start;border-color:rgba(30,28,27,.16)}.pv2-gift.gp.on{border-color:var(--star,#12A150)}
+.pv2-gift.gp>div{flex:1;min-width:0}
+.pv2-gift.gp b{font-size:16px;line-height:1.25}
+.pv2-gbar{display:block;height:4px;border-radius:4px;background:rgba(30,28,27,.12);margin-top:10px;overflow:hidden}
+.pv2-gbar em{display:block;height:100%;border-radius:4px;background:#1E1C1B}.pv2-gift.gp.on .pv2-gbar em{background:var(--star,#12A150)}
