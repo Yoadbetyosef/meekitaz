@@ -45,7 +45,11 @@ export default function CartDrawer() {
   const isRingLine = (l: CartLine) => !l.handle.startsWith("care-package") && /\b(ring|band)\b/i.test(l.title) && !/\bearrings?\b|\bbangle\b/i.test(l.title);
   const needSize = rings.some(r => !r.size) || cartRings.some(r => !r.size) || plain.some(l => isRingLine(l) && !attr(l, "Ring size"));
   const ringsTotal = rings.reduce((t, r) => t + r.setting.price + r.stone.price, 0);
-  const subtotal = (cart?.subtotal ?? 0) + ringsTotal;
+  // 2026-12-25, the gift: free 1 ct studs from $1,500. The gift line is marked "Gift"; it never counts toward the total shown.
+  const giftLine = lines.find(l => attr(l, "Gift"));
+  const piecesSum = lines.filter(l => !attr(l, "Gift") && !l.handle.startsWith("care-package") && l.handle !== "express-shipping-3-5-days").reduce((t, l) => t + l.price * l.quantity, 0) + ringsTotal;
+  const giftCounted = giftLine && giftLine.paid < 0.005 && (cart?.subtotal ?? 0) >= lines.reduce((t, l) => t + l.price * l.quantity, 0) - 0.5 ? giftLine.price : 0;
+  const subtotal = (cart?.subtotal ?? 0) - giftCounted + ringsTotal;
   const cur = cart?.currency || "USD";
   const empty = lines.length === 0 && rings.length === 0;
   const leave = (url: string) => { setOpen(false); router.push(url); };
@@ -118,16 +122,17 @@ export default function CartDrawer() {
                 <div>
                   <h4>{l.title.replace(/ \((?:[^()]*)\)$/, "")}</h4>
                   {l.variantTitle && <div className="cd-meta">{l.variantTitle}</div>}
-                  {l.attributes.filter(a => !["Build", "Arrives by", "Ring size"].includes(a.key)).length > 0 && <div className="cd-meta">{l.attributes.filter(a => !["Build", "Arrives by", "Ring size"].includes(a.key)).map(a => a.value.replace(/ Carat$/i, " ct")).join(" · ")}</div>}
-                  {l.handle.startsWith("reel-") || l.handle.startsWith("one-of-one-") ? <span className="cd-tag">{l.handle.startsWith("reel-") ? "Ready to ship" : "One of one"}</span> : l.compareAt > 0 && <span className="cd-tag">50% off · made to order</span>}
-                  {!l.handle.startsWith("care-package") && <div className="cd-qty">
+                  {l.attributes.filter(a => !["Build", "Arrives by", "Ring size", "Gift"].includes(a.key)).length > 0 && <div className="cd-meta">{l.attributes.filter(a => !["Build", "Arrives by", "Ring size", "Gift"].includes(a.key)).map(a => a.value.replace(/ Carat$/i, " ct")).join(" · ")}</div>}
+                  {l.handle.startsWith("reel-") || l.handle.startsWith("one-of-one-") ? <span className="cd-tag">{l.handle.startsWith("reel-") ? "Ready to ship" : "One of one"}</span> : l.compareAt > 0 && !attr(l, "Gift") && <span className="cd-tag">50% off · made to order</span>}
+                  {attr(l, "Gift") && <span className="cd-tag">Free gift · 1 ct diamond studs</span>}
+                  {!l.handle.startsWith("care-package") && !attr(l, "Gift") && <div className="cd-qty">
                     <button onClick={() => setQty(l.id, l.quantity - 1)} aria-label="Decrease quantity" disabled={busy}>−</button>
                     <span>{l.quantity}</span>
                     <button onClick={() => setQty(l.id, l.quantity + 1)} aria-label="Increase quantity" disabled={busy}>+</button>
                   </div>}
-                  <button className="cd-rm" onClick={() => remove(l.id)} disabled={busy}>Remove</button>
+                  {!attr(l, "Gift") && <button className="cd-rm" onClick={() => remove(l.id)} disabled={busy}>Remove</button>}
                 </div>
-                <div className="cd-pr">{money(l.price * l.quantity, cur)}{l.compareAt > 0 && <s>{money(l.compareAt * l.quantity, cur)}</s>}</div>
+                <div className="cd-pr">{attr(l, "Gift") ? <>Free<s>{money(l.price, cur)}</s></> : <>{money(l.price * l.quantity, cur)}{l.compareAt > 0 && <s>{money(l.compareAt * l.quantity, cur)}</s>}</>}</div>
                 {isRingLine(l) && <div className="cd-li-size">{sizeBox(l.id, attr(l, "Ring size") || "", v => setCartRingSize([l.id], v))}</div>}
               </div>
             ))}
@@ -145,6 +150,11 @@ export default function CartDrawer() {
           </>)}
         {!empty && (
           <div className="cd-foot">
+            {/* 2026-12-25: how far the bag is from the free studs */}
+            <div className={`cd-gift${piecesSum >= 1500 ? " on" : ""}`}>
+              <span>{piecesSum >= 1500 ? "Your free 1 ct diamond studs are in the bag" : <>Add <b>{money(1500 - piecesSum, cur)}</b> more for free 1 ct diamond studs</>}</span>
+              <i><em style={{ width: `${Math.min(100, Math.round(piecesSum / 15))}%` }} /></i>
+            </div>
             <div className="cd-sum">
               <div><span>Subtotal</span><span>{money(subtotal, cur)}</span></div>
               {(cart?.savings ?? 0) > 0 && <div className="save"><span>You save</span><span>−{money(cart!.savings, cur)}</span></div>}

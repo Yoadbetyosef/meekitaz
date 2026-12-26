@@ -12,6 +12,31 @@ const SIZES = new Set(Array.from({ length: 21 }, (_, i) => String(3 + i * 0.5)))
 const COOKIE = "meekitaz_cart";
 const FREE_STUDS_VARIANT = "gid://shopify/ProductVariant/67828260569325";
 const FREE_STUDS_CODE = "FREESTUDS";
+/* 2026-12-25, the gift: free 1 ct studs (white-gold-round-diamond-solitaire-stud-earrings) when the pieces in the bag come to $1,500 or more.
+   Shopify's automatic discount "Free 1 ct diamond studs over $1,500" makes them $0; here they are put into the bag (or taken out when the bag
+   drops under the line). If Shopify does not make them free, they come straight out again, so nobody is ever charged for the gift.
+   To switch off: make syncGift return its cart untouched. */
+const GIFT_VARIANT = "gid://shopify/ProductVariant/67828260602093";
+const GIFT_MIN = 1500;
+const isGift = (l: Cart["lines"][number]) => l.attributes.some(a => a.key === "Gift");
+async function syncGift(cart: Cart): Promise<Cart> {
+  try {
+    const gift = cart.lines.find(isGift);
+    const sum = cart.lines.filter(l => !isGift(l) && !l.handle.startsWith("care-package") && l.handle !== "express-shipping-3-5-days").reduce((t, l) => t + l.price * l.quantity, 0);
+    if (sum >= GIFT_MIN && !gift) {
+      const added = await addCartLines(cart.id, [{ merchandiseId: GIFT_VARIANT, quantity: 1, attributes: [{ key: "Gift", value: "Free with your order" }] }]);
+      if (!added) return cart;
+      const g = added.lines.find(isGift);
+      if (g && g.paid > 0.004) { console.error("[gift] not free at Shopify, taken out", g.paid); return (await removeCartLine(added.id, g.id)) ?? cart; }
+      return added;
+    }
+    if (gift && (sum < GIFT_MIN || gift.quantity !== 1)) {
+      if (sum < GIFT_MIN) return (await removeCartLine(cart.id, gift.id)) ?? cart;
+      return (await updateCartLine(cart.id, gift.id, 1)) ?? cart;
+    }
+  } catch (e) { console.error("[gift]", e instanceof Error ? e.message : e); }
+  return cart;
+}
 // Care packages (one item each): 3-Year $250, Lifetime $390 — hidden Shopify products, line attribute "Covers" names the piece
 const CARE: Record<string, string> = { "3y": "gid://shopify/ProductVariant/67951860285677", life: "gid://shopify/ProductVariant/67951860318445", life425: "gid://shopify/ProductVariant/67957023539437" };
 // Carat Reign Daily preview only: express delivery (3–5 days), one line per bag
@@ -126,6 +151,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
   }
   if (!cart) return NextResponse.json({ error: "Cart update failed" }, { status: 502 });
+  cart = await syncGift(cart);
   jar.set(COOKIE, cart.id, opts);
   return NextResponse.json({ cart });
 }

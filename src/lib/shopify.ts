@@ -16,6 +16,7 @@ export type CartLine = {
   price: number;      // per unit
   attributes: { key: string; value: string }[];
   compareAt: number;  // per unit, 0 when there is no compare-at price
+  paid: number;       // what the whole line costs after Shopify's discounts (0 for the free gift)
   image?: { url: string; alt: string };
 };
 export type Cart = { id: string; checkoutUrl: string; totalQuantity: number; subtotal: number; savings: number; currency: string; lines: CartLine[] };
@@ -54,7 +55,7 @@ const CART_FIELDS = `
   id checkoutUrl totalQuantity
   cost { subtotalAmount { amount currencyCode } }
   lines(first: 100) { edges { node {
-    id quantity attributes { key value }
+    id quantity attributes { key value } cost { totalAmount { amount } }
     merchandise { ... on ProductVariant {
       title price { amount } compareAtPrice { amount }
       image { url altText }
@@ -65,7 +66,7 @@ const CART_FIELDS = `
 type RawCart = {
   id: string; checkoutUrl: string; totalQuantity: number;
   cost: { subtotalAmount: { amount: string; currencyCode: string } };
-  lines: { edges: { node: { id: string; quantity: number; attributes?: { key: string; value: string }[]; merchandise: {
+  lines: { edges: { node: { id: string; quantity: number; attributes?: { key: string; value: string }[]; cost?: { totalAmount: { amount: string } } | null; merchandise: {
     title: string; price: { amount: string }; compareAtPrice?: { amount: string } | null;
     image?: { url: string; altText?: string } | null;
     product: { title: string; handle: string; featuredImage?: { url: string; altText?: string } | null; model?: { value: string } | null };
@@ -79,7 +80,7 @@ function shapeCart(c: RawCart): Cart {
     return {
       id: node.id, quantity: node.quantity, title: m.product.title, attributes: node.attributes || [],
       variantTitle: m.title === "Default Title" ? "" : m.title, handle: m.product.handle,
-      price, compareAt: cmp > price ? cmp : 0,
+      price, compareAt: cmp > price ? cmp : 0, paid: node.cost ? +node.cost.totalAmount.amount : price * node.quantity,
       image: img ? { url: img.url, alt: img.altText || m.product.title } : undefined,
     };
   });

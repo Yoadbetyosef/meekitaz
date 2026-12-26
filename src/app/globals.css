@@ -5009,3 +5009,10 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 @keyframes tk-go{to{transform:translateX(-50%)}}
 @media(max-width:767px){body:has(.sbar.tk){--sb:36px}.sbar.tk{font-size:13px}.tk-move{animation-duration:30s}}
 @media(prefers-reduced-motion:reduce){.tk-move{animation:none}}
+
+/* 2026-12-25 (18), the gift in the bag: a thin progress line toward the free studs, above the totals. Delete with the "cd-gift" lines in CartDrawer.tsx. */
+.cd-gift{display:grid;gap:8px;padding:10px 14px;margin-bottom:12px;border-radius:10px;background:var(--butter,#F6F2CD);font-family:var(--f-title);font-size:14px;letter-spacing:-.01em;color:#1E1C1B}
+.cd-gift b{font-weight:500}
+.cd-gift i{display:block;height:4px;border-radius:4px;background:rgba(30,28,27,.14);overflow:hidden}
+.cd-gift em{display:block;height:100%;border-radius:4px;background:#1E1C1B;transition:width .4s}
+.cd-gift.on em{background:var(--star,#12A150)}
