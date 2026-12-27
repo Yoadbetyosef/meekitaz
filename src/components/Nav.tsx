@@ -22,6 +22,12 @@ const NAV_MEGA = true;
 const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }, { href: "/bracelets", label: "Bracelets" }, { href: "/bands", label: "Bands" }, { href: "/fancy-colors", label: "Fancy colors" }, { href: "/one-of-one", label: "One of One" }, { href: "/ready-to-ship", label: "Ready to ship" }];
 const SUBS: Record<string, string> = { "/engagement-rings": "One stone. The whole conversation.", "/diamonds": "Loose stones, serious sizes.", "/earrings": "A ball cap. Two carats.", "/necklaces": "Layered. Then layered again.", "/bracelets": "Stacked for breakfast.", "/bands": "The one you never take off.", "/gemstones": "Emerald, sapphire, ruby." };
 const t_sub = (t: { href: string; sub?: string }) => t.sub || SUBS[t.href] || "";
+// The phone menu (2026-12-27): three groups that open, then two plain links.
+const M1: { label: string; links: [string, string][] }[] = [
+  { label: "Engagement", links: [["Engagement Rings", "/engagement-rings"], ["Bands", "/bands"]] },
+  { label: "Jewelry", links: [["Earrings", "/earrings"], ["Necklaces", "/necklaces"], ["Bracelets", "/bracelets"], ["Gemstones", "/gemstones"]] },
+  { label: "Collections", links: [["One of One", "/one-of-one"], ["Fancy Colors", "/fancy-colors"], ["Floating", "/floating"], ["Ready to ship", "/ready-to-ship"]] },
+];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -41,6 +47,7 @@ export default function Nav() {
   // The bar is clear with white lettering only at the very top of the home page (over the film); anywhere else it is frosted light with ink lettering.
   const [top, setTop] = useState(true);
   useEffect(() => { const f = () => setTop(window.scrollY < 40); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
+  const [sec, setSec] = useState(""); // phones: which group of the menu is open
   const [on, setOn] = useState(0); // which category's photo shows in the frame of the open menu
   // the sheet under the bar: opens with the pointer on a name (computers), stays while the pointer is on it, closes a moment after it leaves
   const [mega, setMega] = useState(""); const megaT = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -105,6 +112,25 @@ export default function Nav() {
             </span>
             <span className="crmn-sub">{t_sub(menuTiles[on])}</span>
           </Link>
+        </div>
+        {/* Phones (his choice "1 · Like GRWN", 2026-12-27, /lab/menu-options.html): a clean list with rules and plus signs that open, two photos, a line and a black button.
+            The menu above (names + one framed photo) is still what computers show, and is only hidden on phones by block (26) in globals.css. */}
+        <div className="crm1">
+          <div className="crm1-rows">
+            {M1.map(s => { const o = sec === s.label; return (
+              <div key={s.label} className={o ? "open" : ""}>
+                <button className="crm1-row" aria-expanded={o} tabIndex={open ? 0 : -1} onClick={() => setSec(o ? "" : s.label)}><span>{s.label}</span><span aria-hidden="true">{o ? "–" : "+"}</span></button>
+                <div className="crm1-sub">{s.links.map(([l, h]) => <Link key={h} href={h} tabIndex={open && o ? 0 : -1} onClick={() => setOpen(false)}>{l}</Link>)}</div>
+              </div>
+            ); })}
+            <Link className="crm1-row" href="/#contact" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Appointments</Link>
+            <Link className="crm1-row" href="/faq" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>FAQ</Link>
+          </div>
+          <div className="crm1-two">
+            {["/necklaces", "/bracelets"].map(h => { const x = menuTiles.find(m => m.href === h); return x ? <Link key={h} href={h} aria-label={x.label} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{open && <Image src={x.img} alt="" fill sizes="46vw" style={{ objectPosition: x.posM || x.pos || "50% 50%" }} />}</Link> : null; })}
+          </div>
+          <p className="crm1-cap">Free 1 ct diamond studs over $1,500</p>
+          <Link className="crm1-go" href="/engagement-rings" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Shop the sale</Link>
         </div>
       </div>
     </>
