@@ -22,6 +22,11 @@ const NAV_MEGA = true;
 const BAR_LINKS = [{ href: "/engagement-rings", label: "Engagement rings" }, { href: "/earrings", label: "Earrings" }, { href: "/necklaces", label: "Necklaces" }, { href: "/bracelets", label: "Bracelets" }, { href: "/bands", label: "Bands" }, { href: "/fancy-colors", label: "Fancy colors" }, { href: "/one-of-one", label: "One of One" }, { href: "/ready-to-ship", label: "Ready to ship" }];
 const SUBS: Record<string, string> = { "/engagement-rings": "One stone. The whole conversation.", "/diamonds": "Loose stones, serious sizes.", "/earrings": "A ball cap. Two carats.", "/necklaces": "Layered. Then layered again.", "/bracelets": "Stacked for breakfast.", "/bands": "The one you never take off.", "/gemstones": "Emerald, sapphire, ruby." };
 const t_sub = (t: { href: string; sub?: string }) => t.sub || SUBS[t.href] || "";
+// The two photos of the phone menu: the ones he picked on /lab/menu-photos.html (2026-12-27). Before them it showed the Necklaces and Bracelets menu photos.
+const M1_PHOTOS = [
+  { src: "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261019_024828_c7f5e352-cb14-4d30-ae23-e7a19ea500a8.png", href: "/one-of-one", label: "One of One", pos: "50% 50%" },
+  { src: "/media/hercarats/opening-still-m.webp", href: "/engagement-rings", label: "Engagement rings", pos: "50% 50%" },
+];
 // The phone menu (2026-12-27): three groups that open, then two plain links.
 const M1: { label: string; links: [string, string][] }[] = [
   { label: "Engagement", links: [["Engagement Rings", "/engagement-rings"], ["Bands", "/bands"]] },
@@ -127,7 +132,7 @@ export default function Nav() {
             <Link className="crm1-row" href="/faq" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>FAQ</Link>
           </div>
           <div className="crm1-two">
-            {["/necklaces", "/bracelets"].map(h => { const x = menuTiles.find(m => m.href === h); return x ? <Link key={h} href={h} aria-label={x.label} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{open && <Image src={x.img} alt="" fill sizes="46vw" style={{ objectPosition: x.posM || x.pos || "50% 50%" }} />}</Link> : null; })}
+            {M1_PHOTOS.map(x => <Link key={x.src} href={x.href} aria-label={x.label} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>{open && <Image src={x.src} alt="" fill sizes="46vw" style={{ objectPosition: x.pos }} />}</Link>)}
           </div>
           <p className="crm1-cap">Free 1 ct diamond studs over $1,500</p>
           <Link className="crm1-go" href="/engagement-rings" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}>Shop the sale</Link>
