@@ -135,7 +135,11 @@ export const RING_CLEAN_ONLY = true;
 
 /** Category pages that also show the One of One and Fancy colors pieces of their kind, woven through the whole list (see weave in designs.ts). */
 export const MIX_KIND: Record<string, string> = { earrings: "Earrings", necklaces: "Necklaces", bracelets: "Bracelets" };
+/* 2026-12-27 (his note): what comes in after every two pieces is the One of One pieces of that kind, in the order he gave them on One of One
+   (src/lib/picks.ts, "one-of-one|Earrings" …), and after his list the rest of the One of Ones, newest first. The catalogue's fancy-colour pieces no longer
+   come in as a second stream. To bring that back: set MIX_FANCY to true (the One of One stream then leaves the fancy ones to it, as before). */
+export const MIX_FANCY = false;
 export const mixQueries = (kind: string) => ({
-  ooo: `${oneOfOneQuery("one-of-one", kind)} AND -tag:'Fancy'`,
+  ooo: MIX_FANCY ? `${oneOfOneQuery("one-of-one", kind)} AND -tag:'Fancy'` : oneOfOneQuery("one-of-one", kind),
   fancy: ringQuery({ shapes: [], metals: [], styles: [], fancy: "all", type: kind }),
 });

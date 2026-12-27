@@ -3,7 +3,7 @@ import { categories } from "@/lib/data";
 import { getCollectionPage, getProductsByQuery, picksFirst, shopifyConfigured } from "@/lib/shopify";
 import { PICKS, typePicks } from "@/lib/picks";
 import { RING_FULL_PRICE, ringStonePrice, withRingStone } from "@/lib/ringPrice";
-import { floatingQuery, gemQuery, MIX_KIND, mixQueries, oneOfOneQuery, ringQuery, styleQuery } from "@/lib/ringfilters";
+import { floatingQuery, gemQuery, MIX_FANCY, MIX_KIND, mixQueries, oneOfOneQuery, ringQuery, styleQuery } from "@/lib/ringfilters";
 
 
 const list = (v: string | null) => (v ? v.split(",").map(x => x.trim()).filter(Boolean).slice(0, 12) : []);
@@ -19,8 +19,8 @@ export async function GET(req: NextRequest) {
   if (sp.get("extras") && kind) {
     const q = mixQueries(kind);
     const [ooo, fancy] = await Promise.all([
-      sp.get("on") === "0" ? null : getProductsByQuery(q.ooo, { first: 10, after: sp.get("oa"), sort: "new" }).catch(() => null),
-      sp.get("fn") === "0" ? null : getProductsByQuery(q.fancy, { first: 5, after: sp.get("fa"), sort: "new" }).catch(() => null),
+      sp.get("on") === "0" ? null : picksFirst(MIX_FANCY ? [] : typePicks("one-of-one", kind), { first: 12, after: sp.get("oa"), sort: "new" }, o => getProductsByQuery(q.ooo, { ...o, first: 10 })).catch(() => null),
+      sp.get("fn") === "0" || !MIX_FANCY ? null : getProductsByQuery(q.fancy, { first: 5, after: sp.get("fa"), sort: "new" }).catch(() => null),
     ]);
     return NextResponse.json({ ooo, fancy });
   }

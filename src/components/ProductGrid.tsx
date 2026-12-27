@@ -1,8 +1,9 @@
 import type { CategoryPage } from "@/lib/data";
 import type { Product } from "@/lib/shopify";
-import { getCollectionPage, getProductsByQuery, shopifyConfigured } from "@/lib/shopify";
+import { getCollectionPage, getProductsByQuery, picksFirst, shopifyConfigured } from "@/lib/shopify";
+import { typePicks } from "@/lib/picks";
 import { fillPage, mixOrder, weave } from "@/lib/designs";
-import { gemQuery, MIX_KIND, mixQueries, styleQuery } from "@/lib/ringfilters";
+import { gemQuery, MIX_FANCY, MIX_KIND, mixQueries, styleQuery } from "@/lib/ringfilters";
 import ProductBrowser from "./ProductBrowser";
 
 const Gem = () => <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M12 8h24l8 12-20 22L4 20z" /><path d="M4 20h40M12 8l12 34M36 8L24 42M18 20l6-12 6 12" /></svg>;
@@ -25,8 +26,8 @@ export default async function ProductGrid({ page, style = "", type = "" }: { pag
     if (r && kind && !style && !type) {
       const q = mixQueries(kind);
       const [ooo, fancy] = await Promise.all([
-        getProductsByQuery(q.ooo, { first: 10, sort: "new" }).catch(() => null),
-        getProductsByQuery(q.fancy, { first: 5, sort: "new" }).catch(() => null),
+        picksFirst(MIX_FANCY ? [] : typePicks("one-of-one", kind), { first: 12, sort: "new" }, o => getProductsByQuery(q.ooo, { ...o, first: 10 })).catch(() => null), // his order first
+        MIX_FANCY ? getProductsByQuery(q.fancy, { first: 5, sort: "new" }).catch(() => null) : null,
       ]);
       const w = weave(r.products, mixOrder(ooo?.products || [], fancy?.products || [], new Set(r.products.map(x => x.id))));
       mix = { oa: ooo?.cursor ?? null, fa: fancy?.cursor ?? null, on: !!ooo?.hasNext, fn: !!fancy?.hasNext, pool: w.rest };
