@@ -17,7 +17,7 @@ const SUBS: Record<string, string[]> = { "fancy-colors": ["Rings", "Earrings", "
 const label = (k: string) => { const [c, s] = k.split("|"); return (CATS.find(x => x[0] === c)?.[1] || c) + (s ? " · " + s : ""); };
 
 export default function PickPage() {
-  const [cat, setCat] = useState<string>("fancy-colors");
+  const [cat, setCat] = useState<string>("one-of-one");
   const [sub, setSub] = useState<string>("");
   const key = sub ? `${cat}|${sub}` : cat;
   const [items, setItems] = useState<P[]>([]);
@@ -32,10 +32,16 @@ export default function PickPage() {
 
   useEffect(() => { try {
     const now = localStorage.getItem(KEY);
-    if (now) { setPicks(JSON.parse(now)); return; }
+    if (now) {
+      let n = JSON.parse(now) as Record<string, Pick>;
+      // 26 Dec, his request: One of One starts clean (once). The marks made there before are dropped; every other page keeps its marks.
+      if (!localStorage.getItem("cr-ooo-clean-1")) { n = Object.fromEntries(Object.entries(n).filter(([, v]) => !v.cat.startsWith("one-of-one"))); localStorage.setItem("cr-ooo-clean-1", "1"); localStorage.setItem(KEY, JSON.stringify(n)); }
+      setPicks(n); return;
+    }
     const old = JSON.parse(localStorage.getItem(OLD) || "{}") as Record<string, Pick>, n: Record<string, Pick> = {}; // the marks made before v2 stay, each under the page it was made on
     for (const [h, v] of Object.entries(old)) n[id(v.cat, h)] = v;
-    setPicks(n); localStorage.setItem(KEY, JSON.stringify(n));
+    for (const k of Object.keys(n)) if (n[k].cat.startsWith("one-of-one")) delete n[k];
+    setPicks(n); localStorage.setItem(KEY, JSON.stringify(n)); localStorage.setItem("cr-ooo-clean-1", "1");
   } catch {} }, []);
   const save = (n: Record<string, Pick>) => { setPicks(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch {} };
 
@@ -72,6 +78,7 @@ export default function PickPage() {
           <b className="pk-h">My picks</b>
           <span className="pk-n">{total} marked · {here} in {label(key)}</span>
           <label className="pk-only"><input type="checkbox" checked={only} onChange={e => setOnly(e.target.checked)} /> Show only my picks</label>
+          <button className="pk-clear" disabled={!here} onClick={() => { if (window.confirm(`Clear the ${here} marks in ${label(key)}? The other pages keep theirs.`)) save(Object.fromEntries(Object.entries(picks).filter(([, v]) => v.cat !== key))); }}>Clear this page</button>
           <button className="pk-copy" onClick={copy} disabled={!total}>{copied ? "Copied ✓" : "Copy my list"}</button>
         </div>
         <div className="pk-cats">{CATS.map(([slug, name]) => <button key={slug} className={slug === cat ? "on" : ""} onClick={() => { setCat(slug); setSub(""); }}>{name}</button>)}</div>
