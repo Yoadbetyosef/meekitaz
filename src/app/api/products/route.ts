@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { categories } from "@/lib/data";
 import { getCollectionPage, getProductsByQuery, picksFirst, shopifyConfigured } from "@/lib/shopify";
-import { typePicks } from "@/lib/picks";
+import { PICKS, typePicks } from "@/lib/picks";
 import { RING_FULL_PRICE, ringStonePrice, withRingStone } from "@/lib/ringPrice";
 import { floatingQuery, gemQuery, MIX_KIND, mixQueries, oneOfOneQuery, ringQuery, styleQuery } from "@/lib/ringfilters";
 
@@ -28,8 +28,11 @@ export async function GET(req: NextRequest) {
   const rings = handle === "engagement-rings" || handle === "fancy-colors";
   const add = rings && RING_FULL_PRICE ? await ringStonePrice() : 0; // the price filter is on the finished ring, the catalogue on the ring alone
   const less = (n?: number) => (n === undefined ? n : Math.max(0, n - add));
+  // Fancy colors with every colour and no filter, in the default order: his picks first (the whole page, or one jewelry type)
+  const plainFancy = handle === "fancy-colors" && (sp.get("fancy") || "all") === "all" && opts.sort === "best" && !sp.get("shape") && !sp.get("metal") && !sp.get("look") && !sp.get("min") && !sp.get("max");
+  const fancyPicks = plainFancy ? (sp.get("type") ? typePicks("fancy-colors", sp.get("type") || "") : PICKS["fancy-colors"] || []) : [];
   const r0 = rings
-    ? await getProductsByQuery(ringQuery({ shapes: list(sp.get("shape")), metals: list(sp.get("metal")), styles: list(sp.get("look")), min: less(num(sp.get("min"))), max: less(num(sp.get("max"))), fancy: handle === "fancy-colors" ? (sp.get("fancy") || "all") : undefined, type: handle === "fancy-colors" ? sp.get("type") || undefined : undefined }), opts)
+    ? await picksFirst(fancyPicks, opts, o => getProductsByQuery(ringQuery({ shapes: list(sp.get("shape")), metals: list(sp.get("metal")), styles: list(sp.get("look")), min: less(num(sp.get("min"))), max: less(num(sp.get("max"))), fancy: handle === "fancy-colors" ? (sp.get("fancy") || "all") : undefined, type: handle === "fancy-colors" ? sp.get("type") || undefined : undefined }), o))
     : handle === "gemstones" && sp.get("type") ? await getProductsByQuery(gemQuery(sp.get("style") || "", sp.get("type") || ""), opts)
     : handle === "floating" ? await getProductsByQuery(floatingQuery(sp.get("style") || ""), opts)
     : EXTRA.includes(handle) && sp.get("style") ? await picksFirst(handle === "one-of-one" && opts.sort === "new" ? typePicks(handle, sp.get("style") || "") : [], opts, o => getProductsByQuery(oneOfOneQuery(handle, sp.get("style") || ""), o))

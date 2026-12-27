@@ -1,4 +1,5 @@
-import { getProductsByQuery, shopifyConfigured } from "@/lib/shopify";
+import { getProductsByQuery, picksFirst, shopifyConfigured } from "@/lib/shopify";
+import { PICKS } from "@/lib/picks";
 import { ringQuery, FANCY_TYPES, RING_LIST_SHAPE } from "@/lib/ringfilters";
 import RingsBrowser from "./RingsBrowser";
 import { RING_MIX, newSeed, ringMixPage } from "@/lib/ringMix";
@@ -20,7 +21,8 @@ export default async function RingsSection({ fancy }: { fancy?: string } = {}) {
   const seed = !fancy && RING_MIX ? newSeed() : 0;
   const mixed = seed && shopifyConfigured ? await ringMixPage(seed, 1) : null;
   if (mixed) return <RingsBrowser initial={await withRingStone(mixed.products, { all: true })} hasNext={mixed.hasNext} cursor={mixed.cursor} handle="engagement-rings" swatches={{}} types={[]} seed={seed} />;
-  const r = shopifyConfigured ? await getProductsByQuery(ringQuery({ shapes: !fancy && RING_LIST_SHAPE ? [RING_LIST_SHAPE] : [], metals: [], styles: [], fancy }), { first: 24 }) : null;
+  // 2026-12-26: on Fancy colors (every colour, no filter) his picks open the list (src/lib/picks.ts)
+  const r = shopifyConfigured ? await picksFirst(fancy === "all" ? PICKS["fancy-colors"] || [] : [], { first: 24 }, o => getProductsByQuery(ringQuery({ shapes: !fancy && RING_LIST_SHAPE ? [RING_LIST_SHAPE] : [], metals: [], styles: [], fancy }), o)) : null;
   const types = fancy && shopifyConfigured ? await fancyTypes() : [];
   const swatches = fancy && vdbConfigured ? await fancySwatches() : {};
   return <RingsBrowser initial={await withRingStone(r?.products ?? [])} hasNext={r?.hasNext ?? false} cursor={r?.cursor ?? null} handle={fancy ? "fancy-colors" : "engagement-rings"} fancy={fancy} swatches={swatches} types={types} />;

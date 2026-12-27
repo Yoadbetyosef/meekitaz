@@ -689,6 +689,42 @@ export const PICKS: Record<string, string[]> = {
   "princess-cut-aquamarine-stud-earrings-in-silver-with-basket-setting",
   "pear-cut-morganite-stud-earrings-in-platinum-with-basket-setting"
  ],
+ "fancy-colors": [
+  "pink-pear-lab-grown-diamond-ring-in-14k-rose-white-gold-3-58-ctw",
+  "pink-pear-lab-grown-diamond-pendant-necklace-in-14k-rose-gold-2-79-ctw",
+  "yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-9-92-ctw",
+  "pink-emerald-lab-grown-diamond-ring-in-14k-rose-white-gold-8-15-ctw",
+  "blue-oval-lab-grown-diamond-pendant-necklace-in-14k-yellow-gold-2-3-ctw",
+  "pink-pear-lab-grown-diamond-pendant-necklace-in-14k-rose-white-gold-2-09-ctw",
+  "pink-radiant-lab-grown-diamond-bracelet-in-14k-rose-white-gold-12-6-ctw",
+  "yellow-pear-lab-grown-diamond-bracelet-in-14k-yellow-white-gold-12-25-ctw",
+  "pink-oval-lab-grown-diamond-pendant-necklace-in-14k-rose-white-gold-2-89-ctw",
+  "pink-oval-lab-grown-diamond-pendant-necklace-in-14k-rose-white-gold-2-06-ctw",
+  "yellow-heart-lab-grown-diamond-pendant-necklace-in-14k-yellow-gold-0-86-ctw",
+  "yellow-radiant-bypass-lab-grown-diamond-ring-in-14k-yellow-white-gold-1-48-ctw",
+  "pink-emerald-toi-et-moi-lab-grown-diamond-ring-in-14k-yellow-white-rose-gold-2-22-ctw",
+  "yellow-oval-toi-et-moi-lab-grown-diamond-ring-in-14k-yellow-white-gold-2-46-ctw",
+  "pink-oval-lab-grown-diamond-ring-in-14k-rose-white-gold-9-31-ctw",
+  "yellow-pear-lab-grown-diamond-ring-in-14k-yellow-white-gold-2-65-ctw",
+  "yellow-cushion-lab-grown-diamond-ring-in-14k-yellow-gold-3-87-ctw",
+  "blue-asscher-lab-grown-diamond-ring-in-14k-white-gold-5-52-ctw",
+  "green-oval-lab-grown-diamond-ring-in-14k-white-gold-4-77-ctw",
+  "green-emerald-lab-grown-diamond-ring-in-14k-white-gold-6-31-ctw",
+  "pink-oval-lab-grown-diamond-ring-in-14k-rose-white-gold-5-03-ctw",
+  "yellow-pear-toi-et-moi-lab-grown-diamond-ring-in-14k-yellow-gold-0-79-ctw",
+  "blue-radiant-halo-lab-grown-diamond-ring-in-14k-white-gold-6-69-ctw",
+  "yellow-emerald-bypass-lab-grown-diamond-ring-in-14k-yellow-gold-6-14-ctw",
+  "yellow-pear-lab-grown-diamond-ring-in-14k-yellow-gold-3-24-ctw",
+  "yellow-gold-fancy-blue-cushion-cut-three-stone-diamond-engagement-ring-with-tapered-baguette-and-round-side-stones",
+  "rose-gold-three-stone-fancy-blue-oval-cut-diamond-ring-with-tapered-baguette-side-stones",
+  "yellow-gold-fancy-yellow-emerald-cut-three-stone-diamond-engagement-ring-with-tapered-baguette-and-round-side-stones",
+  "yellow-gold-three-stone-fancy-green-emerald-cut-diamond-ring-with-step-cut-side-stones",
+  "pink-oval-lab-grown-diamond-earrings-in-14k-rose-white-gold-1-8-ctw",
+  "pink-asscher-lab-grown-diamond-earrings-in-14k-rose-gold-6-2-ctw",
+  "pink-emerald-lab-grown-diamond-earrings-in-14k-rose-gold-7-49-ctw",
+  "yellow-lab-grown-diamond-earrings-in-14k-yellow-white-gold-10-36-ctw",
+  "pink-pear-toi-et-moi-lab-grown-diamond-ring-in-14k-rose-white-gold-7-00-ctw"
+ ],
  "one-of-one": [
   "cushion-lab-grown-diamond-ring-in-14k-rose-gold-4-9-ctw",
   "pear-emerald-lab-grown-diamond-ring-in-14k-yellow-gold-7-06-ctw",
@@ -721,8 +757,8 @@ export const PICKS: Record<string, string[]> = {
  ]
 };
 
-const KIND: Record<string, RegExp> = { Rings: /-ring-/, Earrings: /earrings/, Necklaces: /necklace/, Bracelets: /bracelet/ };
-/** One of One by jewelry type: the pieces he marked inside that type first, then the ones of that type he marked on the whole page. */
+const KIND: Record<string, RegExp> = { Rings: /-ring(-|$)/, Earrings: /earrings/, Necklaces: /necklace/, Bracelets: /bracelet/, Bands: /band/ };
+/** One of One and Fancy colors by jewelry type: the pieces he marked inside that type first, then the ones of that type he marked on the whole page. */
 export function typePicks(page: string, type: string): string[] {
   const re = KIND[type]; if (!re) return [];
   const own = PICKS[`${page}|${type}`] || [];
