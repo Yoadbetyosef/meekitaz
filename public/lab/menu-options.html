@@ -1,0 +1,62 @@
+<!doctype html><html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · phone menu options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#E9E6EA;color:#1c1b1d;font:16px/1.45 Jost,system-ui,sans-serif}
+.he{direction:rtl;text-align:right;font-family:system-ui,Arial,sans-serif}
+header{padding:36px 5vw 6px}h1{font-weight:400;font-size:32px;margin:0 0 6px}.note{color:#5d5a61;font-size:15px;max-width:920px;margin:0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(410px,1fr));gap:44px 30px;padding:30px 5vw 80px;justify-items:center}
+.opt{width:410px}.opt h2{font-weight:500;font-size:21px;margin:0 0 2px}.opt p{margin:0 0 12px;font-size:14px;color:#5d5a61;min-height:42px}
+.ph{width:390px;height:800px;border:10px solid #1c1b1d;border-radius:46px;background:#F3F1F3;overflow:hidden;position:relative;margin:0 auto}
+.in{height:100%;overflow:auto;scrollbar-width:none}.in::-webkit-scrollbar{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 14px;position:sticky;top:0;z-index:3;background:inherit}
+.bar img{height:17px;display:block}.bar span{font:12px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.mono{font:11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.gift{margin:0 16px 12px;border:1px solid #12A150;border-radius:14px;padding:10px 14px;font-size:14px;background:#fff}.gift b{font-weight:500}.gift i{font-style:normal;color:#5d5a61;display:block;font-size:12px}
+a{color:inherit;text-decoration:none}.pic{background:#ddd center/cover no-repeat;display:block}
+.links{display:flex;flex-wrap:wrap;gap:8px;padding:16px}.links a{border:1px solid #c9c6ca;border-radius:999px;padding:8px 14px;font-size:13px;background:#fff}
+/* 1 GRWN */
+.o1{background:#fff}.o1 .rows{margin:0 16px}.o1 .row{border-top:1px solid #1c1b1d;padding:14px 0;display:flex;justify-content:space-between;font-size:17px;cursor:pointer}
+.o1 .rows>div:last-child .row{border-bottom:1px solid #1c1b1d}.o1 .sub{display:none;padding:0 0 12px}.o1 .open .sub{display:grid;gap:8px}.o1 .sub a{font-size:15px;color:#5d5a61}
+.o1 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 16px 0}.o1 .two .pic{aspect-ratio:3/4.7}
+.o1 .cap{margin:14px 16px 10px;font-size:21px;font-weight:300}.o1 .go{display:block;margin:0 16px 24px;background:#1c1b1d;color:#fff;padding:13px 16px;font-size:15px}
+/* 2 grid */
+.o2 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 8px}.o2 .t{position:relative;border-radius:16px;overflow:hidden}.o2 .t .pic{aspect-ratio:3/4}
+.o2 .t b{position:absolute;left:8px;bottom:8px;background:#fff;border-radius:999px;padding:6px 12px;font-weight:400;font-size:14px}
+.o2 .t.txt{background:#F4EFC9;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;aspect-ratio:3/4}.o2 .t.txt em{font-style:normal;font-size:24px;line-height:1.1}
+/* 3 photo + names */
+.o3{background:#fff}.o3 .stage{position:relative;height:330px;margin:0 14px;border-radius:20px;overflow:hidden}.o3 .stage .pic{position:absolute;inset:0;opacity:0;transition:opacity .45s}.o3 .stage .pic.on{opacity:1}
+.o3 .stage small{position:absolute;left:12px;bottom:12px;background:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+.o3 .names{padding:14px 18px 4px}.o3 .names a{display:flex;align-items:baseline;gap:10px;font-size:29px;font-weight:300;line-height:1.32;cursor:pointer}
+.o3 .names a small{font:10px "DM Mono",monospace;color:#8b8890}.o3 .names a.on span{background:#F4EFC9;border-radius:999px;padding:0 12px;margin-left:-12px}.o3 .names a.on:after{content:"→";margin-left:auto;font-size:20px}
+/* 4 swipe */
+.o4 .sw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px;scrollbar-width:none}.o4 .sw::-webkit-scrollbar{display:none}
+.o4 .c{flex:0 0 76%;scroll-snap-align:center}.o4 .c .pic{aspect-ratio:3/4.5;border-radius:22px}.o4 .c b{display:block;font-weight:400;font-size:24px;margin-top:10px}.o4 .c i{font-style:normal;color:#5d5a61;font-size:14px}
+.o4 .hint{padding:8px 18px 0;color:#8b8890}
+/* 5 editorial */
+.o5 .ed{padding:6px 18px 10px}.o5 .ed a{display:flex;align-items:center;gap:10px;font-size:35px;font-weight:300;line-height:1.28;white-space:nowrap}
+.o5 .ed .pic{width:84px;height:42px;border-radius:999px;flex:none}.o5 .ed a:nth-child(even){flex-direction:row-reverse;justify-content:flex-end}
+/* 6 mosaic */
+.o6 .m{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0 14px 6px}.o6 .m a{display:block}.o6 .m .pic{border-radius:14px;height:100%;min-height:120px}
+.o6 .m span{display:block;margin:6px 2px 8px}.o6 .a{grid-column:span 4;grid-row:span 2}.o6 .a .pic{height:330px}.o6 .b{grid-column:span 2}.o6 .b .pic{height:150px}.o6 .c3{grid-column:span 3}.o6 .c3 .pic{height:190px}.o6 .d{grid-column:span 2}.o6 .d .pic{height:150px}
+</style></head><body>
+<header><h1>Carat Reign · phone menu options</h1><p class="note he">שש אפשרויות לתפריט בטלפון, כל אחת במסגרת טלפון וכבר פתוחה. אפשר לגלול בתוך כל טלפון, ללחוץ על שמות ועל פלוסים, ובאפשרות 4 להחליק הצידה. אפשרות 1 בנויה כמו התפריט של grwn.com. התמונות הן אלה שכבר נמצאות בתפריט שלך היום. תגיד לי איזה מספר, או שילוב (למשל "3 עם השורה העליונה של 2").</p></header>
+<div class="wall" id="wall"></div>
+<script>
+const C=[{"n": "Engagement Rings", "h": "/engagement-rings", "s": "One stone. The whole conversation.", "p": "50% 16%", "i": "/media/menu-engagement.webp"}, {"n": "Earrings", "h": "/earrings", "s": "A ball cap. Two carats.", "p": "50% 30%", "i": "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261017_225913_10d86a6e-4b51-48be-8dbb-5e3dcad2acd9.png"}, {"n": "Necklaces", "h": "/necklaces", "s": "Layered. Then layered again.", "p": "50% 30%", "i": "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261017_230349_54831a17-1abe-4eb3-8e00-643bb9c9cd43.png"}, {"n": "Bracelets", "h": "/bracelets", "s": "Stacked, never precious.", "p": "50% 50%", "i": "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261017_230818_69922fee-87d0-416b-af40-e54b91af9130.png"}, {"n": "Bands", "h": "/bands", "s": "The ring next to the ring.", "p": "50% 50%", "i": "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261017_231337_22583e16-fa04-4529-99e5-8482c0f02149.png"}, {"n": "Gemstones", "h": "/gemstones", "s": "Color, worn lightly.", "p": "60% 50%", "i": "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261018_182737_dcd137b9-02c9-49e0-be7e-c15c1942bf06.png"}, {"n": "Fancy Colors", "h": "/fancy-colors", "s": "Pink, blue, yellow, green.", "p": "55% 40%", "i": "https://d8j0ntlcm91z4.cloudfront.net/user_3DSL63TGngiexHNYyHPnuPUiRZB/hf_20261018_183229_bc44444a-3812-4069-96a7-21ba5e5f5758.png"}];
+const im=(c,w)=>`/_next/image?url=${encodeURIComponent(c.i)}&w=${w||750}&q=75`;
+const pic=(c,cls,w)=>`<span class="pic ${cls||""}" style="background-image:url('${im(c,w)}');background-position:${c.p}"></span>`;
+const bar=`<div class="bar"><img src="/brand/carat-reign-logo.svg" alt="Carat Reign"><span>Close ×</span></div>`;
+const gift=`<div class="gift"><b>Free 1 ct diamond studs</b><i>With every order over $1,500</i></div>`;
+const links=`<div class="links"><a>One of One</a><a>Ready to ship</a><a>Floating</a><a>Book an appointment</a><a>Call us</a></div>`;
+const O=[
+["1 · Like GRWN","כמו grwn.com: רשימה נקייה עם קווים ופלוסים שנפתחים, ומתחת שתי תמונות גדולות עם כותרת וכפתור שחור.","o1",()=>bar+`<div class="rows">${[["Engagement",["Engagement Rings","Bands","Loose diamonds"]],["Jewelry",["Earrings","Necklaces","Bracelets","Gemstones"]],["Collections",["One of One","Fancy Colors","Floating","Ready to ship"]]].map(([n,s])=>`<div><div class="row" data-acc><span>${n}</span><span>+</span></div><div class="sub">${s.map(x=>`<a>${x}</a>`).join("")}</div></div>`).join("")}<div><div class="row"><span>Appointments</span></div></div><div><div class="row"><span>FAQ</span></div></div></div><div class="two">${pic(C[2])}${pic(C[3])}</div><div class="cap">Free 1 ct diamond studs over $1,500</div><a class="go">Shop the sale</a>`],
+["2 · Photo tiles","כל קטגוריה היא תמונה. שתי עמודות של תמונות גדולות עם שם על תווית לבנה, ומשבצת צהובה ל-One of One.","o2",()=>bar+gift+`<div class="g">${C.map(c=>`<a class="t">${pic(c)}<b>${c.n}</b></a>`).join("")}<a class="t txt"><span class="mono">Made once</span><em>One of One</em></a></div>`+links],
+["3 · One photo, big names","תמונה אחת גדולה למעלה שמתחלפת, ומתחתיה השמות באותיות גדולות. לחיצה על שם מחליפה את התמונה ומסמנת אותו בצהוב, לחיצה שנייה נכנסת.","o3",()=>bar+`<div class="stage">${C.map((c,i)=>pic(c,i?"":"on",828)).join("")}<small></small></div><div class="names">${C.map((c,i)=>`<a class="${i?"":"on"}" data-i="${i}"><small>0${i+1}</small><span>${c.n}</span></a>`).join("")}</div>`+gift+links],
+["4 · Swipe cards","כרטיסי תמונה גבוהים שמחליקים הצידה, כמו סטוריז. קטגוריה אחת בכל כרטיס, עם שם ומשפט קצר מתחת.","o4",()=>bar+gift+`<div class="sw">${C.map(c=>`<a class="c">${pic(c,"",828)}<b>${c.n}</b><i>${c.s}</i></a>`).join("")}</div><div class="hint mono">Swipe →</div>`+links],
+["5 · Big type with photo pills","אותיות ענקיות ולצד כל שם תמונה קטנה בצורת גלולה, באותה שפה של הכותרת בדף הבית (\"biggest yes\").","o5",()=>bar+`<div class="ed">${C.map(c=>`<a>${pic(c,"",384)}<span>${c.n.replace("Engagement Rings","Engagement")}</span></a>`).join("")}</div>`+gift+links],
+["6 · Mosaic","קולאז': תמונה אחת גדולה לטבעות אירוסין ומסביבה תמונות קטנות יותר, עם השמות מתחת באותיות קטנות.","o6",()=>bar+gift+`<div class="m">${C.map((c,i)=>`<a class="${["a","b","b","c3","c3","c3","c3"][i]}">${pic(c,"",i?640:828)}<span class="mono">${c.n}</span></a>`).join("")}</div>`+links]];
+document.getElementById("wall").innerHTML=O.map(([n,he,cls,fn])=>`<div class="opt"><h2>${n}</h2><p class="he">${he}</p><div class="ph"><div class="in ${cls}">${fn()}</div></div></div>`).join("");
+document.querySelectorAll("[data-acc]").forEach(r=>r.onclick=()=>{const d=r.parentElement;d.classList.toggle("open");r.lastElementChild.textContent=d.classList.contains("open")?"–":"+";});
+document.querySelectorAll(".o3").forEach(o=>{const ps=o.querySelectorAll(".stage .pic"),as=o.querySelectorAll(".names a"),sm=o.querySelector(".stage small");const set=i=>{ps.forEach((p,k)=>p.classList.toggle("on",k===i));as.forEach((a,k)=>a.classList.toggle("on",k===i));sm.textContent=C[i].s;};as.forEach(a=>a.onclick=()=>set(+a.dataset.i));set(0);});
+</script></body></html>
