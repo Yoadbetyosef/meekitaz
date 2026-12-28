@@ -3,11 +3,23 @@ import { RATING, REVIEWS, GIFT_PIC } from "@/lib/offer";
 
 /* 2026-12-25 night, his choices on /lab/trust-places.html: under-button A · gift A · doubts A · bag A · menu B · promise B (cards, between, moments: off).
    The small shared pieces live here. Green is used only for the stars and the checks. To take any of them off, remove its line where it is used. */
+const UNDER_CENTRED = true;
 export const Check = () => <i className="tb-ck" aria-hidden="true">✓</i>;
 export const Stars5 = () => <b className="tb-st" aria-hidden="true">★★★★★</b>;
 
 /** under-button A: the stars and the green checks right under Add to bag. `gift` adds the free-studs check. */
 export function UnderButton({ gift }: { gift?: boolean }) {
+  // 2026-12-28 (chosen on the "under the Add to bag button" page: "1"): the stars centred and large, the checks in two columns under them,
+  // then the arrival date and the labs line, each under a thin rule. To go back to the single wrapped line: set UNDER_CENTRED to false.
+  if (UNDER_CENTRED) return (
+    <div className="tb-under u1">
+      <Link href="/#reviews" className="tb-sr"><Stars5 /><strong>{RATING}</strong><u>{REVIEWS} reviews</u></Link>
+      <div className="tb-g2">
+        {gift && <span><Check />Free 1 ct studs included</span>}
+        <span><Check />30-day returns</span><span><Check />Lifetime warranty</span><span><Check />Free insured shipping</span>
+      </div>
+    </div>
+  );
   return (
     <div className="tb-under">
       <Link href="/#reviews"><Stars5 /> {RATING} · {REVIEWS} reviews</Link>
