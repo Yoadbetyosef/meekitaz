@@ -35,6 +35,10 @@
     {
       "path": "/api/one-of-one/dedupe",
       "schedule": "*/30 * * * *"
+    },
+    {
+      "path": "/api/one-of-one/kind-style",
+      "schedule": "*/5 * * * *"
     }
   ]
 }

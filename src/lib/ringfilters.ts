@@ -95,10 +95,10 @@ export function catQuery(slug: string, sel: CatSel): string {
     const any = [...(def.tags || []).map(x => `tag:'${x.replace(/'/g, "")}'`), ...(def.words || []).map(w => `title:'${w.replace(/'/g, "")}'`)];
     // 2026-12-28 (his note): a style list also carries the One of One pieces of that style. Their names do not say the style ("Lab Grown Diamond
     // Earrings in 14K Yellow Gold, 2.44 ctw"), so they are matched by the style tag they got from the photo pass. To go back, empty OOO_STYLE.
-    const one = OOO_STYLE[sel.style];
-    if (one && any.length) parts.push(`(${anyOf(any)} OR (tag:'One of One' AND tag:'${one}'))`);
-    else if (any.length) parts.push(anyOf(any));
-    (def.all || []).forEach(w => parts.push(`title:${w.replace(/[^A-Za-z-]/g, "")}*`));
+    const cat0 = [any.length ? anyOf(any) : "", ...(def.all || []).map(w => `title:${w.replace(/[^A-Za-z-]/g, "")}*`)].filter(Boolean).join(" AND ");
+    const one = (OOO_STYLE[slug] || {})[sel.style];
+    const ooo = one ? `(tag:'One of One' AND ${one.map(x => (x.includes("|") ? `(${x.split("|").map(y => `tag:'${y}'`).join(" OR ")})` : `tag:'${x}'`)).join(" AND ")})` : "";
+    if (cat0 && ooo) parts.push(`((${cat0}) OR ${ooo})`); else if (cat0 || ooo) parts.push(cat0 || ooo);
   }
   if (sel.shape && RING_SHAPES.includes(sel.shape)) parts.push(`(tag:'${sel.shape}' OR title:'${sel.shape}')`);
   const metal = RING_METALS.find(m => m.label === sel.metal);
@@ -113,8 +113,16 @@ export function catQuery(slug: string, sel: CatSel): string {
   parts.push("-tag:'Configured'", "-tag:'Karat variant'", "-tag:'Gemstone'", "-tag:'Ready to Ship'");
   return parts.join(" AND ");
 }
-/** A category style → the tag the One of One pieces of that style carry. */
-const OOO_STYLE: Record<string, string> = { "Three Stone": "Three-stone", Cluster: "Cluster", Pendants: "Pendants" };
+/** A category's style → the tags a One of One piece of that style carries (every entry must be there; "a|b" = either). The "ooo…" tags come from the
+ *  photo pass for non-ring pieces (src/app/api/one-of-one/kind-style); "Three-stone", "Cluster" and "Pendants" are older tags that mean the same. */
+const OOO_STYLE: Record<string, Record<string, string[]>> = {
+  earrings: { "Diamond Studs": ["oooStud"], Hoop: ["oooHoop"], Climber: ["oooClimber"], Drop: ["oooDrop"], Cluster: ["oooCluster|Cluster"], "Three Stone": ["oooThreeStone|Three-stone"],
+    "Solitaire Studs": ["oooStud", "oooSolitaire"], "Bezel Studs": ["oooStud", "oooBezel"], "Halo Studs": ["oooStud", "oooHalo"], "Bezel Hoops": ["oooHoop", "oooBezel"] },
+  necklaces: { Pendants: ["oooPendant|Pendants"], "Tennis Necklace": ["oooTennis"], "Lariat Necklace": ["oooLariat"], "Station Necklace": ["oooStation"] },
+  bracelets: { Tennis: ["oooTennis"], "Bezel Tennis": ["oooTennis", "oooBezel"], "Four-Prong": ["oooTennis", "oooProng"], Bolo: ["oooBolo"], Bangle: ["oooBangle"], Statement: ["oooStatement"], Cluster: ["Cluster"], "Three Stone": ["Three-stone"] },
+  bands: { Eternity: ["oooEternity"], "Bezel Set": ["oooBezel"], "Channel Set": ["oooChannel"], "Bar Set": ["oooBar"], Chevron: ["oooChevron"], Curved: ["oooCurved"], "Nature Inspired": ["oooNature"],
+    "Pav\u00e9": ["oooPave"], Stackable: ["oooStackable"], Twisted: ["oooTwisted"] },
+};
 const CAT_OOO: Record<string, string> = { bands: "tag:'Bands'", necklaces: "(tag:'Necklaces' OR tag:'Pendants')" };
 /** The words shown above a filtered list: "Round · White gold · Under $1,000". */
 export function catLabel(sel: CatSel): string {
