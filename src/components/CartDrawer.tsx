@@ -28,7 +28,7 @@ const Trust = () => (
 );
 
 export default function CartDrawer() {
-  const { cart, open, busy, setOpen, setQty, remove, rings, ringError, bagCount, setRingSize, removeRing, setCartRingSize, removeCartRing, checkout, addCare, setExpress } = useCart();
+  const { cart, open, busy, adding, setOpen, setQty, remove, rings, ringError, bagCount, setRingSize, removeRing, setCartRingSize, removeCartRing, checkout, addCare, setExpress } = useCart();
   const daily = useDaily();
   const [planAmt, setPlanAmt] = useState<number | undefined>(undefined);
   const router = useRouter();
@@ -77,7 +77,8 @@ export default function CartDrawer() {
           <button className="cd-x" onClick={() => setOpen(false)} aria-label="Close bag">×</button>
         </div>
         <div className="cd-body">
-          {empty ? (
+          {adding && <p className="cd-adding" role="status"><i aria-hidden="true" />Adding to your bag…</p>}
+          {empty && adding ? null : empty ? (
             <div className="cd-empty"><i className="mkm" aria-hidden="true" /><p>Nothing here yet.</p><small>Serious diamonds, worn lightly.</small><Link href="/" onClick={() => setOpen(false)}>Shop the collection</Link></div>
           ) : (<>
             {rings.map(r => (

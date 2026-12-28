@@ -8,7 +8,7 @@ import { addLocalRing, clearLocalRings, loadRings, removeLocalRing, setLocalRing
 import { clearSetting, clearStone } from "@/lib/setting";
 
 type Ctx = {
-  cart: Cart | null; open: boolean; busy: boolean; configured: boolean;
+  cart: Cart | null; open: boolean; busy: boolean; adding: boolean; configured: boolean;
   rings: LocalRing[]; ringError: string; bagCount: number;
   setOpen: (v: boolean) => void;
   add: (variantId: string, quantity?: number, karat?: string) => Promise<{ ok: boolean; error?: string }>;
@@ -48,6 +48,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
   const [cart, setCart] = useState<Cart | null>(null);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [adding, setAdding] = useState(false);
   const [configured, setConfigured] = useState(true);
   const [rings, setRings] = useState<LocalRing[]>([]);
   const [ringError, setRingError] = useState("");
@@ -59,8 +60,13 @@ export default function CartProvider({ children }: { children: React.ReactNode }
 
   const run = useCallback(async (body: unknown, openAfter = false) => {
     setBusy(true);
+    // 2026-12-27: the bag opens the moment Add to bag is pressed (before, it opened only after the store answered, which took seconds).
+    // While the store answers the bag shows "Adding to your bag…"; if the add fails the bag closes again so the page's own message is seen.
+    // Undo: delete the two openAfter lines here and put back `if (openAfter) setOpen(true)` inside `if (r.cart)`.
+    if (openAfter) { setAdding(true); setOpen(true); }
     const r = await call(body);
-    if (r.cart) { setCart(r.cart); if (openAfter) setOpen(true); }
+    if (r.cart) setCart(r.cart);
+    if (openAfter) { setAdding(false); if (!r.cart) setOpen(false); }
     setBusy(false);
     return r;
   }, []);
@@ -77,7 +83,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
   }, []);
 
   const value = useMemo<Ctx>(() => ({
-    cart, open, busy, configured, rings, ringError, setOpen,
+    cart, open, busy, adding, configured, rings, ringError, setOpen,
     bagCount: (() => {
       const builds = new Set<string>(); let plain = 0;
       (cart?.lines ?? []).forEach(l => { const b = l.attributes?.find(a => a.key === "Build")?.value; if (b) builds.add(b); else plain += l.quantity; });
@@ -98,7 +104,7 @@ export default function CartProvider({ children }: { children: React.ReactNode }
     setCartRingSize: async (lineIds, size) => { await run({ action: "ringSize", lineIds, size }); },
     removeCartRing: async lineIds => { await run({ action: "removeRing", lineIds }); },
     checkout,
-  }), [cart, open, busy, configured, rings, ringError, run, checkout]);
+  }), [cart, open, busy, adding, configured, rings, ringError, run, checkout]);
 
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>;
 }
