@@ -36,8 +36,11 @@ export default async function OneOfOne() {
               <span className="oo1-m"><span>{usd(i.price)}</span>{i.compare && i.compare > i.price ? <s>{usd(i.compare)}</s> : null}</span>
             </Link>
           ))}
+          <Link href="/one-of-one" className="hp-shop">Shop One of One</Link>
         </div>
       )}
+      {/* 2026-12-28, his choice "B1" on /lab/home-cta.html: a dark Shop button always under the pieces (hp-shop inside the row on computers, hp-shop-m under the row on phones) */}
+      {row.length > 0 && <Link href="/one-of-one" className="hp-shop-m">Shop One of One</Link>}
       {/* 2026-12-19 evening: the words, the four pieces and the button are one column in reading order (label, heading, pieces, button),
           centred in the height of the section. Before, the pieces sat top right and the heading with the button sat alone bottom right. */}
       <div className="oo1-col">

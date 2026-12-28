@@ -35,8 +35,11 @@ export default async function FloatingFilm() {
               <span className="oo1-m"><span>{usd(i.price)}</span>{i.compare && i.compare > i.price ? <s>{usd(i.compare)}</s> : null}</span>
             </Link>
           ))}
+          <Link href="/floating" className="hp-shop">Shop Floating</Link>
         </div>
       )}
+      {/* 2026-12-28, his choice "B1" on /lab/home-cta.html: a dark Shop button always under the pieces (hp-shop inside the row on computers, hp-shop-m under the row on phones) */}
+      {row.length > 0 && <Link href="/floating" className="hp-shop-m">Shop Floating</Link>}
     </section>
   );
 }

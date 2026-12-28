@@ -13,6 +13,7 @@ const FILMED = ["yellow-radiant-lab-grown-diamond-ring-in-14k-yellow-white-gold-
 // 2026-12-25, later: the same row under the green photo, with gemstone pieces (emerald; chosen for him to start with), and on the phone home page the
 // pink photo is hidden (globals.css, .fc3-k2). Change the handles here to change the row.
 const GEMS = ["green-emerald-lab-grown-diamond-ring-in-14k-white-gold-6-31-ctw", "marquise-aquamarine-eternity-band-in-yellow-gold-with-u-prong-setting", "pave-cushion-blue-sapphire-cluster-eternity-band-in-yellow-gold-with-prong-setting", "heart-cut-emerald-stud-earrings-in-platinum-with-basket-setting"]; // his picks, 2026-12-25 afternoon; the emerald studs stay from the first set
+const SHOP = ["Shop Fancy Colors", "Shop Gemstones", "Shop Pink"];
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 
 /* Home · Fancy colors, "Three portraits" (approved 2026-12-19): the three colours side by side on the page ground, all seen at once, nothing pinned
@@ -50,8 +51,11 @@ export default async function NewFancy() {
                   <span className="oo1-m"><span>{usd(i.price)}</span>{i.compare && i.compare > i.price ? <s>{usd(i.compare)}</s> : null}</span>
                 </Link>
               ))}
+              <Link href={c.href} className="hp-shop">{SHOP[k]}</Link>
             </div>
           )}
+          {/* 2026-12-28, his choice "B1" on /lab/home-cta.html: a dark Shop button always under the pieces (hp-shop inside the row on computers, hp-shop-m under the row on phones) */}
+          {rows[k] && rows[k].length > 0 && <Link href={c.href} className="hp-shop-m">{SHOP[k]}</Link>}
           </Fragment>
         ))}
       </div>

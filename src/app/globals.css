@@ -5148,3 +5148,19 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 
 /* (28) 2026-12-27 · quarter ring sizes: the "Choose your ring size" window holds 41 sizes now, so it may scroll on short screens. Undo: delete this block. */
 .rsz-in{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+
+/* (29) 2026-12-28 · home page, his choices "A4 + B1" on /lab/home-cta.html.
+   A4: on computers the white "One of One." on her photo gets a soft shadow behind the letters only (the photo itself is untouched), so it reads on the white top.
+   B1: a dark Shop button always under the pieces of each home section (One of One, Fancy colors, Gemstones, Floating).
+   Undo: delete this block and the hp-shop / hp-shop-m links in OneOfOne.tsx, NewFancy.tsx and FloatingFilm.tsx. */
+.hp-shop,.hp-shop-m{display:none;background:#1E1C1B;color:#fff;border-radius:999px;font-family:var(--f-body);font-size:13px;line-height:1;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center;white-space:nowrap}
+@media(min-width:768px){
+  .home-page .oo1-ph .oo1-cap b{text-shadow:0 1px 18px rgba(30,28,27,.55),0 0 2px rgba(30,28,27,.35)}
+  .home-page .oo1-row .hp-shop{display:inline-block;grid-column:1/-1;justify-self:center;margin-top:20px;padding:19px 44px;transition:transform .2s}
+  .home-page .oo1-row .hp-shop:hover{transform:translateY(-2px)}
+}
+@media(max-width:767px){
+  .home-page:has(.hc-open-ps.film) .hp-shop-m{display:block;width:max-content;max-width:calc(100% - 32px);margin:4px auto 30px;padding:18px 36px}
+  .home-page:has(.hc-open-ps.film) .fc3 .hp-shop-m{margin:0 auto 12px}
+  .home-page:has(.hc-open-ps.film) .flc .hp-shop-m{margin:22px auto 0}
+}
