@@ -7,7 +7,8 @@ import { adminConfigured, ensureConfiguredVariant, ensureKaratVariant, ensureSto
 import { addonFor, completeSel, selLabel } from "@/lib/options";
 import { getRingStone } from "@/lib/ringStone";
 
-const SIZES = new Set(Array.from({ length: 21 }, (_, i) => String(3 + i * 0.5)));
+// 2026-12-27: quarter sizes too (US 3–13). Before, only whole and half sizes were accepted here, so a quarter size picked in the bag was dropped without a word.
+const SIZES = new Set(Array.from({ length: 41 }, (_, i) => String(3 + i * 0.25)));
 
 const COOKIE = "meekitaz_cart";
 const FREE_STUDS_VARIANT = "gid://shopify/ProductVariant/67828260569325";

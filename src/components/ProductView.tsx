@@ -32,9 +32,11 @@ import { Doubts } from "./TrustBits";
 import { track, numId } from "@/lib/pixel";
 import { realReviews } from "@/lib/data";
 import { photoSrc, isCleaned } from "@/lib/img";
+import { fmtSize } from "./SizePicker";
 
 const usd = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
-const RING_SIZES = Array.from({ length: 21 }, (_, i) => String(3 + i * 0.5));
+// 2026-12-27: quarter sizes on the product page too, written like in the bag (6¼ · 6½ · 6¾). Before: 21 sizes, step 0.5, shown as "6.5".
+const RING_SIZES = Array.from({ length: 41 }, (_, i) => String(3 + i * 0.25));
 const SW: Record<string, string> = { "Rose Gold": "#E3AE98", "Yellow Gold": "#E6C56B", "White Gold": "#E8E8EA", Platinum: "#DADCE2", Silver: "#D3D5DB", "Rose gold": "#E3AE98", "Yellow gold": "#E6C56B", "White gold": "#E8E8EA" };
 const RING_METALS = ["Silver", "Platinum", "White gold", "Yellow gold", "Rose gold"];
 const nm = (m: string) => { const l = m.toLowerCase(); return l.startsWith("rose") ? "Rose gold" : l.startsWith("yellow") ? "Yellow gold" : l.startsWith("white") ? "White gold" : l.startsWith("plat") ? "Platinum" : l.startsWith("silver") ? "Silver" : m; };
@@ -286,7 +288,7 @@ export default function ProductView({ product: p, siblings, related, ring, optio
   };
   const ctaNode = ring && cv && gem ? (
     <button type="button" className="pp-add" disabled={busy} onClick={() => addGemRing()}>
-      {busy ? "Adding…" : `Add to bag · ${usd(price)}`}<small>{`${cv.shape} · ${gemLabel}${ringSize ? ` · size ${ringSize}` : ""}`}</small></button>
+      {busy ? "Adding…" : `Add to bag · ${usd(price)}`}<small>{`${cv.shape} · ${gemLabel}${ringSize ? ` · size ${fmtSize(ringSize)}` : ""}`}</small></button>
   ) : ring && cv ? (
     <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting<small>{daily ? `From $${dailyPlan(price).perDay} a day · next: your ${cv.shape.toLowerCase()} diamond` : `Next: pick your ${cv.shape.toLowerCase()} diamond`}</small></button>
   ) : (
@@ -318,8 +320,8 @@ export default function ProductView({ product: p, siblings, related, ring, optio
     ...(hasOpts ? rows.filter(r => r.name !== "Gold Purity" && r !== wrow && !(gem && (r.name === "Diamond Color" || r.name === "Diamond Clarity"))).map(r => ({ id: `o-${r.name}`, label: r.name, value: String(osel[r.name] || ""), ico: r.name.replace(/^Diamond\s+/i, "").charAt(0), body: (
       <div className="po-vals">{r.values.map(v => { const on = osel[r.name] === v.label; const diff = v.price - (r.values.find(x => x.label === osel[r.name])?.price || 0);
         return <button key={v.label} type="button" className={`po-v${on ? " on" : ""}`} aria-pressed={on} onClick={() => setRawSel(x => ({ ...x, [r.name]: v.label }))}>{v.label}{!on && diff !== 0 && <small>{diff > 0 ? "+" : "−"}{usd(Math.abs(diff))}</small>}</button>; })}</div>) })) : []),
-    ...(gem && ring && cv ? [{ id: "size", label: "Ring size", value: ringSize || "Choose", ico: "○", body: (
-      <div className="pp-pills">{RING_SIZES.map(z => <button key={z} type="button" className={ringSize === z ? "on" : ""} aria-pressed={ringSize === z} onClick={() => setRingSize(z)}>{z}</button>)}</div>) }] : []),
+    ...(gem && ring && cv ? [{ id: "size", label: "Ring size", value: fmtSize(ringSize) || "Choose", ico: "○", body: (
+      <div className="pp-pills">{RING_SIZES.map(z => <button key={z} type="button" className={ringSize === z ? "on" : ""} aria-pressed={ringSize === z} onClick={() => setRingSize(z)}>{fmtSize(z)}</button>)}</div>) }] : []),
     ...real.map(o => ({ id: `v-${o.name}`, label: o.name, value: sel[o.name] || "", ico: o.name.charAt(0), body: (
       <div className="pp-pills">{o.values.map(val => <button key={val} type="button" className={sel[o.name] === val ? "on" : ""} onClick={() => setSel({ ...sel, [o.name]: val })}>{val}</button>)}</div>) })),
     ...(!(ring && cv) && p.productType !== "Care Package" ? [{ id: "care", label: "Care package", value: (careOpts.find(c => c[0] === care) || (daily ? ["", "Not added"] : careOpts[0]))[1] as string, ico: "✓", body: (
@@ -446,14 +448,14 @@ export default function ProductView({ product: p, siblings, related, ring, optio
             <button type="button" className="rsz-x" aria-label="Close" onClick={() => setAskSize(false)}>×</button>
             <small className="rsz-eb">Ring size</small>
             <h3>Choose your ring size</h3>
-            <div className="pp-pills">{RING_SIZES.map(z => <button key={z} type="button" disabled={busy} onClick={() => { setRingSize(z); setAskSize(false); addGemRing(z); }}>{z}</button>)}</div>
+            <div className="pp-pills">{RING_SIZES.map(z => <button key={z} type="button" disabled={busy} onClick={() => { setRingSize(z); setAskSize(false); addGemRing(z); }}>{fmtSize(z)}</button>)}</div>
             <p className="rsz-n">Your first resize is free.</p>
           </div>
         </div>
       )}
       {(!heroOn || NEW_LAYOUT) && (
         <div className={`pp-sbar${NEW_LAYOUT ? " stay" : ""}`}>
-        <div><b className="pp-sb-full">{usd(price)}</b>{compareAt > 0 && <s className="pp-sb-full">{usd(compareAt)}</s>}{gem && <small className="pp-sb-sel">{`${gemLabel} · size ${ringSize || "—"}`}</small>}<DailyLine price={price} className="sb" /></div>
+        <div><b className="pp-sb-full">{usd(price)}</b>{compareAt > 0 && <s className="pp-sb-full">{usd(compareAt)}</s>}{gem && <small className="pp-sb-sel">{`${gemLabel} · size ${fmtSize(ringSize) || "—"}`}</small>}<DailyLine price={price} className="sb" /></div>
         {ring && cv && gem ? <button type="button" className="pp-add" disabled={busy} onClick={() => addGemRing()}>Add to bag</button> : ring && cv ? <button type="button" className="pp-add" onClick={chooseSetting}>Choose this setting</button> : <button type="button" className="pp-add" disabled={busy || !variant.available} onClick={async () => { const r = await (hasOpts ? addConfigured(variant.id, p.handle, osel) : add(variant.id)); if (r.ok && care) await addCare(care, [title, variant.title !== "Default Title" ? variant.title : ""].filter(Boolean).join(" · ")); }}>{variant.available ? `Add to bag` : "Sold out"}</button>}
       </div>
       )}

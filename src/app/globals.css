@@ -5145,3 +5145,6 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .cd-adding{display:flex;align-items:center;gap:10px;margin:0;padding:18px 0;border-bottom:1px solid rgba(28,26,27,.12);font:400 15px/1.3 var(--f-body)}
 .cd-adding i{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(28,26,27,.2);border-top-color:#1E1C1B;animation:cdAdd .7s linear infinite}
 @keyframes cdAdd{to{transform:rotate(360deg)}}
+
+/* (28) 2026-12-27 · quarter ring sizes: the "Choose your ring size" window holds 41 sizes now, so it may scroll on short screens. Undo: delete this block. */
+.rsz-in{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
