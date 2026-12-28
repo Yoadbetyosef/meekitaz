@@ -30,7 +30,7 @@ const script = Mrs_Saint_Delafield({ weight: "400", subsets: ["latin"], variable
 // The body carries "lk2"; without it (the ?look=1 switch, off) the earlier Marcellus / Cormorant set shows again.
 const nSans = Inter_Tight({ weight: ["400", "500", "600"], subsets: ["latin"], variable: "--f-nsans", display: "swap" });
 const nSerif = Instrument_Serif({ weight: "400", style: ["normal", "italic"], subsets: ["latin"], variable: "--f-nserif", display: "swap" });
-const nMono = JetBrains_Mono({ weight: ["400", "500"], subsets: ["latin"], variable: "--f-nmono", display: "swap" });
+const nMono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-nmono", display: "swap" });
 const archivo = Marcellus_SC({ weight: "400", subsets: ["latin"], variable: "--f-body", display: "swap" }); // small spaced labels, buttons, prices — Marcellus SC
 
 export const metadata: Metadata = {
