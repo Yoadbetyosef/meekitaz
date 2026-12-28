@@ -55,8 +55,8 @@ export function ringQuery(sel: RingSel): string {
 const CAT_TAG: Record<string, string> = { earrings: "Earrings", necklaces: "Necklace", bracelets: "Bracelets", bands: "Wedding Bands" };
 // style label → { tags that mean it, title words that mean it }
 const STYLE: Record<string, { tags?: string[]; words?: string[]; all?: string[] }> = {
-  "Diamond Studs": { words: ["Stud", "Studs"] }, Hoop: { words: ["Hoop", "Hoops", "Huggie"] }, Climber: { tags: ["Climbers"], words: ["Climber"] },
-  Cluster: { words: ["Cluster"] }, "Three Stone": { words: ["Three Stone", "Three-Stone"] }, Drop: { words: ["Drop", "Dangle"] },
+  "Diamond Studs": { words: ["Stud", "Studs"] }, Hoop: { words: ["Hoop", "Hoops", "Huggie", "Huggies"] }, Climber: { tags: ["Climbers"], words: ["Climber"] },
+  Cluster: { words: ["Cluster"] }, "Three Stone": { words: ["Three Stone", "Three-Stone"] }, Drop: { words: ["Drop", "Dangle", "Teardrop"] },
   Pendants: { tags: ["pendant"], words: ["Pendant"] }, "Tennis Necklace": { tags: ["Tennis Necklace"], words: ["Tennis"] },
   "Lariat Necklace": { words: ["Lariat"] }, "Station Necklace": { words: ["Station"] },
   "Bar Set": { all: ["Bar"] } /* by the name alone: the supplier's "Bar Set" tag also sits on channel-set bands (was tags: ["Bar Set"], words: ["Bar Set"]) */, "Bezel Set": { tags: ["Bezel set"], words: ["Bezel"] }, "Channel Set": { words: ["Channel"] },
@@ -103,7 +103,8 @@ export function catQuery(slug: string, sel: CatSel): string {
   const cat = CAT_TAG[slug], ooo = CAT_OOO[slug];
   if (cat) parts.push(ooo ? `(tag:'${cat}' OR (tag:'One of One' AND ${ooo}))` : `tag:'${cat}'`);
   // No "-tag:'Diamond'" here: Shopify matches a tag by its words, so it also threw out every piece tagged "White Diamond" (a third of the bands).
-  parts.push("-tag:'Configured'", "-tag:'Karat variant'", "-tag:'Gemstone'");
+  // Ready to Ship pieces have their own page and are not in the category lists, so they stay out of the filtered lists too.
+  parts.push("-tag:'Configured'", "-tag:'Karat variant'", "-tag:'Gemstone'", "-tag:'Ready to Ship'");
   return parts.join(" AND ");
 }
 const CAT_OOO: Record<string, string> = { bands: "tag:'Bands'", necklaces: "(tag:'Necklaces' OR tag:'Pendants')" };
