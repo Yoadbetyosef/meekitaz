@@ -556,3 +556,8 @@ export async function getAllByQuery(query: string, maxPages = 12): Promise<Produ
   }
   return all;
 }
+
+export async function dbgTags(handle: string) {
+  const d = await sf<{ product: null | { title: string; productType: string; tags: string[] } }>(`query($h:String!){ product(handle:$h){ title productType tags } }`, { h: handle });
+  return { handle, ...(d?.product || {}) };
+}
