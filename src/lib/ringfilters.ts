@@ -59,9 +59,9 @@ const STYLE: Record<string, { tags?: string[]; words?: string[]; all?: string[] 
   Cluster: { words: ["Cluster"] }, "Three Stone": { words: ["Three Stone", "Three-Stone"] }, Drop: { words: ["Drop", "Dangle"] },
   Pendants: { tags: ["pendant"], words: ["Pendant"] }, "Tennis Necklace": { tags: ["Tennis Necklace"], words: ["Tennis"] },
   "Lariat Necklace": { words: ["Lariat"] }, "Station Necklace": { words: ["Station"] },
-  "Bar Set": { tags: ["Bar Set"], words: ["Bar Set"] }, "Bezel Set": { tags: ["Bezel set"], words: ["Bezel"] }, "Channel Set": { words: ["Channel"] },
+  "Bar Set": { all: ["Bar"] } /* by the name alone: the supplier's "Bar Set" tag also sits on channel-set bands (was tags: ["Bar Set"], words: ["Bar Set"]) */, "Bezel Set": { tags: ["Bezel set"], words: ["Bezel"] }, "Channel Set": { words: ["Channel"] },
   Chevron: { tags: ["Chevron Bands"], words: ["Chevron"] }, Curved: { tags: ["Curved Bands"], words: ["Curved"] },
-  "Nature Inspired": { tags: ["Floral Inspired", "Nature Inspired"], words: ["Floral", "Leaf", "Vine", "Nature"] },
+  "Nature Inspired": { words: ["Floral", "Leaf", "Vine", "Nature", "Flower", "Petal", "Bamboo"] } /* by the name alone: the "Floral Inspired" tag also sits on twist bands */,
   "Pav\u00e9": { tags: ["Pave"], words: ["Pav\u00e9", "Pave"] }, Stackable: { tags: ["Stacking", "Stackable"], words: ["Stackable", "Stacking"] },
   Twisted: { words: ["Twisted", "Twist"] }, Eternity: { tags: ["Eternity Band"], words: ["Eternity"] },
   // 2026-12-28: the top bar's shortcuts for earrings and bracelets (they opened a text search before). "all": every word must be in the title.
