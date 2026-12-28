@@ -93,7 +93,11 @@ export function catQuery(slug: string, sel: CatSel): string {
   if (sel.style) {
     const def = STYLE[sel.style] || { words: [sel.style.replace(/^Diamond /i, "")] };
     const any = [...(def.tags || []).map(x => `tag:'${x.replace(/'/g, "")}'`), ...(def.words || []).map(w => `title:'${w.replace(/'/g, "")}'`)];
-    if (any.length) parts.push(anyOf(any));
+    // 2026-12-28 (his note): a style list also carries the One of One pieces of that style. Their names do not say the style ("Lab Grown Diamond
+    // Earrings in 14K Yellow Gold, 2.44 ctw"), so they are matched by the style tag they got from the photo pass. To go back, empty OOO_STYLE.
+    const one = OOO_STYLE[sel.style];
+    if (one && any.length) parts.push(`(${anyOf(any)} OR (tag:'One of One' AND tag:'${one}'))`);
+    else if (any.length) parts.push(anyOf(any));
     (def.all || []).forEach(w => parts.push(`title:${w.replace(/[^A-Za-z-]/g, "")}*`));
   }
   if (sel.shape && RING_SHAPES.includes(sel.shape)) parts.push(`(tag:'${sel.shape}' OR title:'${sel.shape}')`);
@@ -109,6 +113,8 @@ export function catQuery(slug: string, sel: CatSel): string {
   parts.push("-tag:'Configured'", "-tag:'Karat variant'", "-tag:'Gemstone'", "-tag:'Ready to Ship'");
   return parts.join(" AND ");
 }
+/** A category style → the tag the One of One pieces of that style carry. */
+const OOO_STYLE: Record<string, string> = { "Three Stone": "Three-stone", Cluster: "Cluster", Pendants: "Pendants" };
 const CAT_OOO: Record<string, string> = { bands: "tag:'Bands'", necklaces: "(tag:'Necklaces' OR tag:'Pendants')" };
 /** The words shown above a filtered list: "Round · White gold · Under $1,000". */
 export function catLabel(sel: CatSel): string {
