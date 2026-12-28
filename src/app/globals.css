@@ -5223,3 +5223,7 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 
 /* ===== 2026-12-28: "Clear" beside the heading of a filtered category list (the top bar's shortcuts). ===== */
 .dclear{margin-left:14px;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#8C8A8A;text-decoration:underline;text-underline-offset:3px;vertical-align:middle}
+
+/* ===== 2026-12-28: Bands, "Band by style" circles: the same clean grey pictures the top bar's sheet shows (his request), in place of the
+   tinted ones. Same files; the tint is taken off the way the sheet does it. To go back, delete this block. ===== */
+.cb-bands .sp-img img.stone-cut{filter:grayscale(1) brightness(1.08) contrast(1.12) drop-shadow(0 2px 3px rgba(30,28,27,.16))}
