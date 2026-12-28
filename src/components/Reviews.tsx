@@ -74,6 +74,12 @@ function FilmRow() {
   );
 }
 
+/* 2026-12-28 (chosen on the "customer photos" page: "3"): his customers' own photos sit between the review cards in the two moving rows,
+   each shown whole. The files are in /public/media/couples; the numbers are each photo's width and height.
+   To go back to the rows of cards alone: set PHOTOS_BETWEEN to false. */
+const PHOTOS_BETWEEN = true;
+const COUPLES: [number, number][] = [[461,462],[461,462],[461,578],[461,462],[461,462],[461,462],[461,616],[461,476],[461,527],[461,462],[461,462],[461,462],[461,578],[461,578],[461,462],[461,660],[461,578],[461,380],[461,462],[461,462],[461,462],[461,616],[461,616],[461,492],[461,462]];
+
 /* cards={false}: only the row of hand films (used on product pages since 2026-12-20, in place of "You may also like"). */
 type Rv = { img: string; text: string; name: string; city: string; product: string };
 /* list: the reviews to show (product pages pass the real ones); without it, the home page's own list. */
@@ -90,16 +96,23 @@ export default function Reviews({ cards = true, list }: { cards?: boolean; list?
       <div className="rvf-head"><div className="rvf-sum"><Stars /><span className="rvf-tag">Reviews</span></div><h2>Worn lightly, loved loudly</h2></div>
       {/* 2026-12-19 night: "6 · Two moving rows" from /lab/reviews-ways.html: text cards with a small round face, in two rows that drift
           in opposite directions. The row of photo cards before this is kept whole in Reviews.cards.old.tsx.txt. */}
-      <div className="rvm">
+      <div className={`rvm${PHOTOS_BETWEEN ? " mix" : ""}`}>
         {[all.slice(0, Math.ceil(all.length / 2)), all.slice(Math.ceil(all.length / 2))].map((half, k) => (
           <div className={`rvm-row${k ? " b" : ""}`} key={k}>
-            {[...half, ...half].map((r, i) => (
+            {[...half, ...half].flatMap((r, i) => {
+              const cardEl = (
               <article className="rvm-c" key={i} aria-hidden={i >= half.length}>
                 <Stars />
                 <p>“{r.text}”</p>
                 <div className="rvm-by"><span className={`rvm-face${r.img ? "" : " ini"}`}>{r.img ? <Image src={r.img} alt="" fill sizes="40px" quality={70} /> : r.name.charAt(0)}</span><div className="rvm-who"><b>{r.name}</b><span>{r.city}</span><em>{r.product}</em></div></div>
-              </article>
-            ))}
+              </article>);
+              if (!PHOTOS_BETWEEN) return [cardEl];
+              /* a customer photo after every card: the first row takes the odd photos, the second the even ones, so the same photo is never in both rows.
+                 The photos stand on their own: none belongs to the review beside it. */
+              const n = ((i % half.length) * 2 + k) % COUPLES.length;
+              // eslint-disable-next-line @next/next/no-img-element
+              return [cardEl, <img key={`p${i}`} className="rvm-ph" src={`/media/couples/couple-${String(n + 1).padStart(2, "0")}.jpg`} width={COUPLES[n][0]} height={COUPLES[n][1]} alt="" aria-hidden={i >= half.length} loading="lazy" draggable={false} />];
+            })}
           </div>
         ))}
       </div>

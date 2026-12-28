@@ -5212,3 +5212,11 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .tb-under.u1 .tb-g2 span{white-space:normal;display:flex;align-items:center;gap:8px;min-width:0}
 .tb-under.u1 ~ .pv2-eta{justify-content:center;margin:0;padding:14px 0;border-top:1px solid rgba(30,28,27,.1)}
 .tb-under.u1 ~ .pv2-cert{padding-top:14px}
+
+/* ===== 2026-12-28: reviews, chosen "3": customer photos between the review cards in the two moving rows. Cards and photos share one height
+   so each photo shows whole beside the cards. To go back: set PHOTOS_BETWEEN to false in Reviews.tsx. ===== */
+.rvm.mix .rvm-row{animation-duration:130s}
+.rvm.mix .rvm-c{height:250px}
+.rvm.mix .rvm-c p{flex:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
+.rvm.mix .rvm-by{margin-top:auto}
+.rvm-ph{flex:none;display:block;height:250px;width:auto;border-radius:10px;-webkit-user-select:none;user-select:none}
