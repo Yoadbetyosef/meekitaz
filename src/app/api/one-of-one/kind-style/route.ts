@@ -26,14 +26,17 @@ async function one(n: Node): Promise<string> {
   if (!k || !url) return "";
   const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
     headers: { "x-api-key": process.env.ANTHROPIC_API_KEY!, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 120, messages: [{ role: "user", content: [
+    body: JSON.stringify({ model: "claude-sonnet-5-5", max_tokens: 400, messages: [{ role: "user", content: [
       { type: "image", source: { type: "url", url: url.replace(/(\.jpg|\.png)(\?.*)?$/i, "$1") + "?width=800" } },
       { type: "text", text: `This is ${k.noun} on white. Answer with JSON only, no prose: {"styles": [every one that clearly applies, from ${JSON.stringify(k.allowed)}]}. ${k.rules} Leave out anything you are not sure of.` } ] }] }) });
   if (!r.ok) throw new Error(`model ${r.status}`);
   const j = await r.json() as { content: { type: string; text?: string }[] };
-  const m = /\{[\s\S]*\}/.exec(j.content.filter(b => b.type === "text").map(b => b.text || "").join(""));
-  if (!m) throw new Error("no answer");
-  const got = ((JSON.parse(m[0]) as { styles?: string[] }).styles || []).filter(s => k.allowed.includes(s));
+  const text = j.content.filter(b => b.type === "text").map(b => b.text || "").join("");
+  // the answer is {"styles":[…]}; a bare list ([] or ["Stud"]) means the same
+  const m = /\{[\s\S]*\}/.exec(text), arr = m ? null : /\[[^\]]*\]/.exec(text);
+  if (!m && !arr) throw new Error(`no answer: ${text.slice(0, 160).replace(/\s+/g, " ")}`);
+  const list = m ? (JSON.parse(m[0]) as { styles?: string[] }).styles || [] : JSON.parse(arr![0]) as string[];
+  const got = list.filter(s => typeof s === "string" && k.allowed.includes(s));
   const tags = ["kindstyled", ...got.map(s => `ooo${s}`)];
   const w = await adminGraphql<{ tagsAdd: { userErrors: { message: string }[] } }>(`mutation($id:ID!,$t:[String!]!){ tagsAdd(id:$id, tags:$t){ userErrors{ message } } }`, { id: n.id, t: tags });
   if (w.tagsAdd.userErrors.length) throw new Error(w.tagsAdd.userErrors[0].message);
@@ -48,6 +51,7 @@ export async function GET(req: NextRequest) {
   const t0 = Date.now(), log: string[] = []; let done = 0, failed = 0;
   const d = await adminGraphql<{ products: { nodes: Node[] } }>(`query{ products(first:200, query:"tag:'One of One' AND -tag:'kindstyled' AND status:active AND (tag:'Earrings' OR tag:'Bracelets' OR tag:'Necklaces' OR tag:'Pendants' OR tag:'Bands')"){ nodes{ id title tags featuredMedia{ preview{ image{ url } } } } } }`, {});
   const todo = (d?.products.nodes || []).filter(n => !n.tags.includes("kindstyled"));
+  for (let i = todo.length - 1; i > 0; i--) { const r = Math.floor(Math.random() * (i + 1)); [todo[i], todo[r]] = [todo[r], todo[i]]; } // a piece that keeps failing must not hold the others up
   for (let i = 0; i < todo.length && Date.now() - t0 < 230_000; i += 6) {
     const res = await Promise.allSettled(todo.slice(i, i + 6).map(one));
     res.forEach(x => { if (x.status === "fulfilled") { if (x.value) { done++; log.push(x.value); } } else { failed++; log.push(`! ${x.reason instanceof Error ? x.reason.message : String(x.reason)}`); } });
