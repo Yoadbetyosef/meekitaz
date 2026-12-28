@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SALE_LINE, RATING, REVIEWS, TRUST } from "@/lib/offer";
+import { SALE_LINE, RATING, TRUST } from "@/lib/offer";
 
 const IC = [
   <svg key="r" viewBox="0 0 24 24"><path d="M4 8h11a5 5 0 0 1 0 10H8M4 8l4-4M4 8l4 4" /></svg>,
