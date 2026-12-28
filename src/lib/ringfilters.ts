@@ -99,10 +99,14 @@ export function catQuery(slug: string, sel: CatSel): string {
   if (metal) parts.push(`title:${metal.phrase}`);
   if (sel.min && sel.min > 0) parts.push(`variants.price:>=${Math.round(sel.min)}`);
   if (sel.max && sel.max > 0) parts.push(`variants.price:<=${Math.round(sel.max)}`);
-  const cat = CAT_TAG[slug]; if (cat) parts.push(`tag:'${cat}'`);
-  parts.push("-tag:'Configured'", "-tag:'Karat variant'", "-tag:'Diamond'", "-tag:'Gemstone'");
+  // The category: its own tag, or a One of One piece of that kind (those carry "Bands" / "Necklaces" / "Pendants", not the category tag).
+  const cat = CAT_TAG[slug], ooo = CAT_OOO[slug];
+  if (cat) parts.push(ooo ? `(tag:'${cat}' OR (tag:'One of One' AND ${ooo}))` : `tag:'${cat}'`);
+  // No "-tag:'Diamond'" here: Shopify matches a tag by its words, so it also threw out every piece tagged "White Diamond" (a third of the bands).
+  parts.push("-tag:'Configured'", "-tag:'Karat variant'", "-tag:'Gemstone'");
   return parts.join(" AND ");
 }
+const CAT_OOO: Record<string, string> = { bands: "tag:'Bands'", necklaces: "(tag:'Necklaces' OR tag:'Pendants')" };
 /** The words shown above a filtered list: "Round · White gold · Under $1,000". */
 export function catLabel(sel: CatSel): string {
   const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
