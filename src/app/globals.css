@@ -5220,3 +5220,6 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
 .rvm.mix .rvm-c p{flex:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}
 .rvm.mix .rvm-by{margin-top:auto}
 .rvm-ph{flex:none;display:block;height:250px;width:auto;border-radius:10px;-webkit-user-select:none;user-select:none}
+
+/* ===== 2026-12-28: "Clear" beside the heading of a filtered category list (the top bar's shortcuts). ===== */
+.dclear{margin-left:14px;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase;color:#8C8A8A;text-decoration:underline;text-underline-offset:3px;vertical-align:middle}

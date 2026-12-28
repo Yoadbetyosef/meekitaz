@@ -39,7 +39,8 @@ export default async function CategoryPage({ params, searchParams }: { params: P
   const NO_HERO = ["engagement-rings"]; // pages whose style circles are replaced by a row inside the list
   const NO_FILTERS = ["earrings"]; // pages shown as one plain collection for now: no style circles, no style filter
   const plain = NO_FILTERS.includes(category);
-  const one = (k: string) => { if (plain && k === "style") return ""; const v = sp[k]; return typeof v === "string" ? v : ""; };
+  // 2026-12-28: a style in the address still filters a "plain" page (the top bar's shortcuts lead to it); the page just shows no style circles.
+  const one = (k: string) => { const v = sp[k]; return typeof v === "string" ? v : ""; };
   const p = categories.find(c => c.slug === category);
   if (!p) notFound();
   const n = plain ? 0 : p.styles.length;
@@ -78,7 +79,7 @@ export default async function CategoryPage({ params, searchParams }: { params: P
             </div>
           </section>
         )}
-        {p.special === "fancy" ? <><Suspense fallback={null}><FancyTypeCircles color={one("color")} type={one("type")} /></Suspense><FancyColorRow color={one("color")} /><Suspense fallback={null}><RingsSection fancy={one("color") || "all"} /></Suspense></> : p.special === "rings" ? <Suspense fallback={null}><RingsSection /></Suspense> : p.filters ? <Suspense fallback={null}><StoneBrowser swatches={vdbConfigured ? await fancySwatches() : {}} /></Suspense> : <><Suspense fallback={null}>{gemTypes.length > 1 && <section className="gem-types" aria-label="Jewelry type"><div className="wrap"><small className="eyebrow">Jewelry type</small><GemTypeBar types={gemTypes} /></div></section>}</Suspense><ProductGrid page={p} style={one("style")} type={gemType} /></>}
+        {p.special === "fancy" ? <><Suspense fallback={null}><FancyTypeCircles color={one("color")} type={one("type")} /></Suspense><FancyColorRow color={one("color")} /><Suspense fallback={null}><RingsSection fancy={one("color") || "all"} /></Suspense></> : p.special === "rings" ? <Suspense fallback={null}><RingsSection /></Suspense> : p.filters ? <Suspense fallback={null}><StoneBrowser swatches={vdbConfigured ? await fancySwatches() : {}} /></Suspense> : <><Suspense fallback={null}>{gemTypes.length > 1 && <section className="gem-types" aria-label="Jewelry type"><div className="wrap"><small className="eyebrow">Jewelry type</small><GemTypeBar types={gemTypes} /></div></section>}</Suspense><ProductGrid page={p} style={one("style")} type={gemType} sel={{ shape: one("shape"), metal: one("metal"), min: Number(one("min")) || undefined, max: Number(one("max")) || undefined }} /></>}
       </div>
     </main>
   );

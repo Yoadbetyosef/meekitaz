@@ -3,15 +3,19 @@ import type { Product } from "@/lib/shopify";
 import { getCollectionPage, getProductsByQuery, picksFirst, shopifyConfigured } from "@/lib/shopify";
 import { typePicks } from "@/lib/picks";
 import { fillPage, mixOrder, weave } from "@/lib/designs";
-import { gemQuery, MIX_FANCY, MIX_KIND, mixQueries, styleQuery } from "@/lib/ringfilters";
+import { CAT_FILTERED, catFiltered, catLabel, catQuery, gemQuery, MIX_FANCY, MIX_KIND, mixQueries, styleQuery, type CatSel } from "@/lib/ringfilters";
 import ProductBrowser from "./ProductBrowser";
 
 const Gem = () => <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M12 8h24l8 12-20 22L4 20z" /><path d="M4 20h40M12 8l12 34M36 8L24 42M18 20l6-12 6 12" /></svg>;
 
-export default async function ProductGrid({ page, style = "", type = "" }: { page: CategoryPage; style?: string; type?: string }) {
+export default async function ProductGrid({ page, style = "", type = "", sel }: { page: CategoryPage; style?: string; type?: string; sel?: CatSel }) {
+  // the shortcuts' real filters on earrings, necklaces, bracelets and bands (shape, metal, price, with or without a style)
+  const cs: CatSel | null = !type && CAT_FILTERED.includes(page.slug) && catFiltered({ ...sel, style }) ? { ...sel, style } : null;
+  const flt = cs ? { shape: cs.shape || "", metal: cs.metal || "", min: cs.min ? String(cs.min) : "", max: cs.max ? String(cs.max) : "" } : undefined;
   // One fetch returns ~96 products, but the metal versions of a design fold into one card, so a single fetch can open the page with only a few cards.
   // Keep fetching until a full page of designs is on screen (the same rule "Show more" uses), up to a few fetches.
   const query = type ? (o: { first: number; after: string | null }) => getProductsByQuery(gemQuery(style, type), o)
+    : cs ? (o: { first: number; after: string | null }) => getProductsByQuery(catQuery(page.slug, cs), o)
     : style ? (o: { first: number; after: string | null }) => getProductsByQuery(styleQuery(page.slug, style), o)
     : (o: { first: number; after: string | null }) => getCollectionPage(page.slug, o);
   let r: { products: Product[]; hasNext: boolean; cursor: string | null } | null = null;
@@ -23,7 +27,7 @@ export default async function ProductGrid({ page, style = "", type = "" }: { pag
     // collections, but far down (the list runs best-selling first and they are new), so nobody reached them. The newest of them are now woven into the
     // top of the list: after every two catalogue pieces comes one of them, a One of One and a fancy-colour piece in turn. Take MIX[page.slug] out to stop.
     const kind = MIX_KIND[page.slug];
-    if (r && kind && !style && !type) {
+    if (r && kind && !style && !type && !cs) {
       const q = mixQueries(kind);
       const [ooo, fancy] = await Promise.all([
         picksFirst(MIX_FANCY ? [] : typePicks("one-of-one", kind), { first: 12, sort: "new" }, o => getProductsByQuery(q.ooo, { ...o, first: 10 })).catch(() => null), // his order first
@@ -34,7 +38,7 @@ export default async function ProductGrid({ page, style = "", type = "" }: { pag
       r = { ...r, products: w.out };
     }
   }
-  if (r && (r.products.length > 0 || style || type)) return <ProductBrowser key={`${style}|${type}`} handle={page.slug} style={style} type={type} initial={r.products} hasNext={r.hasNext} cursor={r.cursor} mix={mix} />;
+  if (r && (r.products.length > 0 || style || type || cs)) return <ProductBrowser key={`${style}|${type}|${flt ? Object.values(flt).join("|") : ""}`} handle={page.slug} style={style} type={type} flt={flt} label={cs ? catLabel(cs) : ""} initial={r.products} hasNext={r.hasNext} cursor={r.cursor} mix={mix} />;
   return (
     <section className="grid-wrap" aria-label="The collection">
       <div className="wrap">

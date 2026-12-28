@@ -54,7 +54,7 @@ export function ringQuery(sel: RingSel): string {
  *  in the title", so a tile never leaks into another category and never depends on one tag being present. */
 const CAT_TAG: Record<string, string> = { earrings: "Earrings", necklaces: "Necklace", bracelets: "Bracelets", bands: "Wedding Bands" };
 // style label → { tags that mean it, title words that mean it }
-const STYLE: Record<string, { tags?: string[]; words?: string[] }> = {
+const STYLE: Record<string, { tags?: string[]; words?: string[]; all?: string[] }> = {
   "Diamond Studs": { words: ["Stud", "Studs"] }, Hoop: { words: ["Hoop", "Hoops", "Huggie"] }, Climber: { tags: ["Climbers"], words: ["Climber"] },
   Cluster: { words: ["Cluster"] }, "Three Stone": { words: ["Three Stone", "Three-Stone"] }, Drop: { words: ["Drop", "Dangle"] },
   Pendants: { tags: ["pendant"], words: ["Pendant"] }, "Tennis Necklace": { tags: ["Tennis Necklace"], words: ["Tennis"] },
@@ -64,6 +64,10 @@ const STYLE: Record<string, { tags?: string[]; words?: string[] }> = {
   "Nature Inspired": { tags: ["Floral Inspired", "Nature Inspired"], words: ["Floral", "Leaf", "Vine", "Nature"] },
   "Pav\u00e9": { tags: ["Pave"], words: ["Pav\u00e9", "Pave"] }, Stackable: { tags: ["Stacking", "Stackable"], words: ["Stackable", "Stacking"] },
   Twisted: { words: ["Twisted", "Twist"] }, Eternity: { tags: ["Eternity Band"], words: ["Eternity"] },
+  // 2026-12-28: the top bar's shortcuts for earrings and bracelets (they opened a text search before). "all": every word must be in the title.
+  "Solitaire Studs": { all: ["Solitaire", "Stud"] }, "Bezel Studs": { all: ["Bezel", "Stud"] }, "Halo Studs": { all: ["Halo", "Stud"] }, "Bezel Hoops": { all: ["Bezel", "Hoop"] },
+  Tennis: { all: ["Tennis"] }, "Bezel Tennis": { all: ["Bezel", "Tennis"] }, "Four-Prong": { all: ["Tennis", "Prong"] }, Bolo: { words: ["Bolo", "Slider"] }, Bangle: { all: ["Bangle"] },
+  Statement: { words: ["Multi-Shape", "Multi Shape", "Mixed Shape", "Three-Row", "Multi-Row"] },
 };
 const anyOf = (parts: string[]) => (parts.length === 1 ? parts[0] : `(${parts.join(" OR ")})`);
 export function styleQuery(slug: string, style: string): string {
@@ -73,6 +77,37 @@ export function styleQuery(slug: string, style: string): string {
   const cat = CAT_TAG[slug]; if (cat) parts.push(`tag:'${cat}'`);
   parts.push("-tag:'Configured'", "-tag:'Karat variant'", "-tag:'Diamond'");
   return parts.join(" AND ");
+}
+
+/* 2026-12-28: real filters for the category pages without the ring filters (earrings, necklaces, bracelets, bands). The top bar's shortcuts
+   (shape, metal, budget, style) lead here; before, most of them opened a text search that returned eight loose results. A filtered list shows
+   diamond pieces only: the gemstone versions of a design (moissanite, emerald, ruby…) live on the Gemstones page and stay out.
+   To go back: point the links in NavMega.tsx at the search again (the old lines are in git, commit 6eced15). */
+export type CatSel = { style?: string; shape?: string; metal?: string; min?: number; max?: number };
+export const CAT_FILTERED = Object.keys(CAT_TAG);
+export const catFiltered = (s: CatSel) => !!(s.style || s.shape || s.metal || s.min || s.max);
+export function catQuery(slug: string, sel: CatSel): string {
+  const parts: string[] = [];
+  if (sel.style) {
+    const def = STYLE[sel.style] || { words: [sel.style.replace(/^Diamond /i, "")] };
+    const any = [...(def.tags || []).map(x => `tag:'${x.replace(/'/g, "")}'`), ...(def.words || []).map(w => `title:'${w.replace(/'/g, "")}'`)];
+    if (any.length) parts.push(anyOf(any));
+    (def.all || []).forEach(w => parts.push(`title:${w.replace(/[^A-Za-z-]/g, "")}*`));
+  }
+  if (sel.shape && RING_SHAPES.includes(sel.shape)) parts.push(`(tag:'${sel.shape}' OR title:'${sel.shape}')`);
+  const metal = RING_METALS.find(m => m.label === sel.metal);
+  if (metal) parts.push(`title:${metal.phrase}`);
+  if (sel.min && sel.min > 0) parts.push(`variants.price:>=${Math.round(sel.min)}`);
+  if (sel.max && sel.max > 0) parts.push(`variants.price:<=${Math.round(sel.max)}`);
+  const cat = CAT_TAG[slug]; if (cat) parts.push(`tag:'${cat}'`);
+  parts.push("-tag:'Configured'", "-tag:'Karat variant'", "-tag:'Diamond'", "-tag:'Gemstone'");
+  return parts.join(" AND ");
+}
+/** The words shown above a filtered list: "Round · White gold · Under $1,000". */
+export function catLabel(sel: CatSel): string {
+  const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+  const price = sel.min && sel.max ? `${usd(sel.min)} to ${usd(sel.max)}` : sel.max ? `Under ${usd(sel.max)}` : sel.min ? `${usd(sel.min)} and up` : "";
+  return [sel.style, sel.shape, sel.metal, price].filter(Boolean).join(" \u00b7 ");
 }
 
 /** Jewelry types on the Gemstones page. Every gemstone piece carries "Gemstone" plus its own type tag; necklaces and bracelets are listed

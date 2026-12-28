@@ -18,7 +18,7 @@ const MOOD: Record<string, { src: string; poster: string; reveal?: Reveal }> = {
 };
 
 
-export default function ProductBrowser({ handle, style = "", type = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4, slotM, slotAtM = 4, mix: mix0 }: { mix?: { oa: string | null; fa: string | null; on: boolean; fn: boolean; pool: Product[] }; handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number; slotM?: React.ReactNode /* a different piece for phones, at its own place; `slot` is then for computers only */; slotAtM?: number }) {
+export default function ProductBrowser({ handle, style = "", type = "", flt, label = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4, slotM, slotAtM = 4, mix: mix0 }: { flt?: Record<string, string>; label?: string; mix?: { oa: string | null; fa: string | null; on: boolean; fn: boolean; pool: Product[] }; handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number; slotM?: React.ReactNode /* a different piece for phones, at its own place; `slot` is then for computers only */; slotAtM?: number }) {
   const [items, setItems] = useState<Product[]>(initial);
   const [hasNext, setHasNext] = useState(h0);
   const [cursor, setCursor] = useState<string | null>(c0);
@@ -29,12 +29,12 @@ export default function ProductBrowser({ handle, style = "", type = "", initial,
   async function load(reset: boolean, s = sort) {
     setBusy(true);
     try {
-      const page = (after: string | null) => { const q = new URLSearchParams({ handle, sort: s }); if (style) q.set("style", style); if (type) q.set("type", type); if (after) q.set("after", after); return fetch(`/api/products?${q}`).then(r => (r.ok ? r.json() : null)); };
+      const page = (after: string | null) => { const q = new URLSearchParams({ handle, sort: s }); if (style) q.set("style", style); if (type) q.set("type", type); if (flt) Object.entries(flt).forEach(([k, v]) => { if (v) q.set(k, v); }); if (after) q.set("after", after); return fetch(`/api/products?${q}`).then(r => (r.ok ? r.json() : null)); };
       const r = await fillPage(reset ? [] : items, reset ? { cursor: null, hasNext: true } : { cursor, hasNext }, page);
       if (reset && r.failed && !r.items.length) return;
       let next = r.items;
       // "Show more" on Earrings / Necklaces / Bracelets (best-selling order only): the new part of the list gets its One of One and Fancy colors pieces too
-      if (!reset && mix && s === "best" && !style && !type) {
+      if (!reset && mix && s === "best" && !style && !type && !flt) {
         const tail = r.items.slice(items.length);
         let m = mix;
         if (m.pool.length < Math.ceil(tail.length / 2) && (m.on || m.fn)) { // not enough waiting: fetch the next ones
@@ -58,7 +58,7 @@ export default function ProductBrowser({ handle, style = "", type = "", initial,
     <section className="grid-wrap" id="results" aria-label="The collection">
       <div className="wrap">
         <div className="dres">
-          <h2>{[style, type].filter(Boolean).join(" \u00b7 ") || "The collection"}</h2>
+          <h2>{label || [style, type].filter(Boolean).join(" \u00b7 ") || "The collection"}{label && <Link href={`/${handle}`} scroll={false} className="dclear">Clear</Link>}</h2>
           <ViewBy />
           <label className="dsort">Sort
             <select value={sort} onChange={e => { setSort(e.target.value); load(true, e.target.value); }}>

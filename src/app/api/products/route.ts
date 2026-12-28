@@ -3,7 +3,7 @@ import { categories } from "@/lib/data";
 import { getCollectionPage, getProductsByQuery, picksFirst, shopifyConfigured } from "@/lib/shopify";
 import { PICKS, typePicks } from "@/lib/picks";
 import { RING_FULL_PRICE, ringStonePrice, withRingStone } from "@/lib/ringPrice";
-import { floatingQuery, gemQuery, MIX_FANCY, MIX_KIND, mixQueries, oneOfOneQuery, ringQuery, styleQuery } from "@/lib/ringfilters";
+import { CAT_FILTERED, catFiltered, catQuery, floatingQuery, gemQuery, MIX_FANCY, MIX_KIND, mixQueries, oneOfOneQuery, ringQuery, styleQuery } from "@/lib/ringfilters";
 
 
 const list = (v: string | null) => (v ? v.split(",").map(x => x.trim()).filter(Boolean).slice(0, 12) : []);
@@ -31,11 +31,14 @@ export async function GET(req: NextRequest) {
   // Fancy colors with every colour and no filter, in the default order: his picks first (the whole page, or one jewelry type)
   const plainFancy = handle === "fancy-colors" && (sp.get("fancy") || "all") === "all" && opts.sort === "best" && !sp.get("shape") && !sp.get("metal") && !sp.get("look") && !sp.get("min") && !sp.get("max");
   const fancyPicks = plainFancy ? (sp.get("type") ? typePicks("fancy-colors", sp.get("type") || "") : PICKS["fancy-colors"] || []) : [];
+  // earrings, necklaces, bracelets, bands: the shortcuts' real filters (style, shape, metal, price)
+  const csel = { style: sp.get("style") || "", shape: sp.get("shape") || "", metal: sp.get("metal") || "", min: num(sp.get("min")), max: num(sp.get("max")) };
   const r0 = rings
     ? await picksFirst(fancyPicks, opts, o => getProductsByQuery(ringQuery({ shapes: list(sp.get("shape")), metals: list(sp.get("metal")), styles: list(sp.get("look")), min: less(num(sp.get("min"))), max: less(num(sp.get("max"))), fancy: handle === "fancy-colors" ? (sp.get("fancy") || "all") : undefined, type: handle === "fancy-colors" ? sp.get("type") || undefined : undefined }), o))
     : handle === "gemstones" && sp.get("type") ? await getProductsByQuery(gemQuery(sp.get("style") || "", sp.get("type") || ""), opts)
     : handle === "floating" ? await getProductsByQuery(floatingQuery(sp.get("style") || ""), opts)
     : EXTRA.includes(handle) && sp.get("style") ? await picksFirst(handle === "one-of-one" && opts.sort === "new" ? typePicks(handle, sp.get("style") || "") : [], opts, o => getProductsByQuery(oneOfOneQuery(handle, sp.get("style") || ""), o))
+    : CAT_FILTERED.includes(handle) && catFiltered(csel) ? await getProductsByQuery(catQuery(handle, csel), opts)
     : sp.get("style") ? await getProductsByQuery(styleQuery(handle, sp.get("style") || ""), opts)
     : await getCollectionPage(handle, opts);
   if (!r0) return NextResponse.json({ error: "unavailable" }, { status: 502 });

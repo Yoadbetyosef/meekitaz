@@ -25,8 +25,11 @@ type Menu = { pics?: { title: string; items: Pic[] }; photos?: { title: string; 
 const q = (s: string) => `/search?q=${encodeURIComponent(s)}`;
 const pics = (slug: string, href: (label: string) => string): Pic[] => (categories.find(c => c.slug === slug)?.styles ?? []).map(st => { const c = cutFor(st.img); return { label: st.label, href: href(st.label), src: c?.src || st.img, s: Math.min(1.9, c?.s || 1) }; });
 const SHAPES8 = ["Round", "Oval", "Cushion", "Emerald", "Pear", "Princess", "Radiant", "Heart"];
-const shapeCol = (noun: string): Col => ({ title: "Shape", items: SHAPES8.map(s => ({ label: s, href: q(`${s.toLowerCase()} ${noun}`) })) });
-const budgetCol = (noun: string, steps: number[]): Col => ({ title: "Budget", items: steps.map(n => ({ label: `Under $${n.toLocaleString("en-US")}`, href: q(`${noun} under ${n}`) })) });
+// 2026-12-28: shape, budget, metal and style lead to the category page with a real filter (catQuery in ringfilters.ts), not to a text search.
+const shapeCol = (slug: string): Col => ({ title: "Shape", items: SHAPES8.map(s => ({ label: s, href: `/${slug}?shape=${s}` })) });
+const budgetCol = (slug: string, steps: number[]): Col => ({ title: "Budget", items: steps.map(n => ({ label: `Under $${n.toLocaleString("en-US")}`, href: `/${slug}?max=${n}` })) });
+const sty = (slug: string, label: string) => `/${slug}?style=${encodeURIComponent(label)}`;
+const metalOf = (slug: string) => (m: string) => `/${slug}?metal=${encodeURIComponent(m)}`;
 const R = "/engagement-rings";
 export const MEGA: Record<string, Menu> = {
   "/engagement-rings": {
@@ -39,25 +42,25 @@ export const MEGA: Record<string, Menu> = {
     metals: m => `${R}?metal=${encodeURIComponent(m)}`, top: "engagement ring", all: "See all engagement rings",
   },
   "/earrings": {
-    pics: { title: "Style", items: pics("earrings", l => q(/earring|stud/i.test(l) ? l : `${l} earrings`)) },
-    cols: [shapeCol("earrings"), budgetCol("earrings", [500, 1000, 2500]), { title: "Popular", items: ["Solitaire stud earrings", "Bezel stud earrings", "Halo stud earrings", "Bezel hoop earrings"].map(s => ({ label: s.replace(/ earrings$/, "s").replace("studs", "studs").replace("hoops", "hoops"), href: q(s) })) }],
-    metals: m => q(`${m} earrings`), top: "stud earrings", all: "See all earrings",
+    pics: { title: "Style", items: pics("earrings", l => sty("earrings", l)) },
+    cols: [shapeCol("earrings"), budgetCol("earrings", [500, 1000, 2500]), { title: "Popular", items: ["Solitaire Studs", "Bezel Studs", "Halo Studs", "Bezel Hoops"].map(s => ({ label: s.charAt(0) + s.slice(1).toLowerCase(), href: sty("earrings", s) })) }],
+    metals: metalOf("earrings"), top: "stud earrings", all: "See all earrings",
   },
   "/necklaces": {
     pics: { title: "Style", items: pics("necklaces", l => `/necklaces?style=${encodeURIComponent(l)}`) },
-    cols: [shapeCol("necklace"), budgetCol("necklace", [500, 1500, 3000])],
-    metals: m => q(`${m} necklace`), top: "pendant necklace", all: "See all necklaces",
+    cols: [shapeCol("necklaces"), budgetCol("necklaces", [500, 1500, 3000])],
+    metals: metalOf("necklaces"), top: "pendant necklace", all: "See all necklaces",
   },
   "/bracelets": {
-    photos: { title: "Style", items: [["Tennis", "four-prong tennis bracelet"], ["Bezel tennis", "bezel tennis bracelet"], ["Bolo", "bolo bracelet"], ["Bangle", "bangle bracelet"], ["Statement", "multi shape tennis bracelet"]].map(([label, s]) => ({ label, href: q(s) })) },
-    plain: [{ title: "Style", items: ["Tennis bracelet", "Bezel tennis bracelet", "Four-prong tennis bracelet", "Bolo bracelet", "Bangle bracelet"].map(s => ({ label: s.replace(/ bracelet$/, ""), href: q(s) })) }],
-    cols: [shapeCol("bracelet"), budgetCol("bracelet", [2000, 4000, 6000])],
-    metals: m => q(`${m} bracelet`), top: "tennis bracelet", all: "See all bracelets",
+    photos: { title: "Style", items: [["Tennis", "Tennis"], ["Bezel tennis", "Bezel Tennis"], ["Bolo", "Bolo"], ["Bangle", "Bangle"], ["Statement", "Statement"]].map(([label, s]) => ({ label, href: sty("bracelets", s) })) },
+    plain: [{ title: "Style", items: [["Tennis", "Tennis"], ["Bezel tennis", "Bezel Tennis"], ["Four-prong tennis", "Four-Prong"], ["Bolo", "Bolo"], ["Bangle", "Bangle"]].map(([label, s]) => ({ label, href: sty("bracelets", s) })) }],
+    cols: [shapeCol("bracelets"), budgetCol("bracelets", [2000, 4000, 6000])],
+    metals: metalOf("bracelets"), top: "tennis bracelet", all: "See all bracelets",
   },
   "/bands": {
     pics: { title: "Style", items: pics("bands", l => `/bands?style=${encodeURIComponent(l)}`) },
-    cols: [shapeCol("band"), budgetCol("band", [1000, 2000, 3000])],
-    metals: m => q(`${m} band`), top: "eternity band", all: "See all bands",
+    cols: [shapeCol("bands"), budgetCol("bands", [1000, 2000, 3000])],
+    metals: metalOf("bands"), top: "eternity band", all: "See all bands",
   },
   "/fancy-colors": {
     photos: { title: "Colour", items: ["Yellow", "Pink", "Blue", "Green"].map(c => ({ label: c, href: `/fancy-colors?color=${c}` })) },
