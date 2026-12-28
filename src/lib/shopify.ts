@@ -556,3 +556,15 @@ export async function getAllByQuery(query: string, maxPages = 12): Promise<Produ
   }
   return all;
 }
+
+// TEMPORARY (preview branch only)
+export async function dbgTags(q: string) {
+  const out: { h: string; t: string; g: string[] }[] = []; let after: string | null = null;
+  for (let i = 0; i < 12; i++) {
+    const d: { products: { pageInfo: { hasNextPage: boolean; endCursor: string | null }; edges: { node: { handle: string; title: string; tags: string[] } }[] } } | null = await sf(`query($q:String!,$a:String){ products(first:250, after:$a, query:$q){ pageInfo{ hasNextPage endCursor } edges{ node{ handle title tags } } } }`, { q, a: after });
+    if (!d) break;
+    d.products.edges.forEach(e => out.push({ h: e.node.handle, t: e.node.title, g: e.node.tags }));
+    if (!d.products.pageInfo.hasNextPage) break; after = d.products.pageInfo.endCursor;
+  }
+  return out;
+}
