@@ -7,9 +7,11 @@ export const RING_METALS: { label: string; phrase: string; color: string }[] = [
   { label: "Platinum", phrase: "Platinum", color: "#DADCE2" },
   { label: "Silver", phrase: "Silver", color: "#D3D5DB" },
 ];
-export const RING_STYLES: { label: string; tag: string }[] = [
-  { label: "Solitaire", tag: "Solitaires" }, { label: "Halo", tag: "Halo" }, { label: "Pavé", tag: "Pave" }, { label: "Side stones", tag: "'Side Stone'" },
-  { label: "Three-stone", tag: "'3 stone'" }, { label: "Cluster", tag: "'Cluster Sides'" }, { label: "Multi-row", tag: "MultiRow" }, { label: "Minimalist", tag: "Minimalist" }, { label: "Floral", tag: "Floral" },
+// 2026-12-28 (filter audit): a setting matches by its tag OR by its name in the ring's title. By the tag alone, 189 rings named "… Solitaire …" never
+// came up under Solitaire, and the same in a smaller way for Three-stone, Side stones, Cluster and Floral. To go back, take the "words" out.
+export const RING_STYLES: { label: string; tag: string; words?: string[] }[] = [
+  { label: "Solitaire", tag: "Solitaires", words: ["Solitaire"] }, { label: "Halo", tag: "Halo", words: ["Halo"] }, { label: "Pavé", tag: "Pave", words: ["Pavé", "Pave"] }, { label: "Side stones", tag: "'Side Stone'", words: ["Side Stone", "Side Stones"] },
+  { label: "Three-stone", tag: "'3 stone'", words: ["Three-Stone", "Three Stone"] }, { label: "Cluster", tag: "'Cluster Sides'", words: ["Cluster"] }, { label: "Multi-row", tag: "MultiRow", words: ["Multi-Row", "Double Row", "Three-Row"] }, { label: "Minimalist", tag: "Minimalist" }, { label: "Floral", tag: "Floral", words: ["Floral"] },
 ];
 export const RING_PRICE = { min: 100, max: 5000, step: 50 }; // the top of the slider is open-ended ("$5,000+")
 
@@ -30,7 +32,7 @@ export function ringQuery(sel: RingSel): string {
   else if (sel.fancy && ["Yellow", "Pink", "Blue", "Green"].includes(sel.fancy)) parts.push(`title:'Fancy ${sel.fancy}'`);
   const shapes = sel.shapes.filter(s => RING_SHAPES.includes(s)).map(s => `tag:${s}`);
   const metals = RING_METALS.filter(m => sel.metals.includes(m.label)).map(m => `title:${m.phrase}`);
-  const styles = RING_STYLES.filter(s => sel.styles.includes(s.label)).map(s => `tag:${s.tag}`);
+  const styles = RING_STYLES.filter(s => sel.styles.includes(s.label)).map(s => (s.words ? `(tag:${s.tag} OR ${s.words.map(w => `title:'${w}'`).join(" OR ")})` : `tag:${s.tag}`));
   if (shapes.length) parts.push(or(shapes));
   if (metals.length) parts.push(or(metals));
   if (styles.length) parts.push(or(styles));
