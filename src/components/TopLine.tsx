@@ -16,7 +16,7 @@ function Run({ hidden }: { hidden?: boolean }) {
     <span className="tk-run" aria-hidden={hidden || undefined}>
       <span className="tk-i tk-sale">{SALE_LINE[0]} · <b>{SALE_LINE[1]}</b></span>
       <span className="tk-i">{SALE_LINE[2]}</span>
-      <Link href="/#reviews" className="tk-i" tabIndex={hidden ? -1 : undefined}><b className="tk-s" aria-hidden="true">★★★★★</b>{RATING} · {REVIEWS} reviews</Link>
+      <Link href="/#reviews" className="tk-i" tabIndex={hidden ? -1 : undefined}><b className="tk-s" aria-hidden="true">★★★★★</b>{RATING}{/* 2026-12-28, his note: the top line shows the stars and 4.9 only. Before: {RATING} · {REVIEWS} reviews */}</Link>
       {TRUST.map((t, k) => <span key={t} className="tk-i">{IC[k]}{t}</span>)}
     </span>
   );
