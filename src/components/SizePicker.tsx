@@ -3,7 +3,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /* Ring size picker for the bag: US 3–13 in quarter sizes, opens centred on the chosen size (or 6). */
 const SIZES = Array.from({ length: 41 }, (_, i) => 3 + i * 0.25);
-export const fmtSize = (v: string | number) => { const s = Number(v); if (!isFinite(s) || !v) return ""; const w = Math.floor(s), f = Math.round((s - w) * 100); return `${w}${f === 25 ? "¼" : f === 50 ? "½" : f === 75 ? "¾" : ""}`; };
+// 2026-12-28: sizes are written with a decimal point (6.25 · 6.5 · 6.75). Before: 6¼ · 6½ · 6¾ — in the list the three fraction signs looked alike.
+// Undo: `${w}${f === 25 ? "¼" : f === 50 ? "½" : f === 75 ? "¾" : ""}` and the header "¼ · ½ · ¾".
+export const fmtSize = (v: string | number) => { const s = Number(v); if (!isFinite(s) || !v) return ""; return String(Math.round(s * 100) / 100); };
 
 export default function SizePicker({ id, value, disabled, onPick }: { id: string; value: string; disabled?: boolean; onPick: (v: string) => void }) {
   const [open, setOpen] = useState(false);
@@ -28,7 +30,7 @@ export default function SizePicker({ id, value, disabled, onPick }: { id: string
       </button>
       {open && (
         <div className="sp-pop">
-          <div className="sp-hd"><span>US size</span><span>¼ · ½ · ¾</span></div>
+          <div className="sp-hd"><span>US size</span><span>.25 · .5 · .75</span></div>
           <div className="sp-list" role="listbox" ref={list} aria-label="Ring size">
             {SIZES.map(s => (
               <button key={s} type="button" role="option" aria-selected={Number(value) === s} data-s={s}
