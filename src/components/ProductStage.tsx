@@ -19,6 +19,10 @@ type Pic = { url: string; alt: string };
    button that slides to it, and a row of marks under the photos follows the finger. Set FILM_SECOND to false to put the film back as the last
    tile, playing only under the mouse or on a tap (how it was). */
 const FILM_SECOND = true;
+// 2026-12-28 (chosen on the "stars and gift" pages: layout "1", gift colour "5"): the top of the panel leads with the stars, the price stands
+// without its frame, and the gift is a large white card with a thick green edge and a green "Free gift" tag.
+// To go back to the layout before it (name, small stars line, framed price, thin green gift card): set this to false.
+const HEAD_STARS_FIRST = true;
 const HAND = /NS-\d+-\d+-\d+-1\.(jpe?g|png|webp)/i; // the supplier's own hand photo: shown as a photo, not as a cut-out piece
 
 export default function ProductStage({ crumb, title, sub, pics, worn, dark, video, boxPic, steps, price, off, note, weight, rows, extra, cta, appt, actions, trust, acc, onCta, amount = 0, whole = true, one = false }: {
@@ -118,12 +122,17 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
           {boxPic && <div className="pv2-g box"><Image src={boxPic.src} alt={boxPic.alt} fill sizes="(max-width:900px) 86vw, 34vw" quality={78} /><small>How it arrives</small></div>}
         </div>
         {FILM_SECOND && nTiles > 1 && <div className="pv2-dots" aria-hidden="true">{Array.from({ length: nTiles }, (_, k) => k === filmAt ? <i key={k} className={`f${k === at ? " on" : ""}`}>Film</i> : <i key={k} className={k === at ? "on" : ""} />)}</div>}
-        <aside className="pv2-pan" ref={pan}>
+        <aside className={`pv2-pan${HEAD_STARS_FIRST ? " hs1" : ""}`} ref={pan}>
           {steps}
           {one && <p className="pv2-one"><span>One of One</span></p>}
-          <div className="pv2-top"><h1>{title}</h1>{actions && <span className="pv2-act">{actions}</span>}</div>
-          {/* 2026-12-25 (chosen on /lab/audit.html: rating "A · plain line under the name") */}
-          <Link href="/#reviews" className="pv2-stars"><b aria-hidden="true">★★★★★</b><span>{RATING} · {REVIEWS} reviews</span></Link>
+          {HEAD_STARS_FIRST ? <>
+            <div className="pv2-rate"><Link href="/#reviews" className="pv2-stars"><b aria-hidden="true">★★★★★</b><strong>{RATING}</strong><u>{REVIEWS} reviews</u></Link>{actions && <span className="pv2-act">{actions}</span>}</div>
+            <div className="pv2-top"><h1>{title}</h1></div>
+          </> : <>
+            <div className="pv2-top"><h1>{title}</h1>{actions && <span className="pv2-act">{actions}</span>}</div>
+            {/* 2026-12-25 (chosen on /lab/audit.html: rating "A · plain line under the name") */}
+            <Link href="/#reviews" className="pv2-stars"><b aria-hidden="true">★★★★★</b><span>{RATING} · {REVIEWS} reviews</span></Link>
+          </>}
           {sub.length > 0 && <p className="pv2-sub"><i />{sub.join(" · ")}</p>}
           <div className="pv2-price">{off > 0 && <span className="pv2-tag">{off}% off</span>}{price}{note && <p>{note}</p>}</div>
           {/* 2026-12-25, before the ads (batch 2): what the price covers, and the free gift when the piece is over the gift line (gift box "B · butter card") */}
@@ -131,7 +140,9 @@ export default function ProductStage({ crumb, title, sub, pics, worn, dark, vide
           {/* gift A (2026-12-25 night): green-edged card, "Free with this piece", the price struck. The butter card before it: <b>Your free gift: {GIFT_NAME}</b><small>This piece is over $1,500, so they are included.</small> */}
           {/* 2026-12-26 (mobile fixes, 4): the gift card tells the truth about the bag. A piece of $1,500 or more brings the studs by itself; a smaller piece
               shows how far the bag (what is in it now, plus this piece) is from the gift, with a progress line, and says "unlocked" only when it gets there. */}
-          {amount >= GIFT_MIN ? <div className="pv2-gift ga">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>Free with this piece</b><small>{GIFT_NAME}, white gold</small></div><span className="pv2-gfree">Free<s>$419</s></span></div>
+          {amount >= GIFT_MIN ? (HEAD_STARS_FIRST
+            ? <div className="pv2-gift ga g5"><span className="pv2-gtag">Free gift</span><span className="pv2-gpic">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC.replace("width=240", "width=480")} alt="" /></span><div><b>{GIFT_NAME}</b><small>White gold. Added to your bag with this piece.</small></div><span className="pv2-gfree"><strong>Free</strong><s>$419</s></span></div>
+            : <div className="pv2-gift ga">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>Free with this piece</b><small>{GIFT_NAME}, white gold</small></div><span className="pv2-gfree">Free<s>$419</s></span></div>)
             : amount > 0 && <div className={`pv2-gift ga gp${withThis >= GIFT_MIN ? " on" : ""}`}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={GIFT_PIC} alt="" /><div><b>{withThis >= GIFT_MIN ? "Add this piece and your free 1 ct diamond studs are unlocked" : <>You’re ${Math.ceil(GIFT_MIN - withThis).toLocaleString("en-US")} away from free 1 ct diamond studs</>}</b><small>{inBag > 0 ? "Counting your bag and this piece" : "With this piece in your bag"} · free over ${GIFT_MIN.toLocaleString("en-US")}</small><i className="pv2-gbar"><em style={{ width: `${Math.min(100, Math.round((withThis / GIFT_MIN) * 100))}%` }} /></i></div></div>}
           {weight}
           {rows.length > 0 && (

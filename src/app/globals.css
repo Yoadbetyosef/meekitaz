@@ -5164,3 +5164,39 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
   .home-page:has(.hc-open-ps.film) .fc3 .hp-shop-m{margin:0 auto 12px}
   .home-page:has(.hc-open-ps.film) .flc .hp-shop-m{margin:22px auto 0}
 }
+
+/* ===== 2026-12-28: top of the product panel, chosen on the "stars and gift" pages (layout "1", gift colour "5").
+   Stars lead above the name, large and green; the price stands without its frame with the butter tag beside it;
+   the gift is a large white card with a thick green edge and a green "Free gift" tag.
+   To go back: set HEAD_STARS_FIRST to false in ProductStage.tsx (this block then does nothing; it can stay or go). ===== */
+.hs1 .pv2-rate{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin-bottom:14px}
+.hs1 .pv2-rate .pv2-stars{gap:10px;margin:0;flex-wrap:wrap}
+.hs1 .pv2-rate .pv2-stars b{font-size:22px;letter-spacing:.06em;line-height:1}
+.hs1 .pv2-rate .pv2-stars strong{font-weight:500;font-size:18px}
+.hs1 .pv2-rate .pv2-stars u{font-size:15px;color:#5d5a5b;text-underline-offset:3px}
+.hs1 .pv2-top h1{font-size:clamp(25px,2.1vw,30px)}
+.hs1 .pv2-price{box-shadow:none;padding:0;margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.hs1 .pv2-price .pp-price{order:1}
+.hs1 .pv2-price .pp-price b{font-size:42px}
+.hs1 .pv2-price .pp-price s{font-size:19px}
+.hs1 .pv2-price .pv2-tag{position:static;order:2}
+.hs1 .pv2-price>p{order:3;flex:0 0 100%}
+.hs1 .pv2-frame{margin-top:10px}
+.pv2-gtag{display:none}
+.pv2-gift.ga.g5{position:relative;border:0;box-shadow:inset 0 0 0 2px var(--star,#12A150);padding:18px;gap:16px;margin-top:32px}
+.pv2-gift.ga.g5 .pv2-gtag{display:block;position:absolute;left:16px;top:-12px;border-radius:999px;padding:.5em .95em;background:var(--star,#12A150);color:#fff;font-family:var(--f-body);font-size:11px;letter-spacing:.095em;text-transform:uppercase}
+.pv2-gpic{flex:none;display:block;width:104px;height:104px;border-radius:10px;overflow:hidden;background:#fff}
+.pv2-gift.ga.g5 img{width:100%;height:100%;border-radius:0;background:#fff;transform:scale(1.27)}
+.pv2-gift.ga.g5>div{flex:1;min-width:0}
+.pv2-gift.ga.g5 b{font-size:23px;letter-spacing:-.015em;line-height:1.15}
+.pv2-gift.ga.g5 small{margin-top:3px;line-height:1.35;color:#4d4a4b}
+.pv2-gift.ga.g5 .pv2-gfree{flex:none}
+.pv2-gift.ga.g5 .pv2-gfree strong{display:block;font-family:var(--f-title);font-weight:500;font-size:26px;letter-spacing:-.01em;text-transform:none}
+@media(max-width:900px){
+  .hs1 .pv2-rate{min-height:36px;margin-bottom:10px}
+  .hs1 .pv2-price .pp-price b{font-size:38px}
+  .pv2-gift.ga.g5{padding:16px 14px;gap:12px}
+  .pv2-gpic{width:84px;height:84px}
+  .pv2-gift.ga.g5 b{font-size:20px}
+  .pv2-gift.ga.g5 .pv2-gfree strong{font-size:22px}
+}
