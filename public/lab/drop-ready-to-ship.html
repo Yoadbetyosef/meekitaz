@@ -38,11 +38,12 @@ body.only .c:not(.on){display:none}
   <span id="cnt">טוען…</span>
   <span class="sp"></span>
   <input id="q" type="search" placeholder="Search by name" aria-label="Search by name">
+  <button id="allshown">סמן את כל מה שמוצג בחיפוש</button>
   <button id="only" aria-pressed="false">הצג רק מסומנים</button>
   <button id="clear">נקה הכל</button>
   <button id="copy" class="ink">העתק את הרשימה</button>
 </div>
-<p class="note">לוחצים על כל מוצר שרוצים להוריד מ-Ready to Ship. מוצר מסומן מקבל מסגרת אדומה והמילה "להוריד". לחיצה נוספת מבטלת סימון. בסוף לוחצים "העתק את הרשימה" ומדביקים בצ'אט. הסימונים נשמרים בדפדפן הזה גם אם סוגרים את הדף.</p>
+<p class="note">לוחצים על כל מוצר שרוצים להוריד מ-Ready to Ship. מוצר מסומן מקבל מסגרת אדומה והמילה "להוריד". לחיצה נוספת מבטלת סימון. כדי לסמן סוג שלם בבת אחת, כותבים מילה בחיפוש (למשל Brooch או Bangle) ולוחצים "סמן את כל מה שמוצג בחיפוש". בסוף לוחצים "העתק את הרשימה" ומדביקים בצ'אט. הסימונים נשמרים בדפדפן הזה גם אם סוגרים את הדף.</p>
 <div class="grid" id="grid"></div>
 <div class="out" id="out"><div><b>הרשימה שלך</b><br>אם ההעתקה לא עבדה, סמן את הכל כאן והעתק ידנית.<textarea id="ta" readonly></textarea><button id="close">סגור</button></div></div>
 <script>
@@ -77,6 +78,7 @@ async function load(){
 }
 document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();cards.forEach(el=>el.classList.toggle('hide',!!v&&!el.dataset.t.includes(v)));});
 document.getElementById('only').addEventListener('click',e=>{const on=document.body.classList.toggle('only');e.currentTarget.setAttribute('aria-pressed',on);});
+document.getElementById('allshown').addEventListener('click',()=>{const v=document.getElementById('q').value.trim();if(!v){alert('קודם כותבים מילה בחיפוש (למשל Brooch), ואז הכפתור מסמן את כל מה שנמצא.');return;}cards.forEach((el,h)=>{if(!el.classList.contains('hide')&&picks.indexOf(h)<0)picks.push(h);});save();paint();});
 document.getElementById('clear').addEventListener('click',()=>{picks=[];save();paint();});
 document.getElementById('copy').addEventListener('click',async()=>{
   const txt='READY TO SHIP - REMOVE ('+picks.length+')\n'+picks.join('\n');
