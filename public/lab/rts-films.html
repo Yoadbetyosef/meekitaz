@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Ready to Ship films</title>
+<!-- 2026-12-30: a download page for Yoad. Every Ready to Ship film on the site, loaded from /api/reel; one button saves them all into a folder
+     he picks on his computer (one sub-folder per kind of piece). Nothing here changes the site. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3F1F3;color:#1E1C1B;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;direction:rtl;font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:24px;margin:0 0 6px}
+p{margin:0 0 14px;color:#4d4a4b}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button{font:inherit;border:0;border-radius:999px;padding:12px 22px;background:#fff;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(30,28,27,.15)}
+button.ink{background:#1C1A1B;color:#fff;box-shadow:none}
+button:disabled{opacity:.45;cursor:default}
+.bar{height:10px;border-radius:999px;background:#e3e0e3;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:#12A150}
+#log{font-family:ui-monospace,Menlo,monospace;font-size:12px;direction:ltr;text-align:left;background:#fff;border-radius:10px;padding:12px;max-height:160px;overflow:auto;white-space:pre-wrap;display:none}
+.grid{direction:ltr;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:22px}
+.c{background:#fff;border-radius:10px;padding:8px;font-size:12.5px;line-height:1.3}
+.c img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:#000}
+.c a{display:inline-block;margin-top:6px;color:#12A150;text-decoration:none}
+.c span{display:block;margin-top:6px}
+</style></head><body><div class="wrap">
+<h1>Ready to Ship · כל הסרטונים</h1>
+<p id="cnt">טוען את רשימת הסרטונים…</p>
+<p>לוחצים "הורד הכל לתיקייה", בוחרים תיקייה במחשב (למשל Movies), והדף שומר לתוכה את כל הסרטונים, בתת־תיקייה לכל סוג תכשיט. צריך להשאיר את הדף פתוח עד שזה מסתיים. אם עוצרים באמצע, לוחצים שוב ובוחרים את אותה תיקייה: מה שכבר ירד לא יורד שוב. עובד ב-Chrome.</p>
+<div class="row"><button id="all" class="ink" disabled>הורד הכל לתיקייה</button><select id="kind" style="font:inherit;padding:11px 14px;border-radius:999px;border:1px solid rgba(30,28,27,.2)"><option value="">כל הסוגים</option></select><button id="stop" disabled>עצור</button></div>
+<div class="bar"><i id="pb"></i></div>
+<p id="st"></p>
+<div id="log"></div>
+<div class="grid" id="grid"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let items=[],stop=false;
+const clean=s=>(s||'').replace(/[^\w .()-]+/g,' ').replace(/\s+/g,' ').trim();
+const code=v=>{try{return decodeURIComponent(new URL(v).pathname.split('/').pop()).replace(/\.mp4$/i,'')}catch(e){return 'film'}};
+const fname=x=>clean(code(x.video)+' - '+x.title).slice(0,110);
+const link=x=>'/api/reel/film?u='+encodeURIComponent(x.video)+'&name='+encodeURIComponent(fname(x));
+const log=t=>{const l=$('log');l.style.display='block';l.textContent+=t+'\n';l.scrollTop=l.scrollHeight};
+async function load(){
+  let after='',g=0;const seen=new Set();
+  while(g++<80){let j;try{j=await (await fetch('/api/reel?first=48&sort=new'+(after?'&after='+encodeURIComponent(after):''))).json()}catch(e){break}
+    (j.items||[]).forEach(x=>{if(x.video&&!seen.has(x.video)){seen.add(x.video);items.push(x)}});
+    $('cnt').textContent='טוען את רשימת הסרטונים… '+items.length;
+    if(!j.hasNext||!j.cursor)break;after=j.cursor}
+  const kinds={};items.forEach(x=>kinds[x.type||'Other']=(kinds[x.type||'Other']||0)+1);
+  $('cnt').textContent=items.length+' סרטונים: '+Object.entries(kinds).map(([k,n])=>k+' '+n).join(' · ');
+  Object.keys(kinds).sort().forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' ('+kinds[k]+')';$('kind').appendChild(o)});
+  $('all').disabled=false;
+  const g2=$('grid');items.forEach(x=>{const d=document.createElement('div');d.className='c';const im=document.createElement('img');im.loading='lazy';im.alt='';if(x.image)im.src=x.image+(x.image.includes('?')?'&':'?')+'width=340';const s=document.createElement('span');s.textContent=x.title;const a=document.createElement('a');a.href=link(x);a.textContent='הורד סרטון';d.append(im,s,a);g2.appendChild(d)});
+}
+$('stop').onclick=()=>{stop=true};
+$('all').onclick=async()=>{
+  if(!window.showDirectoryPicker){alert('הדפדפן הזה לא יודע לשמור לתיקייה. פתח את הדף ב-Chrome, או הורד סרטונים אחד-אחד מהרשימה למטה.');return}
+  let root;try{root=await showDirectoryPicker({mode:'readwrite'})}catch(e){return}
+  const k=$('kind').value,list=items.filter(x=>!k||(x.type||'Other')===k);
+  stop=false;$('all').disabled=true;$('stop').disabled=false;let done=0,skip=0,fail=0,bytes=0,i=0;
+  const paint=()=>{$('pb').style.width=(100*(done+skip+fail)/list.length)+'%';$('st').textContent='ירדו '+done+' · כבר היו '+skip+' · נכשלו '+fail+' · מתוך '+list.length+' · '+(bytes/1e9).toFixed(2)+' GB'};
+  async function one(x){
+    const dir=await root.getDirectoryHandle(clean(x.type||'Other')||'Other',{create:true}),name=fname(x)+'.mp4';
+    try{const ex=await dir.getFileHandle(name);const f=await ex.getFile();if(f.size>10000){skip++;return}}catch(e){}
+    for(let t=0;t<3;t++){try{
+      const r=await fetch(link(x));if(!r.ok||!r.body)throw new Error('status '+r.status);
+      const fh=await dir.getFileHandle(name,{create:true}),w=await fh.createWritable();await r.body.pipeTo(w);
+      const f=await fh.getFile();if(f.size<10000)throw new Error('empty file');bytes+=f.size;done++;return
+    }catch(e){if(t===2){fail++;log('failed: '+name+' ('+e.message+')')}}}
+  }
+  async function worker(){while(!stop&&i<list.length){const x=list[i++];await one(x);paint()}}
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  paint();$('all').disabled=false;$('stop').disabled=true;
+  $('st').textContent+=stop?' · נעצר':' · הסתיים';
+};
+load();
+</script></body></html>
