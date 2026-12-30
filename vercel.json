@@ -39,6 +39,10 @@
     {
       "path": "/api/one-of-one/kind-style",
       "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/reel/drop",
+      "schedule": "*/5 * * * *"
     }
   ]
 }
