@@ -19,7 +19,7 @@ button:disabled{opacity:.45;cursor:default}
 .grid{direction:ltr;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:22px}
 .c{background:#fff;border-radius:10px;padding:8px;font-size:12.5px;line-height:1.3}
 .c img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px;background:#000}
-.c a{display:inline-block;margin-top:6px;color:#12A150;text-decoration:none}
+.c a{display:block;margin-top:8px;background:#12A150;color:#fff;text-decoration:none;text-align:center;border-radius:999px;padding:8px 6px;direction:rtl}.c.hide{display:none}
 .c span{display:block;margin-top:6px}
 </style></head><body><div class="wrap">
 <h1>Ready to Ship · כל הסרטונים</h1>
@@ -29,6 +29,9 @@ button:disabled{opacity:.45;cursor:default}
 <div class="bar"><i id="pb"></i></div>
 <p id="st"></p>
 <div id="log"></div>
+<h1 style="margin-top:34px;font-size:20px">סרטון אחד בלבד</h1>
+<p>מוצאים את המוצר (אפשר לבחור סוג בתפריט למעלה או לכתוב כאן שם או קוד), ולוחצים על הכפתור הירוק "הורד את הסרטון" שמתחת לתמונה. הקובץ יורד לתיקיית ההורדות של המחשב.</p>
+<input id="q" type="search" placeholder="Search: ring, pendant, RG2118…" style="font:inherit;direction:ltr;padding:11px 16px;border-radius:999px;border:1px solid rgba(30,28,27,.2);width:min(420px,100%)">
 <div class="grid" id="grid"></div>
 </div>
 <script>
@@ -48,7 +51,8 @@ async function load(){
   $('cnt').textContent=items.length+' סרטונים: '+Object.entries(kinds).map(([k,n])=>k+' '+n).join(' · ');
   Object.keys(kinds).sort().forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+' ('+kinds[k]+')';$('kind').appendChild(o)});
   $('all').disabled=false;
-  const g2=$('grid');items.forEach(x=>{const d=document.createElement('div');d.className='c';const im=document.createElement('img');im.loading='lazy';im.alt='';if(x.image)im.src=x.image+(x.image.includes('?')?'&':'?')+'width=340';const s=document.createElement('span');s.textContent=x.title;const a=document.createElement('a');a.href=link(x);a.textContent='הורד סרטון';d.append(im,s,a);g2.appendChild(d)});
+  const g2=$('grid');items.forEach(x=>{const d=document.createElement('div');d.className='c';const im=document.createElement('img');im.loading='lazy';im.alt='';if(x.image)im.src=x.image+(x.image.includes('?')?'&':'?')+'width=340';const s=document.createElement('span');s.textContent=x.title;const a=document.createElement('a');a.href=link(x);a.textContent='הורד את הסרטון';a.setAttribute('download',fname(x)+'.mp4');d.dataset.k=x.type||'Other';d.dataset.t=(x.title+' '+code(x.video)+' '+(x.type||'')).toLowerCase();d.append(im,s,a);g2.appendChild(d)});
+  const flt=()=>{const k=$('kind').value,v=$('q').value.trim().toLowerCase();document.querySelectorAll('.c').forEach(d=>d.classList.toggle('hide',(!!k&&d.dataset.k!==k)||(!!v&&!d.dataset.t.includes(v))))};$('kind').addEventListener('change',flt);$('q').addEventListener('input',flt);
 }
 $('stop').onclick=()=>{stop=true};
 $('all').onclick=async()=>{
