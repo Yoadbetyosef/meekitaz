@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Carat Reign · Ready to Ship: which pieces to take down</title>
+<!-- 2026-12-30: a marking page for Yoad. Every Ready to Ship piece on the site, loaded from /api/products; he marks the ones to take down
+     and copies the list. Nothing here changes the site by itself. -->
+<style>
+@font-face{font-family:"Jost";src:url(/fonts/hc/jost-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"DMMono";src:url(/fonts/hc/dm-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F3F1F3;color:#1E1C1B;font-family:"Jost",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid rgba(30,28,27,.12);padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;direction:rtl;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px}
+.bar b{font-size:16px}
+.bar .sp{flex:1}
+.bar button{border:0;border-radius:999px;padding:10px 18px;background:#f1eff1;cursor:pointer;white-space:nowrap}
+.bar button.ink{background:#1C1A1B;color:#fff}
+.bar button[aria-pressed="true"]{background:#F6F2CD;box-shadow:inset 0 0 0 1px #1C1A1B}
+.bar input{border:1px solid rgba(30,28,27,.2);border-radius:999px;padding:9px 16px;min-width:200px;direction:ltr}
+.note{direction:rtl;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:14px;color:#4d4a4b;padding:14px 20px 0;line-height:1.5}
+.grid{direction:ltr;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:16px 20px 80px}
+.c{position:relative;background:#fff;border-radius:10px;padding:10px 10px 12px;cursor:pointer;border:0;text-align:left;box-shadow:inset 0 0 0 1px rgba(30,28,27,.08)}
+.c.on{box-shadow:inset 0 0 0 2px #C8372D}.c.on img{opacity:.45}
+.c img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain}
+.c span{display:block;font-size:14px;line-height:1.25;margin-top:8px;letter-spacing:-.01em}
+.c small{display:block;font-family:"DMMono",monospace;font-size:10.5px;letter-spacing:.06em;color:#8C8A8A;margin-top:4px}
+.c i{display:none;position:absolute;top:8px;left:8px;height:30px;padding:0 12px;border-radius:999px;background:#C8372D;color:#fff;font-style:normal;font-size:13px;font-family:system-ui,Arial,sans-serif;align-items:center;justify-content:center}
+.c.on i{display:flex}
+body.only .c:not(.on){display:none}
+.c.hide{display:none}
+.out{position:fixed;inset:0;z-index:9;background:rgba(28,26,27,.5);display:none;align-items:center;justify-content:center;padding:20px}
+.out.show{display:flex}
+.out div{background:#fff;border-radius:12px;padding:20px;width:min(640px,100%);direction:rtl;font-family:system-ui,Arial,sans-serif;font-size:14px}
+.out textarea{width:100%;height:300px;margin:12px 0;direction:ltr;font-family:"DMMono",monospace;font-size:12px;border:1px solid rgba(30,28,27,.2);border-radius:8px;padding:10px}
+.out button{border:0;border-radius:999px;padding:10px 18px;background:#1C1A1B;color:#fff;cursor:pointer}
+</style></head><body>
+<div class="bar">
+  <b>Ready to Ship · מה להוריד</b>
+  <span id="cnt">טוען…</span>
+  <span class="sp"></span>
+  <input id="q" type="search" placeholder="Search by name" aria-label="Search by name">
+  <button id="only" aria-pressed="false">הצג רק מסומנים</button>
+  <button id="clear">נקה הכל</button>
+  <button id="copy" class="ink">העתק את הרשימה</button>
+</div>
+<p class="note">לוחצים על כל מוצר שרוצים להוריד מ-Ready to Ship. מוצר מסומן מקבל מסגרת אדומה והמילה "להוריד". לחיצה נוספת מבטלת סימון. בסוף לוחצים "העתק את הרשימה" ומדביקים בצ'אט. הסימונים נשמרים בדפדפן הזה גם אם סוגרים את הדף.</p>
+<div class="grid" id="grid"></div>
+<div class="out" id="out"><div><b>הרשימה שלך</b><br>אם ההעתקה לא עבדה, סמן את הכל כאן והעתק ידנית.<textarea id="ta" readonly></textarea><button id="close">סגור</button></div></div>
+<script>
+const KEY='cr-drop-rts-2026-12-30';
+let picks=[]; try{picks=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const grid=document.getElementById('grid'),cnt=document.getElementById('cnt');
+const cards=new Map(); let total=0,done=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}}
+function paint(){
+  cards.forEach((el,h)=>{const n=picks.indexOf(h);el.classList.toggle('on',n>=0);el.querySelector('i').textContent=n>=0?'להוריד':'';});
+  cnt.textContent=(done?total+' מוצרים':'טוען… '+total)+' · מסומנים להורדה: '+picks.length;
+}
+function add(p){
+  if(cards.has(p.handle))return;
+  const el=document.createElement('button');el.className='c';el.type='button';
+  const u=p.image&&p.image.url?p.image.url+(p.image.url.includes('?')?'&':'?')+'width=420':'';
+  const img=document.createElement('img');img.loading='lazy';img.alt='';if(u)img.src=u;
+  const i=document.createElement('i'),s=document.createElement('span'),m=document.createElement('small');
+  s.textContent=p.title;m.textContent='$'+Math.round(Number(p.price)||0).toLocaleString('en-US');
+  el.append(i,img,s,m);el.dataset.t=(p.title||'').toLowerCase();
+  el.addEventListener('click',()=>{const n=picks.indexOf(p.handle);if(n>=0)picks.splice(n,1);else picks.push(p.handle);save();paint();});
+  grid.appendChild(el);cards.set(p.handle,el);total++;
+}
+async function load(){
+  let after='',guard=0;
+  while(guard++<80){
+    let r;try{r=await (await fetch('/api/products?handle=ready-to-ship'+(after?'&after='+encodeURIComponent(after):''))).json()}catch(e){break}
+    (r.products||[]).forEach(add);paint();
+    if(!r.hasNext||!r.cursor)break;after=r.cursor;
+  }
+  done=true;paint();
+}
+document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();cards.forEach(el=>el.classList.toggle('hide',!!v&&!el.dataset.t.includes(v)));});
+document.getElementById('only').addEventListener('click',e=>{const on=document.body.classList.toggle('only');e.currentTarget.setAttribute('aria-pressed',on);});
+document.getElementById('clear').addEventListener('click',()=>{picks=[];save();paint();});
+document.getElementById('copy').addEventListener('click',async()=>{
+  const txt='READY TO SHIP - REMOVE ('+picks.length+')\n'+picks.join('\n');
+  document.getElementById('ta').value=txt;document.getElementById('out').classList.add('show');
+  try{await navigator.clipboard.writeText(txt)}catch(e){}
+});
+document.getElementById('close').addEventListener('click',()=>document.getElementById('out').classList.remove('show'));
+load();
+</script>
+</body></html>
