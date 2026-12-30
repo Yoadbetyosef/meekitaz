@@ -31,7 +31,7 @@ async function sf<T>(query: string, variables: Record<string, unknown> = {}, opt
     body: JSON.stringify({ query, variables }),
     ...(opts.fresh ? { cache: "no-store" as const } : { next: { revalidate: 300 } }),
   });
-  if (!r.ok) return null;
+  if (!r.ok) { console.error("[shopify] http", r.status, (await r.text()).slice(0, 200)); return null; }
   const j = await r.json();
   if (j.errors) { console.error("[shopify]", JSON.stringify(j.errors)); return null; }
   return j.data as T;
