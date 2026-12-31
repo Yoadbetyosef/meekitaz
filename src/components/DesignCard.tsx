@@ -54,6 +54,9 @@ function fitPiece(img: HTMLImageElement, grow = true) {
  *  pictures (the piece, worn, the other metals) that change the photo when clicked; the worn photo no longer swaps in by itself on hover. */
 export default function DesignCard({ p, from, strip, tag }: { p: Product; from?: boolean; strip?: boolean; tag?: string }) {
   const [fam, setFam] = useState<Fam[] | null>(null);
+  // 2026-12-31: on phones a woken card keeps its extra photos only while it is near the screen. Before, every card scrolled past kept
+  // all its photos loaded for good, and a long scroll (Fancy colors) made the phone stutter and then reload the page.
+  const [near, setNear] = useState(true);
   // A card of the mixed rings list arrives with its yellow gold version only; its other golds come with the design's family when the card wakes.
   const own = shownMetals(p);
   const lazy = !!strip && own.length < 2 && !!p.code;
@@ -95,11 +98,12 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   useEffect(() => { const el = row.current; if (!rowOn || !el) return;
     el.querySelectorAll<HTMLImageElement>("img.pc3-im:not(.w)").forEach(im => { if (im.complete && im.naturalWidth && !im.dataset.fit) fitPiece(im, grow); });
   }, [rowOn, cur.handle, fam, grow]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { const el = box.current; if (!(one || rowOn) || !strip || awake || !el) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); wake(); } }, { rootMargin: "300px 0px" }); io.observe(el); return () => io.disconnect(); }, [one, rowOn, awake]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const el = box.current; if (!(one || rowOn) || !strip || awake || !el) return; let t: ReturnType<typeof setTimeout> | undefined; const io = new IntersectionObserver(es => { clearTimeout(t); if (es[es.length - 1].isIntersecting) t = setTimeout(() => { io.disconnect(); wake(); }, 350); }, { rootMargin: "100px 0px" }); io.observe(el); return () => { clearTimeout(t); io.disconnect(); }; }, [one, rowOn, awake]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const el = box.current; if (!(one || rowOn) || !strip || !awake || !el) return; const io = new IntersectionObserver(es => setNear(es[es.length - 1].isIntersecting), { rootMargin: "1400px 0px" }); io.observe(el); return () => io.disconnect(); }, [one, rowOn, awake, strip]);
   const norm = (u: string) => u.split("?")[0].replace(/-clean(?=\.)/, "");
   const first = cur.image ? [cur.image.url] : [];
-  const ringPics = fv ? [...first, ...fv.images.filter(u => (!first[0] || norm(u) !== norm(first[0])) && (!model || norm(u) !== norm(model)))].slice(0, one ? 8 : 3) : first;
-  const pics = !strip ? [] : [...ringPics.map(u => ({ src: photoSrc(u, 700, cur.title), worn: false })), ...(model ? [{ src: model, worn: true }] : [])];
+  const ringPics = fv && near ? [...first, ...fv.images.filter(u => (!first[0] || norm(u) !== norm(first[0])) && (!model || norm(u) !== norm(model)))].slice(0, one ? 8 : 3) : first;
+  const pics = !strip ? [] : [...ringPics.map(u => ({ src: photoSrc(u, 700, cur.title), worn: false })), ...(model && near ? [{ src: model, worn: true }] : [])];
   const nSeg = pics.length; const at = Math.max(0, Math.min(seg, nSeg - 1));
   const slide = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!strip || nSeg < 2 || (e.target as Element).closest?.(".pc-wish, .pc3-dock")) return;
