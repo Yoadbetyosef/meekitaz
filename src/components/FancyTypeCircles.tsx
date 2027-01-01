@@ -1,4 +1,4 @@
-import Link from "next/link";
+import FancyTypeLinks from "./FancyTypeLinks";
 import { getProductsByQuery } from "@/lib/shopify";
 import { ringQuery } from "@/lib/ringfilters";
 
@@ -15,15 +15,10 @@ export default async function FancyTypeCircles({ color, type }: { color: string;
     const cat = await getProductsByQuery(ringQuery({ shapes: [], metals: [], styles: [], fancy, type: k }), { first: 1 }).catch(() => null);
     return cat?.products[0]?.image?.url || null;
   }));
-  const href = (k: string) => `/fancy-colors?${new URLSearchParams({ ...(color ? { color } : {}), ...(type === k ? {} : { type: k }) })}#settings`;
   return (
     <section className="shapes fct" aria-label="Jewelry type">
       <div className="wrap">
-        <div className="ooo-circles"><div className="sp-row">{KINDS.map((k, i) => pics[i] && (
-          <Link key={k} href={href(k)} scroll={false} className={`sp${type === k ? " on" : ""}`} aria-current={type === k ? "page" : undefined}>
-            <span className="sp-img"><img src={pics[i]!} alt="" loading="lazy" /></span><b>{k}</b>
-          </Link>
-        ))}</div></div>
+        <FancyTypeLinks kinds={KINDS.flatMap((k, i) => pics[i] ? [{ k, pic: pics[i]! }] : [])} />
       </div>
     </section>
   );

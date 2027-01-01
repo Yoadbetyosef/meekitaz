@@ -27,27 +27,48 @@ const Gem = () => <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" str
    Set PHONE_ROW to false to get the earlier phone card back (photos stacked, flipped by a swipe, the piece at 110%). */
 const PHONE_ROW = true;
 /** Where the piece sits in its photo and how much it can grow to fill the card: measured on a tiny copy of the photo (white = background). */
-function fitPiece(img: HTMLImageElement, grow = true) {
-  try {
-    const N = 56, c = document.createElement("canvas"); c.width = N; c.height = N;
-    const x = c.getContext("2d", { willReadFrequently: true }); if (!x || !img.naturalWidth) return;
-    x.fillStyle = "#fff"; x.fillRect(0, 0, N, N); x.drawImage(img, 0, 0, N, N);
-    const d = x.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const o = (j * N + i) * 4; if (d[o] < 236 || d[o + 1] < 236 || d[o + 2] < 236) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; } }
-    if (x1 < 0) return;
-    // 2026-12-25: a photo with no white ground (on a model, on a hand) is not a piece to enlarge: it fills its whole card instead
-    let edge = 0, on = 0; for (let i = 0; i < N; i++) for (const o of [i * 4, ((N - 1) * N + i) * 4, (i * N) * 4, (i * N + N - 1) * 4]) { edge++; if (d[o] < 236 || d[o + 1] < 236 || d[o + 2] < 236) on++; }
-    if (on / edge > 0.6) { img.dataset.fit = "full"; return; } // kept on the picture itself (data-fit): the class list is rewritten whenever the card is slid
-    if (!grow) return;
-    const bw = img.clientWidth, bh = img.clientHeight; if (!bw || !bh) return;
-    // the photo is drawn whole inside its box (contain): its drawn size and place in the box
-    const r = img.naturalWidth / img.naturalHeight, dw = Math.min(bw, bh * r), dh = dw / r, ox = (bw - dw) / 2, oy = (bh - dh) / 2;
-    const pw = ((x1 - x0 + 1) / N) * dw, ph = ((y1 - y0 + 1) / N) * dh, cx = ox + ((x0 + x1 + 1) / 2 / N) * dw, cy = oy + ((y0 + y1 + 1) / 2 / N) * dh;
-    const k = Math.max(1, Math.min(2.6, Math.min((bw * 0.8) / pw, (bh * 0.66) / ph)));
-    img.style.setProperty("--fit", k.toFixed(3)); img.style.setProperty("--fx", `${((cx / bw) * 100).toFixed(2)}%`); img.style.setProperty("--fy", `${((cy / bh) * 100).toFixed(2)}%`);
-    img.classList.add("fit"); img.dataset.fit = "fit";
-  } catch { /* a photo the page may not read: it keeps its usual size */ }
+// 2027-01-01, phones: a photo is measured once (remembered by its address), and the measuring itself runs off the page's own thread where the
+// browser allows it. Before, every photo was decoded and read on the page's thread each time its card came up, and the scroll stuttered.
+type Fit = { full?: boolean; box?: [number, number, number, number] } | null;
+const fitSeen = new Map<string, Fit>();
+const FN = 56;
+function applyFit(img: HTMLImageElement, m: Fit, grow: boolean) {
+  if (!m) return;
+  if (m.full) { img.dataset.fit = "full"; return; } // kept on the picture itself (data-fit): the class list is rewritten whenever the card is slid
+  if (!grow || !m.box) return;
+  const [x0, y0, x1, y1] = m.box, N = FN;
+  const bw = img.clientWidth, bh = img.clientHeight; if (!bw || !bh || !img.naturalWidth) return;
+  // the photo is drawn whole inside its box (contain): its drawn size and place in the box
+  const r = img.naturalWidth / img.naturalHeight, dw = Math.min(bw, bh * r), dh = dw / r, ox = (bw - dw) / 2, oy = (bh - dh) / 2;
+  const pw = ((x1 - x0 + 1) / N) * dw, ph = ((y1 - y0 + 1) / N) * dh, cx = ox + ((x0 + x1 + 1) / 2 / N) * dw, cy = oy + ((y0 + y1 + 1) / 2 / N) * dh;
+  const k = Math.max(1, Math.min(2.6, Math.min((bw * 0.8) / pw, (bh * 0.66) / ph)));
+  img.style.setProperty("--fit", k.toFixed(3)); img.style.setProperty("--fx", `${((cx / bw) * 100).toFixed(2)}%`); img.style.setProperty("--fy", `${((cy / bh) * 100).toFixed(2)}%`);
+  img.classList.add("fit"); img.dataset.fit = "fit";
 }
+function measureFit(src: CanvasImageSource): Fit {
+  const N = FN, c = document.createElement("canvas"); c.width = N; c.height = N;
+  const x = c.getContext("2d", { willReadFrequently: true }); if (!x) return null;
+  x.fillStyle = "#fff"; x.fillRect(0, 0, N, N); x.drawImage(src, 0, 0, N, N);
+  const d = x.getImageData(0, 0, N, N).data; let x0 = N, y0 = N, x1 = -1, y1 = -1;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const o = (j * N + i) * 4; if (d[o] < 236 || d[o + 1] < 236 || d[o + 2] < 236) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (j < y0) y0 = j; if (j > y1) y1 = j; } }
+  if (x1 < 0) return null;
+  // 2026-12-25: a photo with no white ground (on a model, on a hand) is not a piece to enlarge: it fills its whole card instead
+  let edge = 0, on = 0; for (let i = 0; i < N; i++) for (const o of [i * 4, ((N - 1) * N + i) * 4, (i * N) * 4, (i * N + N - 1) * 4]) { edge++; if (d[o] < 236 || d[o + 1] < 236 || d[o + 2] < 236) on++; }
+  if (on / edge > 0.6) return { full: true };
+  return { box: [x0, y0, x1, y1] };
+}
+/** Where the piece sits in its photo and how much it can grow to fill the card: measured on a tiny copy of the photo (white = background). */
+function fitPiece(img: HTMLImageElement, grow = true) {
+  if (!img.naturalWidth) return;
+  const key = img.currentSrc || img.src;
+  if (fitSeen.has(key)) { applyFit(img, fitSeen.get(key)!, grow); return; }
+  const run = (src: CanvasImageSource) => { try { const m = measureFit(src); fitSeen.set(key, m); if (img.isConnected) applyFit(img, m, grow); } catch { /* a photo the page may not read: it keeps its usual size */ } };
+  if (typeof createImageBitmap === "function") createImageBitmap(img, { resizeWidth: FN, resizeHeight: FN }).then(b => { run(b); b.close(); }).catch(() => run(img));
+  else run(img);
+}
+// when the page last moved: cards wake (ask for their other photos) only while it rests
+let lastScrollAt = 0;
+if (typeof window !== "undefined") window.addEventListener("scroll", () => { lastScrollAt = Date.now(); }, { passive: true });
 
 /** One card per design. The three gold dots swap the photo, link and price in place; the product page still offers every metal. */
 /** `strip` (engagement rings list, 2026-12-20): a sale tag from the real compare-at price, an optional tag, and on hover a strip of small
@@ -98,7 +119,7 @@ export default function DesignCard({ p, from, strip, tag }: { p: Product; from?:
   useEffect(() => { const el = row.current; if (!rowOn || !el) return;
     el.querySelectorAll<HTMLImageElement>("img.pc3-im:not(.w)").forEach(im => { if (im.complete && im.naturalWidth && !im.dataset.fit) fitPiece(im, grow); });
   }, [rowOn, cur.handle, fam, grow]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { const el = box.current; if (!(one || rowOn) || !strip || awake || !el) return; let t: ReturnType<typeof setTimeout> | undefined; const io = new IntersectionObserver(es => { clearTimeout(t); if (es[es.length - 1].isIntersecting) t = setTimeout(() => { io.disconnect(); wake(); }, 350); }, { rootMargin: "100px 0px" }); io.observe(el); return () => { clearTimeout(t); io.disconnect(); }; }, [one, rowOn, awake]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const el = box.current; if (!(one || rowOn) || !strip || awake || !el) return; let t: ReturnType<typeof setTimeout> | undefined; const arm = () => { t = setTimeout(() => { if (Date.now() - lastScrollAt < 300) { arm(); return; } io.disconnect(); wake(); }, 350); }; const io = new IntersectionObserver(es => { clearTimeout(t); if (es[es.length - 1].isIntersecting) arm(); }, { rootMargin: "100px 0px" }); io.observe(el); return () => { clearTimeout(t); io.disconnect(); }; }, [one, rowOn, awake]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const el = box.current; if (!(one || rowOn) || !strip || !el) return; const io = new IntersectionObserver(es => setNear(es[es.length - 1].isIntersecting), { rootMargin: "1400px 0px" }); io.observe(el); return () => io.disconnect(); }, [one, rowOn, awake, strip]);
   const norm = (u: string) => u.split("?")[0].replace(/-clean(?=\.)/, "");
   const first = cur.image ? [cur.image.url] : [];

@@ -5230,3 +5230,7 @@ body:has(.sbar.tk){--sb:38px;--tb:0px}
    tinted ones. Same files; the tint is taken off the way the sheet does it. To go back, delete this block. ===== */
 /* the same on Necklaces ("Necklace by style"), his request the same evening */
 .cb-bands .sp-img img.stone-cut,.cb-necklaces .sp-img img.stone-cut{filter:grayscale(1) brightness(1.08) contrast(1.12) drop-shadow(0 2px 3px rgba(30,28,27,.16))}
+
+/* 2027-01-01, phones: the photos in a card's sideways row are drawn plainly. Their box is white there, so "multiply" changed nothing to the eye
+   but made the phone blend every photo again on every frame of a scroll. Undo: delete this block. */
+@media(hover:none) and (max-width:767px){.pcard.pc3 .pcard-img .pc3-sw.row .pc3-im{mix-blend-mode:normal!important}}

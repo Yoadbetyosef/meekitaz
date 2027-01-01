@@ -74,7 +74,10 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
   const set = (patch: Record<string, string | null>) => {
     const q = new URLSearchParams(window.location.search);
     for (const [k, v] of Object.entries(patch)) { if (v) q.set(k, v); else q.delete(k); }
-    router.replace(q.toString() ? `${path}?${q}` : path, { scroll: false });
+    const url = q.toString() ? `${path}?${q}` : path;
+    // 2027-01-01: only a colour change asks the server for the page again (its photos and first list depend on the colour). Every other filter changes
+    // the address in place and the list loads once; before, each choice loaded the whole page from the server and then the list a second time.
+    if ("color" in patch) router.replace(url, { scroll: false }); else window.history.replaceState(null, "", url);
   };
   const toggle = (param: string, cur: string[], v: string) => { const n = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; set({ [param]: n.join(",") || null }); };
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);

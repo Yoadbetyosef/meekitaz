@@ -25,6 +25,7 @@ export default function PressFx() {
     const pop = (t: Element) => { t.classList.remove("fx-pop"); void (t as HTMLElement).offsetWidth; t.classList.add("fx-pop"); window.setTimeout(() => t.classList.remove("fx-pop"), 560); };
     const down = (e: PointerEvent) => {
       const t = (e.target as Element | null)?.closest?.(PRESS); if (!t || (t as HTMLButtonElement).disabled) return;
+      if (e.pointerType === "touch" && t.matches(".pcard, .dcard")) return; // 2027-01-01: a card shows nothing under a finger anyway; marking it on every scroll touch made the page restyle itself
       t.classList.add("fx-down"); downEls.add(t);
     };
     const up = () => { downEls.forEach(t => t.classList.remove("fx-down")); downEls.clear(); };
