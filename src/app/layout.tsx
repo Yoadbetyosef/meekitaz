@@ -47,7 +47,7 @@ export const viewport: Viewport = { themeColor: "#E5E3EF", viewportFit: "cover" 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${prata.variable} ${cormorant.variable} ${archivo.variable} ${didact.variable} ${script.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" /* 2026-12-31: opening another page jumps straight to its top; without this the page rode up slowly from wherever the list was scrolled to (blank, flickering) */ className={`${prata.variable} ${cormorant.variable} ${archivo.variable} ${didact.variable} ${script.variable}`}>
       <head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} /></head>
       <body>
         <div className="edge-t" aria-hidden="true" /><div className="edge-b" aria-hidden="true" />{/* phones: the browser bars always take the home page colour, whatever scrolls under them */}

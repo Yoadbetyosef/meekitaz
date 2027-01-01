@@ -7,6 +7,8 @@
   --nav-h:70px;
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+/* 2026-12-31, phones: no animated page scrolling. Going back to a list, or opening a page, used to ride the whole length of the page (blank, flickering) before it arrived. Undo: remove this line. */
+@media(hover:none){html{scroll-behavior:auto}}
 body{margin:0;font-family:var(--body);color:var(--ink);background:var(--blue-light)}
 a{color:inherit} img{max-width:100%;display:block} button{font-family:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}

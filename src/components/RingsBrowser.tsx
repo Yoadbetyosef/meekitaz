@@ -1,5 +1,6 @@
 "use client";
 import { fillPage } from "@/lib/designs";
+import { listKeep } from "@/lib/listKeep";
 import DesignCard from "./DesignCard";
 import ViewBy from "./ViewBy";
 import GridMood from "./GridMood";
@@ -31,17 +32,21 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
   const key = sp.toString();
   const isDefault = !shapes.length && !metals.length && !styles.length && !type && !sp.get("min") && !sp.get("max") && sort === "best";
 
-  const [items, setItems] = useState<Product[]>(isDefault ? initial : []); // a link with filters in it starts empty and loads its own results
-  const [hasNext, setHasNext] = useState(isDefault ? h0 : false);
-  const [cursor, setCursor] = useState<string | null>(isDefault ? c0 : null);
-  const [busy, setBusy] = useState(!isDefault);
+  const id = `${path}?${key}`;
+  const kept0 = useRef(listKeep.get(id)).current; // what this list had loaded the last time it was on screen (see lib/listKeep)
+  const sd = kept0?.seed ?? seed;
+  const owner = useRef(kept0 || isDefault ? id : ""); // which address the products now in the list belong to
+  const [items, setItems] = useState<Product[]>(kept0 ? kept0.items : isDefault ? initial : []); // a link with filters in it starts empty and loads its own results
+  const [hasNext, setHasNext] = useState(kept0 ? kept0.hasNext : isDefault ? h0 : false);
+  const [cursor, setCursor] = useState<string | null>(kept0 ? kept0.cursor : isDefault ? c0 : null);
+  const [busy, setBusy] = useState(!isDefault && !kept0);
   const [pop, setPop] = useState<Pop>(null);
   const [price, setPrice] = useState<[number, number]>([pmin, pmax]);
   const wrap = useRef<HTMLDivElement>(null);
 
   const api = useCallback((after: string | null) => {
     // the mixed list (every design once, shuffled by this visit's seed): only with no filter and the default order
-    if (seed && isDefault) return fetch(`/api/rings-mix?seed=${seed}&page=${after || 1}`).then(r => r.json());
+    if (sd && isDefault) return fetch(`/api/rings-mix?seed=${sd}&page=${after || 1}`).then(r => r.json());
     const q = new URLSearchParams({ handle, sort }); if (fancy) q.set("fancy", fancy); if (type) q.set("type", type);
     if (shapes.length) q.set("shape", shapes.join(",")); else if (!fancy && handle === "engagement-rings" && RING_LIST_SHAPE) q.set("shape", RING_LIST_SHAPE); // one card per design
     if (metals.length) q.set("metal", metals.join(",")); if (styles.length) q.set("look", styles.join(","));
@@ -52,13 +57,14 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
 
   const first = useRef(true);
   useEffect(() => {
-    if (first.current) { first.current = false; if (isDefault) return; }
-    if (isDefault) { setItems(initial); setHasNext(h0); setCursor(c0); return; }
+    if (first.current) { first.current = false; if (isDefault || kept0) return; }
+    if (isDefault) { owner.current = id; setItems(initial); setHasNext(h0); setCursor(c0); return; }
     let live = true; setBusy(true);
-    fillPage([], { cursor: null, hasNext: true }, api).then(r => { if (live && !(r.failed && !r.items.length)) { setItems(r.items); setHasNext(r.hasNext); setCursor(r.cursor); } }).finally(() => live && setBusy(false));
+    fillPage([], { cursor: null, hasNext: true }, api).then(r => { if (live && !(r.failed && !r.items.length)) { owner.current = id; setItems(r.items); setHasNext(r.hasNext); setCursor(r.cursor); } }).finally(() => live && setBusy(false));
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
+  useEffect(() => { if (!busy && owner.current === id && items.length) listKeep.set(id, { items, cursor, hasNext, seed: sd }); }, [items, cursor, hasNext, busy]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setPrice([pmin, pmax]); }, [pmin, pmax]);
   useEffect(() => {
     const close = (e: MouseEvent) => { if (!wrap.current?.contains(e.target as Node)) setPop(null); };
@@ -163,7 +169,7 @@ export default function RingsBrowser({ initial, hasNext: h0, cursor: c0, handle 
         {tags.length > 0 && <div className="rf-tags">{tags.map(t => (
           <button key={t.k + t.v} type="button" className="rf-tag" onClick={() => t.k === "price" ? set({ min: null, max: null }) : t.k === "type" ? set({ type: null }) : set({ [t.k]: (t.k === "style" ? shapes : t.k === "metal" ? metals : styles).filter(x => x !== t.v).join(",") || null })}>{t.l}</button>))}</div>}
 
-        <div className={`pgrid${busy ? " rf-busy" : ""}`} style={{ marginTop: 20 }}>
+        <div className={`pgrid${busy ? " rf-busy" : ""}`} style={{ marginTop: 20, minHeight: busy && !items.length ? "140vh" : undefined /* 2026-12-31: while a filtered list is still loading the page keeps its length, so the footer does not jump up */ }}>
           {items.map((p, i) => (
             <Fragment key={p.id}>
               {/* the mood tile sits after the first two rows (6 on desktop, 4 on a phone: CSS picks the slot) */}

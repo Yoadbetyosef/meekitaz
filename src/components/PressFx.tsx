@@ -43,8 +43,16 @@ export default function PressFx() {
       if (!location.pathname.startsWith("/products/")) veilTimer.current = window.setTimeout(() => veil.current?.classList.add("on"), 700);
       timer.current = window.setTimeout(finish, 9000); // never leave it hanging
     };
+    // 2026-12-31, phones: a finger put down to stop or push a fast scroll landed on a product card and was taken for a tap, so the product page
+    // opened in the middle of scrolling (the page "jumped out"). A tap that starts while the page is still moving is now only a stop, never an opening.
+    // Undo: remove the three "stray" listeners below.
+    let lastScroll = 0, strayAt = 0;
+    const strayScroll = () => { lastScroll = Date.now(); };
+    const strayTouch = () => { if (Date.now() - lastScroll < 220) strayAt = Date.now(); };
+    const strayClick = (e: MouseEvent) => { if ((Date.now() - strayAt < 900 || Date.now() - lastScroll < 120) && (e.target as Element | null)?.closest?.(".pcard, .dcard")) { e.preventDefault(); e.stopPropagation(); } };
+    window.addEventListener("scroll", strayScroll, { passive: true }); window.addEventListener("touchstart", strayTouch, { passive: true, capture: true }); window.addEventListener("click", strayClick, true);
     window.addEventListener("pointerdown", down, true); window.addEventListener("pointerup", up, true); window.addEventListener("pointercancel", up, true); document.addEventListener("click", click);
-    return () => { window.removeEventListener("pointerdown", down, true); window.removeEventListener("pointerup", up, true); window.removeEventListener("pointercancel", up, true); document.removeEventListener("click", click); };
+    return () => { window.removeEventListener("pointerdown", down, true); window.removeEventListener("pointerup", up, true); window.removeEventListener("pointercancel", up, true); document.removeEventListener("click", click); window.removeEventListener("scroll", strayScroll); window.removeEventListener("touchstart", strayTouch, true); window.removeEventListener("click", strayClick, true); };
   }, []);
 
   return <><div className="fx-bar" ref={bar} aria-hidden="true"><i /></div><div className="nav-load" ref={veil} aria-hidden="true"><i className="mkm" /></div></>;

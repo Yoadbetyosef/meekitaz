@@ -5,7 +5,8 @@ import DesignCard from "./DesignCard";
 import ViewBy from "./ViewBy";
 import GridMood, { type Reveal } from "./GridMood";
 import Link from "next/link";
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { listKeep } from "@/lib/listKeep";
 import type { Product } from "@/lib/shopify";
 
 // Mood clips per category (silent, looping). Hosted on the Higgsfield CDN; move to /public/media to self-host.
@@ -19,12 +20,16 @@ const MOOD: Record<string, { src: string; poster: string; reveal?: Reveal }> = {
 
 
 export default function ProductBrowser({ handle, style = "", type = "", flt, label = "", initial, hasNext: h0, cursor: c0, sort0 = "best", slot, slotAt = 4, slotM, slotAtM = 4, mix: mix0 }: { flt?: Record<string, string>; label?: string; mix?: { oa: string | null; fa: string | null; on: boolean; fn: boolean; pool: Product[] }; handle: string; style?: string; type?: string; initial: Product[]; hasNext: boolean; cursor: string | null; sort0?: string; slot?: React.ReactNode; slotAt?: number; slotM?: React.ReactNode /* a different piece for phones, at its own place; `slot` is then for computers only */; slotAtM?: number }) {
-  const [items, setItems] = useState<Product[]>(initial);
-  const [hasNext, setHasNext] = useState(h0);
-  const [cursor, setCursor] = useState<string | null>(c0);
-  const [sort, setSort] = useState(sort0); // must match the order the first page was fetched in, or the cursor points nowhere
+  const id = `pb|${handle}|${style}|${type}`;
+  const kept0 = useRef(listKeep.get(id)).current; // what this list had loaded the last time it was on screen (see lib/listKeep)
+  const [items, setItems] = useState<Product[]>(kept0 ? kept0.items : initial);
+  const [hasNext, setHasNext] = useState(kept0 ? kept0.hasNext : h0);
+  const [cursor, setCursor] = useState<string | null>(kept0 ? kept0.cursor : c0);
+  const [sort, setSort] = useState(kept0?.sort ?? sort0); // must match the order the first page was fetched in, or the cursor points nowhere
   const [busy, setBusy] = useState(false);
-  const [mix, setMix] = useState(mix0); // where the One of One / Fancy colors pieces of this list have got to
+  const [mix, setMix] = useState(kept0 ? (kept0.mix as typeof mix0) : mix0); // where the One of One / Fancy colors pieces of this list have got to
+
+  useEffect(() => { if (!busy && items.length) listKeep.set(id, { items, cursor, hasNext, sort, mix }); }, [items, cursor, hasNext, sort, mix, busy]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function load(reset: boolean, s = sort) {
     setBusy(true);
